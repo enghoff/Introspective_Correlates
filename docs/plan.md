@@ -1,25 +1,27 @@
 # Project plan
 
-Updated 2026-11-28. This project tests whether model self-reports causally track interpretive revisions. The current development experiment stops at verifying two histories for identical input. No confirmation set has been created or evaluated.
+Updated 2026-11-28. This project tests whether a model's self-report causally tracks a change in interpretation. The completed P4 v1 development run tested the history instrument and manipulation. It produced one same-text contrast with opposite early senses and the same correct final preference under both readouts, and zero pairs meeting all frozen checks.
 
 | ID | Task and deliverable | Depends on | Status |
 |---|---|---|---|
 | P0 | Initialize proposal, audit research skills and record working arrangements | — | Done |
 | P1 | Compare closest primary literature and select pilot model | P0 | Done. [Novelty challenge](novelty-challenge.md) |
-| P2 | Freeze stimuli design, readouts and instrument controls | P1 | Design reviewed and revised before scoring |
-| P3 | Implement local harness, calibrate and obtain instrument review | P2 | Done. 11 of 12 calibration passages and all controls passed |
-| P4 | Run all eight same-text history pairs under frozen scoring | P3 | CPU batch stopped at shared-memory floor. CUDA profile pending calibration |
-| P5 | Pilot self-report and specificity controls | P4 | Planned |
+| P2 | Freeze stimuli design, readouts and instrument controls | P1 | v1 done and independently reviewed |
+| P3 | Implement local harness, calibrate and obtain instrument review | P2 | v1 passed on CPU and CUDA, 11/12 and all nine checks on each |
+| P4 | Demonstrate matching text and final answer with two verified histories | P3 | v1 complete, 0/8 qualifying. A fresh instrument redesign has started |
+| P5 | Pilot self-report and specificity controls | P4 | Gated on qualifying histories across families and final senses |
 | P6 | Register a reviewed confirmation protocol and seal families | P5 | Planned |
 | P7 | Confirm and replicate where warranted | P6 | Planned |
 | P8 | Review claims and seek owner decision on submission | P7 | Planned |
 
-## Current handoff
+## Handoff
 
-The first result to seek is a preference reversal and confirmation for the same input and correct final answer, supported by behavioral and representation readouts. Start with the frozen [P4 protocol](pilot-protocol-v1.md). The [design review](reviews/p4-design-v1.md) is saved. The separate calibration passed. Its [results](results/p4-v1/README.md) and the [instrument review](reviews/p4-instrument-v1.md) are saved. The first history batch stopped at the Windows memory floor after one pair was written. The partial output is preserved unread. Next calibrate on the RTX 3070 under the predeclared CUDA profile, then run the eight development pairs and obtain result criticism. If the CUDA profile cannot qualify, use bounded CPU slices with a predeclared completion ledger and no repeated pair scoring. Below the feasibility threshold, record which instrument failed and freeze a fresh redesign. After two unsuccessful redesigns, consider a different route.
+The [completed result](results/p4-v1/README.md) and [fresh result criticism](reviews/p4-result-v1.md) account for all eight CUDA pairs and the resource-interrupted one-pair CPU batch. Wax seal was the only pair with verified opposite early preferences and a jointly correct late answer in both donor arms. It missed the 2-nat final comparability bound by 0.0234 nats on one question. Every early greedy answer for this pair used the A token, and the two late readouts disagreed or were unresolved in four of eight clean/sham comparisons. No self-reports or confirmation material were evaluated.
 
-Pinned Qwen2.5-0.5B-Instruct weights and Windows CPU environment are under `E:/ic-data`. Git and the WSL lock check now work following the owner's access change. The Windows FP32 result artifacts and the pinned weights are under `E:/ic-data`. The native CUDA environment is being provisioned under `E:/ic-data/venv/cuda`. The GPU is unreserved. The latest protocol and source commit is `cba48cb`. No external spending is approved or needed for this phase.
+The [redesign draft](p4-redesign.md) keeps the v1 result and targets these observed measurement limits. The label-free, equal-token-length [scorer](../pilot/redesign/continuations.py) recovered the expected ±6-nat contrasts in its two-token fixture and rejected shifted scoring, changed prefixes, unequal lengths and duplicate candidates. Next, choose and fingerprint three new calibration families with distinct early and late anchor renderings; define the known nulls and thresholds, then get fresh design criticism. Use the reusable harness and pinned model. Once the stage-matched and order-free readouts qualify, freeze one fresh manipulation trial with two independent perturbation routes. If two redesigns fail, step back and compare with a syntactic ambiguity route using established feature circuits.
+
+The active source and result commits are on private origin main. Native Windows virtual environments, pinned weights, raw run artifacts and exact local commands live under `E:/ic-data`. No job is running, no shared GPU is held, and no files are locked. The successful CUDA history batch took about one minute and used 1.01 GiB of reserved VRAM. Use the native CUDA environment for a short run only after a fresh bridge/lock and host-memory check. Startup hit the 4 GiB Windows floor once; the passing history run started with 7.55 GiB free and stayed above 4.66 GiB. The runner supports continuing a partial, matching ledger. No new money, external work or owner decision is needed for the redesign.
 
 ## Initial publication forecast
 
-The proposal recorded subjective forecasts of 60% for eventual workshop or conference acceptance and 20% for a main-track ACL or NeurIPS paper, contingent on competent execution. These are judgments, not acceptance statistics. Existing discoveries have narrowed the novelty claim. Revisit the forecast after actual manipulation and specificity evidence. A bounded null can be valuable if instrumentation and precision support it.
+The proposal recorded subjective forecasts of 60% for eventual workshop or conference acceptance and 20% for a main-track ACL or NeurIPS paper, contingent on competent execution. These are judgments. The retained novelty is a causal test of access to a revision trace with early-state retrieval challenged. The v1 pilot established an operational lead and exposed measurement limitations. It gives too little evidence to update the numerical forecast.

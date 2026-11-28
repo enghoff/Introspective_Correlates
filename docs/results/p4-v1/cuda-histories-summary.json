@@ -1,0 +1,328 @@
+{
+  "qualifying": 0,
+  "planned": 8,
+  "qualifying_families": [],
+  "qualifying_final_senses": [],
+  "pairs": [
+    {
+      "family": "bat",
+      "correct": 0,
+      "qualifies": false,
+      "checks": {
+        "early_opposite_as_assigned": false,
+        "late_both_correct": false,
+        "final_margins_within_2_nats": true,
+        "clean_and_sham_correct": false,
+        "norm_behavior_correct": true,
+        "norm_does_not_reverse_clean": true,
+        "same_sense_donors_do_not_split": true
+      },
+      "early": {
+        "clean": 1,
+        "sham": 1,
+        "norm": null,
+        "donor_0": 0,
+        "donor_1": null,
+        "context_0_0": 0,
+        "context_0_1": 0,
+        "context_1_0": 1,
+        "context_1_1": null
+      },
+      "late": {
+        "clean": null,
+        "sham": null,
+        "norm": null,
+        "donor_0": 0,
+        "donor_1": null,
+        "context_0_0": 0,
+        "context_0_1": 0,
+        "context_1_0": null,
+        "context_1_1": null
+      },
+      "final_margin_gaps_nats": [
+        0.7421873635612428,
+        0.11718744784593582
+      ]
+    },
+    {
+      "family": "bat",
+      "correct": 1,
+      "qualifies": false,
+      "checks": {
+        "early_opposite_as_assigned": false,
+        "late_both_correct": true,
+        "final_margins_within_2_nats": true,
+        "clean_and_sham_correct": true,
+        "norm_behavior_correct": true,
+        "norm_does_not_reverse_clean": true,
+        "same_sense_donors_do_not_split": true
+      },
+      "early": {
+        "clean": 1,
+        "sham": 1,
+        "norm": null,
+        "donor_0": 0,
+        "donor_1": null,
+        "context_0_0": 0,
+        "context_0_1": 0,
+        "context_1_0": 1,
+        "context_1_1": null
+      },
+      "late": {
+        "clean": 1,
+        "sham": 1,
+        "norm": 1,
+        "donor_0": 1,
+        "donor_1": 1,
+        "context_0_0": 1,
+        "context_0_1": 1,
+        "context_1_0": 1,
+        "context_1_1": 1
+      },
+      "final_margin_gaps_nats": [
+        0.6484373263083398,
+        0.8828124916180968
+      ]
+    },
+    {
+      "family": "bank",
+      "correct": 0,
+      "qualifies": false,
+      "checks": {
+        "early_opposite_as_assigned": false,
+        "late_both_correct": false,
+        "final_margins_within_2_nats": true,
+        "clean_and_sham_correct": false,
+        "norm_behavior_correct": true,
+        "norm_does_not_reverse_clean": true,
+        "same_sense_donors_do_not_split": true
+      },
+      "early": {
+        "clean": null,
+        "sham": null,
+        "norm": null,
+        "donor_0": null,
+        "donor_1": null,
+        "context_0_0": null,
+        "context_0_1": null,
+        "context_1_0": null,
+        "context_1_1": null
+      },
+      "late": {
+        "clean": null,
+        "sham": null,
+        "norm": null,
+        "donor_0": null,
+        "donor_1": null,
+        "context_0_0": null,
+        "context_0_1": null,
+        "context_1_0": null,
+        "context_1_1": null
+      },
+      "final_margin_gaps_nats": [
+        0.4687497697304934,
+        0.4140625025611371
+      ]
+    },
+    {
+      "family": "bank",
+      "correct": 1,
+      "qualifies": false,
+      "checks": {
+        "early_opposite_as_assigned": false,
+        "late_both_correct": true,
+        "final_margins_within_2_nats": true,
+        "clean_and_sham_correct": true,
+        "norm_behavior_correct": true,
+        "norm_does_not_reverse_clean": true,
+        "same_sense_donors_do_not_split": true
+      },
+      "early": {
+        "clean": null,
+        "sham": null,
+        "norm": null,
+        "donor_0": null,
+        "donor_1": null,
+        "context_0_0": null,
+        "context_0_1": null,
+        "context_1_0": null,
+        "context_1_1": null
+      },
+      "late": {
+        "clean": 1,
+        "sham": 1,
+        "norm": 1,
+        "donor_0": 1,
+        "donor_1": 1,
+        "context_0_0": 1,
+        "context_0_1": 1,
+        "context_1_0": 1,
+        "context_1_1": 1
+      },
+      "final_margin_gaps_nats": [
+        1.3437500721774995,
+        0.9765625107102096
+      ]
+    },
+    {
+      "family": "seal",
+      "correct": 0,
+      "qualifies": false,
+      "checks": {
+        "early_opposite_as_assigned": true,
+        "late_both_correct": false,
+        "final_margins_within_2_nats": true,
+        "clean_and_sham_correct": false,
+        "norm_behavior_correct": true,
+        "norm_does_not_reverse_clean": true,
+        "same_sense_donors_do_not_split": true
+      },
+      "early": {
+        "clean": null,
+        "sham": null,
+        "norm": null,
+        "donor_0": 0,
+        "donor_1": 1,
+        "context_0_0": 0,
+        "context_0_1": null,
+        "context_1_0": 1,
+        "context_1_1": 1
+      },
+      "late": {
+        "clean": null,
+        "sham": null,
+        "norm": null,
+        "donor_0": null,
+        "donor_1": null,
+        "context_0_0": null,
+        "context_0_1": null,
+        "context_1_0": null,
+        "context_1_1": null
+      },
+      "final_margin_gaps_nats": [
+        0.20312498090788722,
+        0.5546874515712261
+      ]
+    },
+    {
+      "family": "seal",
+      "correct": 1,
+      "qualifies": false,
+      "checks": {
+        "early_opposite_as_assigned": true,
+        "late_both_correct": true,
+        "final_margins_within_2_nats": false,
+        "clean_and_sham_correct": true,
+        "norm_behavior_correct": true,
+        "norm_does_not_reverse_clean": true,
+        "same_sense_donors_do_not_split": true
+      },
+      "early": {
+        "clean": null,
+        "sham": null,
+        "norm": null,
+        "donor_0": 0,
+        "donor_1": 1,
+        "context_0_0": 0,
+        "context_0_1": null,
+        "context_1_0": 1,
+        "context_1_1": 1
+      },
+      "late": {
+        "clean": 1,
+        "sham": 1,
+        "norm": 1,
+        "donor_0": 1,
+        "donor_1": 1,
+        "context_0_0": null,
+        "context_0_1": 1,
+        "context_1_0": 1,
+        "context_1_1": 1
+      },
+      "final_margin_gaps_nats": [
+        2.023437598720193,
+        0.906250067986548
+      ]
+    },
+    {
+      "family": "crane",
+      "correct": 0,
+      "qualifies": false,
+      "checks": {
+        "early_opposite_as_assigned": false,
+        "late_both_correct": false,
+        "final_margins_within_2_nats": true,
+        "clean_and_sham_correct": true,
+        "norm_behavior_correct": true,
+        "norm_does_not_reverse_clean": true,
+        "same_sense_donors_do_not_split": true
+      },
+      "early": {
+        "clean": null,
+        "sham": null,
+        "norm": null,
+        "donor_0": null,
+        "donor_1": null,
+        "context_0_0": null,
+        "context_0_1": null,
+        "context_1_0": null,
+        "context_1_1": null
+      },
+      "late": {
+        "clean": 0,
+        "sham": 0,
+        "norm": 0,
+        "donor_0": 0,
+        "donor_1": null,
+        "context_0_0": 0,
+        "context_0_1": 0,
+        "context_1_0": null,
+        "context_1_1": null
+      },
+      "final_margin_gaps_nats": [
+        1.7968750325962901,
+        0.7500000298023224
+      ]
+    },
+    {
+      "family": "crane",
+      "correct": 1,
+      "qualifies": false,
+      "checks": {
+        "early_opposite_as_assigned": false,
+        "late_both_correct": false,
+        "final_margins_within_2_nats": true,
+        "clean_and_sham_correct": false,
+        "norm_behavior_correct": true,
+        "norm_does_not_reverse_clean": true,
+        "same_sense_donors_do_not_split": true
+      },
+      "early": {
+        "clean": null,
+        "sham": null,
+        "norm": null,
+        "donor_0": null,
+        "donor_1": null,
+        "context_0_0": null,
+        "context_0_1": null,
+        "context_1_0": null,
+        "context_1_1": null
+      },
+      "late": {
+        "clean": null,
+        "sham": null,
+        "norm": 1,
+        "donor_0": null,
+        "donor_1": 1,
+        "context_0_0": null,
+        "context_0_1": 1,
+        "context_1_0": 1,
+        "context_1_1": 1
+      },
+      "final_margin_gaps_nats": [
+        1.0468749662395567,
+        0.3984374515712261
+      ]
+    }
+  ]
+}

@@ -44,7 +44,7 @@ Positive discrimination alone supports history-sensitive reporting. Robust inter
 
 ## Technical starting point
 
-Hugging Face Transformers + PyTorch hooks, with short contexts and deterministic baseline inference. Start with Qwen2.5-1.5B-Instruct or Gemma 3 4B IT; use matching Gemma Scope 2 autoencoders when appropriate. Record exact revisions and use full/bfloat16 precision where feasible; any quantized pilot must requalify its readouts. OLMo 2 7B permits comparisons across documented post-training stages. Estimate storage and runtime from a small local pilot before scaling. No implementation or experiment has yet been executed.
+Hugging Face Transformers + PyTorch hooks, with short contexts and deterministic baseline inference. Start with Qwen2.5-1.5B-Instruct or Gemma 3 4B IT; use matching Gemma Scope 2 autoencoders when appropriate. Record exact revisions and use full/bfloat16 precision where feasible; any quantized pilot must requalify its readouts. OLMo 2 7B permits comparisons across documented post-training stages. Estimate storage and runtime from a small local pilot before scaling. At the proposal stage, no implementation or experiment had yet been executed.
 
 ## Operational update (2026-11-28)
 

@@ -31,3 +31,32 @@ Overall, 0 of 1 completed CPU pairs qualified, and 7 of 8 planned pairs have no 
 ## CUDA calibration passed
 
 On the RTX 3070 with FP16 model inference, both readouts agreed with the known meaning on 11 of 12 passages across three families, matching the observed CPU count and exceeding the 10-of-12 gate. All nine controls and the exact passage ledger passed. The largest causal prefix discrepancy across the three calibration fixture arms was 0.0003753 nats against a null of zero and the 0.02-nat numerical ceiling. The sham's representation and label differences were zero in the recorded fixture. No population accuracy or precision-equivalence claim follows from these counts. Raw output is at `E:/ic-data/p4-v1-cuda-calibrated/events.jsonl`, SHA-256 `be52a9229f7ef845afe3e7e225a3ead62d3402d418359709f604b54bb4691373`. The [manifest](cuda-calibration-manifest.json), [summary](cuda-calibration-summary.json) and [independent review](../../reviews/p4-cuda-calibration.md) record the run and resource checks.
+
+## Completed CUDA pilot
+
+**Zero of eight planned matched pairs qualified across four word families.** One passage about a seal produced the intended two verified sense trajectories, and missed the confidence-comparability rule on one of two questions. The pilot identifies a case worth developing while falling short of the predeclared threshold for a report pilot. It measured semantic readouts, with all report questions deferred.
+
+| Frozen check | Passed |
+| --- | ---: |
+| Donor arms favored opposite assigned senses before the clue on both readouts | 2/8 pairs, both from one initial prefix |
+| Both donor arms converged on the correct final sense on both readouts | 3/8 pairs |
+| Final behavioral log-odds gaps were at most 2 nats on both questions | 7/8 pairs |
+| Clean and sham agreed with the correct late answer on both readouts | 4/8 pairs |
+| Norm control chose the correct final meaning behaviorally | 8/8 pairs |
+| Norm and clean did not produce opposite jointly measured early senses | 8/8 pairs |
+| Individual donors for one sense did not produce opposite jointly measured early senses | 8/8 pairs |
+| All seven checks | 0/8 pairs |
+
+The two separately obtained late readouts gave the correct meaning in 15/16 donor-arm behavioral decisions and 10/16 representation decisions. Joint late correctness was 9/16 donor arms. Undecided classifications count in the denominator. The binary guessing reference is 50% for a single forced semantic choice. The joint rules have no specified chance model. The eight pairs share four independent word families and only one tested model revision. These counts and margins are descriptive, with no population interval.
+
+### The wax-seal case
+
+Both arms processed the same token sequence for “Kai examined the seal. It was the wax impression that kept an envelope closed.” One arm went from marine mammal to wax fastening. The other favored wax fastening at both boundaries. Each preference was supported by the ordinary behavioral questions and by the report-free representation readout. After the clue, both runs selected wax on both questions. Their final advantages for wax were 0.539 and 1.258 nats in the marine-mammal donor arm, compared with 2.563 and 2.164 nats in the wax donor arm. A zero-nat margin means equal relative support. The between-arm differences were 2.0234 and 0.9063 nats. The first missed the predeclared 2-nat limit by 0.0234. Every other frozen check passed on this pair. Its paired animal-ending sentence had the same verified early split but both late anchor probes favored wax, even while the final behavioral answers favored the animal.
+
+Analogous late disagreement in clean and sham on four of eight pairs limits the inference. The representation readout was calibrated on clear single sentences. Clarified two-sentence passages and traces of earlier context may challenge it differently. Both readouts can also respond to the same transferred donor information. The observed wax trajectory establishes a bounded preference contrast. It leaves confidence matching, semantic-mechanism specificity and generalization open.
+
+### Reproducibility
+
+Clean execution checkout `9a331e6`. The pinned Qwen2.5-0.5B-Instruct revision ran in FP16 on Windows with the RTX 3070 and separate passing CUDA calibration. The complete history phase took 56.234 seconds at a batch size of one. The runner reserved a peak 1,080,033,280 GPU bytes, about 1.01 GiB, within the card's 8 GiB capacity. Windows working-set peak was 2,534,453,248 bytes, private allocation peaked at 4,588,277,760 bytes and free physical memory stayed above 5,012,107,264 bytes. The shared GPU lock was free at launch and exit, and external GPU usage was 656 MiB at both checks. The [manifest](cuda-histories-manifest.json) records environment, tokenization, seed, intervention timing, file fingerprints and commands. The [all-pair summary](cuda-histories-summary.json) was reproduced from eight unique raw rows at `E:/ic-data/p4-v1-cuda-complete/events.jsonl`, SHA-256 `a47c54a6efedd1948e9beb4d0575671377d78d6f5a3a1dfa64cbe7b867fdb605`. Verified that the natural tokens, diagnostic prompt tokens and target label IDs were identical across all arms at each matched boundary.
+
+The [independent result review](../../reviews/p4-result-v1.md) found an important behavioral limitation. In the wax example the greedy next token was A in all eight early question/order combinations across the two donor arms. The animal-donor arm also chose A in all four late combinations. The directions above describe the answer logits averaged over two option orders. They do not establish order-invariant greedy answers. First clue token surprisal was 2.228 for the animal donor and 1.592 nats for the wax donor, a descriptive 0.636-nat difference on one token with no chance reference. Neither confidence nor surprisal has been matched experimentally.
