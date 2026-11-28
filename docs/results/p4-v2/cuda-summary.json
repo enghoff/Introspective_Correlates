@@ -1,0 +1,43 @@
+{
+  "phases": {
+    "early": {
+      "behavior_correct": 10,
+      "representation_correct": 10,
+      "ab_correct": 12,
+      "joint_correct": 8,
+      "total": 12,
+      "family_correct": {
+        "pitcher": 3,
+        "mole": 2,
+        "bass": 3
+      },
+      "sense_correct": [
+        5,
+        3
+      ],
+      "passed": false
+    },
+    "late": {
+      "behavior_correct": 8,
+      "representation_correct": 10,
+      "ab_correct": 12,
+      "joint_correct": 6,
+      "total": 12,
+      "family_correct": {
+        "pitcher": 3,
+        "mole": 2,
+        "bass": 1
+      },
+      "sense_correct": [
+        5,
+        1
+      ],
+      "passed": false
+    }
+  },
+  "null": {
+    "passed": 6,
+    "total": 6
+  },
+  "passed": false
+}

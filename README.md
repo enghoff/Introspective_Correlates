@@ -31,4 +31,4 @@ Start with open weights and PyTorch/Transformers. Gemma 3 4B IT with Gemma Scope
 - [Working rules](AGENTS.md) — research conduct and reproducibility.
 - [Perception inheritance](docs/perception-inheritance.md) — provenance and adapted methods.
 
-Status on 28 November 2026. The first open-weight development pilot is complete. One wax-seal passage produced two operational preference histories that reached the same correct meaning. No pair met all frozen criteria. Follow the [results](docs/results/p4-v1/README.md), [novelty challenge](docs/novelty-challenge.md), and [handoff](docs/plan.md).
+Status on 28 November 2026. The first open-weight development pilot is complete. One wax-seal passage produced two operational preference histories that reached the same correct meaning. No pair met all frozen criteria. The v2 readouts jointly recovered 8 of 12 early and 6 of 12 late known senses, below the 10-of-12 calibration gate at both phases. Follow the [v1 pilot](docs/results/p4-v1/README.md), [v2 calibration](docs/results/p4-v2/README.md), and [handoff](docs/plan.md).

@@ -1,0 +1,98 @@
+{
+  "signature": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "model_files_sha256": {
+      "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+    },
+    "source_sha256": {
+      "pilot/analyze.py": "6d018d881ce94b34b54ebcef0918325cb127e1a8a4829d7481c19f2b2781e5f6",
+      "pilot/modeling.py": "2b1b11a47938452c0c7fa2943f69e2e563c97d604b3ee599ba3fb4af20fffdfa",
+      "pilot/resources.py": "75ea641abeb63cc7111ccd7b508ba10cf4dfc3a93305ce8f2828ef5d2c7f6bfa",
+      "pilot/run.py": "344d90180f8e24f833aed7cf9141776196dfd51258121162ac92d925e6078c7c",
+      "pilot/redesign/continuations.py": "d1a24ce73fa9972ad5b5a744d5c686e7f16d62bbbb97b962c67e1e864c03bcb0",
+      "pilot/redesign/ledger.py": "cebee01ac42fef6981a38c9ae542758dd9f0ac510881a05feb8bcbc7775c1cdc",
+      "pilot/redesign/qualify.py": "22cff978dc9f3fcf5c51e4198c87b316df7823a303bca4e3230ee83768a85f12",
+      "pilot/tests/continuation_fixture.py": "4fafb7e6371f4f9c161db8e52a181e7cc2b357f50fee30ae51ab77b22f6a1e7a"
+    },
+    "dataset_sha256": "c519c5fc74caf00a16f5b6c44dfd457f9a8409b96dd63e1535cce7fa8b05adf4",
+    "protocol_sha256": "7b2afc1bf73dbf1540c80ba376581da94eac66e338911fab5d4ad37541f06571",
+    "device": "cuda",
+    "precision": "float16",
+    "device_name": "NVIDIA GeForce RTX 3070",
+    "torch_cuda": "12.4",
+    "causal_tolerance_nats": null,
+    "seed": 1729,
+    "threads": 4,
+    "attention": "eager",
+    "batch_size": 1,
+    "use_cache": false,
+    "generation": null,
+    "patch_layers_zero_indexed": [],
+    "patch_width": null,
+    "probe_layer_zero_indexed": 20,
+    "system": "You answer questions about a passage.",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+    "packages": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "colorama": "0.4.6",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "huggingface-hub": "0.30.2",
+      "idna": "3.20",
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "PyYAML": "6.0.4",
+      "regex": "2026.11.25",
+      "requests": "2.34.2",
+      "safetensors": "0.5.3",
+      "setuptools": "78.1.0",
+      "sympy": "1.13.1",
+      "tokenizers": "0.21.1",
+      "torch": "2.6.0+cu124",
+      "tqdm": "4.70.1",
+      "transformers": "4.51.3",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0"
+    },
+    "tokenizer_class": "Qwen2TokenizerFast",
+    "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}\n"
+  },
+  "attempts": [
+    {
+      "git_commit": "eb697314485314952f16120c6fb48baa415b42e1",
+      "git_status": "",
+      "arguments": [
+        "Z:\\introspective-correlates\\pilot\\redesign\\qualify.py",
+        "--device",
+        "cuda",
+        "--model-dir",
+        "E:\\ic-data\\qwen-0.5b-instruct",
+        "--output",
+        "E:\\ic-data\\p4-v2-cuda-calibration"
+      ],
+      "completed_before_attempt": 0
+    }
+  ],
+  "analysis": "python pilot/redesign/qualify.py --analyze E:\\ic-data\\p4-v2-cuda-calibration\\events.jsonl",
+  "elapsed_seconds": 31.968,
+  "events_sha256": "f41f300fc19df94e9435151097edbff175048b209794b261856757156e4e4531",
+  "resources": {
+    "minimum_windows_free_bytes": 6871891968,
+    "maximum_working_set_bytes": 2566230016,
+    "maximum_private_bytes": 4604952576,
+    "minimum_windows_available_bytes": 6871891968,
+    "maximum_process_commit_bytes": 4604952576,
+    "maximum_cuda_reserved_bytes": 1077936128
+  }
+}

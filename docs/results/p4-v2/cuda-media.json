@@ -1,0 +1,23 @@
+{
+  "grant": "MEDIA 2026-11-28 13:14Z",
+  "started_utc": "2026-11-28T13:13:40.982074+00:00",
+  "finished_utc": "2026-11-28T13:14:13.024038+00:00",
+  "exit_code": 2,
+  "limits_bytes": {
+    "private_commit": 5368709120,
+    "working_set": 3221225472,
+    "startup_available": 9663676416,
+    "stop_available": 3758096384
+  },
+  "startup_available_bytes": 9952178176,
+  "stop_reason": null,
+  "wrapper_sha256": "3919c31fcf3165be2234ed4b74ca300644aeebbdd390d370fd5b1959472a371c",
+  "win32_definitions_sha256": "36fd605b377e6ed91bc247dcc1dee7f212aaa378106c6ffdc772b22ee6f91c6b",
+  "resources": {
+    "minimum_windows_free_bytes": 6871891968,
+    "maximum_working_set_bytes": 2566230016,
+    "maximum_private_bytes": 4604952576,
+    "minimum_windows_available_bytes": 6871891968,
+    "maximum_process_commit_bytes": 4604952576
+  }
+}
