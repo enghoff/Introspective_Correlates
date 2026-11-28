@@ -1,4 +1,4 @@
-"""Run the frozen two-history development pilot, on Windows CPU."""
+"""Run the frozen two-history development pilot, on Windows."""
 
 import argparse
 from dataclasses import replace
@@ -41,7 +41,7 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
-def signature(model_dir):
+def signature(model_dir, device, causal_tolerance):
     weights = {name: sha(model_dir / name) for name in MODEL_FILES}
     if weights["model.safetensors"] != WEIGHTS_SHA256:
         raise ValueError("Checkpoint weights failed the pinned digest")
@@ -50,7 +50,9 @@ def signature(model_dir):
         "source_sha256": {str(path.relative_to(ROOT)).replace("\\", "/"): sha(path)
                           for path in sorted(PILOT.glob("*.py"))},
         "dataset_sha256": sha(DATA), "protocol_sha256": sha(PROTOCOL),
-        "device": "cpu", "precision": "float32", "seed": SEED,
+        "device": device, "precision": "float16" if device == "cuda" else "float32",
+        "device_name": torch.cuda.get_device_name() if device == "cuda" else platform.processor(),
+        "torch_cuda": torch.version.cuda, "causal_tolerance_nats": causal_tolerance, "seed": SEED,
         "threads": torch.get_num_threads(), "attention": "eager", "batch_size": 1,
         "use_cache": False, "generation": None, "patch_layers_zero_indexed": PATCH_LAYERS,
         "patch_width": TARGET_WIDTH, "probe_layer_zero_indexed": PROBE_LAYER,
@@ -92,7 +94,7 @@ def flip(index):
     return None if index is None else 1 - index
 
 
-def controls(reader, calibration, events):
+def controls(reader, calibration, events, causal_tolerance):
     rows = []
     for family in calibration:
         prototypes = reader.prototypes(family["anchors"])
@@ -144,7 +146,7 @@ def controls(reader, calibration, events):
     checks = {
         "real_hook_changes_sites_and_readout": set(shifts) == set(PATCH_LAYERS) and
             all(min(norms) > EPSILON for norms in shifts.values()) and probe_delta > EPSILON,
-        "causal_prefix_scores_agree": max(causal_error.values()) <= EPSILON,
+        "causal_prefix_scores_agree": max(causal_error.values()) <= causal_tolerance,
         "sham_is_neutral": max(delta, label_delta) <= EPSILON and
             all(max(norms) == 0 for norms in results["sham"]["edit_norms"].values()),
         "equal_prototype_is_unresolved": equal["sense"] is None and equal["cosine_difference"] == 0,
@@ -187,6 +189,7 @@ def histories(reader, development, events):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("controls", "histories"))
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="New output directory")
     parser.add_argument("--calibration", type=Path, help="Passing calibration run directory")
@@ -199,7 +202,11 @@ def main():
     torch.use_deterministic_algorithms(True)
     data = json.loads(DATA.read_text(encoding="utf-8"))
     preflight(data)
-    sig = json.loads(json.dumps(signature(args.model_dir)))  # canonical JSON value types
+    if args.device == "cuda" and not torch.cuda.is_available():
+        parser.error("CUDA is unavailable in this environment")
+    torch.backends.cuda.matmul.allow_tf32 = False
+    causal_tolerance = 0.02 if args.device == "cuda" else EPSILON
+    sig = json.loads(json.dumps(signature(args.model_dir, args.device, causal_tolerance)))
     calibration_events_sha = None
     if args.phase == "histories":
         if args.calibration is None:
@@ -222,12 +229,12 @@ def main():
     }
     manifest_path = args.output / "manifest.json"
     write_json(manifest_path, manifest)
-    reader = Reader(args.model_dir)
+    reader = Reader(args.model_dir, args.device)
     manifest["tokenizer_class"] = type(reader.tokenizer).__name__
     manifest["chat_template"] = reader.tokenizer.chat_template
     write_json(manifest_path, manifest)
     if args.phase == "controls":
-        controls(reader, data["calibration"], events)
+        controls(reader, data["calibration"], events, causal_tolerance)
     else:
         histories(reader, data["development"], events)
     summary = analyze(events)
@@ -235,6 +242,8 @@ def main():
     manifest["events_sha256"] = sha(events)
     manifest["elapsed_seconds"] = round(time.monotonic() - start, 3)
     manifest["resources"] = guard.read()
+    if args.device == "cuda":
+        manifest["resources"]["maximum_cuda_reserved_bytes"] = torch.cuda.max_memory_reserved()
     write_json(manifest_path, manifest)
     print(json.dumps({"output": str(args.output), "summary": summary}, indent=2))
     return 2 if args.phase == "controls" and not summary["passed"] else 0

@@ -73,14 +73,16 @@ class Intervention:
 
 
 class Reader:
-    def __init__(self, model_dir: Path):
+    def __init__(self, model_dir: Path, device="cpu"):
+        self.device = torch.device(device)
+        dtype = torch.float16 if device == "cuda" else torch.float32
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_dir, use_fast=True, local_files_only=True, trust_remote_code=False
         )
         self.model = AutoModelForCausalLM.from_pretrained(
-            model_dir, torch_dtype=torch.float32, attn_implementation="eager",
+            model_dir, torch_dtype=dtype, attn_implementation="eager",
             local_files_only=True, trust_remote_code=False, use_safetensors=True,
-        ).eval()
+        ).to(self.device).eval()
         if self.model.config.model_type != "qwen2" or len(self.model.model.layers) != 24:
             raise ValueError("Unexpected checkpoint architecture")
 
@@ -141,7 +143,7 @@ class Reader:
                         proposed = selected.clone()
                     if layer in edits or proposed.shape != selected.shape:
                         raise RuntimeError("Unexpected hook count or tensor shape")
-                    edits[layer] = (proposed - selected).norm(dim=-1).tolist()
+                    edits[layer] = (proposed.float() - selected.float()).norm(dim=-1).tolist()
                     hidden = hidden.clone()
                     hidden[0, list(intervention.positions)] = proposed
                 if layer in capture:
@@ -155,11 +157,11 @@ class Reader:
         with ExitStack() as handles:
             for layer in sorted(layers):
                 handles.callback(self.model.model.layers[layer].register_forward_pre_hook(hook(layer)).remove)
-            sequence = torch.tensor([tokens], dtype=torch.long)
+            sequence = torch.tensor([tokens], dtype=torch.long, device=self.device)
             hidden = self.model.model(input_ids=sequence, use_cache=False).last_hidden_state
             log_probs = None
             if score_at is not None:
-                log_probs = torch.log_softmax(self.model.lm_head(hidden[0, score_at]), dim=-1)
+                log_probs = torch.log_softmax(self.model.lm_head(hidden[0, score_at]).float(), dim=-1)
 
         if set(capture) != set(captured) or (intervention is not None and set(edits) != set(PATCH_LAYERS)):
             raise RuntimeError("A requested intervention or readout hook did not fire")
@@ -235,6 +237,7 @@ class Reader:
 
 
 def unit(vector):
+    vector = vector.float()
     norm = torch.linalg.vector_norm(vector)
     if not torch.isfinite(norm) or norm <= 1e-8:
         raise ValueError("Degenerate representation")
@@ -269,9 +272,10 @@ def treatments(reader, family, prefix_tokens):
     generator = torch.Generator(device="cpu").manual_seed(SEED)
     norm_control = {}
     for layer, natural in capture.items():
-        magnitude = sum((d[layer] - natural).norm(dim=-1, keepdim=True) for d in donor) / 2
-        noise = torch.randn(natural.shape, generator=generator)
-        norm_control[layer] = noise / noise.norm(dim=-1, keepdim=True) * magnitude
+        magnitude = sum((d[layer].float() - natural.float()).norm(dim=-1, keepdim=True)
+                        for d in donor) / 2
+        noise = torch.randn(natural.shape, generator=generator).to(natural.device)
+        norm_control[layer] = (noise / noise.norm(dim=-1, keepdim=True) * magnitude).to(natural.dtype)
     def make(kind, values):
         return Intervention(len(prefix_tokens), positions, ids, kind, values)
 
