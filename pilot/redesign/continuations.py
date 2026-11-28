@@ -3,11 +3,10 @@
 from modeling import verify_prefix
 
 
-def score_answer_pair(reader, rendered_prefix, answers, intervention=None):
-    """Score two equal-length answer sequences after the same rendered prompt."""
+def encode_answer_pair(tokenizer, rendered_prefix, answers):
     if len(answers) != 2:
         raise ValueError("Exactly two answer candidates are required")
-    encode = reader.tokenizer.encode
+    encode = tokenizer.encode
     prompt = encode(rendered_prefix, add_special_tokens=False)
     if not prompt:
         raise ValueError("A nonempty causal prefix is required")
@@ -19,6 +18,13 @@ def score_answer_pair(reader, rendered_prefix, answers, intervention=None):
     if not length or len(targets[1]) != length or targets[0] == targets[1]:
         raise ValueError("Answer continuations must be nonempty, equal-length and distinct")
 
+    return prompt, sequences, targets
+
+
+def score_answer_pair(reader, rendered_prefix, answers, intervention=None):
+    """Score two equal-length answer sequences after the same rendered prompt."""
+    prompt, sequences, targets = encode_answer_pair(reader.tokenizer, rendered_prefix, answers)
+    length = len(targets[0])
     # A token at position t is predicted by the logits at position t-1.
     positions = slice(len(prompt) - 1, len(prompt) + length - 1)
     raw = []

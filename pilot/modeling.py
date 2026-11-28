@@ -73,9 +73,10 @@ class Intervention:
 
 
 class Reader:
-    def __init__(self, model_dir: Path, device="cpu"):
+    def __init__(self, model_dir: Path, device="cpu", dtype=None):
         self.device = torch.device(device)
-        dtype = torch.float16 if device == "cuda" else torch.float32
+        if dtype is None:
+            dtype = torch.float16 if device == "cuda" else torch.float32
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_dir, use_fast=True, local_files_only=True, trust_remote_code=False
         )
@@ -86,7 +87,7 @@ class Reader:
         if self.model.config.model_type != "qwen2" or len(self.model.model.layers) != 24:
             raise ValueError("Unexpected checkpoint architecture")
 
-    def tokens(self, passage, question=None):
+    def render(self, passage, question=None):
         content = "Passage:\n" + passage
         if question is not None:
             content += " " + question
@@ -105,6 +106,10 @@ class Reader:
             text = rendered[:-len(suffix)]
             if not text.endswith(content):
                 raise ValueError("Unfinished user turn lost passage text")
+        return text
+
+    def tokens(self, passage, question=None):
+        text = self.render(passage, question)
         ids = self.tokenizer.encode(text, add_special_tokens=False)
         if question is None:
             return ids, None
@@ -121,7 +126,7 @@ class Reader:
 
     @torch.inference_mode()
     def forward(self, tokens, *, intervention=None, capture=None, score_at=None):
-        """Capture block inputs and score one causal logit position in a fresh pass."""
+        """Capture block inputs and score selected causal logit positions in a fresh pass."""
         captured = {}
         edits = {}
         capture = capture or {}

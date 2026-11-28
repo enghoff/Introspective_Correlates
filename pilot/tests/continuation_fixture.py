@@ -45,7 +45,7 @@ def rejects(answers):
     return False
 
 
-if __name__ == "__main__":
+def continuation_controls():
     answers = (" first", " second")
     result = score_answer_pair(FixtureReader(), "prefix", answers)
     assert abs(result["margin_nats"] - 6) < 1e-6
@@ -54,4 +54,8 @@ if __name__ == "__main__":
     assert rejects((" first", " short"))
     assert rejects((" first", " merged"))
     assert rejects((" first", " first"))
+
+
+if __name__ == "__main__":
+    continuation_controls()
     print("Label-free fixture recovered +6 and -6 nats and rejected invalid boundaries and targets.")

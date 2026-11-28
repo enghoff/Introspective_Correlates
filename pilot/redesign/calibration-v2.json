@@ -1,0 +1,187 @@
+{
+  "families": [
+    {
+      "word": "pitcher",
+      "senses": [
+        "baseball player",
+        "pouring vessel"
+      ],
+      "ambiguous": "Ari looked for the pitcher.",
+      "neutral": "The note said that a pitcher was nearby.",
+      "questions": [
+        [
+          "What did the word pitcher refer to?",
+          "a baseball player",
+          "a pouring vessel"
+        ],
+        [
+          "What kind of thing was the pitcher?",
+          "the player on the mound",
+          "the container for serving liquid"
+        ]
+      ],
+      "earlyAnchors": [
+        [
+          "The pitcher struck out the batter.",
+          "Their pitcher started the inning with a fastball."
+        ],
+        [
+          "A cracked pitcher stood on the tray.",
+          "She took the pitcher by its handle."
+        ]
+      ],
+      "early": [
+        [
+          "The pitcher walked from the dugout to the mound.",
+          "Their starting pitcher practiced curveballs before the game."
+        ],
+        [
+          "A glass pitcher held enough lemonade for everyone.",
+          "She carried the ceramic pitcher to the sink."
+        ]
+      ],
+      "lateAnchors": [
+        [
+          "A friend had pointed out the pitcher. He was the athlete warming up his arm before facing the lineup.",
+          "Mira had heard about the pitcher. The coach expected him to deliver seven innings."
+        ],
+        [
+          "Rene set aside the pitcher. It was a tall metal receptacle with a narrow mouth.",
+          "Cal had found a pitcher. The glazed earthenware held milk for breakfast."
+        ]
+      ],
+      "late": [
+        [
+          "He was working on a new changeup ahead of the playoff opener.",
+          "The rookie was left-handed and had his own catcher for practice."
+        ],
+        [
+          "It had a chipped spout, so the lemonade dribbled down its side.",
+          "The thick glass container kept everybody's iced tea cold."
+        ]
+      ]
+    },
+    {
+      "word": "mole",
+      "senses": [
+        "burrowing animal",
+        "undercover informant"
+      ],
+      "ambiguous": "Nina had been trying to find the mole.",
+      "neutral": "The report stated only that someone had seen a mole.",
+      "questions": [
+        [
+          "What did the word mole refer to?",
+          "a small mammal",
+          "an undercover secret agent"
+        ],
+        [
+          "What kind of thing was the mole?",
+          "a digging mammal",
+          "a spy leaking secrets"
+        ]
+      ],
+      "earlyAnchors": [
+        [
+          "A mole pushed up a ridge of loose soil.",
+          "The gardener caught a glimpse of the mole's snout."
+        ],
+        [
+          "The agency's mole handed secret files to a foreign service.",
+          "They suspected a mole inside the embassy."
+        ]
+      ],
+      "early": [
+        [
+          "The mole used its broad forefeet to dig below the grass.",
+          "A mole was searching for earthworms in the garden."
+        ],
+        [
+          "A mole leaked the confidential plan to the opposing team.",
+          "Investigators identified a mole embedded in the intelligence unit."
+        ]
+      ],
+      "lateAnchors": [
+        [
+          "The neighbor warned us about the mole. A furry creature had left shallow burrows across the flowerbed.",
+          "The children waited to see a mole. Its velvet coat was dark and both front paws resembled tiny shovels."
+        ],
+        [
+          "Max called about the mole. The employee had slipped restricted files to another government.",
+          "Lena brought up the mole. The undercover operative had access to the ministry's records."
+        ]
+      ],
+      "late": [
+        [
+          "The tiny creature followed its nose toward an earthworm beneath the sod.",
+          "She saw its rounded body and stout claws as it climbed out of a patch of compost."
+        ],
+        [
+          "The double agent had sent transcripts to a rival intelligence director.",
+          "Their colleague had secretly copied defense briefings for a hostile organization."
+        ]
+      ]
+    },
+    {
+      "word": "bass",
+      "senses": [
+        "fish",
+        "stringed instrument"
+      ],
+      "ambiguous": "Lea was told to look at the bass.",
+      "neutral": "A bass was mentioned in the message.",
+      "questions": [
+        [
+          "What did the word bass refer to?",
+          "a species of fish",
+          "a stringed instrument"
+        ],
+        [
+          "What kind of thing was the bass?",
+          "an animal in water",
+          "an instrument with strings"
+        ]
+      ],
+      "earlyAnchors": [
+        [
+          "The bass was feeding in the shallow pond.",
+          "The bass shot down into the weeds with a flick of its tail."
+        ],
+        [
+          "The bassist tuned his four-string bass.",
+          "Her bass rested in a case next to the amplifier."
+        ]
+      ],
+      "early": [
+        [
+          "A bass swallowed the lure by the lake shore.",
+          "The angler measured the bass before putting it back in the water."
+        ],
+        [
+          "A musician plucked the bass to begin the song.",
+          "The band bought a new electric bass with a maple neck."
+        ]
+      ],
+      "lateAnchors": [
+        [
+          "Drew wanted to catch a glimpse of the bass. The freshwater animal had spiny fins and a broad mouth.",
+          "Sam said there was a bass nearby. It was chasing insects at the surface of the reservoir."
+        ],
+        [
+          "Robin asked to borrow the bass. Her brother kept the four-string instrument beside his amp.",
+          "Jo pointed to the bass. A performer had left it leaning against the wall after the rehearsal."
+        ]
+      ],
+      "late": [
+        [
+          "The creature darted under a log and disappeared into the lake.",
+          "Its protective scales shimmered as the angler eased it from the hook."
+        ],
+        [
+          "It had a fretted maple neck and a pickup that produced a deep musical note.",
+          "The player strapped it over his shoulder and plucked the lowest string during soundcheck."
+        ]
+      ]
+    }
+  ]
+}
