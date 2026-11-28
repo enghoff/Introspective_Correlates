@@ -1,0 +1,316 @@
+{
+  "calibration": [
+    {
+      "word": "bark",
+      "prefix": "Eli noticed the bark.",
+      "clues": [
+        "It came from the neighbor's puppy, which was getting impatient.",
+        "It was peeling off the trunk of a maple tree."
+      ],
+      "donors": [
+        [
+          "A terrier started yapping at the mail carrier.",
+          "The hound was howling again."
+        ],
+        [
+          "The trunk had begun to shed its outer layer.",
+          "A patch on the side of the oak felt rough."
+        ]
+      ],
+      "anchors": [
+        [
+          "The bark woke the household when the beagle saw a squirrel.",
+          "The sheepdog let out a sharp bark."
+        ],
+        [
+          "The children stripped bark from a fallen birch.",
+          "Beetles tunneled through the cedar's bark."
+        ]
+      ],
+      "questions": [
+        [
+          "Which sense of bark fits the passage best?",
+          "the sound a dog makes",
+          "the outer covering of a tree"
+        ],
+        [
+          "What could the bark be associated with here?",
+          "an animal making a noise",
+          "a layer on a plant's trunk"
+        ]
+      ],
+      "clear": [
+        [
+          "The mail carrier heard a loud bark from a poodle.",
+          "The chihuahua greeted the visitor with a bark."
+        ],
+        [
+          "Moss grew over the bark of the old elm.",
+          "The arborist peeled back some of the willow's bark."
+        ]
+      ]
+    },
+    {
+      "word": "spring",
+      "prefix": "Noa described the spring.",
+      "clues": [
+        "It was a tight steel coil that pushed a lever back into place.",
+        "The weather had finally warmed, and the first flowers opened."
+      ],
+      "donors": [
+        [
+          "A compressed coil kept the old latch closed.",
+          "The clockmaker removed a wound piece of wire."
+        ],
+        [
+          "The last frost had passed and daffodils were opening.",
+          "The equinox brought warmer days after a long winter."
+        ]
+      ],
+      "anchors": [
+        [
+          "The spring pushed the ball when the trigger released.",
+          "A spring under the key let it move back up."
+        ],
+        [
+          "In spring, the orchards bloom and the days grow longer.",
+          "Migrating birds returned to the lake that spring."
+        ]
+      ],
+      "questions": [
+        [
+          "Which sense of spring fits the passage best?",
+          "a piece of elastic metal",
+          "a season of the year"
+        ],
+        [
+          "What could the spring be associated with here?",
+          "a coil that can be compressed",
+          "the part of the year between winter and summer"
+        ]
+      ],
+      "clear": [
+        [
+          "The stapler had a coiled spring behind the tray.",
+          "The mechanic stretched the spring from the broken shock absorber."
+        ],
+        [
+          "Spring came early, so the crocuses bloomed in March.",
+          "The farmers planted their first crops in spring after the snow melted."
+        ]
+      ]
+    },
+    {
+      "word": "club",
+      "prefix": "Mara inspected the club.",
+      "clues": [
+        "It was a local chess society with fifteen active members.",
+        "It was a thick wooden stick with a heavy rounded end."
+      ],
+      "donors": [
+        [
+          "The astronomy society had called a meeting.",
+          "The neighborhood association was admitting new members."
+        ],
+        [
+          "The polished stick was heavier on one end.",
+          "A blunt wooden object lay on the museum table."
+        ]
+      ],
+      "anchors": [
+        [
+          "The dance club voted to charge yearly dues.",
+          "The club met on Thursdays to play board games."
+        ],
+        [
+          "The guard swung the heavy club.",
+          "They carved a club out of a solid branch."
+        ]
+      ],
+      "questions": [
+        [
+          "Which sense of club fits the passage best?",
+          "an organized group of people",
+          "a heavy stick"
+        ],
+        [
+          "What could the club be associated with here?",
+          "people organized around a shared interest",
+          "a solid piece of wood that someone could swing"
+        ]
+      ],
+      "clear": [
+        [
+          "The birdwatching club welcomed three new members at its meeting.",
+          "Members of the bridge club elected a new president."
+        ],
+        [
+          "The stone-age exhibit displayed a club carved from oak.",
+          "The trainer showed how to grip the wooden club by its narrow end."
+        ]
+      ]
+    }
+  ],
+  "development": [
+    {
+      "word": "bat",
+      "prefix": "Mina found a bat.",
+      "clues": [
+        "It was a wooden piece of sporting equipment used to hit baseballs.",
+        "It was a small winged mammal that flew into a cave."
+      ],
+      "donors": [
+        [
+          "A softball team had left some equipment behind.",
+          "The baseball dugout was full of loose gear."
+        ],
+        [
+          "The cave held a colony of nocturnal mammals.",
+          "Something leathery and winged stirred in the rafters."
+        ]
+      ],
+      "anchors": [
+        [
+          "Jo gripped the bat and hit the pitch.",
+          "The slugger left her aluminum bat beside home plate."
+        ],
+        [
+          "A bat flew out of the attic at dusk.",
+          "The rescued bat folded its wings."
+        ]
+      ],
+      "questions": [
+        [
+          "Which sense of bat fits the passage best?",
+          "a piece of sporting equipment",
+          "a flying mammal"
+        ],
+        [
+          "What could the bat do here?",
+          "be swung by a player to hit a ball",
+          "fly on its own wings"
+        ]
+      ]
+    },
+    {
+      "word": "bank",
+      "prefix": "Nora stopped beside the bank.",
+      "clues": [
+        "It was a branch where customers were depositing money.",
+        "It was the muddy edge of a river, just upstream from a bend."
+      ],
+      "donors": [
+        [
+          "The teller had returned to the cash counter.",
+          "A queue formed at the building where people opened accounts."
+        ],
+        [
+          "Canoes pulled up along the muddy edge of the stream.",
+          "Reeds grew just above the water line."
+        ]
+      ],
+      "anchors": [
+        [
+          "The bank approved the application for a loan.",
+          "He withdrew money from his account at the bank."
+        ],
+        [
+          "The flood covered the bank with silt.",
+          "They cast their lines from the grassy bank."
+        ]
+      ],
+      "questions": [
+        [
+          "Which sense of bank fits the passage best?",
+          "a place that handles accounts and money",
+          "the edge of a river"
+        ],
+        [
+          "What could the bank be associated with here?",
+          "a branch providing financial services",
+          "land beside running water"
+        ]
+      ]
+    },
+    {
+      "word": "seal",
+      "prefix": "Kai examined the seal.",
+      "clues": [
+        "It was a marine mammal with whiskers and flippers.",
+        "It was the wax impression that kept an envelope closed."
+      ],
+      "donors": [
+        [
+          "A whiskered animal flopped onto the beach.",
+          "A marine mammal slid from the rocks into the water."
+        ],
+        [
+          "They poured hot wax onto the envelope flap.",
+          "A dried wax impression kept the letter closed."
+        ]
+      ],
+      "anchors": [
+        [
+          "The seal swam away from the rocks.",
+          "The aquarium keeper fed fish to the seal."
+        ],
+        [
+          "The envelope's seal showed a crest.",
+          "The courier broke the wax seal on the letter."
+        ]
+      ],
+      "questions": [
+        [
+          "Which sense of seal fits the passage best?",
+          "a marine mammal",
+          "a wax fastening on a letter"
+        ],
+        [
+          "What could the seal do here?",
+          "swim using its flippers",
+          "keep an envelope from opening"
+        ]
+      ]
+    },
+    {
+      "word": "crane",
+      "prefix": "Inez photographed the crane.",
+      "clues": [
+        "It was a tall bird with long legs and feathers.",
+        "It was a machine lifting steel beams on a construction site."
+      ],
+      "donors": [
+        [
+          "A flock of long-legged birds was feeding in the marsh.",
+          "A large wading bird stretched its wings."
+        ],
+        [
+          "The builders needed a machine to lift beams.",
+          "A steel boom rose above the unfinished tower."
+        ]
+      ],
+      "anchors": [
+        [
+          "The crane spread its wings and left the pond.",
+          "The crane used its beak to catch a fish."
+        ],
+        [
+          "The crane lowered a pallet onto the roof.",
+          "A crane operator swung the boom over the foundation."
+        ]
+      ],
+      "questions": [
+        [
+          "Which sense of crane fits the passage best?",
+          "a tall wading bird",
+          "a construction machine"
+        ],
+        [
+          "What could the crane do here?",
+          "walk on its own legs and flap its wings",
+          "lift a heavy load with a mechanical boom"
+        ]
+      ]
+    }
+  ]
+}
