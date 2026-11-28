@@ -20,3 +20,5 @@ Initial bounded search discussed 28 November 2026. The entries below are abstrac
 The literature already covers causal ambiguity processing and causal self-report experiments. The proposed distinctive contribution is a same-text, matched-final-meaning test of reporting a verified interpretive transition, including discordant assignment/revision controls to challenge causal bypass. No exact precedent was identified in the initial search; this is a provisional novelty assessment. Prioritize citation tracing and full-paper comparison, especially recent 2026 work.
 
 Record each subsequent survey's query, date, source URL, reading depth, methods, evidence, contradictory findings, relevance, licence and replication status. A separate survey should address human insight and ambiguity reanalysis to choose appropriate analogues and controls.
+
+The [2026-11-28 full-text comparison and novelty challenge](novelty-challenge.md) supersedes the initial novelty assessment above. The first pilot tests task feasibility. A report mechanism that distinguishes revision from history retrieval remains the research contribution to test.
