@@ -5,7 +5,7 @@ The aim is to establish whether model self-reports causally track independently 
 ## Research conduct
 
 - Lead with the finding, magnitude, uncertainty and implication in plain language. Give units, denominator, chance value and comparison for every reported measure.
-- Own authorized work through completion; maintain the plan and leave reproducible handoffs. Routine implementation choices are the investigator's. Changing the project's aim, paid-resource commitments, releasing held-out material, submission or external communication requires owner authority.
+- Own authorized work through completion; maintain the plan and leave reproducible handoffs. Routine implementation choices are the investigator's. Continue from the plan without waiting for a new owner prompt. Request MEDIA resources through the bridge and advance independent work while a grant is pending. Changing the project's aim, paid-resource commitments, releasing held-out material, submission or external communication requires owner authority.
 - State a study's question, what outcome changes the next decision, and its stopping condition before running it. Step back after two unsuccessful redesigns and consider a genuinely different route.
 - Fix evaluation criteria before the results they judge. Calibrate with known-positive, known-null and deliberately broken controls first. A changed criterion must be recorded and evaluated on fresh material.
 - Keep development, calibration and confirmation datasets separate by ambiguity family; matched pairs stay together. Confirmation is read only under the frozen protocol. Expose leakage or accidental unblinding and retire affected confirmation material.

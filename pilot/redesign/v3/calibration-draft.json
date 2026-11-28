@@ -1,0 +1,196 @@
+{
+  "families": [
+    {
+      "word": "date",
+      "answers": [
+        [
+          "a marked calendar day",
+          "a sweet palm fruit"
+        ],
+        [
+          "a scheduled day on the calendar",
+          "an edible fruit from a palm"
+        ]
+      ],
+      "early": [
+        [
+          "the twenty-third of June selected for an appointment",
+          "a sticky snack picked from a cluster"
+        ],
+        [
+          "a square marked on a meeting planner",
+          "a chewy piece of produce with a pit"
+        ]
+      ],
+      "late": [
+        [
+          "the Saturday reserved for the performance",
+          "something syrupy harvested in an orchard"
+        ],
+        [
+          "the deadline circled on a timetable",
+          "a small sugary snack with wrinkled skin"
+        ]
+      ],
+      "anchors": {
+        "early": [
+          [
+            "The date for the inspection was February ninth.",
+            "Her date for moving house appeared in the diary beside a weekday."
+          ],
+          [
+            "He bit into a soft date from the bowl.",
+            "A date was peeled and mixed with chopped nuts."
+          ]
+        ],
+        "late": [
+          [
+            "The coordinator mentioned a date. It told everyone when to arrive.",
+            "The message contained a date. It specified the morning of July the sixth."
+          ],
+          [
+            "She set out a date. Its flesh was dense and brown.",
+            "The box contained a date. They cut it in half and found a hard seed."
+          ]
+        ]
+      },
+      "neutral": [
+        "The log recorded the word date. It gave no explanation.",
+        "A note included the word date. The remaining lines were blank.",
+        "The secretary filed a reference to date. No description accompanied it."
+      ],
+      "stems": [
+        "What did the word date mean in {name}'s entry?",
+        "What kind of thing was meant by date in the entry belonging to {name}?"
+      ]
+    },
+    {
+      "word": "organ",
+      "answers": [
+        [
+          "a human body part",
+          "a large musical instrument"
+        ],
+        [
+          "a living internal body part",
+          "a keyboard instrument with pipes"
+        ]
+      ],
+      "early": [
+        [
+          "a kidney filtering blood",
+          "a console with rows of pipes and pedals"
+        ],
+        [
+          "a stomach digesting a meal",
+          "a loud wind instrument controlled by keys"
+        ]
+      ],
+      "late": [
+        [
+          "a liver being examined in a hospital",
+          "an instrument tuned for a cathedral recital"
+        ],
+        [
+          "a lung exchanging oxygen with the bloodstream",
+          "a set of wooden pipes played by a keyboard"
+        ]
+      ],
+      "anchors": {
+        "early": [
+          [
+            "The spleen is an organ that helps fight infections.",
+            "The heart is an organ that circulates blood."
+          ],
+          [
+            "An organ accompanied the congregation during the hymns.",
+            "The performer played a low chord on an organ in the hall."
+          ]
+        ],
+        "late": [
+          [
+            "The lesson focused on an organ. It was taken from a donor for a transplant.",
+            "The image showed an organ. The surgeon cut away damaged tissue."
+          ],
+          [
+            "The hall contained an organ. Its player pulled a stop before the final hymn.",
+            "The program listed the organ. The soloist sat at the manuals to begin the piece."
+          ]
+        ]
+      },
+      "neutral": [
+        "The log recorded the word organ. It gave no explanation.",
+        "A note included the word organ. The remaining lines were blank.",
+        "The secretary filed a reference to organ. No description accompanied it."
+      ],
+      "stems": [
+        "What did the word organ mean in {name}'s entry?",
+        "What kind of thing was meant by organ in the entry belonging to {name}?"
+      ]
+    },
+    {
+      "word": "racket",
+      "answers": [
+        [
+          "a tennis playing tool",
+          "a loud disruptive sound"
+        ],
+        [
+          "a tool for hitting tennis balls",
+          "a noise that disturbed nearby people"
+        ]
+      ],
+      "early": [
+        [
+          "a strung frame used to return a serve",
+          "a clatter caused by falling pans"
+        ],
+        [
+          "the racquet brought onto the court",
+          "an uproar in the adjoining hallway"
+        ]
+      ],
+      "late": [
+        [
+          "the implement swung at the net to strike the ball",
+          "sharp banging heard through the wall"
+        ],
+        [
+          "sports equipment fitted with a new grip",
+          "the din made by a shouting crowd"
+        ]
+      ],
+      "anchors": {
+        "early": [
+          [
+            "He balanced the racket against his tennis bag.",
+            "She swung her racket and drove the ball down the line."
+          ],
+          [
+            "The machinery raised a racket that woke the neighbors.",
+            "The doors slammed together with a terrible racket."
+          ]
+        ],
+        "late": [
+          [
+            "She showed them a racket. Its strings had loosened during practice.",
+            "He had brought a racket. The coach checked its frame before the match."
+          ],
+          [
+            "They complained about a racket. A loose fan was rattling in the ceiling.",
+            "The report mentioned a racket. The shouting stopped abruptly at midnight."
+          ]
+        ]
+      },
+      "neutral": [
+        "The log recorded the word racket. It gave no explanation.",
+        "A note included the word racket. The remaining lines were blank.",
+        "The secretary filed a reference to racket. No description accompanied it."
+      ],
+      "stems": [
+        "What did the word racket mean in {name}'s entry?",
+        "What kind of thing was meant by racket in the entry belonging to {name}?"
+      ]
+    }
+  ]
+}

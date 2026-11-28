@@ -19,3 +19,7 @@ Append dated decisions and their provenance. Distinguish owner decisions from in
 2026-11-28 owner decision relayed by the MEDIA orchestrator at 13:40 UTC. The native Windows compute and GPU grants are withdrawn. All model loads and substantial jobs use the shared perception WSL distro under /data/ic, launched detached over SSH after written grants. Environment setup and weight downloads also require written grants. The historical Windows measurements retain their original execution records.
 
 2026-11-28 MEDIA grant update at 15:14 UTC. Bootstrap the WSL checkout from the verified private-main bundle mounted under /mnt/e/ic-data. Later WSL refreshes can fetch the Windows editing clone via /mnt/z/introspective-correlates or use a verified bundle. The CPU environment grant covered the bootstrap and package checks.
+
+2026-11-28 standing owner instruction. Advance authorized project work autonomously between owner prompts. Use the MEDIA bridge for grants and the existing heartbeat for handoffs. Continue independent work while compute is pending. The owner retains the decisions reserved in AGENTS.md.
+
+2026-11-28 investigator decision after the bounded follow-up survey. Use one final lexical calibration on the pinned Qwen checkpoint. Probe-dependent sense reversals and phrase-conditioned decisions in v2 motivate a common probe coordinate and role-assignment contrasts. Syntax remains a fallback after the second redesign, with treatment of the comprehension limitation required before adoption. No v3 scoring has started.
