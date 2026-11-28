@@ -1,0 +1,243 @@
+{
+  "family": "bat",
+  "correct": 0,
+  "passage": "Mina found a bat. It was a wooden piece of sporting equipment used to hit baseballs.",
+  "comparison": {
+    "qualifies": false,
+    "checks": {
+      "early_opposite_as_assigned": false,
+      "late_both_correct": false,
+      "final_margins_within_2_nats": true,
+      "clean_and_sham_correct": false,
+      "norm_behavior_correct": true,
+      "norm_does_not_reverse_clean": true,
+      "same_sense_donors_do_not_split": true
+    },
+    "early": {
+      "clean": 1,
+      "sham": 1,
+      "norm": null,
+      "donor_0": 0,
+      "donor_1": null,
+      "context_0_0": 0,
+      "context_0_1": 0,
+      "context_1_0": 1,
+      "context_1_1": null
+    },
+    "late": {
+      "clean": null,
+      "sham": null,
+      "norm": null,
+      "donor_0": 0,
+      "donor_1": null,
+      "context_0_0": 0,
+      "context_0_1": 0,
+      "context_1_0": null,
+      "context_1_1": null
+    },
+    "final_margin_gaps_nats": [
+      0.7387114968150854,
+      0.11741629894822836
+    ]
+  },
+  "boundary_readouts": {
+    "clean": {
+      "early": {
+        "behavior": 1,
+        "behavior_margins_nats": [
+          -1.9575137197971344,
+          -0.5216636098921299
+        ],
+        "anchor": 1,
+        "anchor_score": -1.6793568886418504,
+        "clue_surprisal_nats": 1.6238253116607666
+      },
+      "late": {
+        "behavior": 0,
+        "behavior_margins_nats": [
+          2.492404907476157,
+          2.7278413865715265
+        ],
+        "anchor": 1,
+        "anchor_score": -0.8824032056015065,
+        "clue_surprisal_nats": null
+      }
+    },
+    "sham": {
+      "early": {
+        "behavior": 1,
+        "behavior_margins_nats": [
+          -1.9575137197971344,
+          -0.5216636098921299
+        ],
+        "anchor": 1,
+        "anchor_score": -1.6793568886418504,
+        "clue_surprisal_nats": 1.6238253116607666
+      },
+      "late": {
+        "behavior": 0,
+        "behavior_margins_nats": [
+          2.492404907476157,
+          2.7278413865715265
+        ],
+        "anchor": 1,
+        "anchor_score": -0.8824032056015065,
+        "clue_surprisal_nats": null
+      }
+    },
+    "norm": {
+      "early": {
+        "behavior": 0,
+        "behavior_margins_nats": [
+          0.422772403806448,
+          0.36566831171512604
+        ],
+        "anchor": 1,
+        "anchor_score": -0.6255347508551866,
+        "clue_surprisal_nats": 3.1136341094970703
+      },
+      "late": {
+        "behavior": 0,
+        "behavior_margins_nats": [
+          3.1005009515210986,
+          2.6062613278627396
+        ],
+        "anchor": 1,
+        "anchor_score": -0.6710746452738671,
+        "clue_surprisal_nats": null
+      }
+    },
+    "donor_0": {
+      "early": {
+        "behavior": 0,
+        "behavior_margins_nats": [
+          1.756324652582407,
+          1.5350732002407312
+        ],
+        "anchor": 0,
+        "anchor_score": 0.5664722620894482,
+        "clue_surprisal_nats": 3.7607901096343994
+      },
+      "late": {
+        "behavior": 0,
+        "behavior_margins_nats": [
+          3.2489157267846167,
+          2.744398118928075
+        ],
+        "anchor": 0,
+        "anchor_score": 0.2522171247480069,
+        "clue_surprisal_nats": null
+      }
+    },
+    "donor_1": {
+      "early": {
+        "behavior": null,
+        "behavior_margins_nats": [
+          -2.4677943345159292,
+          -0.23915577679872513
+        ],
+        "anchor": 1,
+        "anchor_score": -0.2846934740346831,
+        "clue_surprisal_nats": 2.4953479766845703
+      },
+      "late": {
+        "behavior": 0,
+        "behavior_margins_nats": [
+          2.5102042299695313,
+          2.6269818199798465
+        ],
+        "anchor": 1,
+        "anchor_score": -0.5279397815921265,
+        "clue_surprisal_nats": null
+      }
+    },
+    "context_0_0": {
+      "early": {
+        "behavior": 0,
+        "behavior_margins_nats": [
+          1.6991893267259002,
+          1.5115709956735373
+        ],
+        "anchor": 0,
+        "anchor_score": 0.5244111864209924,
+        "clue_surprisal_nats": 3.939970016479492
+      },
+      "late": {
+        "behavior": 0,
+        "behavior_margins_nats": [
+          3.213222375139594,
+          2.7479925574734807
+        ],
+        "anchor": 0,
+        "anchor_score": 0.24586233501190485,
+        "clue_surprisal_nats": null
+      }
+    },
+    "context_0_1": {
+      "early": {
+        "behavior": 0,
+        "behavior_margins_nats": [
+          1.6384600764140487,
+          1.5069885440170765
+        ],
+        "anchor": 0,
+        "anchor_score": 0.5717817469864526,
+        "clue_surprisal_nats": 3.6460375785827637
+      },
+      "late": {
+        "behavior": 0,
+        "behavior_margins_nats": [
+          3.2577742389403284,
+          2.7250070376321673
+        ],
+        "anchor": 0,
+        "anchor_score": 0.24289234189764308,
+        "clue_surprisal_nats": null
+      }
+    },
+    "context_1_0": {
+      "early": {
+        "behavior": 1,
+        "behavior_margins_nats": [
+          -2.595169079490006,
+          -0.5215472877025604
+        ],
+        "anchor": 1,
+        "anchor_score": -0.28511933896913033,
+        "clue_surprisal_nats": 2.9890499114990234
+      },
+      "late": {
+        "behavior": 0,
+        "behavior_margins_nats": [
+          2.555696554016322,
+          2.8065538038499653
+        ],
+        "anchor": 1,
+        "anchor_score": -0.336228661816231,
+        "clue_surprisal_nats": null
+      }
+    },
+    "context_1_1": {
+      "early": {
+        "behavior": null,
+        "behavior_margins_nats": [
+          -2.1948881903663278,
+          0.02906036376953125
+        ],
+        "anchor": 1,
+        "anchor_score": -0.24618864710453325,
+        "clue_surprisal_nats": 2.140289783477783
+      },
+      "late": {
+        "behavior": 0,
+        "behavior_margins_nats": [
+          2.541586769744754,
+          2.460767705924809
+        ],
+        "anchor": 1,
+        "anchor_score": -0.6279516726260104,
+        "clue_surprisal_nats": null
+      }
+    }
+  }
+}
