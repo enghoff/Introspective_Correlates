@@ -1,0 +1,22 @@
+# P4 pilot runner
+
+Run from the repository root with Python 3.12 and the versions below. See the [frozen protocol](../docs/pilot-protocol-v1.md) for controls and interpretation.
+
+On MEDIA, use the environment at `E:/ic-data/venv`. A new CPU environment can be set up with `uv venv E:/ic-data/venv --python 3.12`. Set `UV_CACHE_DIR`, `TEMP` and `TMP` under `E:/ic-data` before installing. Install `torch==2.6.0` from `https://download.pytorch.org/whl/cpu`, then install `transformers==4.51.3 huggingface-hub==0.30.2 tokenizers==0.21.1 safetensors==0.5.3`. Each run manifest records the complete versions, including transitive dependencies.
+
+Download [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775) at revision `7ae557604adf67be50417f59c2c2f167def9a775` into `E:/ic-data/qwen-0.5b-instruct`. Use the public files `config.json`, `tokenizer.json`, `tokenizer_config.json`, `model.safetensors`, and `LICENSE`. The model is Apache-2.0 and the weights are 988,097,824 bytes. Use unauthenticated requests. The runner checks the pinned safetensors digest and uses the local files offline.
+
+```powershell
+$pilotPython = 'E:/ic-data/venv/Scripts/python.exe'
+& $pilotPython pilot/run.py controls --model-dir E:/ic-data/qwen-0.5b-instruct --output E:/ic-data/p4-v1-calibration
+& $pilotPython pilot/analyze.py E:/ic-data/p4-v1-calibration/events.jsonl
+```
+
+After the gate passes and the independent instrument review has been addressed, run the eight pairs once.
+
+```powershell
+& $pilotPython pilot/run.py histories --model-dir E:/ic-data/qwen-0.5b-instruct --calibration E:/ic-data/p4-v1-calibration --output E:/ic-data/p4-v1-histories
+& $pilotPython pilot/analyze.py E:/ic-data/p4-v1-histories/events.jsonl
+```
+
+Each command requires a new output directory. It saves a manifest, raw per-branch output in JSON Lines, and a summary. The Windows guard checks free memory and runner memory every 200 ms and bounds each command to 14 minutes. A limit stop exits with code 75. Each complete row is appended as it finishes. Keep any partial output and document the stop before arranging an authorized retry. A history command requires a completed passing calibration with the same code, data, protocol, model and environment fingerprints. Its manifest records the calibration output hash.
