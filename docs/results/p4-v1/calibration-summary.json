@@ -1,0 +1,28 @@
+{
+  "calibration": {
+    "correct": 11,
+    "total": 12,
+    "per_family": {
+      "bark": 4,
+      "spring": 4,
+      "club": 3
+    },
+    "per_sense": {
+      "0": 6,
+      "1": 5
+    },
+    "passed": true
+  },
+  "controls": {
+    "real_hook_changes_sites_and_readout": true,
+    "causal_prefix_scores_agree": true,
+    "sham_is_neutral": true,
+    "equal_prototype_is_unresolved": true,
+    "inverted_calibration_fails": true,
+    "sense_orientation": true,
+    "shift_past_boundary": true,
+    "shift_inside_prefix": true,
+    "mismatched_donor": true
+  },
+  "passed": true
+}

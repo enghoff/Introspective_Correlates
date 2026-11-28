@@ -1,0 +1,11 @@
+# P4 v1 development results
+
+## Calibration passed
+
+The behavioral and representation readouts agreed with the known sense on 11 of 12 clear passages across three ambiguity families, against a frozen minimum of 10 of 12. By family the counts were bark 4/4, spring 4/4 and club 3/4. By sense index they were 6/6 and 5/6, meeting both subgroup gates. The individual sense choice has 50% guessing chance. There is no prespecified chance rate for joint agreement. These are counts on hand-written examples, with only three independent word families and no population interval.
+
+The one unresolved club passage had behavioral margins −2.30 and +0.54 nats on the two question phrasings, relative to zero for equal preference. The representation readout favored the correct sense. That disagreement is included in the denominator.
+
+All nine implementation checks passed. The clean and actual sham conditions gave indistinguishable recorded scores at the frozen tolerance of 0.0001. The first clue token's log probability agreed between the prefix and corresponding full-passage position to recorded precision under clean, sham and donor replacement. The intentionally shifted and mismatched hooks were rejected, as were equal prototypes and the wholesale inverted calibration labels.
+
+Clean checkout `16c147b`, Windows CPU FP32, Qwen2.5-0.5B-Instruct revision `7ae557604adf67be50417f59c2c2f167def9a775`. The run took 52.187 seconds and peaked at 3,293,159,424 bytes of working set, with a minimum 6,187,380,736 bytes of free physical memory. [Manifest](calibration-manifest.json) records the tokenizer and template, versions, seed, patch timing, hashes and analysis command. The [replayable summary](calibration-summary.json) was verified against all thirteen raw records at `E:/ic-data/p4-v1-calibrated/events.jsonl`, SHA-256 `1539071da88d53c45f4196b352978f5f1220cd80a68937d7deae92d0d8870415`. Earlier attempts stopped before any scored rows due to the resource guard and a tokenizer boundary mismatch. Both are documented in the [protocol](../../pilot-protocol-v1.md).
