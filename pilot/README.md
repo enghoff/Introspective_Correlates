@@ -20,3 +20,9 @@ After the gate passes and the independent instrument review has been addressed, 
 ```
 
 Each command requires a new output directory. It saves a manifest, raw per-branch output in JSON Lines, and a summary. The Windows guard checks free memory and runner memory every 200 ms and bounds each command to 14 minutes. A limit stop exits with code 75. Each complete row is appended as it finishes. Keep any partial output and document the stop before arranging an authorized retry. A history command requires a completed passing calibration with the same code, data, protocol, model and environment fingerprints. Its manifest records the calibration output hash.
+
+### Continue after a memory stop
+
+In the revised runner, each pair is written by atomic replacement of the ledger. Following a memory stop, repeat the identical history command with `--resume` and the same output directory. The runner requires the same code, dataset, model, device and calibration digest, and resumes only the unfinished suffix of the pair order. A pair interrupted during its computation restarts. A completed pair is retained without rescoring. Record the stop and recovery in the study results. A successful run has a final event hash in its manifest.
+
+The original partial CPU batch predates this ledger procedure and stays a separate artifact. The [CUDA execution profile](../docs/pilot-protocol-v1.md#cuda-execution-profile) uses the same commands with `--device cuda` in the CUDA virtual environment and requires device-specific calibration and fresh GPU lock and memory checks.

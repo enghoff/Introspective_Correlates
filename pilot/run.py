@@ -17,6 +17,7 @@ import resources
 resources.limit_threads()
 
 import torch
+from filelock import FileLock
 
 from analyze import analyze, calibration_gate
 from modeling import (
@@ -62,12 +63,29 @@ def signature(model_dir, device, causal_tolerance):
 
 
 def write_json(path, value):
-    path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    pending = path.with_suffix(".pending")
+    pending.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    pending.replace(path)
 
 
 def append_event(path, event):
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(event, allow_nan=False) + "\n")
+    # A memory-limit stop leaves either the previous ledger or the full new row.
+    old = path.read_bytes() if path.is_file() else b""
+    record = (json.dumps(event, allow_nan=False) + "\n").encode("utf-8")
+    next_path = path.with_suffix(".pending")
+    next_path.write_bytes(old + record)
+    next_path.replace(path)
+
+
+def completed_pairs(events, development):
+    if not events.is_file():
+        return set()
+    rows = [json.loads(line) for line in events.read_text(encoding="utf-8").splitlines()]
+    keys = [(row["family"], row["correct"]) for row in rows if row["type"] == "history"]
+    ordered = [(family["word"], correct) for family in development for correct in (0, 1)]
+    if len(keys) != len(rows) or keys != ordered[:len(keys)]:
+        raise ValueError("Partial ledger does not match the planned order")
+    return set(keys)
 
 
 def preflight(data):
@@ -164,13 +182,17 @@ def controls(reader, calibration, events, causal_tolerance):
     })
 
 
-def histories(reader, development, events):
+def histories(reader, development, events, completed):
     for family in development:
+        if all((family["word"], sense) in completed for sense in (0, 1)):
+            continue
         prefix = family["prefix"]
         pref_ids, _ = reader.tokens(prefix)
         prototypes = reader.prototypes(family["anchors"])
         arms = treatments(reader, family, pref_ids)
         for correct, clue in enumerate(family["clues"]):
+            if (family["word"], correct) in completed:
+                continue
             passage = prefix + " " + clue
             full_ids, _ = reader.tokens(passage)
             verify_prefix(pref_ids, full_ids)
@@ -193,7 +215,10 @@ def main():
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="New output directory")
     parser.add_argument("--calibration", type=Path, help="Passing calibration run directory")
+    parser.add_argument("--resume", action="store_true", help="Continue an interrupted history ledger")
     args = parser.parse_args()
+    if args.resume and args.phase != "histories":
+        parser.error("--resume applies only to histories")
     guard = resources.start_guard()
     start = time.monotonic()
     torch.set_num_threads(4)
@@ -220,14 +245,36 @@ def main():
                 not calibration_summary["passed"]):
             raise ValueError("Calibration artifact is failed, incomplete or does not match this run")
 
-    args.output.mkdir(parents=True, exist_ok=False)
+    if args.resume and not args.output.is_dir():
+        parser.error("Resume requires an existing output directory")
+    if not args.resume:
+        args.output.mkdir(parents=True, exist_ok=False)
+    with FileLock(str(args.output / ".run.lock"), timeout=0):
+        return execute(args, data, sig, calibration_events_sha, causal_tolerance, guard, start)
+
+
+def execute(args, data, sig, calibration_events_sha, causal_tolerance, guard, start):
     events = args.output / "events.jsonl"
-    manifest = {
-        "phase": args.phase, "git_commit": git("rev-parse", "HEAD"),
-        "git_status": git("status", "--porcelain"), "analysis": f"python pilot/analyze.py {events}",
-        "arguments": sys.argv, "signature": sig, "input_calibration_sha256": calibration_events_sha,
-    }
     manifest_path = args.output / "manifest.json"
+    manifest = {
+        "phase": args.phase,
+        "analysis": f"python pilot/analyze.py {events}", "signature": sig,
+        "input_calibration_sha256": calibration_events_sha, "attempts": [],
+    }
+    completed = set()
+    if args.resume:
+        existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if ("events_sha256" in existing or any(existing[key] != manifest[key] for key in (
+            "phase", "signature", "input_calibration_sha256"
+        ))):
+            raise ValueError("Resume requires an unfinished matching run")
+        completed = completed_pairs(events, data["development"])
+        manifest = existing
+    attempt = {
+        "git_commit": git("rev-parse", "HEAD"), "git_status": git("status", "--porcelain"),
+        "arguments": sys.argv, "completed_before_attempt": len(completed),
+    }
+    manifest["attempts"].append(attempt)
     write_json(manifest_path, manifest)
     reader = Reader(args.model_dir, args.device)
     manifest["tokenizer_class"] = type(reader.tokenizer).__name__
@@ -236,7 +283,7 @@ def main():
     if args.phase == "controls":
         controls(reader, data["calibration"], events, causal_tolerance)
     else:
-        histories(reader, data["development"], events)
+        histories(reader, data["development"], events, completed)
     summary = analyze(events)
     write_json(args.output / "summary.json", summary)
     manifest["events_sha256"] = sha(events)

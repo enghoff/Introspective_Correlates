@@ -13,3 +13,7 @@ Clean checkout `16c147b`, Windows CPU FP32, Qwen2.5-0.5B-Instruct revision `7ae5
 ## Interrupted CPU history batch
 
 The FP32 batch wrote one complete pair before the guard stopped the process at 4,104,196,096 bytes of free physical memory, below the 4 GiB floor. The recorded working-set peak was 3,293,507,584 bytes. The one row was preserved without inspecting its outcome and is outside the completed-run denominator. Its raw file is `E:/ic-data/p4-v1-histories/events.jsonl`, SHA-256 `8a7fed281658e6616f0a03c3717d3a6ae90fa7aaefb66a81c49491ea59f0260e`. The separate CUDA profile was frozen before scoring on that device and requires its own passing calibration.
+
+## Interrupted CUDA startup
+
+The first CUDA calibration passed the GPU lock and load checks at startup, then reached the Windows memory floor before writing any calibration row. It started with 6.95 GiB free and stopped at 4,008,136,704 bytes free. The process peaked at 1,405,214,720 bytes of working set and 2,412,752,896 bytes of private allocation by that point. No CUDA score was read. The shared lock remained free and GPU usage returned to its starting level after the process exited. A retry needs more host-memory headroom.
