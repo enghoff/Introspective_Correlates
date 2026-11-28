@@ -12,4 +12,4 @@ Append dated decisions and their provenance. Distinguish owner decisions from in
 
 2026-11-28 investigator disposition after P4 v1. Preserve the zero-of-eight frozen result and the wax-seal endpoint contrast. Keep the final behavioral gap bound. Qualify a label-free semantic continuation score and stage-matched representations on fresh calibration families before another manipulation. The existing objective and owner-authority boundaries continue to govern the work.
 
-2026-11-28 orchestration. The owner asked Codex to coordinate the project. The investigator will retry the frozen CPU BF16 profile once MEDIA has stable headroom and will verify the completed artifact against its saved scores before commissioning calibration review. The first resource stop yielded no scores.
+2026-11-28 orchestration. The owner asked Codex to coordinate the project. The investigator will retry the frozen CPU BF16 profile once the MEDIA coordinator grants a stable host window and will verify the completed artifact against its saved scores before commissioning calibration review. The first resource stop yielded no scores.
