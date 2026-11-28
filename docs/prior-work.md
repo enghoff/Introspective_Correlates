@@ -1,0 +1,22 @@
+# Prior work and novelty
+
+Initial bounded search discussed 28 November 2026. The entries below are abstract, model-card, or search-summary leads; read full methods, results and limitations before relying on a novelty claim.
+
+| Work | Relevance |
+|---|---|
+| [Tsuchiya et al., No-Report Paradigms (2015)](https://pubmed.ncbi.nlm.nih.gov/26585549/) | Distinguishing candidate NCCs from activity needed for reports. Human evidence motivates report-free branches. |
+| [Incremental Comprehension of Garden-Path Sentences (2024)](https://arxiv.org/abs/2405.16042) | Tracks semantic interpretation, syntactic reanalysis and attention at disambiguation. |
+| [Incremental Sentence Processing Mechanisms in Autoregressive Transformer Language Models (NAACL 2025)](https://aclanthology.org/2025.naacl-long.164/) | Sparse-autoencoder features affecting garden-path readings. |
+| [When the LM misunderstood the human chuckled (ACL 2025)](https://aclanthology.org/2025.acl-long.403/) | Human and LLM comparisons on garden-path comprehension. |
+| [Language Models Keep Abandoned Analyses (2026)](https://arxiv.org/abs/2610.36797) | Activation patching distinguishes residue of abandoned readings from adaptation after disambiguation; especially close to measuring two histories. |
+| [Lindsey, Emergent Introspective Awareness (2026)](https://arxiv.org/abs/2601.01828) | Concept injection and reports, recollection of earlier representations, model variability. |
+| [Martorell, Quantitative Introspection (2026)](https://arxiv.org/abs/2603.18893) | Numeric reports track probe-defined states (including focus); activation steering and logit-based scoring. |
+| [Dissociating Direct Access from Inference in AI Introspection (2026)](https://arxiv.org/abs/2603.05414) | Challenges inference and confabulation explanations in open models. |
+| [Interventional Training Reduces Causal Bypass in In-Context Introspection (2026)](https://arxiv.org/abs/2610.38911) | Addresses correlation versus causal dependency of reports on internal signals. |
+| [Open-weight confound-controlled concept injection](https://github.com/mepotts/llm-introspection) | Potential open implementation reference; verify methods and licence. |
+| [The Illusion of Insight in Reasoning Models (2026)](https://aclanthology.org/2026.findings-acl.47/) | Alternative accounts of apparent reasoning insight. |
+| [Gemma Scope 2](https://huggingface.co/google/gemma-scope-2) | Sparse autoencoders and transcoders for Gemma 3, including [4B IT](https://huggingface.co/google/gemma-scope-2-4b-it). |
+
+The literature already covers causal ambiguity processing and causal self-report experiments. The proposed distinctive contribution is a same-text, matched-final-meaning test of reporting a verified interpretive transition, including discordant assignment/revision controls to challenge causal bypass. No exact precedent was identified in the initial search; this is a provisional novelty assessment. Prioritize citation tracing and full-paper comparison, especially recent 2026 work.
+
+Record each subsequent survey's query, date, source URL, reading depth, methods, evidence, contradictory findings, relevance, licence and replication status. A separate survey should address human insight and ambiguity reanalysis to choose appropriate analogues and controls.
