@@ -17,3 +17,7 @@ The FP32 batch wrote one complete pair before the guard stopped the process at 4
 ## Interrupted CUDA startup
 
 The first CUDA calibration passed the GPU lock and load checks at startup, then reached the Windows memory floor before writing any calibration row. It started with 6.95 GiB free and stopped at 4,008,136,704 bytes free. The process peaked at 1,405,214,720 bytes of working set and 2,412,752,896 bytes of private allocation by that point. No CUDA score was read. The shared lock remained free and GPU usage returned to its starting level after the process exited. A retry needs more host-memory headroom.
+
+### Reading an interrupted development run
+
+With the batch stopped by the host-memory guard and the first GPU attempt also resource-stopped, apply the original pair rule to every complete row in the interrupted CPU run. There is one such row. Publish that row's disposition as an interim development result in the denominators one completed of eight planned. A qualifying row supports existence in its one passage. It does not by itself cross the two-family readiness gate. A nonqualifying row does not settle feasibility. Use the full frozen set for the next attempt regardless of this row's outcome, with no changes to the stimulus or scoring. Record independent criticism before claiming the result.
