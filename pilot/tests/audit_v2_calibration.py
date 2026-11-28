@@ -91,8 +91,9 @@ def audit_rows(rows, families):
 
 def check_source(path, digest):
     # Git checkouts on Windows may represent the same frozen file with CRLF.
-    lf = path.read_bytes().replace(b"\r\n", b"\n")
-    if digest not in {hashlib.sha256(data).hexdigest() for data in (lf, lf.replace(b"\n", b"\r\n"))}:
+    raw = path.read_bytes()
+    lf = raw.replace(b"\r\n", b"\n")
+    if digest not in {hashlib.sha256(data).hexdigest() for data in (raw, lf, lf.replace(b"\n", b"\r\n"))}:
         raise ValueError(f"Manifest fingerprint differs from the frozen {path.name}")
 
 

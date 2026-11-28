@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from audit_v2_calibration import audit, audit_rows
+from audit_v2_calibration import audit, audit_rows, check_source
 from ledger import DATA, PHASES, load_families, planned_items
 from qualify import replay_null
 
@@ -73,6 +73,9 @@ def controls():
 
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
+        mixed = folder / "mixed-line-endings.txt"
+        mixed.write_bytes(b"first\r\nsecond\n")
+        check_source(mixed, digest(mixed))
         events = folder / "events.jsonl"
         events.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
         manifest = {"events_sha256": digest(events), "signature": {
