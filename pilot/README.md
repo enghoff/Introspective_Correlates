@@ -26,3 +26,16 @@ Each command requires a new output directory. It saves a manifest, raw per-branc
 In the revised runner, each pair is written by atomic replacement of the ledger. Following a memory stop, repeat the identical history command with `--resume` and the same output directory. The runner requires the same code, dataset, model, device and calibration digest, and resumes only the unfinished suffix of the pair order. A pair interrupted during its computation restarts. A completed pair is retained without rescoring. Record the stop and recovery in the study results. A successful run has a final event hash in its manifest.
 
 The original partial CPU batch predates this ledger procedure and stays a separate artifact. The [CUDA execution profile](../docs/pilot-protocol-v1.md#cuda-execution-profile) uses the same commands with `--device cuda` in the CUDA virtual environment and requires device-specific calibration and fresh GPU lock and memory checks.
+
+## P4 v2 readout qualification
+
+The [frozen v2 qualification](../docs/p4-instrument-v2.md) covers three new calibration families and no manipulated histories. The runner validates all token boundaries with the pinned tokenizer before loading weights. The default profile uses CPU BF16 with FP32 log probabilities and the Windows memory guard. A CUDA FP16 run requires a separate directory, independent calibration and the current shared GPU prechecks.
+
+```powershell
+$pilotPython = 'E:/ic-data/venv/Scripts/python.exe'
+& $pilotPython pilot/redesign/qualify.py --preflight --model-dir E:/ic-data/qwen-0.5b-instruct
+& $pilotPython pilot/redesign/qualify.py --model-dir E:/ic-data/qwen-0.5b-instruct --output E:/ic-data/p4-v2-cpu-calibration
+& $pilotPython pilot/redesign/qualify.py --analyze E:/ic-data/p4-v2-cpu-calibration/events.jsonl
+```
+
+For an interrupted, matching run with a manifest, add `--resume` to the identical run command. The runner checks the plan, source and model hashes and continues the remaining ledger. A row includes both full semantic candidates and their positions, the no-question probe, the neutral comparison and the A/B diagnostic when applicable.
