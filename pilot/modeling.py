@@ -87,7 +87,7 @@ class Reader:
     def tokens(self, passage, question=None):
         content = "Passage:\n" + passage
         if question is not None:
-            content += "\n\n" + question
+            content += " " + question
         messages = [
             {"role": "system", "content": SYSTEM},
             {"role": "user", "content": content},
