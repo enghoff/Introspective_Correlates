@@ -6,7 +6,7 @@ Run from the repository root with Python 3.12 and the versions below. See the [f
 
 The owner's 28 November 2026 instruction puts every model load and substantial CPU or GPU job in the shared `perception` WSL distro. Use `ssh -p 2222 percept@perception` and start granted jobs detached with `setsid nohup`. Use `/data/ic/repo` for the private origin checkout, `/data/ic/venv` for the environment, `/data/ic/cache` for weights and `HF_HOME`, and `/data/ic/logs` for transcripts. Set `OMP_NUM_THREADS`, `MKL_NUM_THREADS` and `OPENBLAS_NUM_THREADS` to `4`. Each run requires a written grant in the MEDIA bridge, including setup, dependency installation and weight downloads. Windows is the editing, Git and brief model-free test environment.
 
-The initial WSL environment request is pending. Qualify the Linux resource guard and record the granted execution profile before the first model batch.
+The initial environment setup stopped at the private clone because GitHub authentication was unavailable to the WSL user. Bootstrap logs and the exit status are at `/data/ic/logs/wsl-bootstrap-20261128.log` and `/data/ic/logs/wsl-bootstrap-20261128.status`. A second grant has been requested to transfer a verified Git bundle over SSH and finish the CPU environment. Qualify the Linux resource guard and record the granted execution profile before the first model batch.
 
 ## Historical Windows executions
 

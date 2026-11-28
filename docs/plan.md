@@ -24,7 +24,7 @@ The next milestone is a second, bounded redesign before considering manipulation
 
 The 2 GiB [startup failures](results/p4-v2-cuda-preflight.md) and the 32-second completed RTX 3070 batch are distinct records. The completed run peaked at 4.29 GiB private commit and 2.39 GiB working set under the revised grant. The audit and independent review are complete. Historical Windows artifacts and runtime companions live under `E:/ic-data`.
 
-The owner moved all model loads and substantial jobs to the `perception` WSL distro under `/data/ic`, with a written MEDIA grant for each setup, download and run. Windows is reserved for editing, Git and brief model-free checks. The first request is for a CPU environment bootstrap only. The next execution dependency is a grant for that setup, followed by qualification of a Linux resource guard before a separately granted model run. [MEDIA workflow](../pilot/README.md#media-execution).
+The owner moved all model loads and substantial jobs to the `perception` WSL distro under `/data/ic`, with a written MEDIA grant for each setup, download and run. Windows is reserved for editing, Git and brief model-free checks. The first granted bootstrap verified its WSL limits and stopped at the private GitHub clone because the WSL user lacked noninteractive authentication. Python 3.12 and `uv` were already available. A verified bundle of published commit `de01908` is ready on Windows. The bridge carries a fresh request to transfer the bundle and finish the CPU environment, followed by qualification of a Linux resource guard before a separately granted model run. [MEDIA workflow](../pilot/README.md#media-execution).
 
 ## Initial publication forecast
 
