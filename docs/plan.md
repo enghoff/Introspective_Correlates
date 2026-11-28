@@ -22,7 +22,9 @@ The [completed v2 calibration](results/p4-v2/README.md) recovered the known sens
 
 The next milestone is a second, bounded redesign before considering manipulation. Compare a fresh-family crossover of answer paraphrases, question stems and neutral contexts, with clue-only and distractor controls and a probe tested in a common coordinate system, against the syntactic route in the [novelty survey](novelty-challenge.md). Freeze the selected design and validity tests on fresh material. If the second redesign also fails, step back to reassess the route before further trials. Preserve v2 as scored.
 
-The 2 GiB [startup failures](results/p4-v2-cuda-preflight.md) and the 32-second completed RTX 3070 batch are distinct records. The completed run peaked at 4.29 GiB private commit and 2.39 GiB working set under the revised grant. The audit and independent review are complete. Raw artifacts and runtime companions live under `E:/ic-data`. No run or GPU allocation is active. A future compute run needs a compatible MEDIA grant.
+The 2 GiB [startup failures](results/p4-v2-cuda-preflight.md) and the 32-second completed RTX 3070 batch are distinct records. The completed run peaked at 4.29 GiB private commit and 2.39 GiB working set under the revised grant. The audit and independent review are complete. Historical Windows artifacts and runtime companions live under `E:/ic-data`.
+
+The owner moved all model loads and substantial jobs to the `perception` WSL distro under `/data/ic`, with a written MEDIA grant for each setup, download and run. Windows is reserved for editing, Git and brief model-free checks. The first request is for a CPU environment bootstrap only. The next execution dependency is a grant for that setup, followed by qualification of a Linux resource guard before a separately granted model run. [MEDIA workflow](../pilot/README.md#media-execution).
 
 ## Initial publication forecast
 

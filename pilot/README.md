@@ -2,9 +2,17 @@
 
 Run from the repository root with Python 3.12 and the versions below. See the [frozen protocol](../docs/pilot-protocol-v1.md) for controls and interpretation.
 
-On MEDIA, use the environment at `E:/ic-data/venv`. A new CPU environment can be set up with `uv venv E:/ic-data/venv --python 3.12`. Set `UV_CACHE_DIR`, `TEMP` and `TMP` under `E:/ic-data` before installing. Install `torch==2.6.0` from `https://download.pytorch.org/whl/cpu`, then install `transformers==4.51.3 huggingface-hub==0.30.2 tokenizers==0.21.1 safetensors==0.5.3`. Each run manifest records the complete versions, including transitive dependencies.
+## MEDIA execution
 
-Download [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775) at revision `7ae557604adf67be50417f59c2c2f167def9a775` into `E:/ic-data/qwen-0.5b-instruct`. Use the public files `config.json`, `tokenizer.json`, `tokenizer_config.json`, `model.safetensors`, and `LICENSE`. The model is Apache-2.0 and the weights are 988,097,824 bytes. Use unauthenticated requests. The runner checks the pinned safetensors digest and uses the local files offline.
+The owner's 28 November 2026 instruction puts every model load and substantial CPU or GPU job in the shared `perception` WSL distro. Use `ssh -p 2222 percept@perception` and start granted jobs detached with `setsid nohup`. Use `/data/ic/repo` for the private origin checkout, `/data/ic/venv` for the environment, `/data/ic/cache` for weights and `HF_HOME`, and `/data/ic/logs` for transcripts. Set `OMP_NUM_THREADS`, `MKL_NUM_THREADS` and `OPENBLAS_NUM_THREADS` to `4`. Each run requires a written grant in the MEDIA bridge, including setup, dependency installation and weight downloads. Windows is the editing, Git and brief model-free test environment.
+
+The initial WSL environment request is pending. Qualify the Linux resource guard and record the granted execution profile before the first model batch.
+
+## Historical Windows executions
+
+The completed Windows runs used `E:/ic-data/venv`. CPU setup used `uv venv E:/ic-data/venv --python 3.12`, with `UV_CACHE_DIR`, `TEMP` and `TMP` under `E:/ic-data`. The pinned dependencies were `torch==2.6.0` from `https://download.pytorch.org/whl/cpu` and `transformers==4.51.3 huggingface-hub==0.30.2 tokenizers==0.21.1 safetensors==0.5.3`. Each run manifest records the complete versions, including transitive dependencies.
+
+The Windows snapshot of [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775) at revision `7ae557604adf67be50417f59c2c2f167def9a775` was stored at `E:/ic-data/qwen-0.5b-instruct`. It used the public files `config.json`, `tokenizer.json`, `tokenizer_config.json`, `model.safetensors`, and `LICENSE`. The model is Apache-2.0 and the weights are 988,097,824 bytes. The files came from unauthenticated requests. The runner checks the pinned safetensors digest and uses the local files offline.
 
 ```powershell
 $pilotPython = 'E:/ic-data/venv/Scripts/python.exe'
@@ -12,7 +20,7 @@ $pilotPython = 'E:/ic-data/venv/Scripts/python.exe'
 & $pilotPython pilot/analyze.py E:/ic-data/p4-v1-calibration/events.jsonl
 ```
 
-After the gate passes and the independent instrument review has been addressed, run the eight pairs once.
+The completed CUDA history batch ran the eight pairs after device-specific calibration and independent review.
 
 ```powershell
 & $pilotPython pilot/run.py histories --model-dir E:/ic-data/qwen-0.5b-instruct --calibration E:/ic-data/p4-v1-calibration --output E:/ic-data/p4-v1-histories
@@ -27,7 +35,7 @@ In the revised runner, each pair is written by atomic replacement of the ledger.
 
 The original partial CPU batch predates this ledger procedure and stays a separate artifact. The [CUDA execution profile](../docs/pilot-protocol-v1.md#cuda-execution-profile) uses the same commands with `--device cuda` in the CUDA virtual environment and requires device-specific calibration and fresh GPU lock and memory checks.
 
-## P4 v2 readout qualification
+### Historical P4 v2 readout qualification
 
 The [frozen v2 qualification](../docs/p4-instrument-v2.md) covers three new calibration families and no manipulated histories. The runner validates all token boundaries with the pinned tokenizer before loading weights. The default profile uses CPU BF16 with FP32 log probabilities and the Windows memory guard. A CUDA FP16 run requires a separate directory, independent calibration and the current shared GPU prechecks.
 
