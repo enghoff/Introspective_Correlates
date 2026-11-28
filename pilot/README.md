@@ -35,7 +35,9 @@ The [frozen v2 qualification](../docs/p4-instrument-v2.md) covers three new cali
 $pilotPython = 'E:/ic-data/venv/Scripts/python.exe'
 & $pilotPython pilot/redesign/qualify.py --preflight --model-dir E:/ic-data/qwen-0.5b-instruct
 & $pilotPython pilot/redesign/qualify.py --model-dir E:/ic-data/qwen-0.5b-instruct --output E:/ic-data/p4-v2-cpu-calibration
-& $pilotPython pilot/redesign/qualify.py --analyze E:/ic-data/p4-v2-cpu-calibration/events.jsonl
+& $pilotPython pilot/tests/audit_v2_calibration.py E:/ic-data/p4-v2-cpu-calibration
 ```
 
 For an interrupted, matching run with a manifest, add `--resume` to the identical run command. The runner checks the plan, source and model hashes and continues the remaining ledger. A row includes both full semantic candidates and their positions, the no-question probe, the neutral comparison and the A/B diagnostic when applicable.
+
+The audit verifies the frozen protocol and dataset fingerprints, checks the event hash and rebuilds the two gate readouts and null checks from saved scores. Its exit status indicates artifact consistency. The printed `passed` field is the calibration decision.
