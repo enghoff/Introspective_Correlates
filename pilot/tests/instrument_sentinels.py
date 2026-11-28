@@ -18,6 +18,7 @@ from modeling import Reader
 
 def observe_margins(shift=0, label_ids=(4, 11)):
     reader = Reader.__new__(Reader)
+    reader.device = torch.device("cpu")
     states = torch.zeros((1, 4, 13))
     reader.model = SimpleNamespace(
         model=lambda **kwargs: SimpleNamespace(last_hidden_state=states),
