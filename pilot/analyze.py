@@ -6,6 +6,24 @@ import json
 from pathlib import Path
 
 
+CONTROL_NAMES = {
+    "real_hook_changes_sites_and_readout", "causal_prefix_scores_agree", "sham_is_neutral",
+    "equal_prototype_is_unresolved", "inverted_calibration_fails", "sense_orientation",
+    "shift_past_boundary", "shift_inside_prefix", "mismatched_donor",
+}
+
+
+def matches_calibration_design(rows, data):
+    planned = {(f["word"], sense, text) for f in data["calibration"]
+               for sense, group in enumerate(f["clear"]) for text in group}
+    observed = [(r["family"], r["expected"], r["passage"])
+                for r in rows if r["type"] == "known_sense"]
+    checks = [r["checks"] for r in rows if r["type"] == "control_checks"]
+    return (len(rows) == 13 and len(observed) == len(planned) == len(set(observed)) == 12 and
+            set(observed) == planned and len(checks) == 1 and
+            set(checks[0]) == CONTROL_NAMES and all(v is True for v in checks[0].values()))
+
+
 def calibration_gate(rows):
     correct = [row for row in rows if row["measured"]["sense"] == row["expected"]]
     families = Counter(row["family"] for row in correct)
@@ -69,11 +87,14 @@ def analyze(path):
     if rows and all(row["type"] == "history" for row in rows):
         return summarize_histories(rows)
     calibration = calibration_gate([row for row in rows if row["type"] == "known_sense"])
+    data = json.loads(Path(__file__).with_name("stimuli-v1.json").read_text(encoding="utf-8"))
     controls = [row for row in rows if row["type"] == "control_checks"]
     checks = controls[0]["checks"] if len(controls) == 1 else {}
+    layout_valid = matches_calibration_design(rows, data)
     return {
         "calibration": calibration, "controls": checks,
-        "passed": calibration["passed"] and bool(checks) and all(checks.values()),
+        "layout_valid": layout_valid,
+        "passed": calibration["passed"] and layout_valid,
     }
 
 
