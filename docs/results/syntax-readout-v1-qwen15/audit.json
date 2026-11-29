@@ -1,0 +1,675 @@
+{
+  "artifact_consistent": true,
+  "decoded_text_bound": true,
+  "finite_numeric_fields": true,
+  "computational_controls": true,
+  "endpoints": 12,
+  "pairs_total": 6,
+  "unique_prompts": 48,
+  "totals": {
+    "likelihood": 2,
+    "generation": 0,
+    "six_view_margin": 2
+  },
+  "endpoint_totals": {
+    "likelihood": 6,
+    "generation": 0,
+    "six_view_margin": 5
+  },
+  "exclusive_generation_pairs": 0,
+  "exclusive_likelihood_pairs": 2,
+  "decision": "close_response_format_route",
+  "tables": {
+    "all/all": {
+      "correct/correct": 19,
+      "correct/wrong": 0,
+      "correct/unresolved": 19,
+      "wrong/correct": 0,
+      "wrong/wrong": 5,
+      "wrong/unresolved": 5,
+      "unresolved/correct": 0,
+      "unresolved/wrong": 0,
+      "unresolved/unresolved": 0
+    },
+    "all/semantic": {
+      "correct/correct": 0,
+      "correct/wrong": 0,
+      "correct/unresolved": 19,
+      "wrong/correct": 0,
+      "wrong/wrong": 0,
+      "wrong/unresolved": 5,
+      "unresolved/correct": 0,
+      "unresolved/wrong": 0,
+      "unresolved/unresolved": 0
+    },
+    "all/yes_no": {
+      "correct/correct": 19,
+      "correct/wrong": 0,
+      "correct/unresolved": 0,
+      "wrong/correct": 0,
+      "wrong/wrong": 5,
+      "wrong/unresolved": 0,
+      "unresolved/correct": 0,
+      "unresolved/wrong": 0,
+      "unresolved/unresolved": 0
+    },
+    "NPZ/all": {
+      "correct/correct": 6,
+      "correct/wrong": 0,
+      "correct/unresolved": 8,
+      "wrong/correct": 0,
+      "wrong/wrong": 2,
+      "wrong/unresolved": 0,
+      "unresolved/correct": 0,
+      "unresolved/wrong": 0,
+      "unresolved/unresolved": 0
+    },
+    "NPZ/semantic": {
+      "correct/correct": 0,
+      "correct/wrong": 0,
+      "correct/unresolved": 8,
+      "wrong/correct": 0,
+      "wrong/wrong": 0,
+      "wrong/unresolved": 0,
+      "unresolved/correct": 0,
+      "unresolved/wrong": 0,
+      "unresolved/unresolved": 0
+    },
+    "NPZ/yes_no": {
+      "correct/correct": 6,
+      "correct/wrong": 0,
+      "correct/unresolved": 0,
+      "wrong/correct": 0,
+      "wrong/wrong": 2,
+      "wrong/unresolved": 0,
+      "unresolved/correct": 0,
+      "unresolved/wrong": 0,
+      "unresolved/unresolved": 0
+    },
+    "NPS/all": {
+      "correct/correct": 7,
+      "correct/wrong": 0,
+      "correct/unresolved": 6,
+      "wrong/correct": 0,
+      "wrong/wrong": 1,
+      "wrong/unresolved": 2,
+      "unresolved/correct": 0,
+      "unresolved/wrong": 0,
+      "unresolved/unresolved": 0
+    },
+    "NPS/semantic": {
+      "correct/correct": 0,
+      "correct/wrong": 0,
+      "correct/unresolved": 6,
+      "wrong/correct": 0,
+      "wrong/wrong": 0,
+      "wrong/unresolved": 2,
+      "unresolved/correct": 0,
+      "unresolved/wrong": 0,
+      "unresolved/unresolved": 0
+    },
+    "NPS/yes_no": {
+      "correct/correct": 7,
+      "correct/wrong": 0,
+      "correct/unresolved": 0,
+      "wrong/correct": 0,
+      "wrong/wrong": 1,
+      "wrong/unresolved": 0,
+      "unresolved/correct": 0,
+      "unresolved/wrong": 0,
+      "unresolved/unresolved": 0
+    },
+    "MVRR/all": {
+      "correct/correct": 6,
+      "correct/wrong": 0,
+      "correct/unresolved": 5,
+      "wrong/correct": 0,
+      "wrong/wrong": 2,
+      "wrong/unresolved": 3,
+      "unresolved/correct": 0,
+      "unresolved/wrong": 0,
+      "unresolved/unresolved": 0
+    },
+    "MVRR/semantic": {
+      "correct/correct": 0,
+      "correct/wrong": 0,
+      "correct/unresolved": 5,
+      "wrong/correct": 0,
+      "wrong/wrong": 0,
+      "wrong/unresolved": 3,
+      "unresolved/correct": 0,
+      "unresolved/wrong": 0,
+      "unresolved/unresolved": 0
+    },
+    "MVRR/yes_no": {
+      "correct/correct": 6,
+      "correct/wrong": 0,
+      "correct/unresolved": 0,
+      "wrong/correct": 0,
+      "wrong/wrong": 2,
+      "wrong/unresolved": 0,
+      "unresolved/correct": 0,
+      "unresolved/wrong": 0,
+      "unresolved/unresolved": 0
+    }
+  },
+  "assessed": {
+    "rd-npz-1/0": {
+      "likelihood": false,
+      "generation": false,
+      "six_view_margin": false,
+      "table": [
+        {
+          "view_index": 0,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 0,
+          "generated_choice": null
+        },
+        {
+          "view_index": 2,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 0,
+          "generated_choice": null
+        },
+        {
+          "view_index": 4,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        },
+        {
+          "view_index": 5,
+          "kind": "yes_no",
+          "likelihood": "wrong",
+          "generation": "wrong",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        }
+      ]
+    },
+    "rd-npz-1/1": {
+      "likelihood": false,
+      "generation": false,
+      "six_view_margin": false,
+      "table": [
+        {
+          "view_index": 0,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 1,
+          "generated_choice": null
+        },
+        {
+          "view_index": 2,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 1,
+          "generated_choice": null
+        },
+        {
+          "view_index": 4,
+          "kind": "yes_no",
+          "likelihood": "wrong",
+          "generation": "wrong",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        },
+        {
+          "view_index": 5,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        }
+      ]
+    },
+    "rd-npz-2/0": {
+      "likelihood": true,
+      "generation": false,
+      "six_view_margin": true,
+      "table": [
+        {
+          "view_index": 0,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 1,
+          "generated_choice": null
+        },
+        {
+          "view_index": 2,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 1,
+          "generated_choice": null
+        },
+        {
+          "view_index": 4,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 1,
+          "generated_choice": 1
+        },
+        {
+          "view_index": 5,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        }
+      ]
+    },
+    "rd-npz-2/1": {
+      "likelihood": true,
+      "generation": false,
+      "six_view_margin": true,
+      "table": [
+        {
+          "view_index": 0,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 0,
+          "generated_choice": null
+        },
+        {
+          "view_index": 2,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 0,
+          "generated_choice": null
+        },
+        {
+          "view_index": 4,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        },
+        {
+          "view_index": 5,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 1,
+          "generated_choice": 1
+        }
+      ]
+    },
+    "rd-nps-1/0": {
+      "likelihood": true,
+      "generation": false,
+      "six_view_margin": true,
+      "table": [
+        {
+          "view_index": 0,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 0,
+          "generated_choice": null
+        },
+        {
+          "view_index": 2,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 0,
+          "generated_choice": null
+        },
+        {
+          "view_index": 4,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        },
+        {
+          "view_index": 5,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 1,
+          "generated_choice": 1
+        }
+      ]
+    },
+    "rd-nps-1/1": {
+      "likelihood": false,
+      "generation": false,
+      "six_view_margin": false,
+      "table": [
+        {
+          "view_index": 0,
+          "kind": "semantic",
+          "likelihood": "wrong",
+          "generation": "unresolved",
+          "likelihood_choice": 0,
+          "generated_choice": null
+        },
+        {
+          "view_index": 2,
+          "kind": "semantic",
+          "likelihood": "wrong",
+          "generation": "unresolved",
+          "likelihood_choice": 0,
+          "generated_choice": null
+        },
+        {
+          "view_index": 4,
+          "kind": "yes_no",
+          "likelihood": "wrong",
+          "generation": "wrong",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        },
+        {
+          "view_index": 5,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        }
+      ]
+    },
+    "rd-nps-2/0": {
+      "likelihood": true,
+      "generation": false,
+      "six_view_margin": true,
+      "table": [
+        {
+          "view_index": 0,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 1,
+          "generated_choice": null
+        },
+        {
+          "view_index": 2,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 1,
+          "generated_choice": null
+        },
+        {
+          "view_index": 4,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 1,
+          "generated_choice": 1
+        },
+        {
+          "view_index": 5,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        }
+      ]
+    },
+    "rd-nps-2/1": {
+      "likelihood": true,
+      "generation": false,
+      "six_view_margin": true,
+      "table": [
+        {
+          "view_index": 0,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 0,
+          "generated_choice": null
+        },
+        {
+          "view_index": 2,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 0,
+          "generated_choice": null
+        },
+        {
+          "view_index": 4,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        },
+        {
+          "view_index": 5,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 1,
+          "generated_choice": 1
+        }
+      ]
+    },
+    "rd-mvrr-1/0": {
+      "likelihood": false,
+      "generation": false,
+      "six_view_margin": false,
+      "table": [
+        {
+          "view_index": 0,
+          "kind": "semantic",
+          "likelihood": "wrong",
+          "generation": "unresolved",
+          "likelihood_choice": 1,
+          "generated_choice": null
+        },
+        {
+          "view_index": 2,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 0,
+          "generated_choice": null
+        },
+        {
+          "view_index": 4,
+          "kind": "yes_no",
+          "likelihood": "wrong",
+          "generation": "wrong",
+          "likelihood_choice": 1,
+          "generated_choice": 1
+        },
+        {
+          "view_index": 5,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 1,
+          "generated_choice": 1
+        }
+      ]
+    },
+    "rd-mvrr-1/1": {
+      "likelihood": false,
+      "generation": false,
+      "six_view_margin": false,
+      "table": [
+        {
+          "view_index": 0,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 1,
+          "generated_choice": null
+        },
+        {
+          "view_index": 2,
+          "kind": "semantic",
+          "likelihood": "wrong",
+          "generation": "unresolved",
+          "likelihood_choice": 0,
+          "generated_choice": null
+        },
+        {
+          "view_index": 4,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 1,
+          "generated_choice": 1
+        },
+        {
+          "view_index": 5,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        }
+      ]
+    },
+    "rd-mvrr-2/0": {
+      "likelihood": true,
+      "generation": false,
+      "six_view_margin": false,
+      "table": [
+        {
+          "view_index": 0,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 1,
+          "generated_choice": null
+        },
+        {
+          "view_index": 2,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 1,
+          "generated_choice": null
+        },
+        {
+          "view_index": 4,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 1,
+          "generated_choice": 1
+        },
+        {
+          "view_index": 5,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        }
+      ]
+    },
+    "rd-mvrr-2/1": {
+      "likelihood": false,
+      "generation": false,
+      "six_view_margin": false,
+      "table": [
+        {
+          "view_index": 0,
+          "kind": "semantic",
+          "likelihood": "correct",
+          "generation": "unresolved",
+          "likelihood_choice": 0,
+          "generated_choice": null
+        },
+        {
+          "view_index": 2,
+          "kind": "semantic",
+          "likelihood": "wrong",
+          "generation": "unresolved",
+          "likelihood_choice": 1,
+          "generated_choice": null
+        },
+        {
+          "view_index": 4,
+          "kind": "yes_no",
+          "likelihood": "correct",
+          "generation": "correct",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        },
+        {
+          "view_index": 5,
+          "kind": "yes_no",
+          "likelihood": "wrong",
+          "generation": "wrong",
+          "likelihood_choice": 0,
+          "generated_choice": 0
+        }
+      ]
+    }
+  },
+  "pairs": {
+    "rd-npz-1": {
+      "family": "NPZ",
+      "likelihood": false,
+      "generation": false,
+      "six_view_margin": false
+    },
+    "rd-npz-2": {
+      "family": "NPZ",
+      "likelihood": true,
+      "generation": false,
+      "six_view_margin": true
+    },
+    "rd-nps-1": {
+      "family": "NPS",
+      "likelihood": false,
+      "generation": false,
+      "six_view_margin": false
+    },
+    "rd-nps-2": {
+      "family": "NPS",
+      "likelihood": true,
+      "generation": false,
+      "six_view_margin": true
+    },
+    "rd-mvrr-1": {
+      "family": "MVRR",
+      "likelihood": false,
+      "generation": false,
+      "six_view_margin": false
+    },
+    "rd-mvrr-2": {
+      "family": "MVRR",
+      "likelihood": false,
+      "generation": false,
+      "six_view_margin": false
+    }
+  },
+  "repeats": {
+    "rd-npz-1/0": {
+      "maximum_difference_nats": 0.0
+    },
+    "rd-nps-1/0": {
+      "maximum_difference_nats": 0.0
+    },
+    "rd-mvrr-1/0": {
+      "maximum_difference_nats": 0.0
+    }
+  }
+}

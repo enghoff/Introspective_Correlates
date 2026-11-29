@@ -1,0 +1,14 @@
+{
+  "command": [
+    "D:\\ic-data\\venv\\Scripts\\python.exe",
+    "pilot/syntax/run_readout.py",
+    "--model-dir",
+    "D:/ic-data/qwen-1.5b-instruct",
+    "--output",
+    "D:/ic-data/syntax-readout-v1-qwen15"
+  ],
+  "pid": 33536,
+  "started_utc": "2026-11-29T09:47:50.124808+00:00",
+  "ended_utc": "2026-11-29T09:53:38.888923+00:00",
+  "exit_code": 0
+}

@@ -1,0 +1,7 @@
+{
+  "semantic_eos": 23,
+  "semantic_limit": 1,
+  "yes_no_eos": 24,
+  "yes_preferred": 15,
+  "first_step_max_difference_nats": 0.0
+}
