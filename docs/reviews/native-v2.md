@@ -35,3 +35,35 @@ The reviewer considered the unchanged gates defensible prospective operational d
 ## Round 2: actual runner, reducer and artifact controls
 
 Requested fresh `/root/native64_runner_review` with no inherited conversation. Prompt supplied the actual v2 primitive, runner, reducer, both fixtures, new data, proposal and normalization record. Requested runnable validity-critical faults in source/input identity, raw reconstruction, normalization, frozen decisions, failure retention, guards and provenance. Explicitly prohibited edits/model inference/network; permitted three named model-free commands. Disclosed thirteen reducer and twenty-six artifact inconsistency controls and three failure-retention controls as investigator results to challenge independently. Review response and disposition pending; do not call this approval.
+
+### Response and disposition
+
+Reviewer independently executed all three named commands successfully against stable `b9f5fb472a4a4b768af3ef6d6c1ffee6f78b444f` source. Primitive/reducer controls passed; retained numerical residuals reproduced; real-tokenizer synthetic artifact checked all 32 calls, rejected all 26 specified inconsistencies, rejected coherent substitution using the trusted digest, and retained raw tensors in all three subsequent-failure controls. Additional independent reducer challenges disqualified an NPZ set when only its comma control was wrong, rejected a normalization-corrupted ambiguous row, and rejected a rebound normalized 0.003-nat non-target repeat change against the 0.002-nat bound. No validity-critical runnable fault was found in this bounded scope; this is not approval or model qualification.
+
+The reviewer's first artifact-fixture run correctly rejected a concurrent change to the proposal's protocol hash. The investigator had edited that draft to record round-1 disposition while review was in progress. This was an avoidable overlap, not a scorer fault. The stable rerun used an in-memory diagnostic audit wrapper without source edits or changed outcomes. No model outputs were read.
+
+Reviewed actual-byte identities:
+
+```text
+pilot/syntax/native64.py 92fb9dcbca8631dfed757ed700c4599d78e64fa5ea410cdccdcc5388399337d1
+pilot/syntax/native_screen_v2.py d08929004c8fc837bc8f8b080aafc82b2f56dc509b6df53c1a1eab15493327b9
+pilot/syntax/run_native_v2.py 133f745270dd63e5703bad29214a19935cb38589a9a03003b4bd96c18f6d1bbb
+pilot/syntax/native_fixture_v2.py 45849bf2bac7311b9a1c711df9c7cdb4343f4b653eb37a9e9a73aeada7b9653d
+pilot/syntax/native_artifact_fixture_v2.py 687c7f5f15e06760935ddc8c048e063c5392a57e4a2d0395311160fbfa796100
+pilot/syntax/native-data-v2-draft.json 7000c05b8b6f079118d7ca74eb22ccbbcc856afb2daa0664f864b97d644e3894
+pilot/tests/native64_fixture.py 166dc4a5e416b929aaf1be8f7c8b773cbb0879a74b611f2f720a1df5d04d7f83
+proposal stable rerun 96da6b60f212ba609b4a81980ba7543d7c7a3ac31ac6116680bd6d37fb92ec31
+normalization review 9c49963e07d6c3e1cd740e356b5e67a9b9f8786a19f823737a39f566c0093677
+```
+
+The reviewer initially mistyped the native64 digest and corrected it by a fresh single-file hash, confirming actual executions imported the current repository primitive without substitution. Inherited loader/modeling/resources/run and import-only analyze were inspected. The newly consolidated v2 protocol was outside the independently inspected snapshot; it is investigator consolidation of the reviewed proposal and unchanged gates, not independently approved prose.
+
+Remaining limitations and investigator disposition:
+
+1. Synthetic tests do not execute real model loading/inference, hard termination, final main manifest or console capture. Execute one clean, frozen local batch with an external launch/exit record; report actual outcomes and any failures instead of inferring those operational successes from mocks.
+2. Trusted original digest binds retained bytes, not proof that a claimed computation happened. Keep console/exit and original manifest digest outside the runner and commit the small record. Use its digest for the audit; preserve this authenticity limitation.
+3. Retention begins after the primitive returns; pre-return profile failure and raw IO failure can leave no raw evidence. The frozen protocol states that bound explicitly.
+4. Reanalysis deliberately requires matching measured live sources/data/protocol. Preserve measured checkout/byte snapshots and immutable versioned files; do not silently execute later code against archived hashes.
+5. Lexical, punctuation, complementizer, valency and local-template alternatives remain unresolved. No unique-parse/comprehension/revision/report/introspection claim is licensed. Keep main gates unmet.
+
+After these two bounded rounds, there is no unresolved demonstrated validity-critical disagreement. Freeze the numerical correction/fresh ledger with unchanged scientific criteria and execute once under existing guards. Do not claim independent approval.
