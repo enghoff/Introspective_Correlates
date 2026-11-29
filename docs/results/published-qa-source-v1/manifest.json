@@ -1,0 +1,35 @@
+{
+  "author_commit": "3ea8380a08e6ea601cf65f1b624f74ef29fc765b",
+  "tree": "ffc36411eccfd98f216791a2b8dfe08177a9c194",
+  "files": [
+    {
+      "path": "README.md",
+      "git_blob": "70590352a55dc49bd2c06b6d20db9715c7ff635a",
+      "url": "https://github.com/hannamw/GP-mechanisms/blob/3ea8380a08e6ea601cf65f1b624f74ef29fc765b/README.md",
+      "bytes": 7304,
+      "sha256": "8f8d9344496599457016cc01bc58c86061f9bd3025358edca2609459bdce93f8"
+    },
+    {
+      "path": "readingcomp_evaluation.py",
+      "git_blob": "0a7ad37e8297730a20e812cee66d5c8c03f89131",
+      "url": "https://github.com/hannamw/GP-mechanisms/blob/3ea8380a08e6ea601cf65f1b624f74ef29fc765b/readingcomp_evaluation.py",
+      "bytes": 18289,
+      "sha256": "2489ea179546b8751a34e707bfdc29efdce4ff882581a49f99e4783fee424857"
+    },
+    {
+      "path": "data_csv/data_utils/generate_reading_comp.py",
+      "git_blob": "60444f353aa272ffe08849e86d5ef3eccc6b7e58",
+      "url": "https://github.com/hannamw/GP-mechanisms/blob/3ea8380a08e6ea601cf65f1b624f74ef29fc765b/data_csv/data_utils/generate_reading_comp.py",
+      "bytes": 5568,
+      "sha256": "020e15e2c081cc145bf5044551a2abc28ee40cb219975a18e26efd93f6d04566"
+    },
+    {
+      "path": "tree.json",
+      "bytes": 14763,
+      "sha256": "0ca21c46bf4c86179af11b69ed07b62b2fb09ec79e1f224a9d2f76a1ed204b90",
+      "git_blob": null
+    }
+  ],
+  "external_modules_imported": false,
+  "model_files_requested": false
+}

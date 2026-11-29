@@ -1,0 +1,88 @@
+{
+  "source_commit": "3ea8380a08e6ea601cf65f1b624f74ef29fc765b",
+  "source_hashes": {
+    "readingcomp_evaluation.py": "2489ea179546b8751a34e707bfdc29efdce4ff882581a49f99e4783fee424857",
+    "tree.json": "0ca21c46bf4c86179af11b69ed07b62b2fb09ec79e1f224a9d2f76a1ed204b90",
+    "data_csv/garden_path_readingcomp.csv": "74ffd0d537d3b84556fb45bec13a002ae904ca8ccdc20f6b3f38e4266f4bfd51",
+    "data_csv/garden_path_samelen_readingcomp_contrastive.csv": "43fd4230002b3f37aed043e93a333e0dcf1404ef75a3155b52881655d83556ae"
+  },
+  "default_dataset": "data_csv/garden_path_samelen_readingcomp.csv",
+  "default_present": false,
+  "datasets": [
+    {
+      "path": "data_csv/garden_path_readingcomp.csv",
+      "source_rows": 144,
+      "source_ambiguity_flags": {
+        "True": 72,
+        "False": 72
+      },
+      "accounting": {
+        "loaded_questions": 288,
+        "evaluated_questions": 144,
+        "correct_stipulated_questions": 144,
+        "author_overall_accuracy": 0.5,
+        "evaluated_accuracy": 1.0,
+        "author_overall_logit_difference": 0.5,
+        "evaluated_mean_logit_difference": 1.0,
+        "console": "Overall logit diff: 0.5\nOverall Accuracy: 0.50\nNPS:\n\tgp: 1.0\n\tpost: 1.0\n\t1.0\nNPZ:\n\tgp: 1.0\n\tpost: 1.0\n\t1.0\nMVRR:\n\tgp: 1.0\n\tpost: 1.0\n\t1.0\n"
+      }
+    },
+    {
+      "path": "data_csv/garden_path_samelen_readingcomp_contrastive.csv",
+      "source_rows": 72,
+      "source_ambiguity_flags": {
+        "True": 72
+      },
+      "accounting": {
+        "loaded_questions": 144,
+        "evaluated_questions": 144,
+        "correct_stipulated_questions": 144,
+        "author_overall_accuracy": 1.0,
+        "evaluated_accuracy": 1.0,
+        "author_overall_logit_difference": 1.0,
+        "evaluated_mean_logit_difference": 1.0,
+        "console": "Overall logit diff: 1.0\nOverall Accuracy: 1.00\nNPS:\n\tgp: 1.0\n\tpost: 1.0\n\t1.0\nNPZ:\n\tgp: 1.0\n\tpost: 1.0\n\t1.0\nMVRR:\n\tgp: 1.0\n\tpost: 1.0\n\t1.0\n"
+      }
+    }
+  ],
+  "strict_comparison": [
+    {
+      "logit_difference": -1.0,
+      "correct": false
+    },
+    {
+      "logit_difference": 0.0,
+      "correct": false
+    },
+    {
+      "logit_difference": 1.0,
+      "correct": true
+    }
+  ],
+  "all_synthetic_indexed_positions": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "multi_token_answer_rows_rejected": true,
+  "lm_head_only_wrapper_rejected": true,
+  "tokenizer_call_contract_matched": true,
+  "exact_checkout_baseline_ready": false,
+  "model_inference": false,
+  "actual_tokenizer_qualified": false,
+  "executed_slices": [
+    "load_examples",
+    "main lines 349-389",
+    "eval_example (no interventions)"
+  ],
+  "auditor_sha256": "734fe93a53ae98cc2b44f1e116143db1476f669b78e449287b2a6dc2a14e79b6"
+}

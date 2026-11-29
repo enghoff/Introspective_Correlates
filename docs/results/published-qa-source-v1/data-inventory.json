@@ -1,0 +1,57 @@
+[
+  {
+    "path": "data_csv/garden_path_readingcomp.csv",
+    "bytes": 30414,
+    "git_blob": "0173d7ee29fa6a39bde39aaad16d487e1027f666",
+    "sha256": "74ffd0d537d3b84556fb45bec13a002ae904ca8ccdc20f6b3f38e4266f4bfd51",
+    "header": [
+      "condition",
+      "ambiguous",
+      "Sentence",
+      "Comp_Question_No",
+      "Comp_Question_Yes"
+    ],
+    "rows": 144,
+    "widths": {
+      "5": 144
+    },
+    "conditions": {
+      "NPS_UAMB": 48,
+      "NPZ_UAMB": 48,
+      "MVRR_UAMB": 48
+    },
+    "ambiguity_flags": {
+      "True": 72,
+      "False": 72
+    },
+    "duplicate_rows": 0
+  },
+  {
+    "path": "data_csv/garden_path_samelen_readingcomp_contrastive.csv",
+    "bytes": 15523,
+    "git_blob": "237be851fcca1c1ac12799e57fb515e1b11b0f91",
+    "sha256": "43fd4230002b3f37aed043e93a333e0dcf1404ef75a3155b52881655d83556ae",
+    "header": [
+      "condition",
+      "ambiguous",
+      "Sentence",
+      "Sentence_GP",
+      "Sentence_Post",
+      "Comp_Question_No",
+      "Comp_Question_Yes"
+    ],
+    "rows": 72,
+    "widths": {
+      "7": 72
+    },
+    "conditions": {
+      "NPS": 24,
+      "NPZ": 24,
+      "MVRR": 24
+    },
+    "ambiguity_flags": {
+      "True": 72
+    },
+    "duplicate_rows": 0
+  }
+]
