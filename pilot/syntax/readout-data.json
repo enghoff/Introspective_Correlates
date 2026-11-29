@@ -1,0 +1,11 @@
+{
+  "split": "syntax-response-readout-development-v1",
+  "scenarios": [
+    {"id":"rd-npz-1","family":"NPZ","people":["the farmer","the hunter"],"expected":[0,1],"passages":["The farmer watched the hunter and lifted the basket.","While the farmer watched, the hunter lifted the basket."],"questions":["Who lifted the basket?","Which person performed the action of lifting the basket?"],"predicate":"the person who lifted the basket"},
+    {"id":"rd-npz-2","family":"NPZ","people":["the clerk","the nurse"],"expected":[1,0],"passages":["The nurse left the clerk and crossed the bridge.","Before the nurse left, the clerk crossed the bridge."],"questions":["Who crossed the bridge?","Which person performed the action of crossing the bridge?"],"predicate":"the person who crossed the bridge"},
+    {"id":"rd-nps-1","family":"NPS","people":["the student","the artist"],"expected":[0,1],"passages":["The student knew the artist personally and shut the cupboard.","The student knew that the artist shut the cupboard."],"questions":["Who shut the cupboard?","Which person performed the action of shutting the cupboard?"],"predicate":"the person who shut the cupboard"},
+    {"id":"rd-nps-2","family":"NPS","people":["the writer","the manager"],"expected":[1,0],"passages":["The manager noticed the writer immediately and waved at the crowd.","The manager noticed that the writer waved at the crowd."],"questions":["Who waved at the crowd?","Which person performed the action of waving at the crowd?"],"predicate":"the person who waved at the crowd"},
+    {"id":"rd-mvrr-1","family":"MVRR","people":["the visitor","the officer"],"expected":[0,1],"passages":["The visitor thanked the officer and stood near the bench.","The visitor thanked by the officer stood near the bench."],"questions":["Who gave the thanks?","Which person performed the action of thanking someone?"],"predicate":"the person who gave the thanks"},
+    {"id":"rd-mvrr-2","family":"MVRR","people":["the soldier","the worker"],"expected":[1,0],"passages":["The worker helped the soldier and rested near the fence.","The worker helped by the soldier rested near the fence."],"questions":["Who helped the other person?","Which person performed the action of helping someone?"],"predicate":"the person who helped the other person"}
+  ]
+}
