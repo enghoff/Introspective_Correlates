@@ -1,6 +1,6 @@
 # Finite causal reference v1: execution protocol
 
-Draft awaiting actual-runner criticism, 29 November 2026, before full reporter execution. This freezes no natural-model claim. The [proposal](causal-reference-proposal.md) and [bounded review](reviews/causal-reference-v1.md) define scope and limitations.
+Frozen 29 November 2026 before full reporter execution, after two bounded reviews and explicit investigator disposition. This freezes no natural-model claim. The [proposal](causal-reference-proposal.md) and [bounded review](reviews/causal-reference-v1.md) define scope and limitations.
 
 Purpose: check finite function conformance, branch/word/schema integrity and detection of ten specified corruptions. Inputs, register meanings, six reference equations and intervention selectivity are engineered. This cannot discover unique code, latent meaning, natural-model revision or introspection, and cannot qualify P4/P5. Passing authorizes only using this component as software plumbing in a separately justified later design. It does not authorize another checkpoint/adapter or reopen stopped instruments.
 
@@ -52,7 +52,7 @@ The last fault models a conformance failure, not a malformed artifact. Correct o
 
 ## Execution, audit and stopping
 
-Preflight failure blocks freezing. After bounded actual-source criticism/disposition, freeze this protocol and a clean commit. Run once to a new directory. Save each completed row, original source snapshot, manifest, full summary, evaluation and fault inventory outside git. Known functions safely finish the grid even after a conformance mismatch, then evaluate the complete failure. Integrity faults, IO failure or resource boundary abort; retain every partial file/console and classify incomplete. No resume or silent exclusion.
+Preflight failure blocks freezing. Both bounded reviews and explicit fixes/control evidence are recorded; use the frozen protocol and a clean commit. Run once to a new directory. Save each completed row, original source snapshot, manifest, full summary, evaluation and fault inventory outside git. Known functions safely finish the grid even after a conformance mismatch, then evaluate the complete failure. Integrity faults, IO failure or resource boundary abort; retain every partial file/console and classify incomplete. No resume or silent exclusion.
 
 Use existing native Windows 6-GiB-process/4-GiB-system-free guard and a 30-second elapsed boundary; an external launch wrapper enforces the same 30-second child timeout, captures console, terminal exit and original completed manifest digest. No paid resource. Timeouts retain incomplete records; no automatic rerun is implied. The audit requires exact measured live and snapshot sources/protocol/input identity, independently retained original manifest hash, complete raw reconstruction and the same ten retained-row fault detections. Default consistency without the original hash is not provenance authentication; even a hash does not independently prove computation happened.
 
@@ -60,6 +60,8 @@ The run passes this bounded software suite only if all six stipulated patterns, 
 
 ```powershell
 D:/ic-data/venv/Scripts/python.exe pilot/reference/run_reference.py --preflight
-D:/ic-data/venv/Scripts/python.exe pilot/reference/run_reference.py --output D:/ic-data/causal-reference-v1
+D:/ic-data/venv/Scripts/python.exe pilot/reference/launch.py --output D:/ic-data/causal-reference-v1
 D:/ic-data/venv/Scripts/python.exe pilot/reference/run_reference.py --audit D:/ic-data/causal-reference-v1 --manifest-sha256 ORIGINAL_CAPTURED_DIGEST
 ```
+
+Implementation disposition: the external timeout/terminal capture and exact archived protocol identity gaps were reproduced/resolved before freezing. Dummy success/timeout children and three live/archive identity corruptions passed their checks without reporters. Actual full execution/fault inventory remain to be verified. An escaped injected fault is recorded as a failed control and included in the combined decision; a functional mismatch remains complete/unclassified. No third review or independent approval is claimed for investigator fixes.

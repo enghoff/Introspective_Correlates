@@ -45,11 +45,11 @@ def run_faults(rows):
         try:
             result = summarize(changed)
         except ValueError as error:
-            if kind == 'functional_mismatch': raise AssertionError('Functional miss incorrectly treated as integrity abort') from error
-            results[kind] = dict(detected=True, affected_rows=affected, detector=str(error))
+            results[kind] = dict(detected=kind != 'functional_mismatch',
+                affected_rows=affected, detector=str(error))
         else:
-            if kind != 'functional_mismatch' or result['systems']['s00']['pattern'] != 'unclassified' or result['systems']['s00']['exclusive_T']:
-                raise AssertionError(f'Reference fault escaped its check: {kind}')
-            results[kind] = dict(detected=True, affected_rows=affected,
-                detector='complete functional mismatch retained, not excluded')
+            detected = (kind == 'functional_mismatch' and
+                result['systems']['s00']['pattern'] == 'unclassified' and not result['systems']['s00']['exclusive_T'])
+            results[kind] = dict(detected=detected, affected_rows=affected,
+                detector='complete functional mismatch retained, not excluded' if detected else 'fault escaped specified detector')
     return results

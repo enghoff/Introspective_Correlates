@@ -20,7 +20,8 @@ from evaluate import evaluate
 
 PROTOCOL = ROOT/'docs/causal-reference-v1.md'
 SOURCES = tuple('pilot/reference/'+name for name in
-    ('schema.py', 'engine.py', 'analyze.py', 'evaluate.py', 'fixture.py', 'faults.py', 'run_reference.py')) + ('pilot/resources.py',)
+    ('schema.py', 'engine.py', 'analyze.py', 'evaluate.py', 'fixture.py', 'faults.py', 'run_reference.py',
+     'launch.py', 'execution_fixture.py')) + ('pilot/resources.py',)
 MAX_SECONDS = 30
 
 
@@ -38,18 +39,23 @@ def write_json(path, value):
     pending.replace(path)
 
 
+def verify_identity(manifest, output):
+    if set(manifest['source_sha256']) != set(SOURCES): raise ValueError('Changed required source inventory')
+    for relative, digest in manifest['source_sha256'].items():
+        if sha(ROOT/relative) != digest or sha(output/'source-snapshot'/relative) != digest:
+            raise ValueError('Measured live/snapshot source differs')
+    if sha(PROTOCOL) != manifest['protocol_sha256'] or sha(output/'protocol-snapshot.md') != manifest['protocol_sha256']:
+        raise ValueError('Measured live/archived protocol differs')
+
+
 def audit(output, original_digest=None):
     manifest_path = output/'manifest.json'
     if original_digest is not None and sha(manifest_path) != original_digest:
         raise ValueError('Manifest differs from independently retained original')
     manifest = strict_loads(manifest_path.read_text(encoding='utf-8'))
     if manifest['state'] != 'complete': raise ValueError('Reference execution incomplete')
-    if set(manifest['source_sha256']) != set(SOURCES): raise ValueError('Changed required source inventory')
-    for relative, digest in manifest['source_sha256'].items():
-        if sha(ROOT/relative) != digest or sha(output/'source-snapshot'/relative) != digest:
-            raise ValueError('Measured live/snapshot source differs')
-    if (sha(PROTOCOL) != manifest['protocol_sha256'] or
-            fingerprint(list(planned())) != manifest['planned_sha256'] or
+    verify_identity(manifest, output)
+    if (fingerprint(list(planned())) != manifest['planned_sha256'] or
             sha(output/'events.jsonl') != manifest['events_sha256']):
         raise ValueError('Changed reference protocol/input/events')
     rows = [strict_loads(line) for line in (output/'events.jsonl').read_text(encoding='utf-8').splitlines()]
@@ -66,7 +72,8 @@ def audit(output, original_digest=None):
     if list(output.rglob('*.pending')): raise ValueError('Incomplete reference write')
     return dict(artifact_consistent=True, trusted_manifest_checked=original_digest is not None,
         rows_checked=len(rows), patterns={key: row['pattern'] for key, row in summary['systems'].items()},
-        passed=assessment['passed'], fault_cases_detected=len(faults), natural_model_qualification=False)
+        passed=assessment['passed'] and all(r['detected'] for r in faults.values()),
+        fault_cases_detected=sum(r['detected'] for r in faults.values()), natural_model_qualification=False)
 
 
 def main():
@@ -99,6 +106,9 @@ def main():
         planned_sha256=fingerprint(list(planned())), max_seconds=MAX_SECONDS,
         clean_rows=384, intervention_rows=12288, total_rows=12672)
     write_json(args.output/'manifest.json', manifest)
+    shutil.copy2(PROTOCOL, args.output/'protocol-snapshot.md')
+    if sha(args.output/'protocol-snapshot.md') != manifest['protocol_sha256']:
+        raise ValueError('Protocol changed during capture')
     for relative, digest in source_hashes.items():
         destination = args.output/'source-snapshot'/relative
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -124,7 +134,8 @@ def main():
         elapsed_seconds=time.monotonic()-start, resources=guard.read(),
         analysis=f'python pilot/reference/run_reference.py --audit {args.output} --manifest-sha256 ORIGINAL_CAPTURED_DIGEST')
     write_json(args.output/'manifest.json', manifest)
-    print(json.dumps(dict(passed=assessment['passed'], rows=len(rows), faults_detected=len(detected),
+    print(json.dumps(dict(passed=assessment['passed'] and all(r['detected'] for r in detected.values()),
+        rows=len(rows), faults_detected=sum(r['detected'] for r in detected.values()),
         original_manifest_sha256=sha(args.output/'manifest.json'), natural_model_qualification=False), indent=2))
     return 0
 

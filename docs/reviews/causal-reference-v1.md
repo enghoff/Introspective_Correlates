@@ -35,3 +35,33 @@ Remaining limit: success gives a bounded software-control result and a handoff, 
 ## Round 2: implementation and fault controls
 
 Actual runner/source criticism pending. The full 12,672-row reporter execution has not run. Investigator preflight passed six independently authored bit masks, sparse two-call branch/word/interface checks and complete input-only coverage. An initial draft syntax error in the dependency helper was observed and corrected before that preflight; it produced no measurement artifact. No code-control success is an approval or a language-model result.
+
+### Round 2 response and disposition
+
+Fresh `/root/causal_reference_runner_review` inspected clean `94d87577bf7ea78ecdd363d8ac3f3a131f9d71fa`. Prompt supplied actual schema, reporter engine, analysis, separate evaluator, preflight, fault transforms, runner, draft protocol and first critique. Requested concrete equation/interface/denominator/branch/stopping/provenance faults and exact identities; prohibited edits/network/full reporter execution. Permitted only preflight and tiny in-memory challenges. It executed preflight plus one additional sparse reporter call (three reporter calls total), no full batch.
+
+No additional substantive equation, interface, classification or denominator fault was found. It verified input-only 384+12,288=12,672 counts, paired/word/encoded-input multiplicities, expected dependencies and mutation counts. Complement-T and constant-one tables remained unclassified. Sparse checks rejected extra reporter fields, bool report input/history/metadata and altered comprehension. These are bounded source/control findings, not approval or natural-model evidence.
+
+Two required fixes:
+
+1. The inherited resource guard accepts 31 seconds because its limit is 840 seconds; between-operation checks cannot enforce 30 seconds during a block. The reviewer reproduced this with safe mocked memory and time. The investigator independently reproduced that observation, then implemented `launch.py` with `Popen.wait(timeout=30)`, kill and reap, stdout/stderr capture, retained partial data, terminal record and captured manifest digest. A dummy-child test with a 1-second timeout retained one partial row, captured both streams, killed/reaped the child and recorded timeout/nonzero exit. A normal dummy child verified exit 0, both streams and independent digest capture. No reference reporters ran in this control. Launcher source is included in the retained identity inventory. The frozen command uses this wrapper; the inherited guard is not misrepresented as a 30-second hard guard.
+2. Protocol bytes were hashed only. The runner now snapshots exact protocol bytes; the identity helper requires both live and archived hashes plus live/archived source identity. Three source-only temporary-fixture corruptions (live protocol, archived protocol, archived source) were rejected. The temporary tree was explicitly resolved beneath D:/ic-data before recursive cleanup. No full reference grid was needed.
+
+The investigator also made stopping semantics explicit in code before results: an escaped deliberately injected fault is retained with detected=false and makes the combined suite fail; a functional miss remains a complete unclassified result. A sparse mocked detector demonstrated that an escaped missing-row fault is not counted as a pass. These post-review fixes were investigator-verified, not independently approved or claimed to have received another fresh code review.
+
+Original round-2 reviewed hashes:
+
+```text
+protocol 61115faae0aacddd6055d9a64c0e9cbc31c7a0452a201a711149814a6ce9a262
+review de7e6a9f98eecc300b38a456746d9fcb02a53cb04c89cb23cadf8d96739523cf
+schema 6979b411257d5c4630a20024e935579cf47c8fba5000dafcd1d2bb572bb8dcfe
+engine 9b9169b954febe544108c2e3c0a3e9dfe3f2a88b5bacb8e0d1e9fe2b99dac018
+analyze d62be93e68fea4b53df55370677ddb4298de7d66a0a71fb64983c1ad0e37a299
+evaluate b3ffa76bc518be5e0af6aa9f4897498cc84ca09f84679d2a64e71a635bcb2f70
+fixture a90b8fdb7157ba3a6893c80ba251b1019aac0679f587cf343c70ea7a332670c4
+faults deebc77eb8cda47413096232c277507ab43a46776c8f608e0baddedf5bf70eec
+runner 6308fec02fc65b904d94b11b47230a6584d25a174eb3cf19fe8b4070e1e8ebb8
+resources 94cb7fc5a044ae91ed566120b5749af42dafbda3fccc12b34977375adb18d049
+```
+
+Commands run after fixes: `D:/ic-data/venv/Scripts/python.exe pilot/reference/execution_fixture.py` and `D:/ic-data/venv/Scripts/python.exe pilot/reference/run_reference.py --preflight`, both exit 0. Final executed hashes will be captured in the frozen run manifest. Actual full program execution, raw fault-inventory execution and final audit remain unverified until that run; do not infer their success from preflight. After two bounded rounds, the identified gaps have explicit fixes/control evidence and no unresolved demonstrated critical disagreement. Freeze one bounded software run, preserving all supplied-assumption/real-model limitations.
