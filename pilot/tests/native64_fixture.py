@@ -21,7 +21,8 @@ def controls():
         assert result.dtype == torch.float64
         assert abs(float(torch.logsumexp(result, dim=-1))) <= 1e-12
         assert torch.isfinite(result).all()
-    for logits in (torch.tensor([0., 1.]), torch.tensor([[0., 1.]], dtype=torch.bfloat16),
+    for logits in (torch.tensor([], dtype=torch.bfloat16), torch.tensor([1.], dtype=torch.bfloat16),
+                   torch.tensor([0., -torch.inf], dtype=torch.bfloat16), torch.tensor([0., 1.]), torch.tensor([[0., 1.]], dtype=torch.bfloat16),
                    torch.tensor([0., torch.nan], dtype=torch.bfloat16),
                    torch.tensor([0., torch.inf], dtype=torch.bfloat16)):
         try: normalize_projection(logits)
@@ -35,10 +36,27 @@ def controls():
             values = torch.arange(input_ids.shape[1]*3).reshape(1, -1, 3).to(torch.bfloat16)
             return types.SimpleNamespace(last_hidden_state=values)
     head = torch.nn.Linear(3, 6, bias=False).to(dtype=torch.bfloat16)
+    with torch.no_grad():
+        head.weight.copy_(torch.arange(18, dtype=torch.bfloat16).reshape(6, 3)/16)
     reader = types.SimpleNamespace(device=torch.device('cpu'), model=types.SimpleNamespace(model=Trunk(), lm_head=head))
     projected = project_prefix(reader, [7, 8, 9])
     expected = head(torch.tensor([[6., 7., 8.]], dtype=torch.bfloat16))[0]
     assert torch.equal(projected, expected) and calls == [([[7, 8, 9]], False)]
+    for tokens in ([], [True], [-1], [1.5]):
+        try: project_prefix(reader, tokens)
+        except ValueError: pass
+        else: raise AssertionError('Invalid literal token IDs accepted')
+    class InvalidHead(torch.nn.Module):
+        def __init__(self, rank):
+            super().__init__()
+            self.rank = rank
+        def forward(self, values):
+            return values.unsqueeze(0) if self.rank else values.float()
+    for rank in (False, True):
+        reader.model.lm_head = InvalidHead(rank)
+        try: project_prefix(reader, [7, 8, 9])
+        except ValueError: pass
+        else: raise AssertionError('Unexpected projected profile accepted')
     print('Native64: finite/profile guards, extreme-offset normalization, literal input, final-position and no-cache controls pass.')
 
 
