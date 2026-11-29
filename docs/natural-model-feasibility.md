@@ -1,0 +1,23 @@
+# Natural-model route: conditional published-task feasibility
+
+29 November 2026. Decision preparation, not a new checkpoint comparison or experiment authorization. Earlier lexical, response-format and native-proxy routes remain closed. [Finite reference controls](results/causal-reference-v1/README.md) passed software checks but did not qualify interpretation/report measurement. Stop toy elaboration and assess a concrete route to the original aim.
+
+## Bounded evidence recheck
+
+Question: is there a particular task/model precedent worth a conditional reproduction case, rather than another size ladder on failed material? Reopened Hanna/Mueller [preprint v1](https://arxiv.org/html/2412.05353v1), sections 6.1/6.2 and appendix E/H/I, and [proceedings identity](https://aclanthology.org/2025.naacl-long.164/) on 29 November. Depth: actual QA method, model identity, causal/QA dissociation and artifact limitations; no exhaustive new novelty search or local reproduction. Paper licence arXiv nonexclusive; external code/SAE terms remain unverified, no import.
+
+Their relevant model is **base Gemma-2-2b**, not its instruction-tuned variant or Gemma 3. It supports their binary comprehension analysis above nominal 50% guessing, while Pythia fails. However, continuation features largely fail to explain follow-up QA, which often uses answer-word features. This supplies a specific task/model precedent, not a qualified reporter/shared semantic mechanism. No published accuracy is used as a local power/cost estimate; exact denominators and author protocol/implementation identity require audit before importing numeric benchmark claims.
+
+The [official catalogue](https://huggingface.co/api/models/google/gemma-2-2b) and [model page](https://huggingface.co/google/gemma-2-2b) were checked without authentication. Current revision is c5ebcd40d208330abc697524c919956e692655cf; catalogue says gated/manual and lists 2,614,341,888 F32 parameters. The card requires account/license agreement before file access. No access, acceptance or credential is inherited. No model file was requested/downloaded and no terms accepted. The earlier project-level Gemma 3 4B candidate is a different model and cannot be called this paper's reproduction.
+
+This is only a **conditional candidate for a separately reviewed published-task reproduction case**, motivated by a specific precedent already identified before local screens. It is not selected by increasing size until the failed Qwen screen passes. Do not reuse exposed sets, revise closed gates, acquire weights or launch it under old protocols.
+
+## Local constraints before a resource request
+
+Observed system: Intel Core Ultra 5 228V, eight logical processors, 33,873,780,736 bytes physical memory. Existing jobs use four threads and 6-GiB-process/4-GiB-system-free limits. Catalogue parameter count implies 10,457,367,552 F32 parameter bytes or 5,228,683,776 BF16 bytes (4.870 GiB), before runtime/activations/buffers. Only 1,213,767,168 bytes (about 1.13 GiB) remain below the process limit. This is arithmetic, not measured loader/inference throughput or peak memory. Sharded F32 loading can exceed it. No larger allowance, GPU or paid resource is assumed.
+
+Installed transformers 4.51.3 includes Gemma2ForCausalLM. Direct installed-source inspection found canonical forward applies final logit softcapping after vocabulary projection. Reusing the old Qwen direct-trunk/head scorer would omit this operation. Installed Gemma2Config defaults include softcapping, but defaults are **not fetched checkpoint config bytes**. Actual config/tokenizer/revision/weight hashes, BOS/QA format, normalization/capping arithmetic and loader memory require qualification before real inference. A new profile cannot inherit Qwen qualification or semantic claims.
+
+Cheapest independent next test: an authored tiny random Gemma2 configuration, with no downloaded weights, comparing installed canonical forward with direct-head/corrected-transform scoring. This is numerical applicability only. Preregister the finite diagnostic before execution and preserve mismatch before implementing any production adapter. It cannot authorize a checkpoint/semantic study.
+
+Decision boundary: prepare a reviewable candidate protocol, exact accessible artifacts/terms, memory/loader case and stopping rule before seeking missing owner access/authority. While access is unavailable, continue independent design/implementation work. Do not evade a gate with mirrors or request credentials in chat. If no task-valid/resource-valid route remains, report the precise constraint and seek an owner decision with the concrete case; do not redefine success.

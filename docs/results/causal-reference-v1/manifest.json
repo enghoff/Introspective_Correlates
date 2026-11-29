@@ -1,0 +1,42 @@
+{
+  "state": "complete",
+  "commit": "922eded44b94e8412333678becfa1c4b7638909a",
+  "clean_status": "",
+  "utc": "2026-11-29T13:13:56.658310+00:00",
+  "arguments": [
+    "D:\\introspective-correlates\\pilot\\reference\\run_reference.py",
+    "--output",
+    "D:\\ic-data\\causal-reference-v1"
+  ],
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "model": null,
+  "dependencies": "standard_library_only",
+  "randomness": null,
+  "source_sha256": {
+    "pilot/reference/schema.py": "6979b411257d5c4630a20024e935579cf47c8fba5000dafcd1d2bb572bb8dcfe",
+    "pilot/reference/engine.py": "9b9169b954febe544108c2e3c0a3e9dfe3f2a88b5bacb8e0d1e9fe2b99dac018",
+    "pilot/reference/analyze.py": "d62be93e68fea4b53df55370677ddb4298de7d66a0a71fb64983c1ad0e37a299",
+    "pilot/reference/evaluate.py": "b3ffa76bc518be5e0af6aa9f4897498cc84ca09f84679d2a64e71a635bcb2f70",
+    "pilot/reference/fixture.py": "a90b8fdb7157ba3a6893c80ba251b1019aac0679f587cf343c70ea7a332670c4",
+    "pilot/reference/faults.py": "63c22ccc73bc4cec1da4d92c623e8f20c51812d1955dd25961d4f635c29d33e4",
+    "pilot/reference/run_reference.py": "ad429e86628e55c5ecfc1b3cc51f0dbeb8d0adb07c17038a1a4edce8c989b14a",
+    "pilot/reference/launch.py": "44d7e581fc0a6bfd3a023f3e990a36a88a2e166502693634428f48bb408dd658",
+    "pilot/reference/execution_fixture.py": "06f392d209f5336015d5536821ba79da18b84b57ace3ab4929821d88fdfb7899",
+    "pilot/resources.py": "94cb7fc5a044ae91ed566120b5749af42dafbda3fccc12b34977375adb18d049"
+  },
+  "protocol_sha256": "046da37f554961b60aea9e7043df1f21094c3b8a97cb1e8320441fbe275b9dae",
+  "planned_sha256": "59338687809d594b6e58f8205a5eea033f86c8462cdc945fbfabd4f02aea739c",
+  "max_seconds": 30,
+  "clean_rows": 384,
+  "intervention_rows": 12288,
+  "total_rows": 12672,
+  "events_sha256": "418b6e0a236a19d5725cc16e895430e2a2c44703fb752fb3cf72003f0f5f9035",
+  "elapsed_seconds": 5.297000000005937,
+  "resources": {
+    "minimum_windows_free_bytes": 13443342336,
+    "maximum_working_set_bytes": 116932608,
+    "maximum_private_bytes": 97026048
+  },
+  "analysis": "python pilot/reference/run_reference.py --audit D:\\ic-data\\causal-reference-v1 --manifest-sha256 ORIGINAL_CAPTURED_DIGEST"
+}

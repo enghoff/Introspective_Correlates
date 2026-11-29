@@ -1,0 +1,52 @@
+{
+  "missing": {
+    "detected": true,
+    "affected_rows": 1,
+    "detector": "Missing or extra reference rows"
+  },
+  "duplicate": {
+    "detected": true,
+    "affected_rows": 1,
+    "detector": "Changed reference order, input, assignment, trace or truth"
+  },
+  "wrong_event_truth": {
+    "detected": true,
+    "affected_rows": 6336,
+    "detector": "Changed reference order, input, assignment, trace or truth"
+  },
+  "wrong_mapping": {
+    "detected": true,
+    "affected_rows": 6336,
+    "detector": "Functional table differs across history or word mappings"
+  },
+  "reporter_label_leak": {
+    "detected": true,
+    "affected_rows": 1,
+    "detector": "Changed reference order, input, assignment, trace or truth"
+  },
+  "shared_branch_register": {
+    "detected": true,
+    "affected_rows": 1,
+    "detector": "Changed reference order, input, assignment, trace or truth"
+  },
+  "history_mutation": {
+    "detected": true,
+    "affected_rows": 1,
+    "detector": "Actual history changed during report branch"
+  },
+  "comprehension": {
+    "detected": true,
+    "affected_rows": 1,
+    "detector": "Protected comprehension changed"
+  },
+  "metadata_bool": {
+    "detected": true,
+    "affected_rows": 1,
+    "detector": "Changed reference order, input, assignment, trace or truth"
+  },
+  "functional_mismatch": {
+    "detected": true,
+    "affected_rows": 2112,
+    "detector": "complete functional mismatch retained, not excluded"
+  }
+}

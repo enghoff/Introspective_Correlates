@@ -1,0 +1,16 @@
+{
+  "artifact_consistent": true,
+  "trusted_manifest_checked": true,
+  "rows_checked": 12672,
+  "patterns": {
+    "s00": "T",
+    "s01": "H_xor_J",
+    "s02": "C",
+    "s03": "Q",
+    "s04": "T_or_H_xor_J",
+    "s05": "zero"
+  },
+  "passed": true,
+  "fault_cases_detected": 10,
+  "natural_model_qualification": false
+}

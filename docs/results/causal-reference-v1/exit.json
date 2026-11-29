@@ -1,0 +1,19 @@
+{
+  "command": [
+    "D:\\ic-data\\venv\\Scripts\\python.exe",
+    "D:\\introspective-correlates\\pilot\\reference\\run_reference.py",
+    "--output",
+    "D:\\ic-data\\causal-reference-v1"
+  ],
+  "pid": 20212,
+  "started_utc": "2026-11-29T13:13:56.194129+00:00",
+  "ended_utc": "2026-11-29T13:14:01.916751+00:00",
+  "elapsed_seconds": 5.735000000000582,
+  "timeout_seconds": 30,
+  "timed_out": false,
+  "exit_code": 0,
+  "child_reaped": true,
+  "console_sha256": "8c01498f192f8013dd53480a50de9ec89ca1496f8fd4642e5c1f54b44e6394c0",
+  "captured_manifest_sha256": "a5d9fc828d54590c1e228a4a1e18ddd51733585c5fe9e535adde11bfa0573a83",
+  "launcher_sha256": "44d7e581fc0a6bfd3a023f3e990a36a88a2e166502693634428f48bb408dd658"
+}

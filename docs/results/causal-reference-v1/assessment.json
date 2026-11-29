@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "checks": {
+    "s00": {
+      "pattern_matches": true,
+      "exclusive_T_matches": true,
+      "dependency_counts_match": true,
+      "clean_correct_matches": true,
+      "confounded_correct_matches": true,
+      "single_T_flip_matches": true
+    },
+    "s01": {
+      "pattern_matches": true,
+      "exclusive_T_matches": true,
+      "dependency_counts_match": true,
+      "clean_correct_matches": true,
+      "confounded_correct_matches": true,
+      "single_T_flip_matches": true
+    },
+    "s02": {
+      "pattern_matches": true,
+      "exclusive_T_matches": true,
+      "dependency_counts_match": true,
+      "clean_correct_matches": true,
+      "confounded_correct_matches": true,
+      "single_T_flip_matches": true
+    },
+    "s03": {
+      "pattern_matches": true,
+      "exclusive_T_matches": true,
+      "dependency_counts_match": true,
+      "clean_correct_matches": true,
+      "confounded_correct_matches": true,
+      "single_T_flip_matches": true
+    },
+    "s04": {
+      "pattern_matches": true,
+      "exclusive_T_matches": true,
+      "dependency_counts_match": true,
+      "clean_correct_matches": true,
+      "confounded_correct_matches": true,
+      "single_T_flip_matches": true
+    },
+    "s05": {
+      "pattern_matches": true,
+      "exclusive_T_matches": true,
+      "dependency_counts_match": true,
+      "clean_correct_matches": true,
+      "confounded_correct_matches": true,
+      "single_T_flip_matches": true
+    }
+  },
+  "expected_patterns": {
+    "s00": "T",
+    "s01": "H_xor_J",
+    "s02": "C",
+    "s03": "Q",
+    "s04": "T_or_H_xor_J",
+    "s05": "zero"
+  },
+  "chance": "50% for clean balanced binary accuracy; none for exhaustive software conformance",
+  "implication": "software_conformance_only_no_natural_model_qualification"
+}

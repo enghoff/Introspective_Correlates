@@ -1,0 +1,194 @@
+{
+  "complete": true,
+  "rows": 12672,
+  "systems": {
+    "s00": {
+      "rows": 2112,
+      "clean": 64,
+      "clean_correct": 64,
+      "confounded": 16,
+      "confounded_correct": 16,
+      "intervention": 2048,
+      "no_op": 64,
+      "pattern": "T",
+      "exclusive_T": true,
+      "distinct_decoded_inputs": 32,
+      "distinct_encoded_inputs": 64,
+      "paired_flip_effects_out_of_16": {
+        "T": 16,
+        "H": 0,
+        "J": 0,
+        "C": 0,
+        "Q": 0
+      },
+      "context_edges_changed_out_of_1024": {
+        "T": 1024,
+        "H": 0,
+        "J": 0,
+        "C": 0,
+        "Q": 0
+      },
+      "clean_T_flips_changed": 64,
+      "clean_T_flips_total": 64,
+      "broken_accuracy_only": true,
+      "broken_any_T_effect": true
+    },
+    "s01": {
+      "rows": 2112,
+      "clean": 64,
+      "clean_correct": 64,
+      "confounded": 16,
+      "confounded_correct": 16,
+      "intervention": 2048,
+      "no_op": 64,
+      "pattern": "H_xor_J",
+      "exclusive_T": false,
+      "distinct_decoded_inputs": 32,
+      "distinct_encoded_inputs": 64,
+      "paired_flip_effects_out_of_16": {
+        "T": 0,
+        "H": 16,
+        "J": 16,
+        "C": 0,
+        "Q": 0
+      },
+      "context_edges_changed_out_of_1024": {
+        "T": 0,
+        "H": 1024,
+        "J": 1024,
+        "C": 0,
+        "Q": 0
+      },
+      "clean_T_flips_changed": 0,
+      "clean_T_flips_total": 64,
+      "broken_accuracy_only": true,
+      "broken_any_T_effect": false
+    },
+    "s02": {
+      "rows": 2112,
+      "clean": 64,
+      "clean_correct": 32,
+      "confounded": 16,
+      "confounded_correct": 16,
+      "intervention": 2048,
+      "no_op": 64,
+      "pattern": "C",
+      "exclusive_T": false,
+      "distinct_decoded_inputs": 32,
+      "distinct_encoded_inputs": 64,
+      "paired_flip_effects_out_of_16": {
+        "T": 0,
+        "H": 0,
+        "J": 0,
+        "C": 16,
+        "Q": 0
+      },
+      "context_edges_changed_out_of_1024": {
+        "T": 0,
+        "H": 0,
+        "J": 0,
+        "C": 1024,
+        "Q": 0
+      },
+      "clean_T_flips_changed": 0,
+      "clean_T_flips_total": 64,
+      "broken_accuracy_only": false,
+      "broken_any_T_effect": false
+    },
+    "s03": {
+      "rows": 2112,
+      "clean": 64,
+      "clean_correct": 32,
+      "confounded": 16,
+      "confounded_correct": 16,
+      "intervention": 2048,
+      "no_op": 64,
+      "pattern": "Q",
+      "exclusive_T": false,
+      "distinct_decoded_inputs": 32,
+      "distinct_encoded_inputs": 64,
+      "paired_flip_effects_out_of_16": {
+        "T": 0,
+        "H": 0,
+        "J": 0,
+        "C": 0,
+        "Q": 16
+      },
+      "context_edges_changed_out_of_1024": {
+        "T": 0,
+        "H": 0,
+        "J": 0,
+        "C": 0,
+        "Q": 1024
+      },
+      "clean_T_flips_changed": 0,
+      "clean_T_flips_total": 64,
+      "broken_accuracy_only": false,
+      "broken_any_T_effect": false
+    },
+    "s04": {
+      "rows": 2112,
+      "clean": 64,
+      "clean_correct": 64,
+      "confounded": 16,
+      "confounded_correct": 16,
+      "intervention": 2048,
+      "no_op": 64,
+      "pattern": "T_or_H_xor_J",
+      "exclusive_T": false,
+      "distinct_decoded_inputs": 32,
+      "distinct_encoded_inputs": 64,
+      "paired_flip_effects_out_of_16": {
+        "T": 8,
+        "H": 8,
+        "J": 8,
+        "C": 0,
+        "Q": 0
+      },
+      "context_edges_changed_out_of_1024": {
+        "T": 512,
+        "H": 512,
+        "J": 512,
+        "C": 0,
+        "Q": 0
+      },
+      "clean_T_flips_changed": 32,
+      "clean_T_flips_total": 64,
+      "broken_accuracy_only": true,
+      "broken_any_T_effect": true
+    },
+    "s05": {
+      "rows": 2112,
+      "clean": 64,
+      "clean_correct": 32,
+      "confounded": 16,
+      "confounded_correct": 8,
+      "intervention": 2048,
+      "no_op": 64,
+      "pattern": "zero",
+      "exclusive_T": false,
+      "distinct_decoded_inputs": 32,
+      "distinct_encoded_inputs": 64,
+      "paired_flip_effects_out_of_16": {
+        "T": 0,
+        "H": 0,
+        "J": 0,
+        "C": 0,
+        "Q": 0
+      },
+      "context_edges_changed_out_of_1024": {
+        "T": 0,
+        "H": 0,
+        "J": 0,
+        "C": 0,
+        "Q": 0
+      },
+      "clean_T_flips_changed": 0,
+      "clean_T_flips_total": 64,
+      "broken_accuracy_only": false,
+      "broken_any_T_effect": false
+    }
+  },
+  "functional_scope": "six authored patterns on the known five-register binary domain",
+  "natural_model_qualification": false
+}
