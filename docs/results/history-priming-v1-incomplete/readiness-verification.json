@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "file": "history-priming-headroom-v1.json",
+      "sha256": "23cca52bf6882ac0a36e8b429b5c562e7624787db2faeb9131002488091e2c27",
+      "samples": 61,
+      "duration_seconds": 30.047000000005937,
+      "minimum_free_bytes": 6804205568,
+      "maximum_free_bytes": 7193743360,
+      "ready": false
+    },
+    {
+      "file": "history-priming-headroom-v2.json",
+      "sha256": "c44f9de859d2e40ea3fd8c1040206895fc6e231955e6f8579bb9d4dd4ff7bbe6",
+      "samples": 61,
+      "duration_seconds": 30.14100000000326,
+      "minimum_free_bytes": 7193624576,
+      "maximum_free_bytes": 7623151616,
+      "ready": false
+    }
+  ],
+  "model_launches_from_checks": 0,
+  "scope": "independent stdlib sample/count/duration/extrema reconstruction; v2 host shell reported exit1 for printed not-ready result; native exit not separately captured"
+}

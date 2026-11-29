@@ -1,0 +1,253 @@
+{
+  "scope": "read-only 30-second system-headroom sampling; no model started",
+  "threshold_bytes": 11274289152,
+  "samples": [
+    {
+      "elapsed_seconds": 0.0,
+      "available_physical_bytes": 7189549056
+    },
+    {
+      "elapsed_seconds": 0.5,
+      "available_physical_bytes": 7163617280
+    },
+    {
+      "elapsed_seconds": 1.0,
+      "available_physical_bytes": 7160696832
+    },
+    {
+      "elapsed_seconds": 1.5,
+      "available_physical_bytes": 7129714688
+    },
+    {
+      "elapsed_seconds": 2.0,
+      "available_physical_bytes": 7182725120
+    },
+    {
+      "elapsed_seconds": 2.5,
+      "available_physical_bytes": 7161733120
+    },
+    {
+      "elapsed_seconds": 3.0,
+      "available_physical_bytes": 7184850944
+    },
+    {
+      "elapsed_seconds": 3.5,
+      "available_physical_bytes": 7117840384
+    },
+    {
+      "elapsed_seconds": 4.0,
+      "available_physical_bytes": 7119368192
+    },
+    {
+      "elapsed_seconds": 4.5,
+      "available_physical_bytes": 7132098560
+    },
+    {
+      "elapsed_seconds": 5.0,
+      "available_physical_bytes": 7158243328
+    },
+    {
+      "elapsed_seconds": 5.5,
+      "available_physical_bytes": 7133130752
+    },
+    {
+      "elapsed_seconds": 6.0,
+      "available_physical_bytes": 7129796608
+    },
+    {
+      "elapsed_seconds": 6.5,
+      "available_physical_bytes": 7141060608
+    },
+    {
+      "elapsed_seconds": 7.0,
+      "available_physical_bytes": 7154978816
+    },
+    {
+      "elapsed_seconds": 7.5,
+      "available_physical_bytes": 7115124736
+    },
+    {
+      "elapsed_seconds": 8.0,
+      "available_physical_bytes": 7176364032
+    },
+    {
+      "elapsed_seconds": 8.5,
+      "available_physical_bytes": 7149522944
+    },
+    {
+      "elapsed_seconds": 9.01600000000326,
+      "available_physical_bytes": 7136825344
+    },
+    {
+      "elapsed_seconds": 9.51600000000326,
+      "available_physical_bytes": 7127736320
+    },
+    {
+      "elapsed_seconds": 10.01600000000326,
+      "available_physical_bytes": 7161667584
+    },
+    {
+      "elapsed_seconds": 10.53200000000652,
+      "available_physical_bytes": 7127187456
+    },
+    {
+      "elapsed_seconds": 11.03200000000652,
+      "available_physical_bytes": 7109214208
+    },
+    {
+      "elapsed_seconds": 11.53200000000652,
+      "available_physical_bytes": 7155404800
+    },
+    {
+      "elapsed_seconds": 12.03200000000652,
+      "available_physical_bytes": 7139651584
+    },
+    {
+      "elapsed_seconds": 12.53200000000652,
+      "available_physical_bytes": 7132110848
+    },
+    {
+      "elapsed_seconds": 13.03200000000652,
+      "available_physical_bytes": 7123435520
+    },
+    {
+      "elapsed_seconds": 13.53200000000652,
+      "available_physical_bytes": 7056474112
+    },
+    {
+      "elapsed_seconds": 14.03200000000652,
+      "available_physical_bytes": 7066275840
+    },
+    {
+      "elapsed_seconds": 14.53200000000652,
+      "available_physical_bytes": 7031033856
+    },
+    {
+      "elapsed_seconds": 15.03200000000652,
+      "available_physical_bytes": 7015378944
+    },
+    {
+      "elapsed_seconds": 15.53200000000652,
+      "available_physical_bytes": 6999199744
+    },
+    {
+      "elapsed_seconds": 16.03200000000652,
+      "available_physical_bytes": 6988902400
+    },
+    {
+      "elapsed_seconds": 16.53200000000652,
+      "available_physical_bytes": 6978383872
+    },
+    {
+      "elapsed_seconds": 17.03200000000652,
+      "available_physical_bytes": 6986096640
+    },
+    {
+      "elapsed_seconds": 17.53200000000652,
+      "available_physical_bytes": 7009894400
+    },
+    {
+      "elapsed_seconds": 18.03200000000652,
+      "available_physical_bytes": 7013392384
+    },
+    {
+      "elapsed_seconds": 18.53200000000652,
+      "available_physical_bytes": 7022440448
+    },
+    {
+      "elapsed_seconds": 19.03200000000652,
+      "available_physical_bytes": 7007379456
+    },
+    {
+      "elapsed_seconds": 19.53200000000652,
+      "available_physical_bytes": 7003541504
+    },
+    {
+      "elapsed_seconds": 20.03200000000652,
+      "available_physical_bytes": 7006191616
+    },
+    {
+      "elapsed_seconds": 20.53200000000652,
+      "available_physical_bytes": 7016210432
+    },
+    {
+      "elapsed_seconds": 21.03200000000652,
+      "available_physical_bytes": 6804205568
+    },
+    {
+      "elapsed_seconds": 21.53200000000652,
+      "available_physical_bytes": 7007649792
+    },
+    {
+      "elapsed_seconds": 22.03200000000652,
+      "available_physical_bytes": 6948806656
+    },
+    {
+      "elapsed_seconds": 22.53200000000652,
+      "available_physical_bytes": 6984622080
+    },
+    {
+      "elapsed_seconds": 23.03200000000652,
+      "available_physical_bytes": 6983729152
+    },
+    {
+      "elapsed_seconds": 23.53200000000652,
+      "available_physical_bytes": 6957527040
+    },
+    {
+      "elapsed_seconds": 24.03200000000652,
+      "available_physical_bytes": 7063183360
+    },
+    {
+      "elapsed_seconds": 24.53200000000652,
+      "available_physical_bytes": 7185420288
+    },
+    {
+      "elapsed_seconds": 25.047000000005937,
+      "available_physical_bytes": 7167602688
+    },
+    {
+      "elapsed_seconds": 25.547000000005937,
+      "available_physical_bytes": 7159021568
+    },
+    {
+      "elapsed_seconds": 26.047000000005937,
+      "available_physical_bytes": 7137812480
+    },
+    {
+      "elapsed_seconds": 26.547000000005937,
+      "available_physical_bytes": 7163166720
+    },
+    {
+      "elapsed_seconds": 27.047000000005937,
+      "available_physical_bytes": 7170449408
+    },
+    {
+      "elapsed_seconds": 27.547000000005937,
+      "available_physical_bytes": 7185960960
+    },
+    {
+      "elapsed_seconds": 28.047000000005937,
+      "available_physical_bytes": 7182319616
+    },
+    {
+      "elapsed_seconds": 28.547000000005937,
+      "available_physical_bytes": 7163736064
+    },
+    {
+      "elapsed_seconds": 29.047000000005937,
+      "available_physical_bytes": 7193743360
+    },
+    {
+      "elapsed_seconds": 29.547000000005937,
+      "available_physical_bytes": 7181864960
+    },
+    {
+      "elapsed_seconds": 30.047000000005937,
+      "available_physical_bytes": 7165853696
+    }
+  ],
+  "ready": false,
+  "minimum_free_bytes": 6804205568,
+  "maximum_free_bytes": 7193743360
+}
