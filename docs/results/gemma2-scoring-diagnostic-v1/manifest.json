@@ -1,0 +1,36 @@
+{
+  "state": "complete",
+  "utc": "2026-11-29T13:23:06.663340+00:00",
+  "commit": "8c096b462fa3fcebe795a9aac47f131399a09449",
+  "question": "Canonical vs direct-head/corrected-transform tiny Gemma2 arithmetic",
+  "pretrained_weights": false,
+  "actual_checkpoint": null,
+  "seed": 1729,
+  "threads": 4,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "torch": "2.6.0+cpu",
+  "transformers": "4.51.3",
+  "device": "cpu",
+  "attention": "eager",
+  "source_sha256": {
+    "D:\\introspective-correlates\\pilot\\tests\\check_gemma2_scoring.py": "49ba8eea228233c40699f087ea9caff223e65882f0136fdd3be59014a40a7632",
+    "D:\\introspective-correlates\\pilot\\resources.py": "94cb7fc5a044ae91ed566120b5749af42dafbda3fccc12b34977375adb18d049",
+    "D:\\introspective-correlates\\docs\\gemma2-scoring-diagnostic-v1.md": "0318b8a86595313107770f0499106facf5fab3330ae9fff75acf747d5512bee8",
+    "D:\\ic-data\\venv\\Lib\\site-packages\\transformers\\models\\gemma2\\configuration_gemma2.py": "d1f393e7c162f7a5d0cd2568c3682b902bcea03a7c625fc8c7e4c302a5b37dc5",
+    "D:\\ic-data\\venv\\Lib\\site-packages\\transformers\\models\\gemma2\\modeling_gemma2.py": "c3131fa8e69c820d75c1409434f65429d209904463474eb87986eff89ba4f121"
+  },
+  "input_ids": [
+    1,
+    5,
+    7,
+    9
+  ],
+  "planned_forwards": 8,
+  "summary_sha256": "14ecccec3267e7baf080796c6cd6736b9ff17d49a81c1a3a51871c558799e566",
+  "elapsed_seconds": 3.5,
+  "resources": {
+    "minimum_windows_free_bytes": 13472759808,
+    "maximum_working_set_bytes": 281989120,
+    "maximum_private_bytes": 361709568
+  }
+}

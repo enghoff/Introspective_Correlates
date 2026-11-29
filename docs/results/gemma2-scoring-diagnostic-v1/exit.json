@@ -1,0 +1,18 @@
+{
+  "command": [
+    "D:\\ic-data\\venv\\Scripts\\python.exe",
+    "D:\\introspective-correlates\\pilot\\tests\\check_gemma2_scoring.py",
+    "D:\\ic-data\\gemma2-scoring-diagnostic-v1"
+  ],
+  "pid": 37524,
+  "started_utc": "2026-11-29T13:23:03.330353+00:00",
+  "ended_utc": "2026-11-29T13:23:07.334051+00:00",
+  "elapsed_seconds": 4.0,
+  "timeout_seconds": 30,
+  "timed_out": false,
+  "exit_code": 0,
+  "child_reaped": true,
+  "console_sha256": "e2a443ce1825944e466f4385f654e8f85e05117106aed195c57b4f2daff5d2d3",
+  "captured_manifest_sha256": "337bb161318df82b517bc80537e6c2a4bb0e486d8572cb80d86f51ba2238591c",
+  "launcher_sha256": "44d7e581fc0a6bfd3a023f3e990a36a88a2e166502693634428f48bb408dd658"
+}

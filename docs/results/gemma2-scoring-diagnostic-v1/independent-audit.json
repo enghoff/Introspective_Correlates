@@ -1,0 +1,8 @@
+{
+  "artifact_consistent": true,
+  "profiles_checked": 4,
+  "trusted_manifest_checked": true,
+  "maximum_independent_log_normalization_residual_nats": 0,
+  "performed_new_forwards": false,
+  "natural_model_qualification": false
+}
