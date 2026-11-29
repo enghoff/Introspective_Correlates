@@ -1,0 +1,13 @@
+{
+  "split": "native-predictive-syntax-development-v1",
+  "scenarios": [
+    {"id":"npz-sculptor","family":"NPZ","noun":"statue","gp":"After the sculptor admired the statue","non_gp":"After the sculptor sneezed the statue","comma_non_gp":"After the sculptor sneezed, the statue","ambiguous":"After the sculptor watched the statue"},
+    {"id":"npz-mechanic","family":"NPZ","noun":"engine","gp":"Before the mechanic repaired the engine","non_gp":"Before the mechanic fainted the engine","comma_non_gp":"Before the mechanic fainted, the engine","ambiguous":"Before the mechanic stopped the engine"},
+    {"id":"npz-librarian","family":"NPZ","noun":"manuscript","gp":"While the librarian catalogued the manuscript","non_gp":"While the librarian yawned the manuscript","comma_non_gp":"While the librarian yawned, the manuscript","ambiguous":"While the librarian read the manuscript"},
+    {"id":"npz-jeweler","family":"NPZ","noun":"necklace","gp":"After the jeweler polished the necklace","non_gp":"After the jeweler laughed the necklace","comma_non_gp":"After the jeweler laughed, the necklace","ambiguous":"After the jeweler cleaned the necklace"},
+    {"id":"nps-composer","family":"NPS","noun":"overture","gp":"The composer composed the overture","non_gp":"The composer knew that the overture","ambiguous":"The composer knew the overture"},
+    {"id":"nps-auditor","family":"NPS","noun":"ledger","gp":"The auditor inspected the ledger","non_gp":"The auditor noticed that the ledger","ambiguous":"The auditor noticed the ledger"},
+    {"id":"nps-engineer","family":"NPS","noun":"machine","gp":"The engineer designed the machine","non_gp":"The engineer discovered that the machine","ambiguous":"The engineer discovered the machine"},
+    {"id":"nps-curator","family":"NPS","noun":"portrait","gp":"The curator restored the portrait","non_gp":"The curator remembered that the portrait","ambiguous":"The curator remembered the portrait"}
+  ]
+}
