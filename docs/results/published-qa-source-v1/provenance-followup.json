@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-29",
+  "kind": "public-source provenance follow-up; no model inference",
+  "paper": {
+    "url": "https://aclanthology.org/2025.naacl-long.164.pdf",
+    "bytes": 4380603,
+    "sha256": "8419300f46a094a210288de2eb5fb1c5e4f7914fe2139a3e820ec4e22e973d65",
+    "pages": 23,
+    "text_and_visual_pages": [
+      8,
+      9,
+      17,
+      18,
+      22,
+      23
+    ],
+    "additional_text_page": 4,
+    "local_root": "D:/ic-data/natural-case-source-v1",
+    "parser": "PyMuPDF 1.28.2",
+    "python": "3.12.10 (system interpreter; pilot environment unchanged)"
+  },
+  "branches": [
+    {
+      "name": "CR",
+      "commit": "70834b182249e5af4439bb009e7d627320c6a0a7"
+    },
+    {
+      "name": "gemma",
+      "commit": "ace03defd1c2f519cb03f83fd2e75ac60097878d"
+    },
+    {
+      "name": "main",
+      "commit": "3ea8380a08e6ea601cf65f1b624f74ef29fc765b"
+    }
+  ],
+  "data_directory": {
+    "git_tree": "53d6a6034e9ae6dedaf19be045e12e3defe170e2",
+    "identical_at_all_three_checked_branches": true,
+    "default_file_present": false
+  },
+  "CR_scorer": {
+    "git_blob": "0a7ad37e8297730a20e812cee66d5c8c03f89131",
+    "identical_to_main": true
+  },
+  "gemma_branch": {
+    "readingcomp_evaluation_present": false,
+    "other_entry": "icl_eval.py",
+    "git_blob": "b6cf4d63d4505891bc6cbed4e1ce6dcdd2328fc4",
+    "sha256": "4caf4773eb4e39d7183afa20860e1c130a0cabe888398b40fa694b7eadac0ecc",
+    "default_model": "meta-llama/Meta-Llama-3-8B",
+    "default_dataset": "garden_path_readingcomp.csv",
+    "executed": false
+  },
+  "release_list": [],
+  "matching_tag_refs": [],
+  "unsupported_endpoint": {
+    "url": "https://api.github.com/repos/hannamw/GP-mechanisms/tags?per_page=100",
+    "outcome": "Connector rejected unsupported endpoint; git/matching-refs/tags/ subsequently returned []"
+  },
+  "limitations": [
+    "Public current branches and named path history only; not an exhaustive git-history or private-artifact audit.",
+    "Proceedings relevant methods/tables compared with arXiv v1; no exact paper dataset/weight revision recovered.",
+    "No local pretrained result, real tokenizer or wrapper qualification."
+  ],
+  "endpoints": [
+    "https://api.github.com/repos/hannamw/GP-mechanisms/branches?per_page=100",
+    "https://api.github.com/repos/hannamw/GP-mechanisms/releases?per_page=100",
+    "https://api.github.com/repos/hannamw/GP-mechanisms/git/matching-refs/tags/",
+    "https://api.github.com/repos/hannamw/GP-mechanisms/contents/data_csv?ref=ace03defd1c2f519cb03f83fd2e75ac60097878d",
+    "https://api.github.com/repos/hannamw/GP-mechanisms/contents/data_csv?ref=70834b182249e5af4439bb009e7d627320c6a0a7",
+    "https://api.github.com/repos/hannamw/GP-mechanisms/contents?ref=ace03defd1c2f519cb03f83fd2e75ac60097878d",
+    "https://api.github.com/repos/hannamw/GP-mechanisms/commits?path=data_csv/garden_path_samelen_readingcomp.csv&sha=3ea8380a08e6ea601cf65f1b624f74ef29fc765b&per_page=100"
+  ]
+}

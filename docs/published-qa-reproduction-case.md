@@ -14,7 +14,7 @@ Alternatives considered: a larger model under the old Qwen instruments would vio
 
 | Component | Verified evidence | Unresolved requirement |
 |---|---|---|
-| Paper | Hanna/Mueller arXiv `2412.05353v1`, §§6/E/H/I read; NAACL 2025 identity `2025.naacl-long.164` verified | Proceedings PDF methods/table comparison is pending: public web PDF retrieval timed out. Do not conflate versions or table numbers. |
+| Paper | Hanna/Mueller arXiv `2412.05353v1`, §§6/E/H/I read; official NAACL 2025 PDF subsequently retrieved and relevant pages visually compared; [follow-up](published-qa-provenance-followup.md) | Relevant QA methods/tables agree, but no exact default-data/operation identity is recovered. This is not whole-paper equivalence. |
 | Author source | Commit `3ea8380a08e6ea601cf65f1b624f74ef29fc765b`, tree `ffc36411eccfd98f216791a2b8dfe08177a9c194`; original byte hashes and Git blobs retained | This is an immutable inspected checkout, not an established executable snapshot used for the paper. |
 | Default data | `data_csv/garden_path_samelen_readingcomp.csv` named in source and README; absent from the complete pinned tree. Path-filtered public commit-history query at the pin returned an empty list. | Locate an authoritative artifact identity or acknowledge a prospective adaptation. Empty path history is not proof that no private/other-branch historical file exists. |
 | Available mixed data | `garden_path_readingcomp.csv`: 144 rows, 72 True and 72 False ambiguity flags, 48 rows per construction; five columns | Not an automatic substitute for the absent default. Original adaptation/underlying-source terms and exact paper use need resolution. |
@@ -59,4 +59,6 @@ No numerical target is frozen yet: exact source dataset, published denominator a
 | Complete result misses a future frozen replication criterion | Close that specified reproduction case; no checkpoint or answer-format ladder. |
 | Complete result meets that criterion | Only consider a separately reviewed fresh comprehension qualification. P4/P5 remain unmet; no common mechanism, report validity or introspection claim. |
 
-Next independent action: resolve proceedings-versus-preprint methods and authoritative default-data provenance from public materials; record whether any proposed operation is exact reproduction or authored adaptation. Only then can the actual resource/instrument protocol and a concrete access decision be completed. No external author contact is authorized by this task.
+The [bounded proceedings/public-branch follow-up](published-qa-provenance-followup.md) is complete. The relevant paper methods/tables agree; main, CR and gemma share a data-directory tree lacking the default. Exact executable replication remains unidentifiable from that bounded record, not proven unavailable everywhere. Stop this documentary search rather than infer unpublished counts or substitute a file.
+
+Next independent action: assess one explicitly declared adaptation case with exact available data, truth/shortcut audit, dependent units, canonical-versus-projected operation and local resource dependencies. Establish its decision benefit before a concrete official-access request; no model is authorized merely by drafting it. No external author contact is authorized by this task.
