@@ -42,9 +42,10 @@ def audit(folder):
     events = folder / 'events.jsonl'
     if digest(events) != manifest['events_sha256']:
         raise ValueError('Event fingerprint differs from the completed manifest')
-    for path in (DATA, APPROVAL, PROTOCOL):
-        if digest(path) != manifest['frozen_sha256'][path.relative_to(ROOT).as_posix()]:
-            raise ValueError(f'Frozen fingerprint differs for {path.name}')
+    for relative, expected in manifest['frozen_sha256'].items():
+        path = (ROOT / relative).resolve()
+        if not path.is_relative_to(ROOT) or digest(path) != expected:
+            raise ValueError(f'Frozen fingerprint differs for {relative}')
     rows = [json.loads(line) for line in events.read_text(encoding='utf-8').splitlines()]
     outcome = summarize(rows, approved_plan(), manifest['prototype_sha256'])
     if outcome != json.loads((folder / 'summary.json').read_text(encoding='utf-8')):
@@ -73,6 +74,7 @@ class LinuxGuard:
         quota, period = (cgroup / 'cpu.max').read_text().split()
         if memory == 'max' or int(memory) > MAX_CGROUP or quota == 'max' or int(quota) > 4 * int(period):
             raise RuntimeError('The granted aggregate memory and four-CPU limits are required')
+        int((cgroup / 'memory.peak').read_text())
         return cgroup
 
     def check(self, torch=None, *, startup=False):
@@ -106,7 +108,7 @@ def run_calibration(args):
     import torch
     from continuation_fixture import continuation_controls
     from continuations import score_answer_pair
-    from modeling import Reader, PROBE_LAYER, REVISION, SEED, probe_score
+    from modeling import Reader, PROBE_LAYER, REVISION, SEED, probe_score, unit
     from run import append_event, git, signature, write_json
     from calibration_fixture import controls
 
@@ -157,7 +159,15 @@ def run_calibration(args):
         if word not in prototypes:
             anchors = families[word]['anchors']
             pooled = [[passage for phase in PHASES for passage in anchors[phase][sense]] for sense in (0, 1)]
-            prototypes[word] = reader.prototypes(pooled)
+            prototypes[word] = []
+            for group in pooled:
+                states = []
+                for anchor in group:
+                    anchor_tokens, _ = reader.tokens(anchor)
+                    captured, _, _ = reader.forward(anchor_tokens, capture={PROBE_LAYER: (-1,)})
+                    states.append(unit(captured[PROBE_LAYER][0]))
+                    guard.check(torch)
+                prototypes[word].append(unit(torch.stack(states).mean(dim=0)))
             values = torch.stack(prototypes[word]).flatten().cpu().tolist()
             data = struct.pack(f"<{len(values)}f", *values)
             manifest['prototype_sha256'][word] = hashlib.sha256(data).hexdigest()
