@@ -1,0 +1,19 @@
+{
+  "command": [
+    "D:/ic-data/venv/Scripts/python.exe",
+    "pilot/tests/check_cache_scoring.py",
+    "--output",
+    "D:/ic-data/cache-scoring-preflight-v1"
+  ],
+  "pid": 38844,
+  "started_utc": "2026-11-29T15:47:12.096287+00:00",
+  "ended_utc": "2026-11-29T15:47:25.495611+00:00",
+  "elapsed_seconds": 13.405999999988126,
+  "timeout_seconds": 60,
+  "timed_out": false,
+  "exit_code": 0,
+  "child_reaped": true,
+  "console_sha256": "436dd0cfdb47d0bedbe6ad8e3f8ad38d7ca86e61b9a39523ff580293b503ba73",
+  "captured_manifest_sha256": "99970842d7f48029e52f54ef8f120a0151b6d82400cac5b11131ca73128f201a",
+  "launcher_sha256": "44d7e581fc0a6bfd3a023f3e990a36a88a2e166502693634428f48bb408dd658"
+}

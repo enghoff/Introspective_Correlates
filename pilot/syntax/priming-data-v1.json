@@ -1,0 +1,92 @@
+{
+  "version": "history-priming-v1",
+  "split": "exposed-authored-development",
+  "prime_families": [
+    {
+      "id": "ranger",
+      "subject": "the ranger",
+      "verb": "hunted",
+      "intransitive": "slept",
+      "noun": "the fox",
+      "main_clause": "disappeared behind the ridge",
+      "pronoun": "it"
+    },
+    {
+      "id": "guard",
+      "subject": "the guard",
+      "verb": "watched",
+      "intransitive": "yawned",
+      "noun": "the visitor",
+      "main_clause": "crossed the courtyard",
+      "pronoun": "they"
+    },
+    {
+      "id": "tourist",
+      "subject": "the tourist",
+      "verb": "filmed",
+      "intransitive": "dozed",
+      "noun": "the dancer",
+      "main_clause": "rested near the stage",
+      "pronoun": "they"
+    },
+    {
+      "id": "officer",
+      "subject": "the officer",
+      "verb": "searched",
+      "intransitive": "coughed",
+      "noun": "the traveler",
+      "main_clause": "waited near the gate",
+      "pronoun": "they"
+    }
+  ],
+  "target_families": [
+    {
+      "id": "nurse",
+      "subject": "the nurse",
+      "verb": "washed",
+      "noun": "the infant"
+    },
+    {
+      "id": "mechanic",
+      "subject": "the mechanic",
+      "verb": "cleaned",
+      "noun": "the engine"
+    },
+    {
+      "id": "farmer",
+      "subject": "the farmer",
+      "verb": "watered",
+      "noun": "the seedlings"
+    },
+    {
+      "id": "chef",
+      "subject": "the chef",
+      "verb": "stirred",
+      "noun": "the soup"
+    }
+  ],
+  "conditions": [
+    "GP",
+    "NB",
+    "CUE",
+    "NC",
+    "TB",
+    "NOM",
+    "NOM_NB",
+    "PASS"
+  ],
+  "separator": " ",
+  "renderer": "raw_no_special_tokens",
+  "repeat": [
+    {
+      "prime": "ranger",
+      "target": "nurse",
+      "condition": "GP"
+    },
+    {
+      "prime": "officer",
+      "target": "chef",
+      "condition": "TB"
+    }
+  ]
+}

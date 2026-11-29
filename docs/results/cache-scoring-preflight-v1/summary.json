@@ -1,0 +1,69 @@
+{
+  "forward_calls": 8,
+  "inputs": 2,
+  "strict_agreement": true,
+  "controls_passed": true,
+  "elapsed_scoring_seconds": 2.6560000000026776,
+  "resources": {
+    "minimum_windows_free_bytes": 5704572928,
+    "maximum_working_set_bytes": 3464445952,
+    "maximum_private_bytes": 4036685824
+  },
+  "rows": [
+    {
+      "input": 0,
+      "full_target_log_probs": [
+        -3.8665918100648673,
+        -7.284996165178443,
+        -1.0220371560411285,
+        -0.4239344364777965,
+        -0.902545819445664
+      ],
+      "cached_target_log_probs": [
+        -3.8665918100648673,
+        -7.284996165178443,
+        -1.0220371560411285,
+        -0.4239344364777965,
+        -0.902545819445664
+      ],
+      "max_token_difference_nats": 0.0,
+      "summed_difference_nats": 0.0,
+      "wrong_position_max_difference_nats": 19.61120476780753,
+      "normalization_residual_nats": 5.240252676230739e-14,
+      "cache_unchanged": true,
+      "identity_cache_logits_exact": true,
+      "strict_agreement": true,
+      "controls_passed": true
+    },
+    {
+      "input": 1,
+      "full_target_log_probs": [
+        -2.541648613472682,
+        -10.436307117741888,
+        -0.2496772423075756,
+        -0.9832782408533606,
+        -3.2050996396852964,
+        -4.915937442646378,
+        -0.6064946029460786
+      ],
+      "cached_target_log_probs": [
+        -2.541648613472682,
+        -10.436307117741888,
+        -0.2496772423075756,
+        -0.9832782408533606,
+        -3.2050996396852964,
+        -4.915937442646378,
+        -0.6064946029460786
+      ],
+      "max_token_difference_nats": 0.0,
+      "summed_difference_nats": 0.0,
+      "wrong_position_max_difference_nats": 19.647667228238532,
+      "normalization_residual_nats": 4.18554080283684e-14,
+      "cache_unchanged": true,
+      "identity_cache_logits_exact": true,
+      "strict_agreement": true,
+      "controls_passed": true
+    }
+  ],
+  "semantic_qualification": false
+}
