@@ -1,0 +1,11 @@
+# History-priming v1: resource-interrupted attempt
+
+29 November 2026. **0/256 unique scientific rows and 0/4 repeats were saved.** The resource watchdog stopped the child with exit **75**, after **11.437 seconds** against the 840-second outer bound. It was reaped, without timeout. There is no scientific mean, uncertainty estimate or comparison with the zero-nat null; this is an incomplete measurement, not failed priming or introspection.
+
+Frozen [protocol](../../history-priming-v1.md), clean source commit `b44b8ed938dd389245aa885c3f65befe8456c6fd`. The console reports minimum available physical memory **4,291,768,320 bytes**, below the declared **4,294,967,296-byte (4-GiB) floor** by 3,198,976 bytes. Sampled peak working set was 3,300,200,448 bytes and private memory 4,007,882,752 bytes, below the 6-GiB process ceiling. These samples do not prove every transient peak. The terminal record and actual resource message support the stop; no account/quota status is implicated.
+
+The output contains source snapshots, initial manifest and encoded plan, but no `raw/`, `events.jsonl` or completed `summary.json`. No scientific score was read. Absence of retained output is not an independent forward-call trace. Sliding-window/eager warning was emitted during startup, as in the inherited profile; it does not explain a scientific result because none exists.
+
+Original manifest SHA256 **`0ed335e802ccfa2b2f5e936fe598bd5bb22ccb4b176abb0b2a429540748b61be`** was captured outside the child and independently verified. All eight archived executable/input sources match the initial manifest and live frozen source; console SHA256 and exit/reap record match. The initial manifest has no completed artifact inventory. Therefore the completed-result auditor and scientific reducer were **not** run or claimed to pass. Small [manifest](manifest.json), [terminal](exit.json), [console](console.log) and [verification](verification.json) are retained; full inputs/snapshots stay at `D:/ic-data/history-priming-v1` and adjacent launch records.
+
+Preserve this attempt unchanged. No automatic rerun, stimulus/model/precision fallback, threshold relaxation or guard increase. Continue independent source/validity work and prepare a prospective resource-readiness disposition before considering a separately named attempt. Main P4/P5 remain unmet.

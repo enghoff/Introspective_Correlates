@@ -1,0 +1,17 @@
+{
+  "original_manifest_sha256": "0ed335e802ccfa2b2f5e936fe598bd5bb22ccb4b176abb0b2a429540748b61be",
+  "source_snapshot_files_verified": {
+    "pilot/syntax/run_priming_v1.py": "fc64646536e587153ee5496c74cf70b67455ef65dffce1aae464f416bd9a3cc3",
+    "pilot/syntax/priming_v1.py": "d2ad1062d7a77680267de89ea947d4ebb4f66fac2d19c3eb653adde36b949c0c",
+    "pilot/syntax/checkpoints.py": "0ac18c5ea79ec09706f30d0f02a20eb2235a3e1f73db39809aa1d41755eeb35d",
+    "pilot/modeling.py": "2b1b11a47938452c0c7fa2943f69e2e563c97d604b3ee599ba3fb4af20fffdfa",
+    "pilot/resources.py": "94cb7fc5a044ae91ed566120b5749af42dafbda3fccc12b34977375adb18d049",
+    "pilot/run.py": "446ae80a51b176568c7d0fc474edcfd0aa9113edda9ab0ba0a95518d29e7493d",
+    "pilot/syntax/priming-data-v1.json": "c2b5eaaf1db6c0b8437268e9aad08c4c92dcbb8d1244bc0364ded39c585df61a",
+    "docs/history-priming-v1.md": "7963c6ac0eb9e7cb5093ae8e4e62fc2f44e07374fdde18b6bc0e28d206c9189e"
+  },
+  "saved_scientific_rows": 0,
+  "saved_raw_files": 0,
+  "terminal_and_console_verified": true,
+  "scope": "incomplete source/terminal verification; no complete-result auditor or scientific reduction"
+}
