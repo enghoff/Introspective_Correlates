@@ -14,6 +14,9 @@ HERE = Path(__file__).resolve().parent
 PILOT = HERE.parent
 ROOT = PILOT.parent
 PROTOCOL = ROOT/'docs/syntax-readout-diagnostic-v1.md'
+LIVE_AUDIT_SOURCES = frozenset((
+    'pilot/syntax/run_readout.py', 'pilot/syntax/readout.py', 'pilot/syntax/screen.py',
+    'pilot/modeling.py', 'pilot/redesign/continuations.py'))
 sys.path[:0] = [str(HERE), str(PILOT), str(PILOT/'redesign'), str(PILOT/'tests')]
 from readout import DATA, MAX_TOKENS, PRIMARY, greedy, load, plan, strict_loads, summarize, validate_row
 from screen import fingerprint
@@ -86,8 +89,12 @@ def audit(output):
     """No weights or model inference: reconstruct text with the pinned tokenizer."""
     manifest = strict_loads((output/'manifest.json').read_text(encoding='utf-8'))
     signature = manifest['signature']
+    if not LIVE_AUDIT_SOURCES.issubset(signature['source_sha256']):
+        raise ValueError('Missing executable audit source identities')
     for relative, digest in signature['source_sha256'].items():
         current, snapshot = ROOT/relative, output/'source-snapshot'/relative
+        if relative in LIVE_AUDIT_SOURCES and (not current.is_file() or sha(current) != digest):
+            raise ValueError(f'Live audit dependency differs from measured source: {relative}')
         if not ((current.is_file() and sha(current) == digest) or
                 (snapshot.is_file() and sha(snapshot) == digest)):
             raise ValueError(f'Measured source is unavailable: {relative}')

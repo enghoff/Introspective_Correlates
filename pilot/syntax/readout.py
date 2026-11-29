@@ -139,7 +139,23 @@ def validate_generation(generation, prompt, eos, first_scores):
     recorded = generation['first_candidate_log_probs_nats']
     if set(recorded) != set(first_scores):
         raise ValueError('Generation candidate-first-token layout mismatch')
+    selected = steps[0]
+    runner_up = selected['runner_up']
     for token, scores in first_scores.items():
+        token_id = int(token)
+        value = recorded[token]
+        if (value > selected['log_prob_nats'] or
+                (value == selected['log_prob_nats'] and token_id < selected['token'])):
+            raise ValueError('Known candidate contradicts first-step greedy choice')
+        if token_id == selected['token']:
+            if abs(value-selected['log_prob_nats']) > 1e-6:
+                raise ValueError('Selected token probability contradicts same-ID candidate')
+        else:
+            if (value > runner_up['log_prob_nats'] or
+                    (value == runner_up['log_prob_nats'] and token_id < runner_up['token'])):
+                raise ValueError('Known candidate contradicts first-step runner-up')
+            if token_id == runner_up['token'] and abs(value-runner_up['log_prob_nats']) > 1e-6:
+                raise ValueError('Runner-up probability contradicts same-ID candidate')
         if any(abs(recorded[token]-score) > TOLERANCE for score in scores):
             raise ValueError('Generation/scoring first-token causal comparison failed')
 

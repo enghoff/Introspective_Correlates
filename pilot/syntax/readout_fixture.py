@@ -30,8 +30,8 @@ def ledger(known=True, generated=True, small_margins=False):
                 for answer in measured['scores'][other]['answers']:
                     first[str(answer['targets'][0])] = answer['token_log_probs_nats'][0]
             measured['generation'].append(dict(prompt_tokens=[1, 2, 5], generated_tokens=[6, 9],
-                steps=[dict(token=token, position=2+i, log_prob_nats=-0.5,
-                            runner_up=dict(token=7, log_prob_nats=-1.5))
+                steps=[dict(token=token, position=2+i, log_prob_nats=-0.1,
+                            runner_up=dict(token=7, log_prob_nats=-0.2))
                        for i, token in enumerate((6, 9))],
                 first_candidate_log_probs_nats=first, stop='eos', raw_text=text+'<EOS>', text=text))
         encoded[item['id']] = dict(natural_tokens=measured['natural_tokens'], views=[
@@ -103,8 +103,8 @@ def controls():
         output = broken[0]['generation'][0]
         if change == 'position': output['steps'][0]['position'] += 1
         if change == 'prefix': output['prompt_tokens'][0] = 99
-        if change == 'top': output['steps'][0]['runner_up']['log_prob_nats'] = -0.1
-        if change == 'tie': output['steps'][0]['runner_up'] = dict(token=5, log_prob_nats=-0.5)
+        if change == 'top': output['steps'][0]['runner_up']['log_prob_nats'] = 0.0
+        if change == 'tie': output['steps'][0]['runner_up'] = dict(token=5, log_prob_nats=-0.1)
         if change == 'first': output['first_candidate_log_probs_nats']['3'] += 0.003
         if change == 'stop': output['stop'] = 'limit'
         if change == 'missing_eos': output['generated_tokens'][-1] = 8

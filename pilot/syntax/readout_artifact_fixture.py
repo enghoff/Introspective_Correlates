@@ -72,7 +72,7 @@ def controls(model_dir):
             write('summary.json', result)
             signature = dict(model='synthetic-transition-reader-no-model', synthetic=True,
                 generation=dict(eos_token_id=eos), source_sha256={
-                    'pilot/syntax/readout.py': runner.sha(runner.HERE/'readout.py')},
+                    relative: runner.sha(runner.ROOT/relative) for relative in runner.LIVE_AUDIT_SOURCES},
                 dataset_sha256=runner.sha(runner.DATA), protocol_sha256=runner.sha(runner.PROTOCOL),
                 planned_sha256=fingerprint(plan(scenarios)), encoded_plan_sha256=runner.sha(output/'encoded-plan.json'),
                 model_files_sha256={name: runner.sha(model_dir/name) for name in ('tokenizer.json', 'tokenizer_config.json')})
@@ -85,7 +85,8 @@ def controls(model_dir):
             assert runner.audit(output)['artifact_consistent']
             corruptions = []
             for kind in ('decode', 'raw_decode', 'both_decode', 'nested_decode', 'nested_raw_decode',
-                         'nested_both_decode', 'prefix', 'position', 'truth', 'nonfinite', 'missing_repeat'):
+                         'nested_both_decode', 'prefix', 'position', 'truth', 'nonfinite', 'missing_repeat',
+                         'first_argmax', 'first_same_id', 'first_runner_up'):
                 broken = deepcopy(rows)
                 if kind == 'decode': broken[0]['generation'][0]['text'] = 'the hunter'
                 if kind == 'raw_decode': broken[0]['generation'][0]['raw_text'] = 'the hunter<EOS>'
@@ -100,6 +101,15 @@ def controls(model_dir):
                 if kind == 'truth': broken[0]['item']['expected'] = 1
                 if kind == 'nonfinite': broken[0]['scores'][0]['margin_nats'] = float('nan')
                 if kind == 'missing_repeat': del broken[0]['repeat']
+                if kind.startswith('first_'):
+                    for measured in (broken[0], broken[0]['repeat']):
+                        for generated in measured['generation']:
+                            step = generated['steps'][0]
+                            if kind == 'first_argmax':
+                                step['log_prob_nats'] = -50.
+                                step['runner_up']['log_prob_nats'] = -51.
+                            if kind == 'first_same_id': step['log_prob_nats'] += 0.01
+                            if kind == 'first_runner_up': step['runner_up']['log_prob_nats'] = -50.
                 corruptions.append((kind, broken))
             corruptions.append(('missing_row', rows[:-1]))
             for kind, broken in corruptions:
@@ -111,6 +121,29 @@ def controls(model_dir):
                 else:
                     raise AssertionError(f'Synthetic corrupted artifact accepted: {kind}')
             save_events(rows)
+            original_manifest = deepcopy(manifest)
+            snapshot = output/'source-snapshot/pilot/syntax/run_readout.py'
+            snapshot.parent.mkdir(parents=True, exist_ok=True)
+            snapshot.write_text('# Wrong archived runner identity.\n', encoding='utf-8')
+            manifest['signature']['source_sha256']['pilot/syntax/run_readout.py'] = runner.sha(snapshot)
+            write('manifest.json', manifest)
+            try:
+                runner.audit(output)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('Wrong live runner accepted through archival fallback')
+            manifest = deepcopy(original_manifest)
+            del manifest['signature']['source_sha256']['pilot/modeling.py']
+            write('manifest.json', manifest)
+            try:
+                runner.audit(output)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('Missing executable source identity accepted')
+            manifest = deepcopy(original_manifest)
+            write('manifest.json', manifest)
             altered = deepcopy(encoded)
             altered[rows[0]['item']['id']]['views'][0]['targets'][0][0] += 1
             write('encoded-plan.json', altered)
@@ -124,7 +157,7 @@ def controls(model_dir):
                 raise AssertionError('Rehashed altered tokenizer layout accepted')
     finally:
         runner.PROTOCOL = original_protocol
-    print('Synthetic artifact: real tokenizer + normalized transition logits, full measurement and audit pass; thirteen rehashed corruptions rejected. No model inference.')
+    print('Synthetic artifact: real tokenizer + normalized transition logits, full measurement and audit pass; eighteen rebound corruptions rejected. No model inference.')
 
 
 if __name__ == '__main__':
