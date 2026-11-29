@@ -3,7 +3,7 @@
 from copy import deepcopy
 import math
 
-from native_screen import eligible, load, metrics, plan, strict_loads, summarize
+from native_screen import eligible, load, metrics, plan, replay_difference, strict_loads, summarize
 
 
 def fixture(mode='positive'):
@@ -40,6 +40,51 @@ def controls():
     assert not eligible(0.35, 0.05, 0) and not eligible(-0.35, 0.05, 1)
     assert eligible(0.351, 0.05, 0) and eligible(-0.351, 0.05, 1)
     assert not eligible(1.0, 0.049999, 0)
+    for threshold, direction, expected in ((0.35, math.inf, 0), (-0.35, -math.inf, 1)):
+        assert eligible(math.nextafter(threshold, direction), 0.05, expected)
+        assert not eligible(math.nextafter(threshold, -direction), 0.05, expected)
+    assert eligible(1.0, math.nextafter(0.05, math.inf), 0)
+    assert not eligible(1.0, math.nextafter(0.05, -math.inf), 0)
+    assert replay_difference([0.0], [0.002]) == 0.002  # Numerical sentinel, not a distribution.
+    try:
+        replay_difference([0.0], [math.nextafter(0.002, math.inf)])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('Immediately above replay tolerance accepted')
+    # Actual normalized vectors bracket the threshold at adjacent representable
+    # coordinates; exact decimal differences need not be achievable in log space.
+    for above in (False, True):
+        s, r, e, v = fixture()
+        key = r[0]['item']['id']+'#repeat'
+        original = v[key]
+        changed = list(original)
+        changed[2] = original[2]+0.002
+        if above: changed[2] = math.nextafter(changed[2], math.inf)
+        excess = math.exp(changed[2])-math.exp(original[2])
+        for i in (3, 4, 5): changed[i] = math.log(math.exp(original[i])-excess/3)
+        v[key] = changed
+        r[0]['repeat']['metrics'] = metrics(changed, [0, 1])
+        try:
+            summarize(r, s, e, v)
+        except ValueError:
+            assert above
+        else:
+            assert not above
+    for failed, expected in (({'npz-jeweler', 'nps-curator'}, True),
+                             ({'npz-sculptor', 'npz-mechanic'}, False),
+                             ({'npz-jeweler', 'nps-curator', 'nps-engineer'}, False)):
+        s, r, e, v = fixture()
+        null = [math.log(p) for p in (.4, .4, .05, .05, .05, .05)]
+        for row in r:
+            item, key = row['item'], row['item']['id']
+            if item['scenario'] in failed:
+                v[key] = list(null)
+                row['metrics'] = metrics(null, [0, 1])
+                if item['repeat']:
+                    v[key+'#repeat'] = list(null)
+                    row['repeat']['metrics'] = metrics(null, [0, 1])
+        assert summarize(r, s, e, v)['passed'] is expected
     changed = deepcopy(vectors)
     for item in plan(scenarios):
         if item['condition'] == 'ambiguous':

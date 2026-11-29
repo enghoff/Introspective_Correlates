@@ -112,7 +112,8 @@ def metrics(vector, targets):
     selected = [vector[t] for t in targets]
     # Lowest token ID wins exact ties; full output remains available to audit.
     top = sorted(range(len(vector)), key=lambda t: (-vector[t], t))[:10]
-    return dict(target_log_probs_nats=selected, margin_nats=selected[0]-selected[1],
+    return dict(target_log_probs_nats=selected, target_probabilities=[math.exp(v) for v in selected],
+                margin_nats=selected[0]-selected[1],
                 pair_mass=math.fsum(math.exp(v) for v in selected),
                 log_normalization_nats=normalization,
                 top=[dict(token=t, log_prob_nats=vector[t]) for t in top])
@@ -120,6 +121,15 @@ def metrics(vector, targets):
 
 def eligible(margin, mass, expected):
     return mass >= MIN_MASS and (margin > MIN_MARGIN if expected == 0 else margin < -MIN_MARGIN)
+
+
+def replay_difference(first, second):
+    if len(first) != len(second):
+        raise ValueError('Replay vocabulary changed')
+    difference = max(abs(a-b) for a, b in zip(first, second, strict=True))
+    if difference > REPLAY_NATS:
+        raise ValueError('Full-vector replay exceeded bound')
+    return difference
 
 
 def summarize(rows, scenarios, encoded, vectors):
@@ -149,11 +159,7 @@ def summarize(rows, scenarios, encoded, vectors):
                 raise ValueError('Replay changed native token layout')
             if other['metrics'] != metrics(vectors[repeat_key], encoded[key]['target_ids']):
                 raise ValueError('Replay metadata differ from retained full vector')
-            if len(vectors[repeat_key]) != len(vectors[key]):
-                raise ValueError('Replay vocabulary changed')
-            difference = max(abs(a-b) for a, b in zip(vectors[key], vectors[repeat_key], strict=True))
-            if difference > REPLAY_NATS:
-                raise ValueError('Full-vector replay exceeded bound')
+            difference = replay_difference(vectors[key], vectors[repeat_key])
             repeats[key] = dict(maximum_difference_nats=difference)
     if set(vectors) != expected_vectors:
         raise ValueError('Missing or unplanned full-vocabulary vectors')

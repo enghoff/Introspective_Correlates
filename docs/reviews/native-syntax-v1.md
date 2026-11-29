@@ -22,4 +22,29 @@ Accept these limits before freezing. The proposal now names labels predeclared e
 
 The subsequently implemented model-free reducer/fixture (outside this review's inspected scope) passed its full positive, null, constant-output, low-mass, boundary and ambiguous-invariance checks, rejecting thirteen specified inconsistencies. A separate coherent replacement control perturbs an unused coordinate, renormalizes and regenerates metadata; internal analysis accepts it as expected, explicitly exposing the authenticity limit. Tokenizer-only preflight passed 28 prefixes, four planned repeats, exact single-token candidate tails and declared terminal-noun spans for the existing model vocabulary of 151936. No weights were loaded or native inference run.
 
-Next: implement/verify the full-vector guarded runner and artifact audit, obtain the second bounded code/control review, then freeze a clean executable snapshot. The material remains unscored development data, not a qualified instrument or confirmation set.
+The full-vector runner and second bounded review are now completed as described below. The material remains unscored development data, not a qualified instrument or confirmation set.
+
+## Second checkpoint: code and execution controls
+
+Fresh read-only reviewer `/root/native_runner_review` inspected the proposal, this prior record, actual runner/reducer/fixtures and needed model/serialization/resource dependencies. It verified base `342060db41523897a933680ba1e6df21e2e30982` and all supplied identities. No checkpoint weights, native model outputs or sealed material were accessed; it performed no model inference. Its criticism is not approval or scientific qualification.
+
+Question supplied: verify literal raw input and evaluator separation, final causal position, model-vocabulary shape/dtype, mass/normalization/replay eligibility, full-vector file/source binding, trusted provenance versus coherent replacement, sampling units, controls and resource handoff. The prompt disclosed the design review's unique-parse/punctuation/lexical limits, exact source hashes and parent synthetic results, and requested concrete validity faults rather than cosmetic changes.
+
+| Inspected file | SHA-256 |
+| --- | --- |
+| `run_native.py` | `291f34cdc2e6c4646604ae371b37cc2a5e02f106ef277a81c465fd5b679178bb` |
+| `native_screen.py` | `3cba557e614720e866e2413105e1d3ec0a7a477fd73c86727918ab5203881d56` |
+| `native_fixture.py` | `314c89373d375e943b5f6b7cef152af4f63478b0e4904d10a6ad70d58a9f059a` |
+| `native_artifact_fixture.py` | `1c086a3a1bfb88ab0d2fead7d261339f1a2afcce645308037f3c39b1748565cb` |
+
+The reviewer ran the model-free reducer fixture and real-tokenizer synthetic artifact fixture successfully using `D:/ic-data/venv/Scripts/python.exe`. It also used a model-free stub to inspect inherited `Reader.forward` precision. It verified that production measurement supplies only literal encoded prefixes, with no labels/questions/chat wrapper/hooks/assignment; reads `len(tokens)-1`; checks shape `(1,151936)` and FP32 output; and reconstructs unconditional target probabilities/mass, normalized full vectors and exact metrics. Both NPZ non-GP variants remain required and ambiguous rows remain descriptive. The guard covers hashing, model loading and inference, and the clean-tree/frozen-protocol check blocked premature execution.
+
+### Findings and answers
+
+1. **Precision wording.** The inherited vocabulary projection is BF16, followed by cast to FP32 and FP32 log-softmax. The original proposal's FP32-logits wording overstated projection precision. The investigator independently reproduced BF16 head input/output with FP32 saved log probabilities using a tiny stub and the actual `Reader.forward`, before correcting wording. Keep the existing execution/resource profile and record projection/normalization/saved-vector precision separately in the manifest. No computation or criterion was changed.
+2. **Boundary coverage.** The inspected fixture lacked adjacent-representable checks and aggregate 3+3 versus 4+2 contrasts. Added both sides of +/-0.35 and 0.05 with `math.nextafter`, six sets split 3+3 passing, six split 4+2 failing, and five total failing. The extracted unchanged replay comparator accepts the exact 0.002-nat scalar sentinel and rejects its immediate representable successor. Separate normalized vector constructions use adjacent log coordinates bracketing the threshold; they pass below and fail above. Exact decimal differences need not be representable between normalized FP32/log-space coordinates, so do not misdescribe the scalar sentinel as a model distribution. Full tests passed.
+3. **Trusted handoff.** Default audit is internal consistency, accurately returning `trusted_manifest_checked=False`. Retain the original completed manifest digest through captured terminal/launch output and the separately committed small result record, then pass it to the audit explicitly. A digest merely stored beside replaceable artifacts is not an independent anchor. The coherent-substitution test demonstrates the difference without implying arbitrary forgery detection.
+
+Both original suites passed in direct review: thirteen reducer inconsistencies and seventeen artifact inconsistencies rejected; complete synthetic production measurement/audit of 32 vectors passed; coherent replacement was accepted internally and rejected against the original digest. The investigator reran both suites after adding boundary controls and precise manifest metadata, with the same passing outcomes. A fixture-only Windows mmap overwrite failure had been reproduced earlier and fixed by cloning loaded test tensors before rewriting temporary files; no model output was involved.
+
+After two bounded rounds, resolve these findings through the recorded wording, controls and explicit handoff requirements. No independent approval is invented. The exact final scientific source/data/protocol identities will be in the execution manifest; criticism applies within the listed scope, and the main introspection gates remain unmet.
