@@ -17,6 +17,17 @@
       "minimum_free_bytes": 7193624576,
       "maximum_free_bytes": 7623151616,
       "ready": false
+    },
+    {
+      "file": "history-priming-headroom-v3.json",
+      "sha256": "92efd71521c1d73ab6e7ee15fa0720eb4ac3ea196cd603eb7fd5ded941fede8b",
+      "samples": 61,
+      "duration_seconds": 30.031000000002678,
+      "minimum_free_bytes": 7835971584,
+      "maximum_free_bytes": 8774668288,
+      "ready": false,
+      "native_child_exit_code": 78,
+      "terminal_file": "history-priming-headroom-v3-exit.json"
     }
   ],
   "model_launches_from_checks": 0,

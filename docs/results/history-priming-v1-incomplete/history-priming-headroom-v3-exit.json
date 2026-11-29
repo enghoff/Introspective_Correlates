@@ -1,0 +1,14 @@
+{
+  "command": [
+    "D:\\ic-data\\venv\\Scripts\\python.exe",
+    "D:\\introspective-correlates\\pilot\\syntax\\check_headroom.py",
+    "D:\\ic-data\\history-priming-headroom-v3.json"
+  ],
+  "started_utc": "2026-11-29T16:39:47.493707+00:00",
+  "ended_utc": "2026-11-29T16:40:17.746296+00:00",
+  "elapsed_seconds": 30.264999999999418,
+  "exit_code": 78,
+  "stdout": "{\n  \"scope\": \"one finite system-headroom check; no model launched\",\n  \"started_utc\": \"2026-11-29T16:39:47.698238+00:00\",\n  \"ended_utc\": \"2026-11-29T16:40:17.730442+00:00\",\n  \"threshold_bytes\": 9126805504,\n  \"complete_window\": true,\n  \"ready\": false,\n  \"minimum_free_bytes\": 7835971584,\n  \"maximum_free_bytes\": 8774668288,\n  \"sources_sha256\": {\n    \"pilot/syntax/check_headroom.py\": \"559394ef3e61e32fa6f2bdfd4c9a8c64a66f0d886da917a79b38bf3d9d52d31f\",\n    \"pilot/resources.py\": \"94cb7fc5a044ae91ed566120b5749af42dafbda3fccc12b34977375adb18d049\",\n    \"docs/history-priming-resource-disposition.md\": \"cef8d42c7496c689518ac52db2d22e0757edf7a8aa8c7165f8e8f842867350f6\"\n  }\n}\n",
+  "stderr": "",
+  "check_sha256": "92efd71521c1d73ab6e7ee15fa0720eb4ac3ea196cd603eb7fd5ded941fede8b"
+}
