@@ -1,6 +1,6 @@
 # Project plan
 
-Updated 2026-11-29. The v3 assignment calibration completed locally and failed: 0/6 qualifying primary pairs in each phase versus 5/6 required. Joint sense recovery was 3/12 early and 1/12 late across three authored families; joint/pair chance is unspecified. Specified implementation and repeatability checks passed, but semantic validity remains unestablished. The lexical route is stopped after two unsuccessful redesigns; model introspection remains untested.
+Updated 2026-11-29. The lexical route stopped after v3 failed. The fresh clear-syntax screen also failed on Qwen 0.5B: 0/12 pairs qualified against 10/12 required; joint/pair chance is unspecified. Semantic conjunctions passed on 12/24 endpoints and yes/no conjunctions on 1/24, across three finite authored construction categories. Artifact and repeatability checks passed. The predeclared next step is one frozen 1.5B comparison on unchanged, already exposed material. Model introspection remains untested.
 
 | ID | Task and deliverable | Depends on | Status |
 |---|---|---|---|
@@ -16,7 +16,9 @@ Updated 2026-11-29. The v3 assignment calibration completed locally and failed: 
 
 ## Handoff
 
-Standing owner continuation is reaffirmed on 29 November: continue directly from completed work to the next authorized plan action, without requiring another prompt. The [syntax screen v1](syntax-screen-v1.md) now freezes twelve fresh role contrasts, balanced candidate order, semantic and yes/no gates and a bounded local CPU run after two independent source-review rounds. All tokenizer views and positive/null/broken controls passed. Next active action: run the frozen 0.5B screen, audit the complete artifact and follow its predeclared branch rather than ending at the batch boundary. No probe, report or confirmation evaluation is included.
+Standing owner continuation is reaffirmed on 29 November: continue directly from completed work to the next authorized plan action, without requiring another prompt. The [completed 0.5B syntax screen](results/syntax-v1-qwen05/README.md) accounted for all 36 outer rows plus three nested repeats at clean commit `954f4bc`; its raw-artifact audit reproduced 0/12 qualifying pairs. All three repeats had zero differences. The [independent result critique](reviews/syntax-v1-qwen05-result.md) distinguishes format conjunctions, raw choices, threshold-qualified views and dependent sampling units. The result does not isolate the cause of failure or support a general syntax/introspection deficit.
+
+Next active action: finish staging and verifying the pinned Qwen 1.5B files, then execute the [frozen capacity comparison](syntax-screen-capacity-v1.md) under the same local hard guards. The comparison enforces unchanged data, expected labels, tokenizer files, encoded plan and scorer hash; it preserves the failed reference event digest. If the comparison passes, author a fresh disjoint capability set before probe work; if it fails, reassess the task/instrument rather than tuning these questions or trying a ladder of checkpoints. No probe, report or confirmation evaluation is included. Ongoing thread work remains active between these steps.
 
 The [completed result](results/p4-v1/README.md) and [fresh result criticism](reviews/p4-result-v1.md) account for all eight CUDA pairs and the resource-interrupted one-pair CPU batch. Wax seal was the only pair with verified opposite early preferences and a jointly correct late answer in both donor arms. It missed the 2-nat final comparability bound by 0.0234 nats on one question. Every early greedy answer for this pair used the A token, and the two late readouts disagreed or were unresolved in four of eight clean/sham comparisons. No self-reports or confirmation material were evaluated.
 

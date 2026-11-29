@@ -69,13 +69,14 @@ def audit(output):
     manifest = json.loads((output/'manifest.json').read_text(encoding='utf-8'))
     signature = manifest['signature']
     assert signature['dataset_sha256'] == sha(DATA)
-    assert signature['protocol_sha256'] == sha(ROOT/'docs/syntax-screen-v1.md')
+    assert signature['protocol_sha256'] == sha(ROOT/signature.get('protocol_relative', 'docs/syntax-screen-v1.md'))
     assert signature['planned_sha256'] == fingerprint(plan(load()))
     for relative, digest in signature['source_sha256'].items():
         current = ROOT/relative
         snapshot = output/'source-snapshot'/relative
         assert ((current.exists() and sha(current) == digest) or
                 (snapshot.exists() and sha(snapshot) == digest)), relative
+    assert sha(HERE/'screen.py') == signature['source_sha256']['pilot/syntax/screen.py']
     assert manifest['events_sha256'] == sha(output/'events.jsonl')
     assert signature['encoded_plan_sha256'] == sha(output/'encoded-plan.json')
     encoded = json.loads((output/'encoded-plan.json').read_text(encoding='utf-8'))
@@ -95,6 +96,7 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--preflight', action='store_true')
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--checkpoint', choices=('qwen05', 'qwen15'), default='qwen05')
     parser.add_argument('--audit', type=Path)
     args = parser.parse_args()
     if args.audit:
@@ -112,7 +114,8 @@ def main():
     from continuations import score_answer_pair
     from filelock import FileLock
     from modeling import Reader, SEED
-    from run import append_event, git, sha, signature, write_json
+    from run import append_event, git, sha, write_json
+    from checkpoints import build_signature, make_reader
     from transformers import AutoTokenizer
     torch.set_num_threads(4)
     torch.set_num_interop_threads(1)
@@ -126,20 +129,33 @@ def main():
     print(f'Tokenizer preflight passed for {len(encoded)} rows and 216 views.', flush=True)
     if args.preflight:
         return 0
-    protocol = ROOT/'docs/syntax-screen-v1.md'
+    protocol = ROOT/('docs/syntax-screen-capacity-v1.md' if args.checkpoint == 'qwen15' else 'docs/syntax-screen-v1.md')
     if not protocol.is_file():
         raise ValueError('Freeze reviewed screen protocol before inference')
     guard = resources.start_guard()
     import hashlib
     import shutil
-    profile = signature(args.model_dir, 'cpu', None)
+    profile = build_signature(args.model_dir, args.checkpoint)
     profile.update(dataset_sha256=sha(DATA), protocol_sha256=sha(protocol), precision='bfloat16',
                    planned_sha256=fingerprint(plan(scenarios)),
+                   protocol_relative=protocol.relative_to(ROOT).as_posix(),
                    encoded_plan_sha256=hashlib.sha256(encoded_bytes).hexdigest(),
                    patch_layers_zero_indexed=[], patch_width=None, probe_layer_zero_indexed=None)
     profile['source_sha256'].update({p.relative_to(ROOT).as_posix(): sha(p) for p in
         [*HERE.glob('*.py'), PILOT/'redesign/continuations.py', PILOT/'tests/continuation_fixture.py']})
     profile = json.loads(json.dumps(profile))
+    if args.checkpoint == 'qwen15':
+        reference = Path('D:/ic-data/syntax-v1-qwen05')
+        if audit(reference)['passed']:
+            raise ValueError('Larger-model branch requires the frozen 0.5B screen failure')
+        prior = json.loads((reference/'manifest.json').read_text(encoding='utf-8'))
+        for key in ('dataset_sha256', 'planned_sha256', 'encoded_plan_sha256'):
+            if profile[key] != prior['signature'][key]:
+                raise ValueError('Capacity comparison changed data, plan or encoded inputs')
+        for name in ('tokenizer.json', 'tokenizer_config.json'):
+            if profile['model_files_sha256'][name] != prior['signature']['model_files_sha256'][name]:
+                raise ValueError('Capacity comparison changed tokenizer files')
+        profile['comparison_reference_events_sha256'] = prior['events_sha256']
     if not args.resume:
         args.output.mkdir(parents=True, exist_ok=False)
     with FileLock(str(args.output/'.run.lock'), timeout=0):
@@ -165,7 +181,7 @@ def main():
                 raise ValueError('Measured source snapshot changed')
             shutil.copy2(ROOT/relative, destination)
         started = time.monotonic()
-        reader = Reader(args.model_dir, 'cpu', dtype=torch.bfloat16)
+        reader = make_reader(args.model_dir, args.checkpoint)
 
         def measure(item):
             scores = []
