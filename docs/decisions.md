@@ -2,6 +2,10 @@
 
 Append dated decisions and their provenance. Distinguish owner decisions from investigator proposals; preserve superseded entries.
 
+2026-11-29 owner instruction in this session: "run work locally on this system for now". This supersedes the earlier WSL-only execution arrangement for the present work. Use free local CPU in an isolated environment under `D:/ic-data`; preserve model pins, guards and calibration gates. No new paid commitment, scope change, self-report evaluation or confirmation access is authorized by this instruction.
+
+2026-11-29 investigator decision before v3 model scoring. Freeze the assignment calibration and 72-row ledger after source-level independent truth criticism and model-free controls. Keep combined name/order transfer and shallow assignment parsing as explicit limitations. Run one bounded local CPU BF16 calibration. A failed gate stops this lexical route and triggers reassessment of syntax, rather than another lexical tuning cycle. Independent runner code review remains pending and is required before any confirmatory use.
+
 | Date (IST) | Decision or proposal | Source / status |
 |---|---|---|
 | 2026-11-28 | Establish a fresh private repository, introspective-correlates, with a research description and useful adapted Perception components. | Owner request; repository created by owner. |

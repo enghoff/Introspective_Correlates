@@ -73,10 +73,12 @@ def preflight(model_dir):
 
     reader = Reader.__new__(Reader)
     reader.tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True, use_fast=True)
+    terminal_ids = set()
 
     def check_views(family, row):
         passages = row['passages_by_sense']
         natural = [reader.tokens(text)[0] for text in passages]
+        terminal_ids.update(tokens[-1] for tokens in natural)
         if (natural[0] == natural[1] or Counter(natural[0]) != Counter(natural[1])
                 or reader.tokenizer.decode(natural[0][-1:]) != '.' or natural[0][-1] != natural[1][-1]):
             raise ValueError(f"Natural token match failed for {family['word']}: {row['target']}")
@@ -85,6 +87,7 @@ def preflight(model_dir):
                 paired_targets = []
                 check_texts = passages + [row['clue_only'], *family['neutral']]
                 for passage in check_texts:
+                    terminal_ids.add(reader.tokens(passage)[0][-1])
                     rendered = reader.render(passage, question)
                     try:
                         prompt, _, targets = encode_answer_pair(reader.tokenizer, rendered, answer_pair)
@@ -103,8 +106,11 @@ def preflight(model_dir):
             for anchors in family['anchors'][phase]:
                 for passage in anchors:
                     tokens, _ = reader.tokens(passage)
+                    terminal_ids.add(tokens[-1])
                     if reader.tokenizer.decode(tokens[-1:]) != '.':
                         raise ValueError(f'Anchor lacks the required terminal period: {passage}')
+    if len(terminal_ids) != 1:
+        raise ValueError('Extraction token ID differs across passages, baselines or anchors')
     print('Verified token alignment for 24 draft primaries, 12 companions, all baseline views and 24 anchors.')
 
 

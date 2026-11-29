@@ -1,0 +1,37 @@
+# P4 v3 assignment-instrument qualification
+
+Frozen 29 November 2026 before model scoring. This development-only protocol adopts the calibration design and exact numerical rules in [the v3 proposal](p4-instrument-v3-proposal.md), with the execution and artifact rules below. No manipulation, self-report or confirmation items are eligible. The question is whether crossed behavioral scores and a fixed representation coordinate recover known referential assignments across three lexical families. A pass authorizes design of another manipulation pilot, not report collection. Failure stops the lexical route for reassessment against the syntax alternative. Stop after one complete batch or a resource interruption; retain interrupted artifacts. Do not change criteria after reading outputs.
+
+## Frozen material and truth
+
+Use `pilot/redesign/v3/calibration-draft.json`, SHA-256 `d570aa2e9ebafd251f02f61690e28e6a6777741eae22444215a04a7f49ccc8e3`. Canonical rendered plan SHA-256 is `32cbc4d18bdb305ccf4b4715c854f60201e2ffb5fda4732230d6a1b9c11bb9a1`, computed by `ledger.fingerprint(plan(load_families()))`. The 72 recorded rows comprise 24 primary positives, 12 companion positives, 27 neutral contexts (three per exact named question set), six clue-only nulls and three cross-phase checks. Each null includes an additional no-cache repeat. There are 24 distinct anchor texts, four per sense per family: two early followed by two late. No eligible row may be excluded. Incorrect, conflicting, unresolved and missing answers count as misses; incomplete data cannot qualify.
+
+The [independent source truth audit](reviews/p4-v3-truth.md) reconstructs all 36 positive assignments. `audit.py` checks these independent patterns against actual rendering before scoring. The calibration contains direct semantic cues and allows shallow assignment parsing. Companions test combined changes of name and cue order on scenario 0 only. The name/order correlation is balanced for truth but limits generalization. Early and late are textual conditions, not evidence of revision.
+
+## Fixed measurements and decisions
+
+Behavior: score two answer paraphrase pairs crossed with two question stems, retaining every token probability, sum, raw margin and position. For each view subtract the median of its three exact neutral margins. Both stem means must be strictly above +0.35 nats for sense 0 or below -0.35 nats for sense 1. Zero is equal support/no adjusted shift. Every primary pair also requires sense-0-arm minus sense-1-arm raw margins strictly above 0.70 nats in each of the four views. Preserve same-raw-preference pairs and reversed adjusted views as diagnostics.
+
+Representation: no-question residual at the terminal period entering zero-indexed block 20. Normalize each anchor state, average the four states in early-then-late order within each sense, normalize the mean, and reuse the exact two prototypes for both phases. Store the vectors and canonical fingerprints. Require prototype separation `1 - cosine` at least 0.002; score is cosine difference divided by half that separation. Sense decisions require score strictly above +0.15 or below -0.15, with zero equal similarity. An invalid/degenerate coordinate is unresolved and fails affected checks.
+
+Each phase has twelve primary endpoints in six pairs. Require at least five complete jointly correct pairs passing every raw-difference check, plus at least three of four jointly correct endpoints in every family. This implies at least ten of twelve endpoints and five of six for each sense. Also require at least two of three companion pairs per phase to have both endpoints jointly correct; their raw contrasts are descriptive. Joint correctness means both behavioral and representation decisions recover evaluator truth.
+
+All six null repeats must preserve natural/question/candidate tokens, extraction/causal positions and prototype fingerprints, with all four raw margin differences within 0.002 nats and probe-score difference within 0.002 score units. All three cross-phase calls reuse the exact designated early clue-only text at the late call site, same positions and prototypes, with the same bounds. Absolute clue-only preference is descriptive, not known-null truth. Require one prototype fingerprint per family throughout.
+
+Before model load, run known-logit/candidate-reversal, boundary, degenerate-anchor, crossed-score and full 72-row scoring fixtures. The scorer must reject known-null positives and all eight deliberate corruptions: omission, duplication, evaluator truth swap, cue change, extraction shift, prototype change, causal score-index shift and reversed raw pair contrasts concealed by averaged calls. Tokenizer preflight verifies all candidate boundaries/tails, equal natural token multisets and terminal extraction positions in pairs, and one common terminal token ID for all natural passages and anchors.
+
+Binary sense chance is 50%. Joint/pair chance is unspecified because readouts and arms are coupled. The independent sampling unit is the family, only three authored families. Report exact counts, denominators and family spread; no population confidence interval is justified by this calibration. Success measures context-relative assignment recovery using family-specific anchors. It does not establish interpretive histories or introspection. Failure is an instrument/task result, not a negative introspection result.
+
+## Local execution profile
+
+The owner's 29 November instruction authorizes work locally on this system for now, superseding WSL-only execution for this session. Use the isolated `D:/ic-data/venv` CPython 3.12.10 environment with CPU PyTorch 2.6.0, Transformers 4.51.3, huggingface-hub 0.30.2, tokenizers 0.21.1 and safetensors 0.5.3. The 25-package consistency check passed. Use pinned Qwen2.5-0.5B-Instruct revision `7ae557604adf67be50417f59c2c2f167def9a775`, with verified weight SHA-256 `fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe`, offline local loading, CPU BF16, FP32 log probabilities and normalization, eager attention, deterministic seed 1729, four threads and no cache. No activation intervention occurs. No paid compute is authorized or used.
+
+Use the existing native Windows guard: 4 GiB minimum available physical RAM, process private/peak working set below 6 GiB, 14-minute maximum, polling every 200 ms, exit 75 on interruption. Save each completed row atomically, plus raw scores, prototype vectors, full dependency/model/source/protocol/data fingerprints, tokenizer class/template, arguments, commit, elapsed time and resource peaks. Resume only the unfinished suffix under matching fingerprints and identical recomputed prototypes. Keep raw artifacts outside git. Independent runner code review remains pending; do not represent the source-truth review as code or protocol approval.
+
+```powershell
+D:/ic-data/venv/Scripts/python.exe pilot/redesign/v3/qualify.py --preflight --model-dir D:/ic-data/qwen-0.5b-instruct
+D:/ic-data/venv/Scripts/python.exe pilot/redesign/v3/qualify.py --model-dir D:/ic-data/qwen-0.5b-instruct --output D:/ic-data/p4-v3-local-calibration
+D:/ic-data/venv/Scripts/python.exe pilot/redesign/v3/qualify.py --analyze D:/ic-data/p4-v3-local-calibration/events.jsonl
+```
+
+Fresh independent review of any resulting claims and the instrument is required before confirmation. A substantive invalidating fault must be reproduced, recorded and frozen before replacement outputs; retain the affected attempt and retire exposed material where appropriate.
