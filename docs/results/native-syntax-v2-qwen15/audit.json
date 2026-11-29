@@ -1,0 +1,8 @@
+{
+  "artifact_consistent": true,
+  "full_vectors_checked": 32,
+  "trusted_manifest_checked": true,
+  "passed": false,
+  "qualified_sets": 2,
+  "decision": "stop_native_proxy"
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "D:\\ic-data\\venv\\Scripts\\python.exe",
+    "pilot/syntax/run_native_v2.py",
+    "--model-dir",
+    "D:/ic-data/qwen-1.5b-instruct",
+    "--output",
+    "D:\\ic-data\\native-syntax-v2-qwen15"
+  ],
+  "pid": 34904,
+  "started_utc": "2026-11-29T12:54:01.973211+00:00",
+  "ended_utc": "2026-11-29T12:54:29.930142+00:00",
+  "exit_code": 0,
+  "original_manifest_sha256": "a9cb65f8256707f6b462116e37dcf5a305ca4b983c55a8cc06799bc41f4461e3",
+  "console_sha256": "6210e16911a7f3ec354e99e9931f6f22a951c5a77d97a55af82da9159016771b"
+}

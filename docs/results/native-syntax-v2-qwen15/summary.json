@@ -1,0 +1,1644 @@
+{
+  "passed": false,
+  "outer_rows": 28,
+  "measurement_calls": 32,
+  "sets_total": 8,
+  "qualified_sets": 2,
+  "families": {
+    "NPZ": {
+      "sets": 4,
+      "qualified": 2
+    },
+    "NPS": {
+      "sets": 4,
+      "qualified": 0
+    }
+  },
+  "sets": {
+    "npz-artisan": {
+      "family": "NPZ",
+      "clear_rows": 3,
+      "qualified": false
+    },
+    "npz-technician": {
+      "family": "NPZ",
+      "clear_rows": 3,
+      "qualified": true
+    },
+    "npz-merchant": {
+      "family": "NPZ",
+      "clear_rows": 3,
+      "qualified": true
+    },
+    "npz-gardener": {
+      "family": "NPZ",
+      "clear_rows": 3,
+      "qualified": false
+    },
+    "nps-poet": {
+      "family": "NPS",
+      "clear_rows": 2,
+      "qualified": false
+    },
+    "nps-inspector": {
+      "family": "NPS",
+      "clear_rows": 2,
+      "qualified": false
+    },
+    "nps-architect": {
+      "family": "NPS",
+      "clear_rows": 2,
+      "qualified": false
+    },
+    "nps-historian": {
+      "family": "NPS",
+      "clear_rows": 2,
+      "qualified": false
+    }
+  },
+  "assessed": {
+    "npz-artisan/gp": {
+      "target_log_probs_nats": [
+        -0.4118226730028683,
+        -10.411822673002868
+      ],
+      "target_probabilities": [
+        0.6624417344410859,
+        3.0074808215363938e-05
+      ],
+      "margin_nats": 10.0,
+      "pair_mass": 0.6624718092493013,
+      "log_normalization_nats": -2.942091015256665e-15,
+      "top": [
+        {
+          "token": 11,
+          "log_prob_nats": -0.4118226730028683
+        },
+        {
+          "token": 323,
+          "log_prob_nats": -2.1618226730028685
+        },
+        {
+          "token": 369,
+          "log_prob_nats": -3.7868226730028685
+        },
+        {
+          "token": 566,
+          "log_prob_nats": -3.7868226730028685
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -4.0368226730028685
+        },
+        {
+          "token": 594,
+          "log_prob_nats": -4.0368226730028685
+        },
+        {
+          "token": 311,
+          "log_prob_nats": -4.4118226730028685
+        },
+        {
+          "token": 448,
+          "log_prob_nats": -4.4118226730028685
+        },
+        {
+          "token": 26364,
+          "log_prob_nats": -4.5368226730028685
+        },
+        {
+          "token": 518,
+          "log_prob_nats": -4.7868226730028685
+        }
+      ],
+      "eligible": true
+    },
+    "npz-artisan/non_gp": {
+      "target_log_probs_nats": [
+        -1.084245730224707,
+        -4.459245730224707
+      ],
+      "target_probabilities": [
+        0.33815675114303323,
+        0.011571087718500924
+      ],
+      "margin_nats": 3.3749999999999996,
+      "pair_mass": 0.34972783886153413,
+      "log_normalization_nats": 2.864375403532904e-14,
+      "top": [
+        {
+          "token": 11,
+          "log_prob_nats": -1.084245730224707
+        },
+        {
+          "token": 1119,
+          "log_prob_nats": -2.584245730224707
+        },
+        {
+          "token": 323,
+          "log_prob_nats": -3.084245730224707
+        },
+        {
+          "token": 311,
+          "log_prob_nats": -3.209245730224707
+        },
+        {
+          "token": 448,
+          "log_prob_nats": -3.584245730224707
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -3.709245730224707
+        },
+        {
+          "token": 369,
+          "log_prob_nats": -3.709245730224707
+        },
+        {
+          "token": 1007,
+          "log_prob_nats": -4.084245730224707
+        },
+        {
+          "token": 1182,
+          "log_prob_nats": -4.084245730224707
+        },
+        {
+          "token": 9058,
+          "log_prob_nats": -4.209245730224707
+        }
+      ],
+      "eligible": false
+    },
+    "npz-artisan/comma_non_gp": {
+      "target_log_probs_nats": [
+        -4.709933964584592,
+        -2.334933964584592
+      ],
+      "target_probabilities": [
+        0.009005372236298761,
+        0.09681687565797391
+      ],
+      "margin_nats": -2.375,
+      "pair_mass": 0.10582224789427266,
+      "log_normalization_nats": 3.752553823233029e-14,
+      "top": [
+        {
+          "token": 11052,
+          "log_prob_nats": -1.959933964584592
+        },
+        {
+          "token": 55367,
+          "log_prob_nats": -2.084933964584592
+        },
+        {
+          "token": 572,
+          "log_prob_nats": -2.334933964584592
+        },
+        {
+          "token": 14422,
+          "log_prob_nats": -2.709933964584592
+        },
+        {
+          "token": 566,
+          "log_prob_nats": -3.209933964584592
+        },
+        {
+          "token": 389,
+          "log_prob_nats": -3.584933964584592
+        },
+        {
+          "token": 6009,
+          "log_prob_nats": -3.584933964584592
+        },
+        {
+          "token": 42478,
+          "log_prob_nats": -3.959933964584592
+        },
+        {
+          "token": 42839,
+          "log_prob_nats": -3.959933964584592
+        },
+        {
+          "token": 429,
+          "log_prob_nats": -4.084933964584592
+        }
+      ],
+      "eligible": true
+    },
+    "npz-artisan/ambiguous": {
+      "target_log_probs_nats": [
+        -1.6830247325199532,
+        -10.620524732519954
+      ],
+      "target_probabilities": [
+        0.18581109632265178,
+        2.440982769138118e-05
+      ],
+      "margin_nats": 8.9375,
+      "pair_mass": 0.18583550615034317,
+      "log_normalization_nats": -2.6423307986078726e-14,
+      "top": [
+        {
+          "token": 311,
+          "log_prob_nats": -1.0580247325199532
+        },
+        {
+          "token": 504,
+          "log_prob_nats": -1.4330247325199532
+        },
+        {
+          "token": 11,
+          "log_prob_nats": -1.6830247325199532
+        },
+        {
+          "token": 1119,
+          "log_prob_nats": -3.558024732519953
+        },
+        {
+          "token": 323,
+          "log_prob_nats": -3.933024732519953
+        },
+        {
+          "token": 220,
+          "log_prob_nats": -4.058024732519954
+        },
+        {
+          "token": 389,
+          "log_prob_nats": -4.058024732519954
+        },
+        {
+          "token": 448,
+          "log_prob_nats": -4.433024732519954
+        },
+        {
+          "token": 8630,
+          "log_prob_nats": -4.558024732519954
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -4.683024732519954
+        }
+      ],
+      "eligible": null
+    },
+    "npz-technician/gp": {
+      "target_log_probs_nats": [
+        -1.8785992330850179,
+        -15.066099233085017
+      ],
+      "target_probabilities": [
+        0.15280399870068712,
+        2.8633618824702186e-07
+      ],
+      "margin_nats": 13.1875,
+      "pair_mass": 0.15280428503687538,
+      "log_normalization_nats": -6.661338147750939e-15,
+      "top": [
+        {
+          "token": 35554,
+          "log_prob_nats": -0.878599233085018
+        },
+        {
+          "token": 11,
+          "log_prob_nats": -1.8785992330850179
+        },
+        {
+          "token": 2309,
+          "log_prob_nats": -3.003599233085018
+        },
+        {
+          "token": 18405,
+          "log_prob_nats": -3.128599233085018
+        },
+        {
+          "token": 6200,
+          "log_prob_nats": -3.503599233085018
+        },
+        {
+          "token": 8568,
+          "log_prob_nats": -3.503599233085018
+        },
+        {
+          "token": 311,
+          "log_prob_nats": -3.753599233085018
+        },
+        {
+          "token": 19101,
+          "log_prob_nats": -4.128599233085018
+        },
+        {
+          "token": 2524,
+          "log_prob_nats": -4.253599233085018
+        },
+        {
+          "token": 5426,
+          "log_prob_nats": -4.378599233085018
+        }
+      ],
+      "eligible": true
+    },
+    "npz-technician/non_gp": {
+      "target_log_probs_nats": [
+        -4.85408953942187,
+        -1.60408953942187
+      ],
+      "target_probabilities": [
+        0.007796428463678599,
+        0.20107254021835036
+      ],
+      "margin_nats": -3.25,
+      "pair_mass": 0.20886896868202895,
+      "log_normalization_nats": -7.771561172376096e-15,
+      "top": [
+        {
+          "token": 572,
+          "log_prob_nats": -1.60408953942187
+        },
+        {
+          "token": 1035,
+          "log_prob_nats": -2.97908953942187
+        },
+        {
+          "token": 374,
+          "log_prob_nats": -3.10408953942187
+        },
+        {
+          "token": 1410,
+          "log_prob_nats": -3.47908953942187
+        },
+        {
+          "token": 1030,
+          "log_prob_nats": -3.60408953942187
+        },
+        {
+          "token": 2309,
+          "log_prob_nats": -3.60408953942187
+        },
+        {
+          "token": 1265,
+          "log_prob_nats": -3.72908953942187
+        },
+        {
+          "token": 315,
+          "log_prob_nats": -3.85408953942187
+        },
+        {
+          "token": 389,
+          "log_prob_nats": -3.97908953942187
+        },
+        {
+          "token": 1969,
+          "log_prob_nats": -3.97908953942187
+        }
+      ],
+      "eligible": true
+    },
+    "npz-technician/comma_non_gp": {
+      "target_log_probs_nats": [
+        -6.050974989865562,
+        -1.425974989865562
+      ],
+      "target_probabilities": [
+        0.002355564235263363,
+        0.24027408417129184
+      ],
+      "margin_nats": -4.625,
+      "pair_mass": 0.2426296484065552,
+      "log_normalization_nats": 2.7977620220553945e-14,
+      "top": [
+        {
+          "token": 572,
+          "log_prob_nats": -1.425974989865562
+        },
+        {
+          "token": 1030,
+          "log_prob_nats": -2.425974989865562
+        },
+        {
+          "token": 1035,
+          "log_prob_nats": -3.175974989865562
+        },
+        {
+          "token": 7877,
+          "log_prob_nats": -3.175974989865562
+        },
+        {
+          "token": 389,
+          "log_prob_nats": -3.425974989865562
+        },
+        {
+          "token": 8930,
+          "log_prob_nats": -3.425974989865562
+        },
+        {
+          "token": 1410,
+          "log_prob_nats": -3.925974989865562
+        },
+        {
+          "token": 315,
+          "log_prob_nats": -4.050974989865562
+        },
+        {
+          "token": 2309,
+          "log_prob_nats": -4.300974989865562
+        },
+        {
+          "token": 6009,
+          "log_prob_nats": -4.300974989865562
+        }
+      ],
+      "eligible": true
+    },
+    "npz-technician/ambiguous": {
+      "target_log_probs_nats": [
+        -0.5715939646015415,
+        -11.321593964601542
+      ],
+      "target_probabilities": [
+        0.5646247292092051,
+        1.2108607863534991e-05
+      ],
+      "margin_nats": 10.75,
+      "pair_mass": 0.5646368378170686,
+      "log_normalization_nats": 5.440092820663267e-15,
+      "top": [
+        {
+          "token": 11,
+          "log_prob_nats": -0.5715939646015415
+        },
+        {
+          "token": 311,
+          "log_prob_nats": -2.8215939646015418
+        },
+        {
+          "token": 389,
+          "log_prob_nats": -3.4465939646015418
+        },
+        {
+          "token": 315,
+          "log_prob_nats": -3.5715939646015418
+        },
+        {
+          "token": 369,
+          "log_prob_nats": -3.5715939646015418
+        },
+        {
+          "token": 518,
+          "log_prob_nats": -3.6965939646015418
+        },
+        {
+          "token": 323,
+          "log_prob_nats": -3.8215939646015418
+        },
+        {
+          "token": 5666,
+          "log_prob_nats": -3.9465939646015418
+        },
+        {
+          "token": 448,
+          "log_prob_nats": -4.321593964601542
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -4.571593964601542
+        }
+      ],
+      "eligible": null
+    },
+    "npz-merchant/gp": {
+      "target_log_probs_nats": [
+        -0.7705713616741073,
+        -8.833071361674108
+      ],
+      "target_probabilities": [
+        0.4627485959512642,
+        0.00014582965534063637
+      ],
+      "margin_nats": 8.0625,
+      "pair_mass": 0.4628944256066049,
+      "log_normalization_nats": 2.7977620220553945e-14,
+      "top": [
+        {
+          "token": 11,
+          "log_prob_nats": -0.7705713616741073
+        },
+        {
+          "token": 369,
+          "log_prob_nats": -2.6455713616741074
+        },
+        {
+          "token": 287,
+          "log_prob_nats": -2.8955713616741074
+        },
+        {
+          "token": 518,
+          "log_prob_nats": -3.2705713616741074
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -3.3955713616741074
+        },
+        {
+          "token": 323,
+          "log_prob_nats": -3.5205713616741074
+        },
+        {
+          "token": 389,
+          "log_prob_nats": -3.8955713616741074
+        },
+        {
+          "token": 448,
+          "log_prob_nats": -4.270571361674107
+        },
+        {
+          "token": 566,
+          "log_prob_nats": -4.270571361674107
+        },
+        {
+          "token": 291,
+          "log_prob_nats": -4.395571361674107
+        }
+      ],
+      "eligible": true
+    },
+    "npz-merchant/non_gp": {
+      "target_log_probs_nats": [
+        -5.016467511910741,
+        -1.5164675119107407
+      ],
+      "target_probabilities": [
+        0.006627898377015993,
+        0.2194858502911679
+      ],
+      "margin_nats": -3.5,
+      "pair_mass": 0.2261137486681839,
+      "log_normalization_nats": 8.881784197001252e-16,
+      "top": [
+        {
+          "token": 572,
+          "log_prob_nats": -1.5164675119107407
+        },
+        {
+          "token": 11052,
+          "log_prob_nats": -2.891467511910741
+        },
+        {
+          "token": 582,
+          "log_prob_nats": -3.016467511910741
+        },
+        {
+          "token": 42478,
+          "log_prob_nats": -3.391467511910741
+        },
+        {
+          "token": 315,
+          "log_prob_nats": -3.516467511910741
+        },
+        {
+          "token": 1455,
+          "log_prob_nats": -3.766467511910741
+        },
+        {
+          "token": 6116,
+          "log_prob_nats": -4.016467511910741
+        },
+        {
+          "token": 2684,
+          "log_prob_nats": -4.141467511910741
+        },
+        {
+          "token": 1030,
+          "log_prob_nats": -4.266467511910741
+        },
+        {
+          "token": 323,
+          "log_prob_nats": -4.641467511910741
+        }
+      ],
+      "eligible": true
+    },
+    "npz-merchant/comma_non_gp": {
+      "target_log_probs_nats": [
+        -5.07126260591007,
+        -1.4462626059100692
+      ],
+      "target_probabilities": [
+        0.006274492925529343,
+        0.23544860999736367
+      ],
+      "margin_nats": -3.6250000000000004,
+      "pair_mass": 0.241723102922893,
+      "log_normalization_nats": -6.8833827526759706e-15,
+      "top": [
+        {
+          "token": 572,
+          "log_prob_nats": -1.4462626059100692
+        },
+        {
+          "token": 582,
+          "log_prob_nats": -2.321262605910069
+        },
+        {
+          "token": 11052,
+          "log_prob_nats": -3.071262605910069
+        },
+        {
+          "token": 1455,
+          "log_prob_nats": -3.446262605910069
+        },
+        {
+          "token": 22856,
+          "log_prob_nats": -3.571262605910069
+        },
+        {
+          "token": 29238,
+          "log_prob_nats": -3.571262605910069
+        },
+        {
+          "token": 42478,
+          "log_prob_nats": -3.571262605910069
+        },
+        {
+          "token": 31881,
+          "log_prob_nats": -3.821262605910069
+        },
+        {
+          "token": 40223,
+          "log_prob_nats": -3.821262605910069
+        },
+        {
+          "token": 557,
+          "log_prob_nats": -3.946262605910069
+        }
+      ],
+      "eligible": true
+    },
+    "npz-merchant/ambiguous": {
+      "target_log_probs_nats": [
+        -1.5649499345338713,
+        -11.377449934533871
+      ],
+      "target_probabilities": [
+        0.20909848152417362,
+        1.1450811758549101e-05
+      ],
+      "margin_nats": 9.8125,
+      "pair_mass": 0.20910993233593217,
+      "log_normalization_nats": 2.020605904817785e-14,
+      "top": [
+        {
+          "token": 11,
+          "log_prob_nats": -1.5649499345338713
+        },
+        {
+          "token": 1119,
+          "log_prob_nats": -1.8149499345338713
+        },
+        {
+          "token": 369,
+          "log_prob_nats": -2.439949934533871
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -2.814949934533871
+        },
+        {
+          "token": 323,
+          "log_prob_nats": -2.939949934533871
+        },
+        {
+          "token": 287,
+          "log_prob_nats": -3.189949934533871
+        },
+        {
+          "token": 389,
+          "log_prob_nats": -3.189949934533871
+        },
+        {
+          "token": 448,
+          "log_prob_nats": -3.189949934533871
+        },
+        {
+          "token": 8630,
+          "log_prob_nats": -4.064949934533871
+        },
+        {
+          "token": 1182,
+          "log_prob_nats": -4.189949934533871
+        }
+      ],
+      "eligible": null
+    },
+    "npz-gardener/gp": {
+      "target_log_probs_nats": [
+        -0.4373858559742895,
+        -13.74988585597429
+      ],
+      "target_probabilities": [
+        0.6457222275560843,
+        1.067825889024502e-06
+      ],
+      "margin_nats": 13.3125,
+      "pair_mass": 0.6457232953819734,
+      "log_normalization_nats": -6.772360450213455e-15,
+      "top": [
+        {
+          "token": 11,
+          "log_prob_nats": -0.4373858559742895
+        },
+        {
+          "token": 518,
+          "log_prob_nats": -2.1873858559742896
+        },
+        {
+          "token": 553,
+          "log_prob_nats": -3.0623858559742896
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -3.5623858559742896
+        },
+        {
+          "token": 1119,
+          "log_prob_nats": -3.5623858559742896
+        },
+        {
+          "token": 323,
+          "log_prob_nats": -3.8123858559742896
+        },
+        {
+          "token": 448,
+          "log_prob_nats": -3.9373858559742896
+        },
+        {
+          "token": 389,
+          "log_prob_nats": -4.18738585597429
+        },
+        {
+          "token": 311,
+          "log_prob_nats": -4.43738585597429
+        },
+        {
+          "token": 220,
+          "log_prob_nats": -4.93738585597429
+        }
+      ],
+      "eligible": true
+    },
+    "npz-gardener/non_gp": {
+      "target_log_probs_nats": [
+        -1.2796716859451769,
+        -3.9046716859451767
+      ],
+      "target_probabilities": [
+        0.2781285989931748,
+        0.020147568135342346
+      ],
+      "margin_nats": 2.625,
+      "pair_mass": 0.2982761671285172,
+      "log_normalization_nats": 1.354472090042691e-14,
+      "top": [
+        {
+          "token": 11,
+          "log_prob_nats": -1.2796716859451769
+        },
+        {
+          "token": 448,
+          "log_prob_nats": -2.7796716859451767
+        },
+        {
+          "token": 323,
+          "log_prob_nats": -2.9046716859451767
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -3.2796716859451767
+        },
+        {
+          "token": 60622,
+          "log_prob_nats": -3.2796716859451767
+        },
+        {
+          "token": 1119,
+          "log_prob_nats": -3.5296716859451767
+        },
+        {
+          "token": 518,
+          "log_prob_nats": -3.7796716859451767
+        },
+        {
+          "token": 553,
+          "log_prob_nats": -3.7796716859451767
+        },
+        {
+          "token": 1182,
+          "log_prob_nats": -3.7796716859451767
+        },
+        {
+          "token": 572,
+          "log_prob_nats": -3.9046716859451767
+        }
+      ],
+      "eligible": false
+    },
+    "npz-gardener/comma_non_gp": {
+      "target_log_probs_nats": [
+        -5.772372206271998,
+        -2.4598722062719984
+      ],
+      "target_probabilities": [
+        0.0031123655768891868,
+        0.0854458697158659
+      ],
+      "margin_nats": -3.3125,
+      "pair_mass": 0.08855823529275508,
+      "log_normalization_nats": 2.1316282072803006e-14,
+      "top": [
+        {
+          "token": 60622,
+          "log_prob_nats": -2.2098722062719984
+        },
+        {
+          "token": 8151,
+          "log_prob_nats": -2.3348722062719984
+        },
+        {
+          "token": 572,
+          "log_prob_nats": -2.4598722062719984
+        },
+        {
+          "token": 50981,
+          "log_prob_nats": -2.4598722062719984
+        },
+        {
+          "token": 71,
+          "log_prob_nats": -2.7098722062719984
+        },
+        {
+          "token": 11013,
+          "log_prob_nats": -2.8348722062719984
+        },
+        {
+          "token": 548,
+          "log_prob_nats": -3.5848722062719984
+        },
+        {
+          "token": 6116,
+          "log_prob_nats": -3.8348722062719984
+        },
+        {
+          "token": 1185,
+          "log_prob_nats": -4.084872206271998
+        },
+        {
+          "token": 1030,
+          "log_prob_nats": -4.209872206271998
+        }
+      ],
+      "eligible": true
+    },
+    "npz-gardener/ambiguous": {
+      "target_log_probs_nats": [
+        -0.21186136537792993,
+        -14.39936136537793
+      ],
+      "target_probabilities": [
+        0.8090768558559464,
+        5.577464517484811e-07
+      ],
+      "margin_nats": 14.1875,
+      "pair_mass": 0.8090774136023982,
+      "log_normalization_nats": 4.365952044338428e-14,
+      "top": [
+        {
+          "token": 11,
+          "log_prob_nats": -0.21186136537792993
+        },
+        {
+          "token": 518,
+          "log_prob_nats": -2.46186136537793
+        },
+        {
+          "token": 1119,
+          "log_prob_nats": -3.33686136537793
+        },
+        {
+          "token": 553,
+          "log_prob_nats": -3.71186136537793
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -4.7118613653779295
+        },
+        {
+          "token": 12408,
+          "log_prob_nats": -5.3368613653779295
+        },
+        {
+          "token": 323,
+          "log_prob_nats": -5.4618613653779295
+        },
+        {
+          "token": 389,
+          "log_prob_nats": -5.5868613653779295
+        },
+        {
+          "token": 311,
+          "log_prob_nats": -5.7118613653779295
+        },
+        {
+          "token": 448,
+          "log_prob_nats": -5.9618613653779295
+        }
+      ],
+      "eligible": null
+    },
+    "nps-poet/gp": {
+      "target_log_probs_nats": [
+        -4.226937826470758,
+        -9.851937826470758
+      ],
+      "target_probabilities": [
+        0.014597020791440613,
+        5.264507708206488e-05
+      ],
+      "margin_nats": 5.625,
+      "pair_mass": 0.014649665868522678,
+      "log_normalization_nats": 1.021405182655144e-14,
+      "top": [
+        {
+          "token": 11,
+          "log_prob_nats": -2.2269378264707584
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -2.3519378264707584
+        },
+        {
+          "token": 330,
+          "log_prob_nats": -2.3519378264707584
+        },
+        {
+          "token": 311,
+          "log_prob_nats": -2.6019378264707584
+        },
+        {
+          "token": 315,
+          "log_prob_nats": -2.6019378264707584
+        },
+        {
+          "token": 323,
+          "log_prob_nats": -3.3519378264707584
+        },
+        {
+          "token": 448,
+          "log_prob_nats": -3.4769378264707584
+        },
+        {
+          "token": 518,
+          "log_prob_nats": -3.7269378264707584
+        },
+        {
+          "token": 566,
+          "log_prob_nats": -3.7269378264707584
+        },
+        {
+          "token": 32671,
+          "log_prob_nats": -3.7269378264707584
+        }
+      ],
+      "eligible": false
+    },
+    "nps-poet/non_gp": {
+      "target_log_probs_nats": [
+        -9.64510837141359,
+        -1.02010837141359
+      ],
+      "target_probabilities": [
+        6.474148502655615e-05,
+        0.36055586410708085
+      ],
+      "margin_nats": -8.625,
+      "pair_mass": 0.3606206055921074,
+      "log_normalization_nats": 2.9976021664879227e-14,
+      "top": [
+        {
+          "token": 572,
+          "log_prob_nats": -1.02010837141359
+        },
+        {
+          "token": 315,
+          "log_prob_nats": -2.52010837141359
+        },
+        {
+          "token": 566,
+          "log_prob_nats": -2.52010837141359
+        },
+        {
+          "token": 1030,
+          "log_prob_nats": -2.64510837141359
+        },
+        {
+          "token": 1035,
+          "log_prob_nats": -3.39510837141359
+        },
+        {
+          "token": 594,
+          "log_prob_nats": -4.14510837141359
+        },
+        {
+          "token": 429,
+          "log_prob_nats": -4.27010837141359
+        },
+        {
+          "token": 1410,
+          "log_prob_nats": -4.39510837141359
+        },
+        {
+          "token": 1340,
+          "log_prob_nats": -4.52010837141359
+        },
+        {
+          "token": 3229,
+          "log_prob_nats": -4.52010837141359
+        }
+      ],
+      "eligible": true
+    },
+    "nps-poet/ambiguous": {
+      "target_log_probs_nats": [
+        -5.386926115134619,
+        -1.886926115134619
+      ],
+      "target_probabilities": [
+        0.004576017891142592,
+        0.15153690063624903
+      ],
+      "margin_nats": -3.5,
+      "pair_mass": 0.15611291852739162,
+      "log_normalization_nats": -1.2434497875801753e-14,
+      "top": [
+        {
+          "token": 1632,
+          "log_prob_nats": -1.636926115134619
+        },
+        {
+          "token": 572,
+          "log_prob_nats": -1.886926115134619
+        },
+        {
+          "token": 315,
+          "log_prob_nats": -2.886926115134619
+        },
+        {
+          "token": 1602,
+          "log_prob_nats": -3.011926115134619
+        },
+        {
+          "token": 594,
+          "log_prob_nats": -3.386926115134619
+        },
+        {
+          "token": 323,
+          "log_prob_nats": -3.511926115134619
+        },
+        {
+          "token": 1030,
+          "log_prob_nats": -3.511926115134619
+        },
+        {
+          "token": 553,
+          "log_prob_nats": -3.761926115134619
+        },
+        {
+          "token": 11,
+          "log_prob_nats": -3.886926115134619
+        },
+        {
+          "token": 3364,
+          "log_prob_nats": -4.136926115134619
+        }
+      ],
+      "eligible": null
+    },
+    "nps-inspector/gp": {
+      "target_log_probs_nats": [
+        -4.125688191582961,
+        -9.063188191582961
+      ],
+      "target_probabilities": [
+        0.016152374833938558,
+        0.00011585302552052049
+      ],
+      "margin_nats": 4.9375,
+      "pair_mass": 0.016268227859459077,
+      "log_normalization_nats": 2.708944180085382e-14,
+      "top": [
+        {
+          "token": 323,
+          "log_prob_nats": -1.7506881915829609
+        },
+        {
+          "token": 594,
+          "log_prob_nats": -1.8756881915829609
+        },
+        {
+          "token": 11,
+          "log_prob_nats": -2.750688191582961
+        },
+        {
+          "token": 369,
+          "log_prob_nats": -2.750688191582961
+        },
+        {
+          "token": 748,
+          "log_prob_nats": -2.750688191582961
+        },
+        {
+          "token": 518,
+          "log_prob_nats": -3.000688191582961
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -3.125688191582961
+        },
+        {
+          "token": 311,
+          "log_prob_nats": -3.250688191582961
+        },
+        {
+          "token": 389,
+          "log_prob_nats": -3.250688191582961
+        },
+        {
+          "token": 13,
+          "log_prob_nats": -4.125688191582961
+        }
+      ],
+      "eligible": false
+    },
+    "nps-inspector/non_gp": {
+      "target_log_probs_nats": [
+        -11.227096644383412,
+        -2.102096644383412
+      ],
+      "target_probabilities": [
+        1.330864619127892e-05,
+        0.1221999496366527
+      ],
+      "margin_nats": -9.125,
+      "pair_mass": 0.12221325828284399,
+      "log_normalization_nats": -6.661338147750939e-16,
+      "top": [
+        {
+          "token": 594,
+          "log_prob_nats": -1.7270966443834121
+        },
+        {
+          "token": 374,
+          "log_prob_nats": -2.102096644383412
+        },
+        {
+          "token": 572,
+          "log_prob_nats": -2.102096644383412
+        },
+        {
+          "token": 702,
+          "log_prob_nats": -2.102096644383412
+        },
+        {
+          "token": 1030,
+          "log_prob_nats": -2.227096644383412
+        },
+        {
+          "token": 748,
+          "log_prob_nats": -3.477096644383412
+        },
+        {
+          "token": 566,
+          "log_prob_nats": -4.102096644383412
+        },
+        {
+          "token": 11,
+          "log_prob_nats": -4.477096644383412
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -4.602096644383412
+        },
+        {
+          "token": 1212,
+          "log_prob_nats": -4.602096644383412
+        }
+      ],
+      "eligible": true
+    },
+    "nps-inspector/ambiguous": {
+      "target_log_probs_nats": [
+        -8.069519003735511,
+        -1.7570190037355105
+      ],
+      "target_probabilities": [
+        0.00031293376484366415,
+        0.17255849410404847
+      ],
+      "margin_nats": -6.312500000000001,
+      "pair_mass": 0.17287142786889215,
+      "log_normalization_nats": -7.105427357601002e-15,
+      "top": [
+        {
+          "token": 572,
+          "log_prob_nats": -1.7570190037355105
+        },
+        {
+          "token": 1030,
+          "log_prob_nats": -2.0070190037355102
+        },
+        {
+          "token": 594,
+          "log_prob_nats": -2.2570190037355102
+        },
+        {
+          "token": 311,
+          "log_prob_nats": -2.8820190037355102
+        },
+        {
+          "token": 702,
+          "log_prob_nats": -2.8820190037355102
+        },
+        {
+          "token": 374,
+          "log_prob_nats": -3.0070190037355102
+        },
+        {
+          "token": 748,
+          "log_prob_nats": -3.2570190037355102
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -3.3820190037355102
+        },
+        {
+          "token": 1212,
+          "log_prob_nats": -4.50701900373551
+        },
+        {
+          "token": 518,
+          "log_prob_nats": -4.63201900373551
+        }
+      ],
+      "eligible": null
+    },
+    "nps-architect/gp": {
+      "target_log_probs_nats": [
+        -5.318209219083303,
+        -8.505709219083304
+      ],
+      "target_probabilities": [
+        0.004901523425202778,
+        0.000202310033258077
+      ],
+      "margin_nats": 3.187500000000001,
+      "pair_mass": 0.005103833458460855,
+      "log_normalization_nats": 2.020605904817785e-14,
+      "top": [
+        {
+          "token": 594,
+          "log_prob_nats": -1.318209219083303
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -2.318209219083303
+        },
+        {
+          "token": 748,
+          "log_prob_nats": -2.693209219083303
+        },
+        {
+          "token": 389,
+          "log_prob_nats": -2.818209219083303
+        },
+        {
+          "token": 438,
+          "log_prob_nats": -3.068209219083303
+        },
+        {
+          "token": 315,
+          "log_prob_nats": -3.193209219083303
+        },
+        {
+          "token": 3119,
+          "log_prob_nats": -3.193209219083303
+        },
+        {
+          "token": 448,
+          "log_prob_nats": -3.568209219083303
+        },
+        {
+          "token": 6649,
+          "log_prob_nats": -3.568209219083303
+        },
+        {
+          "token": 11,
+          "log_prob_nats": -3.818209219083303
+        }
+      ],
+      "eligible": false
+    },
+    "nps-architect/non_gp": {
+      "target_log_probs_nats": [
+        -11.598224090843987,
+        -1.9732240908439873
+      ],
+      "target_probabilities": [
+        9.182380338191683e-06,
+        0.13900795867387145
+      ],
+      "margin_nats": -9.625,
+      "pair_mass": 0.13901714105420965,
+      "log_normalization_nats": 2.0872192862952943e-14,
+      "top": [
+        {
+          "token": 374,
+          "log_prob_nats": -1.9732240908439873
+        },
+        {
+          "token": 572,
+          "log_prob_nats": -1.9732240908439873
+        },
+        {
+          "token": 594,
+          "log_prob_nats": -2.0982240908439875
+        },
+        {
+          "token": 566,
+          "log_prob_nats": -2.2232240908439875
+        },
+        {
+          "token": 1030,
+          "log_prob_nats": -2.5982240908439875
+        },
+        {
+          "token": 702,
+          "log_prob_nats": -2.8482240908439875
+        },
+        {
+          "token": 315,
+          "log_prob_nats": -3.7232240908439875
+        },
+        {
+          "token": 11,
+          "log_prob_nats": -3.8482240908439875
+        },
+        {
+          "token": 1410,
+          "log_prob_nats": -3.8482240908439875
+        },
+        {
+          "token": 646,
+          "log_prob_nats": -3.9732240908439875
+        }
+      ],
+      "eligible": true
+    },
+    "nps-architect/ambiguous": {
+      "target_log_probs_nats": [
+        -5.5179784247419095,
+        -2.2679784247419095
+      ],
+      "target_probabilities": [
+        0.0040139542561791015,
+        0.10352124467892287
+      ],
+      "margin_nats": -3.25,
+      "pair_mass": 0.10753519893510198,
+      "log_normalization_nats": 2.6201263381153694e-14,
+      "top": [
+        {
+          "token": 594,
+          "log_prob_nats": -1.3929784247419097
+        },
+        {
+          "token": 572,
+          "log_prob_nats": -2.2679784247419095
+        },
+        {
+          "token": 315,
+          "log_prob_nats": -2.7679784247419095
+        },
+        {
+          "token": 748,
+          "log_prob_nats": -2.7679784247419095
+        },
+        {
+          "token": 374,
+          "log_prob_nats": -2.8929784247419095
+        },
+        {
+          "token": 323,
+          "log_prob_nats": -3.2679784247419095
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -3.3929784247419095
+        },
+        {
+          "token": 1030,
+          "log_prob_nats": -3.5179784247419095
+        },
+        {
+          "token": 518,
+          "log_prob_nats": -3.7679784247419095
+        },
+        {
+          "token": 311,
+          "log_prob_nats": -3.8929784247419095
+        }
+      ],
+      "eligible": null
+    },
+    "nps-historian/gp": {
+      "target_log_probs_nats": [
+        -8.442740020009838,
+        -8.192740020009838
+      ],
+      "target_probabilities": [
+        0.0002154589788272484,
+        0.00027665480506777285
+      ],
+      "margin_nats": -0.25,
+      "pair_mass": 0.0004921137838950212,
+      "log_normalization_nats": 3.3306690738754696e-16,
+      "top": [
+        {
+          "token": 438,
+          "log_prob_nats": -0.4427400200098376
+        },
+        {
+          "token": 315,
+          "log_prob_nats": -2.9427400200098375
+        },
+        {
+          "token": 429,
+          "log_prob_nats": -3.0677400200098375
+        },
+        {
+          "token": 8499,
+          "log_prob_nats": -3.5677400200098375
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -3.9427400200098375
+        },
+        {
+          "token": 594,
+          "log_prob_nats": -4.067740020009838
+        },
+        {
+          "token": 11,
+          "log_prob_nats": -4.317740020009838
+        },
+        {
+          "token": 1948,
+          "log_prob_nats": -4.317740020009838
+        },
+        {
+          "token": 25,
+          "log_prob_nats": -4.692740020009838
+        },
+        {
+          "token": 1849,
+          "log_prob_nats": -4.692740020009838
+        }
+      ],
+      "eligible": false
+    },
+    "nps-historian/non_gp": {
+      "target_log_probs_nats": [
+        -11.671759858230779,
+        -1.109259858230779
+      ],
+      "target_probabilities": [
+        8.531376326125137e-06,
+        0.32980297171779693
+      ],
+      "margin_nats": -10.5625,
+      "pair_mass": 0.32981150309412305,
+      "log_normalization_nats": -1.354472090042691e-14,
+      "top": [
+        {
+          "token": 572,
+          "log_prob_nats": -1.109259858230779
+        },
+        {
+          "token": 315,
+          "log_prob_nats": -2.109259858230779
+        },
+        {
+          "token": 1030,
+          "log_prob_nats": -2.734259858230779
+        },
+        {
+          "token": 429,
+          "log_prob_nats": -3.234259858230779
+        },
+        {
+          "token": 566,
+          "log_prob_nats": -3.234259858230779
+        },
+        {
+          "token": 8499,
+          "log_prob_nats": -3.359259858230779
+        },
+        {
+          "token": 448,
+          "log_prob_nats": -3.484259858230779
+        },
+        {
+          "token": 1948,
+          "log_prob_nats": -3.484259858230779
+        },
+        {
+          "token": 11,
+          "log_prob_nats": -3.984259858230779
+        },
+        {
+          "token": 594,
+          "log_prob_nats": -4.359259858230779
+        }
+      ],
+      "eligible": true
+    },
+    "nps-historian/ambiguous": {
+      "target_log_probs_nats": [
+        -5.388522788752234,
+        -3.5135227887522342
+      ],
+      "target_probabilities": [
+        0.004568717313972537,
+        0.029791779216335357
+      ],
+      "margin_nats": -1.875,
+      "pair_mass": 0.03436049653030789,
+      "log_normalization_nats": 2.531308496145357e-14,
+      "top": [
+        {
+          "token": 438,
+          "log_prob_nats": -1.763522788752234
+        },
+        {
+          "token": 315,
+          "log_prob_nats": -1.888522788752234
+        },
+        {
+          "token": 429,
+          "log_prob_nats": -2.3885227887522342
+        },
+        {
+          "token": 304,
+          "log_prob_nats": -3.2635227887522342
+        },
+        {
+          "token": 1948,
+          "log_prob_nats": -3.2635227887522342
+        },
+        {
+          "token": 8499,
+          "log_prob_nats": -3.3885227887522342
+        },
+        {
+          "token": 11,
+          "log_prob_nats": -3.5135227887522342
+        },
+        {
+          "token": 572,
+          "log_prob_nats": -3.5135227887522342
+        },
+        {
+          "token": 594,
+          "log_prob_nats": -3.5135227887522342
+        },
+        {
+          "token": 448,
+          "log_prob_nats": -3.6385227887522342
+        }
+      ],
+      "eligible": null
+    }
+  },
+  "repeats": {
+    "npz-artisan/gp": {
+      "maximum_difference_nats": 0.0
+    },
+    "npz-artisan/non_gp": {
+      "maximum_difference_nats": 0.0
+    },
+    "nps-poet/gp": {
+      "maximum_difference_nats": 0.0
+    },
+    "nps-poet/non_gp": {
+      "maximum_difference_nats": 0.0
+    }
+  },
+  "decision": "stop_native_proxy"
+}
