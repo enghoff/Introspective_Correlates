@@ -63,6 +63,11 @@ def scenario(family, phase, scenario_index, *, companion=False):
     }
 
 
+def matched_natural_tokens(first, second):
+    return bool(first and second and first != second and first[-1] == second[-1]
+                and Counter(first) == Counter(second))
+
+
 def preflight(model_dir):
     sys.path[:0] = [str(PILOT), str(DATA.parent.parent)]
     from resources import limit_threads
@@ -77,8 +82,7 @@ def preflight(model_dir):
     def check_views(family, row):
         passages = row['passages_by_sense']
         natural = [reader.tokens(text)[0] for text in passages]
-        if (natural[0] == natural[1] or Counter(natural[0]) != Counter(natural[1])
-                or reader.tokenizer.decode(natural[0][-1:]) != '.' or natural[0][-1] != natural[1][-1]):
+        if (not matched_natural_tokens(*natural) or reader.tokenizer.decode(natural[0][-1:]) != '.'):
             raise ValueError(f"Natural token match failed for {family['word']}: {row['target']}")
         for question in row['questions']:
             for answer_pair in family['answers']:
