@@ -19,10 +19,13 @@ All 36 planned outer rows and three nested repeats completed, without exclusions
 
 The [manifest](manifest.json) records the pinned model/tokenizer/dependency and source/data/protocol/encoded-plan fingerprints, exact bytes, seed, precision, UTC attempt time, arguments and native template. The [summary](summary.json) retains every endpoint and pair assessment. The [artifact audit](audit.json) validated raw token sums/margins and causal indices against the complete tokenizer preflight layout, verified recorded hashes and reproduced the saved decision. It supports checked computational consistency, not general semantic validity. Byte-exact measured source is saved beside raw artifacts, and the current scorer must match its measured hash for reanalysis.
 
+A later [independent source review](../../reviews/syntax-reducer-source-v1.md) reproduced a NaN-derived-metadata rejection gap. The writer already disallows NaN; no actual nonfinite output was found. An additional [strict audit](strict-audit.json) checked every numeric field in outer rows, nested repeats and supporting JSON, rejecting nonstandard constants and numeric overflow. All values were finite and the 0/12 decision was unchanged. The measured scorer, all outputs and all eligibility/threshold rules were preserved.
+
 Raw events, encoded plan, source snapshots and console transcript remain at `D:/ic-data/syntax-v1-qwen05` and `D:/ic-data/syntax-v1-qwen05.log`. Event SHA-256: `6bf77b92ff18cadc018fd8d21617ad74a6a12b463572f6f502e366f2f7b79b9b`.
 
 ```powershell
 python pilot/syntax/run_screen.py --audit D:/ic-data/syntax-v1-qwen05
+python pilot/tests/audit_syntax_finite.py D:/ic-data/syntax-v1-qwen05
 ```
 
-Follow the predeclared failure branch: one [frozen larger-checkpoint comparison](../../syntax-screen-capacity-v1.md) on identical questions and criteria, explicitly exposed development material. It is not a fresh qualification set, not a causal test of parameter count, and not permission to tune syntax questions or ladder through checkpoints. Preserve this failed outcome irrespective of that comparison's result.
+The predeclared failure branch was one [frozen larger-checkpoint comparison](../../syntax-screen-capacity-v1.md) on identical questions and criteria, explicitly exposed development material. That [comparison is now complete](../syntax-v1-qwen15/README.md) and also failed. It is not a fresh qualification set or a causal test of parameter count. Preserve both outcomes and stop checkpoint escalation; the [measurement reassessment](../../syntax-measurement-reassessment.md) governs the next diagnostic.
