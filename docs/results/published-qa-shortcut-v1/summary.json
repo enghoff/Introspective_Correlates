@@ -1,0 +1,150 @@
+{
+  "datasets": [
+    {
+      "path": "data_csv/garden_path_samelen_readingcomp_contrastive.csv",
+      "sha256": "43fd4230002b3f37aed043e93a333e0dcf1404ef75a3155b52881655d83556ae",
+      "all_rows": {
+        "questions": 144,
+        "pairs": 72,
+        "answered": 144,
+        "correct": 144,
+        "inverted_correct": 0,
+        "both_correct_pairs": 72,
+        "constant_yes_correct": 72,
+        "first_words": {
+          "did": 72,
+          "was": 72
+        }
+      },
+      "source_flag_true": {
+        "questions": 144,
+        "pairs": 72,
+        "answered": 144,
+        "correct": 144,
+        "inverted_correct": 0,
+        "both_correct_pairs": 72,
+        "constant_yes_correct": 72,
+        "first_words": {
+          "did": 72,
+          "was": 72
+        }
+      },
+      "constructions": {
+        "MVRR": {
+          "questions": 48,
+          "pairs": 24,
+          "answered": 48,
+          "correct": 48,
+          "inverted_correct": 0,
+          "both_correct_pairs": 24,
+          "constant_yes_correct": 24,
+          "first_words": {
+            "did": 24,
+            "was": 24
+          }
+        },
+        "NPS": {
+          "questions": 48,
+          "pairs": 24,
+          "answered": 48,
+          "correct": 48,
+          "inverted_correct": 0,
+          "both_correct_pairs": 24,
+          "constant_yes_correct": 24,
+          "first_words": {
+            "did": 24,
+            "was": 24
+          }
+        },
+        "NPZ": {
+          "questions": 48,
+          "pairs": 24,
+          "answered": 48,
+          "correct": 48,
+          "inverted_correct": 0,
+          "both_correct_pairs": 24,
+          "constant_yes_correct": 24,
+          "first_words": {
+            "did": 24,
+            "was": 24
+          }
+        }
+      }
+    },
+    {
+      "path": "data_csv/garden_path_readingcomp.csv",
+      "sha256": "74ffd0d537d3b84556fb45bec13a002ae904ca8ccdc20f6b3f38e4266f4bfd51",
+      "all_rows": {
+        "questions": 288,
+        "pairs": 144,
+        "answered": 288,
+        "correct": 144,
+        "inverted_correct": 144,
+        "both_correct_pairs": 0,
+        "constant_yes_correct": 144,
+        "first_words": {
+          "did": 288
+        }
+      },
+      "source_flag_true": {
+        "questions": 144,
+        "pairs": 72,
+        "answered": 144,
+        "correct": 72,
+        "inverted_correct": 72,
+        "both_correct_pairs": 0,
+        "constant_yes_correct": 72,
+        "first_words": {
+          "did": 144
+        }
+      },
+      "constructions": {
+        "MVRR": {
+          "questions": 96,
+          "pairs": 48,
+          "answered": 96,
+          "correct": 48,
+          "inverted_correct": 48,
+          "both_correct_pairs": 0,
+          "constant_yes_correct": 48,
+          "first_words": {
+            "did": 96
+          }
+        },
+        "NPS": {
+          "questions": 96,
+          "pairs": 48,
+          "answered": 96,
+          "correct": 48,
+          "inverted_correct": 48,
+          "both_correct_pairs": 0,
+          "constant_yes_correct": 48,
+          "first_words": {
+            "did": 96
+          }
+        },
+        "NPZ": {
+          "questions": 96,
+          "pairs": 48,
+          "answered": 96,
+          "correct": 48,
+          "inverted_correct": 48,
+          "both_correct_pairs": 0,
+          "constant_yes_correct": 48,
+          "first_words": {
+            "did": 96
+          }
+        }
+      }
+    }
+  ],
+  "primary_perfect_question_only": true,
+  "unchanged_accuracy_qualifies_sentence_comprehension": false,
+  "natural_model_inference": false,
+  "supplied_labels_independently_truth_validated": false,
+  "source_sha256": "a1559a2466918ef0429635ca765107f876eec9cb2ff5e0643ee6a871b53f7771",
+  "protocol_sha256": "62cd89b027618d3b25783785b0ea9bb3d82fe61359e54662bf8679ac538ee99b",
+  "events_sha256": "fd33ce78368cef7802a3d867e781fcda89add04c1ef51a7f1da7215c81dbc9c1",
+  "git_commit": "f6f2332ce3085baefe07fb85bebb7d17aea6c8d5",
+  "working_tree_dirty": true
+}

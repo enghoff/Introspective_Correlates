@@ -1,0 +1,108 @@
+{
+  "all_events_reconstructed": 432,
+  "method": "Investigator reconstruction without project imports, using named CSV columns",
+  "datasets": [
+    {
+      "path": "data_csv/garden_path_samelen_readingcomp_contrastive.csv",
+      "flag_by_construction": [
+        {
+          "flag": "True",
+          "condition": "MVRR",
+          "questions": 48,
+          "pairs": 24,
+          "answered": 48,
+          "correct": 48,
+          "both_correct_pairs": 24
+        },
+        {
+          "flag": "True",
+          "condition": "NPS",
+          "questions": 48,
+          "pairs": 24,
+          "answered": 48,
+          "correct": 48,
+          "both_correct_pairs": 24
+        },
+        {
+          "flag": "True",
+          "condition": "NPZ",
+          "questions": 48,
+          "pairs": 24,
+          "answered": 48,
+          "correct": 48,
+          "both_correct_pairs": 24
+        }
+      ],
+      "distinct_question_pairs": 72,
+      "pair_multiplicity_histogram": {
+        "1": 72
+      },
+      "distinct_question_strings": 140
+    },
+    {
+      "path": "data_csv/garden_path_readingcomp.csv",
+      "flag_by_construction": [
+        {
+          "flag": "False",
+          "condition": "MVRR",
+          "questions": 48,
+          "pairs": 24,
+          "answered": 48,
+          "correct": 24,
+          "both_correct_pairs": 0
+        },
+        {
+          "flag": "False",
+          "condition": "NPS",
+          "questions": 48,
+          "pairs": 24,
+          "answered": 48,
+          "correct": 24,
+          "both_correct_pairs": 0
+        },
+        {
+          "flag": "False",
+          "condition": "NPZ",
+          "questions": 48,
+          "pairs": 24,
+          "answered": 48,
+          "correct": 24,
+          "both_correct_pairs": 0
+        },
+        {
+          "flag": "True",
+          "condition": "MVRR",
+          "questions": 48,
+          "pairs": 24,
+          "answered": 48,
+          "correct": 24,
+          "both_correct_pairs": 0
+        },
+        {
+          "flag": "True",
+          "condition": "NPS",
+          "questions": 48,
+          "pairs": 24,
+          "answered": 48,
+          "correct": 24,
+          "both_correct_pairs": 0
+        },
+        {
+          "flag": "True",
+          "condition": "NPZ",
+          "questions": 48,
+          "pairs": 24,
+          "answered": 48,
+          "correct": 24,
+          "both_correct_pairs": 0
+        }
+      ],
+      "distinct_question_pairs": 75,
+      "pair_multiplicity_histogram": {
+        "2": 69,
+        "1": 6
+      },
+      "distinct_question_strings": 140
+    }
+  ]
+}
