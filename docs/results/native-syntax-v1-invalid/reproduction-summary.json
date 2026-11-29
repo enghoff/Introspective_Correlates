@@ -1,0 +1,21 @@
+{
+  "vocab_size": 151936,
+  "projection_dtype": "torch.bfloat16",
+  "saved_dtype": "torch.float32",
+  "minimum_log_probability_nats": -34.0162353515625,
+  "maximum_log_probability_nats": -1.2037359476089478,
+  "python_stable_log_normalization_nats": 3.911300354730862e-05,
+  "torch_fp32_log_normalization_nats": 3.910064697265625e-05,
+  "torch_fp64_log_normalization_nats": 3.911300354730862e-05,
+  "probability_sum_fp64": 1.0000391137684708,
+  "exact_fp32_recomputation": true,
+  "fp64_normalization_then_fp32_storage_residual_nats": 1.178825148606677e-08,
+  "maximum_difference_from_fp64_normalized_nats": 4.00543212890625e-05,
+  "raw_sha256": "0ebb473f8e32d30a65e6fcdf166d172f22e0a801837df4f2236d2d12f8b53ce0",
+  "elapsed_seconds": 4.639999999999418,
+  "resources": {
+    "minimum_windows_free_bytes": 9173639168,
+    "maximum_working_set_bytes": 3507531776,
+    "maximum_private_bytes": 4006387712
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "D:\\ic-data\\venv\\Scripts\\python.exe",
+    "pilot/syntax/run_native.py",
+    "--model-dir",
+    "D:/ic-data/qwen-1.5b-instruct",
+    "--output",
+    "D:/ic-data/native-syntax-v1-qwen15"
+  ],
+  "pid": 31648,
+  "started_utc": "2026-11-29T12:33:43.282337+00:00",
+  "ended_utc": "2026-11-29T12:33:51.793148+00:00",
+  "exit_code": 1,
+  "original_manifest_sha256": "d1145697cffe6feeb35e167904dee804f8ef403546b28694c397af653b296834"
+}

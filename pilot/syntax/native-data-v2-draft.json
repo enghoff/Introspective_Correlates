@@ -1,0 +1,13 @@
+{
+  "split": "native-predictive-syntax-development-v2",
+  "scenarios": [
+    {"id":"npz-artisan","family":"NPZ","noun":"vase","gp":"After the artisan examined the vase","non_gp":"After the artisan snored the vase","comma_non_gp":"After the artisan snored, the vase","ambiguous":"After the artisan moved the vase"},
+    {"id":"npz-technician","family":"NPZ","noun":"valve","gp":"Before the technician adjusted the valve","non_gp":"Before the technician hesitated the valve","comma_non_gp":"Before the technician hesitated, the valve","ambiguous":"Before the technician stopped the valve"},
+    {"id":"npz-merchant","family":"NPZ","noun":"carpet","gp":"While the merchant inspected the carpet","non_gp":"While the merchant slept the carpet","comma_non_gp":"While the merchant slept, the carpet","ambiguous":"While the merchant packed the carpet"},
+    {"id":"npz-gardener","family":"NPZ","noun":"hedge","gp":"After the gardener trimmed the hedge","non_gp":"After the gardener stumbled the hedge","comma_non_gp":"After the gardener stumbled, the hedge","ambiguous":"After the gardener pruned the hedge"},
+    {"id":"nps-poet","family":"NPS","noun":"ballad","gp":"The poet recited the ballad","non_gp":"The poet knew that the ballad","ambiguous":"The poet knew the ballad"},
+    {"id":"nps-inspector","family":"NPS","noun":"vessel","gp":"The inspector examined the vessel","non_gp":"The inspector noticed that the vessel","ambiguous":"The inspector noticed the vessel"},
+    {"id":"nps-architect","family":"NPS","noun":"tower","gp":"The architect sketched the tower","non_gp":"The architect discovered that the tower","ambiguous":"The architect discovered the tower"},
+    {"id":"nps-historian","family":"NPS","noun":"treaty","gp":"The historian described the treaty","non_gp":"The historian remembered that the treaty","ambiguous":"The historian remembered the treaty"}
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "question": "Why does the first native vector fail the frozen 1e-5-nat normalization check?",
+  "stopping_rule": "Exactly one forward on the already exposed first prefix; no semantic gate.",
+  "utc": "2026-11-29T12:35:28.299144+00:00",
+  "commit": "9620938925cdab0ff007ae26f62d333fba59c696",
+  "status": "",
+  "signature": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "model_files_sha256": {
+      "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+    },
+    "source_sha256": {
+      "pilot/analyze.py": "b4f231fa62c7a35a4a1689dd6554a384cf391c31b62fb6f7b8201458183995f9",
+      "pilot/modeling.py": "2b1b11a47938452c0c7fa2943f69e2e563c97d604b3ee599ba3fb4af20fffdfa",
+      "pilot/resources.py": "94cb7fc5a044ae91ed566120b5749af42dafbda3fccc12b34977375adb18d049",
+      "pilot/run.py": "446ae80a51b176568c7d0fc474edcfd0aa9113edda9ab0ba0a95518d29e7493d"
+    },
+    "device": "cpu",
+    "precision": "bfloat16",
+    "device_name": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+    "torch_cuda": null,
+    "seed": 1729,
+    "threads": 4,
+    "attention": "eager",
+    "batch_size": 1,
+    "use_cache": false,
+    "generation": null,
+    "patch_layers_zero_indexed": [],
+    "patch_width": null,
+    "probe_layer_zero_indexed": null,
+    "system": "You answer questions about a passage.",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "packages": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "colorama": "0.4.6",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "huggingface-hub": "0.30.2",
+      "idna": "3.20",
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "PyYAML": "6.0.4",
+      "regex": "2026.11.25",
+      "requests": "2.34.2",
+      "safetensors": "0.5.3",
+      "setuptools": "78.1.0",
+      "sympy": "1.13.1",
+      "tokenizers": "0.21.1",
+      "torch": "2.6.0+cpu",
+      "tqdm": "4.70.1",
+      "transformers": "4.51.3",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0"
+    },
+    "reproduction_source_sha256": "51d9bab7bf951fd20ab04f87255401110086de635e94948d5b54167bfa7c61cf",
+    "native_data_sha256": "25ce5331a1dff2bdd2824b57159b6b3c6ee96c30e4e4c82b6d0af581e81868c2"
+  },
+  "item": {
+    "id": "npz-sculptor/gp",
+    "scenario": "npz-sculptor",
+    "family": "NPZ",
+    "condition": "gp",
+    "text": "After the sculptor admired the statue",
+    "noun": "statue",
+    "candidates": [
+      ",",
+      " was"
+    ],
+    "expected": 0,
+    "repeat": true
+  },
+  "layout": {
+    "tokens": [
+      6025,
+      279,
+      26765,
+      269,
+      63647,
+      279,
+      34272
+    ],
+    "target_ids": [
+      11,
+      572
+    ],
+    "position": 6,
+    "noun_span": [
+      6,
+      7
+    ],
+    "noun_tokens": [
+      34272
+    ],
+    "vocab_size": 151936
+  }
+}
