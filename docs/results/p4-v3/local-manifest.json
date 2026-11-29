@@ -1,0 +1,104 @@
+{
+  "signature": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "model_files_sha256": {
+      "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+    },
+    "source_sha256": {
+      "pilot/analyze.py": "b4f231fa62c7a35a4a1689dd6554a384cf391c31b62fb6f7b8201458183995f9",
+      "pilot/modeling.py": "2b1b11a47938452c0c7fa2943f69e2e563c97d604b3ee599ba3fb4af20fffdfa",
+      "pilot/resources.py": "94cb7fc5a044ae91ed566120b5749af42dafbda3fccc12b34977375adb18d049",
+      "pilot/run.py": "446ae80a51b176568c7d0fc474edcfd0aa9113edda9ab0ba0a95518d29e7493d",
+      "pilot/redesign/v3/audit.py": "fb38d12c9a9f6b40896575d24461b3debf923a6d94a9b520669e08490acbdea1",
+      "pilot/redesign/v3/decision.py": "5e7ca550bd219f9ca9b1e727f610457ebb6fe8a643f09f130007efb0ba510153",
+      "pilot/redesign/v3/decision_fixture.py": "49cac52272e29ebbd5bcf2ccd63e9b5b030d7eb9dd144311a288e39f8ce57e51",
+      "pilot/redesign/v3/ledger.py": "9d0407fbd90ec9f7a8bbe572e308405e3a25e15d748331ffec6c19b84b0300a9",
+      "pilot/redesign/v3/ledger_fixture.py": "68f284eabcc294d54b995444d82ee0586fa489311e1199731d6c71dfe002dc6c",
+      "pilot/redesign/v3/qualify.py": "eef1982f03d819379204244eb8092d121f39dd25d3155a0455f1e07a7ccfea22",
+      "pilot/redesign/v3/stage_local.py": "a6629ce98109a54d24d50a2da95e1cee97b45fd4853ffc0f1e7f2d12cddf133b",
+      "pilot/redesign/v3/stimuli.py": "d686a8410e32ee1b952ce9975ff68e59eb4d630530abb39df016c5ed803030f6",
+      "pilot/redesign/v3/tokenizer_fixture.py": "033c862f0bc9d33cddaa12650fd6afe7487ee62623660aa834b733c0ba5593cf",
+      "pilot/redesign/continuations.py": "d1a24ce73fa9972ad5b5a744d5c686e7f16d62bbbb97b962c67e1e864c03bcb0",
+      "pilot/tests/continuation_fixture.py": "4fafb7e6371f4f9c161db8e52a181e7cc2b357f50fee30ae51ab77b22f6a1e7a"
+    },
+    "dataset_sha256": "d570aa2e9ebafd251f02f61690e28e6a6777741eae22444215a04a7f49ccc8e3",
+    "protocol_sha256": "81877dad0803db6c0049f7fe705f54e8052d679bbe2b688be466541e0130f110",
+    "device": "cpu",
+    "precision": "bfloat16",
+    "device_name": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+    "torch_cuda": null,
+    "causal_tolerance_nats": null,
+    "seed": 1729,
+    "threads": 4,
+    "attention": "eager",
+    "batch_size": 1,
+    "use_cache": false,
+    "generation": null,
+    "patch_layers_zero_indexed": [],
+    "patch_width": null,
+    "probe_layer_zero_indexed": 20,
+    "system": "You answer questions about a passage.",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "packages": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "colorama": "0.4.6",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "huggingface-hub": "0.30.2",
+      "idna": "3.20",
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "PyYAML": "6.0.4",
+      "regex": "2026.11.25",
+      "requests": "2.34.2",
+      "safetensors": "0.5.3",
+      "setuptools": "78.1.0",
+      "sympy": "1.13.1",
+      "tokenizers": "0.21.1",
+      "torch": "2.6.0+cpu",
+      "tqdm": "4.70.1",
+      "transformers": "4.51.3",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0"
+    },
+    "planned_ledger_sha256": "32cbc4d18bdb305ccf4b4715c854f60201e2ffb5fda4732230d6a1b9c11bb9a1"
+  },
+  "attempts": [
+    {
+      "commit": "14aba165064463e1c5e7ac4706a62219ea33b0a7",
+      "status": "",
+      "arguments": [
+        "pilot/redesign/v3/qualify.py",
+        "--model-dir",
+        "D:/ic-data/qwen-0.5b-instruct",
+        "--output",
+        "D:/ic-data/p4-v3-local-calibration"
+      ],
+      "completed_before": 0
+    }
+  ],
+  "analysis": "python pilot/redesign/v3/qualify.py --analyze D:\\ic-data\\p4-v3-local-calibration\\events.jsonl",
+  "tokenizer": {
+    "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}\n",
+    "tokenizer_class": "Qwen2TokenizerFast"
+  },
+  "events_sha256": "155cb8ce0469a0f106e5a2548f1b26e9c045f932fec1a9692bfc67b548a5f3b9",
+  "prototypes_sha256": "712a987c91f3e8edd230a9c8716d57eeff4155626aefcf84f0bda3a25881a52b",
+  "elapsed_seconds": 285.375,
+  "resources": {
+    "minimum_windows_free_bytes": 13055254528,
+    "maximum_working_set_bytes": 1726459904,
+    "maximum_private_bytes": 2222686208
+  }
+}

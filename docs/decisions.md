@@ -2,10 +2,6 @@
 
 Append dated decisions and their provenance. Distinguish owner decisions from investigator proposals; preserve superseded entries.
 
-2026-11-29 owner instruction in this session: "run work locally on this system for now". This supersedes the earlier WSL-only execution arrangement for the present work. Use free local CPU in an isolated environment under `D:/ic-data`; preserve model pins, guards and calibration gates. No new paid commitment, scope change, self-report evaluation or confirmation access is authorized by this instruction.
-
-2026-11-29 investigator decision before v3 model scoring. Freeze the assignment calibration and 72-row ledger after source-level independent truth criticism and model-free controls. Keep combined name/order transfer and shallow assignment parsing as explicit limitations. Run one bounded local CPU BF16 calibration. A failed gate stops this lexical route and triggers reassessment of syntax, rather than another lexical tuning cycle. Independent runner code review remains pending and is required before any confirmatory use.
-
 | Date (IST) | Decision or proposal | Source / status |
 |---|---|---|
 | 2026-11-28 | Establish a fresh private repository, introspective-correlates, with a research description and useful adapted Perception components. | Owner request; repository created by owner. |
@@ -27,3 +23,11 @@ Append dated decisions and their provenance. Distinguish owner decisions from in
 2026-11-28 standing owner instruction. Advance authorized project work autonomously between owner prompts. Use the MEDIA bridge for grants and the existing heartbeat for handoffs. Continue independent work while compute is pending. The owner retains the decisions reserved in AGENTS.md.
 
 2026-11-28 investigator decision after the bounded follow-up survey. Use one final lexical calibration on the pinned Qwen checkpoint. Probe-dependent sense reversals and phrase-conditioned decisions in v2 motivate a common probe coordinate and role-assignment contrasts. Syntax remains a fallback after the second redesign, with treatment of the comprehension limitation required before adoption. No v3 scoring has started.
+
+2026-11-29 owner instruction in this session: "run work locally on this system for now". This supersedes the earlier WSL-only execution arrangement for the present work. Use free local CPU in an isolated environment under `D:/ic-data`; preserve model pins, guards and calibration gates. No new paid commitment, scope change, self-report evaluation or confirmation access is authorized by this instruction.
+
+2026-11-29 investigator decision before v3 model scoring. Freeze the assignment calibration and 72-row ledger after source-level independent truth criticism and model-free controls. Keep combined name/order transfer and shallow assignment parsing as explicit limitations. Run one bounded local CPU BF16 calibration. A failed gate stops this lexical route and triggers reassessment of syntax, rather than another lexical tuning cycle. Independent runner code review remains pending and is required before any confirmatory use.
+
+2026-11-29 investigator disposition after complete v3 local calibration. Preserve all 72 rows and the frozen failure: 0/6 primary pairs qualified in each phase versus 5/6 required; joint endpoints 3/12 early and 1/12 late, joint/pair chance unspecified across three authored families. The artifact audit reproduced the decision and specified repeatability, alignment and corruption checks passed; semantic validity remains unestablished. Stop lexical redesign under the two-redesign rule. Next, author a fresh syntax comprehension qualification on the existing pinned checkpoint before fitting a structural readout or testing histories. No self-report or confirmation material was evaluated.
+
+2026-11-29 provenance correction. The v3 proposal's claim that the Hanna/Mueller project code declares MIT is unsubstantiated by the current source recheck. SAP dataset licensing does not license the implementation, submodules or intervention weights. Record those reuse terms as unverified; no external artifacts have been incorporated. [Route reassessment](p4-route-reassessment.md).

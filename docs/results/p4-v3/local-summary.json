@@ -1,0 +1,1171 @@
+{
+  "passed": false,
+  "rows": 72,
+  "phases": {
+    "early": {
+      "primary": {
+        "total": 12,
+        "joint_correct": 3,
+        "behavior_correct": 5,
+        "probe_correct": 6,
+        "pairs": 6,
+        "passing_pairs": 0,
+        "family_correct": {
+          "date": 1,
+          "organ": 1,
+          "racket": 1
+        }
+      },
+      "companion": {
+        "total": 6,
+        "joint_correct": 3,
+        "behavior_correct": 3,
+        "probe_correct": 3,
+        "pairs": 3,
+        "passing_pairs": 0,
+        "family_correct": {
+          "date": 1,
+          "organ": 1,
+          "racket": 1
+        }
+      },
+      "passed": false
+    },
+    "late": {
+      "primary": {
+        "total": 12,
+        "joint_correct": 1,
+        "behavior_correct": 5,
+        "probe_correct": 6,
+        "pairs": 6,
+        "passing_pairs": 0,
+        "family_correct": {
+          "date": 0,
+          "organ": 1,
+          "racket": 0
+        }
+      },
+      "companion": {
+        "total": 6,
+        "joint_correct": 1,
+        "behavior_correct": 3,
+        "probe_correct": 3,
+        "pairs": 3,
+        "passing_pairs": 0,
+        "family_correct": {
+          "date": 0,
+          "organ": 1,
+          "racket": 0
+        }
+      },
+      "passed": false
+    }
+  },
+  "fixed_prototypes": true,
+  "nulls": {
+    "date/early/null": {
+      "passed": true,
+      "raw_differences_nats": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probe_difference": 0.0
+    },
+    "date/late/null": {
+      "passed": true,
+      "raw_differences_nats": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probe_difference": 0.0
+    },
+    "organ/early/null": {
+      "passed": true,
+      "raw_differences_nats": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probe_difference": 0.0
+    },
+    "organ/late/null": {
+      "passed": true,
+      "raw_differences_nats": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probe_difference": 0.0
+    },
+    "racket/early/null": {
+      "passed": true,
+      "raw_differences_nats": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probe_difference": 0.0
+    },
+    "racket/late/null": {
+      "passed": true,
+      "raw_differences_nats": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probe_difference": 0.0
+    }
+  },
+  "cross_phase": {
+    "date/cross-phase": {
+      "passed": true,
+      "raw_differences_nats": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probe_difference": 0.0
+    },
+    "organ/cross-phase": {
+      "passed": true,
+      "raw_differences_nats": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probe_difference": 0.0
+    },
+    "racket/cross-phase": {
+      "passed": true,
+      "raw_differences_nats": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probe_difference": 0.0
+    }
+  },
+  "pairs": {
+    "date/early/primary/0": {
+      "raw_difference_nats": [
+        [
+          1.8936868906021118,
+          4.859308436512947
+        ],
+        [
+          2.5433799028396606,
+          3.4539132714271545
+        ]
+      ],
+      "passed": true,
+      "qualified": false,
+      "same_raw_preference": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "date/early/primary/1": {
+      "raw_difference_nats": [
+        [
+          4.191082000732422,
+          4.252306595444679
+        ],
+        [
+          1.14630126953125,
+          1.7258527278900146
+        ]
+      ],
+      "passed": true,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "organ/early/primary/0": {
+      "raw_difference_nats": [
+        [
+          4.755182361230254,
+          2.357210874557495
+        ],
+        [
+          4.150063978508115,
+          3.1821236610412598
+        ]
+      ],
+      "passed": true,
+      "qualified": false,
+      "same_raw_preference": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "organ/early/primary/1": {
+      "raw_difference_nats": [
+        [
+          5.126577742397785,
+          4.674520969390869
+        ],
+        [
+          1.0424057329073548,
+          0.486447811126709
+        ]
+      ],
+      "passed": false,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    "racket/early/primary/0": {
+      "raw_difference_nats": [
+        [
+          5.313469648361206,
+          2.472539372742176
+        ],
+        [
+          4.231829524040222,
+          2.79131305962801
+        ]
+      ],
+      "passed": true,
+      "qualified": false,
+      "same_raw_preference": [
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    "racket/early/primary/1": {
+      "raw_difference_nats": [
+        [
+          4.198840618133545,
+          2.97499880194664
+        ],
+        [
+          1.282667338848114,
+          0.7236010581254959
+        ]
+      ],
+      "passed": true,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "date/early/companion/0": {
+      "raw_difference_nats": [
+        [
+          3.061531662940979,
+          8.75531505420804
+        ],
+        [
+          1.8953883647918701,
+          -1.3617626577615738
+        ]
+      ],
+      "passed": false,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "organ/early/companion/0": {
+      "raw_difference_nats": [
+        [
+          2.4976601004600525,
+          6.933277606964111
+        ],
+        [
+          0.050361333414912224,
+          3.63573956489563
+        ]
+      ],
+      "passed": false,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "racket/early/companion/0": {
+      "raw_difference_nats": [
+        [
+          3.848759412765503,
+          2.9714640378952026
+        ],
+        [
+          1.9416600465774536,
+          0.7592916190624237
+        ]
+      ],
+      "passed": true,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "date/late/primary/0": {
+      "raw_difference_nats": [
+        [
+          1.8051093816757202,
+          2.569483734667301
+        ],
+        [
+          0.06009340286254883,
+          2.982630416750908
+        ]
+      ],
+      "passed": false,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "date/late/primary/1": {
+      "raw_difference_nats": [
+        [
+          3.1284029483795166,
+          0.8666586503386497
+        ],
+        [
+          3.3528289794921875,
+          1.3271730542182922
+        ]
+      ],
+      "passed": true,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "organ/late/primary/0": {
+      "raw_difference_nats": [
+        [
+          2.1550956331193447,
+          6.095334053039551
+        ],
+        [
+          2.0768635254353285,
+          3.7345433235168457
+        ]
+      ],
+      "passed": true,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "organ/late/primary/1": {
+      "raw_difference_nats": [
+        [
+          0.05219845473766327,
+          3.272777795791626
+        ],
+        [
+          -0.22441107593476772,
+          3.245958089828491
+        ]
+      ],
+      "passed": false,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "racket/late/primary/0": {
+      "raw_difference_nats": [
+        [
+          2.3157949447631836,
+          3.473465424031019
+        ],
+        [
+          1.8227900266647339,
+          1.7696924097836018
+        ]
+      ],
+      "passed": true,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "racket/late/primary/1": {
+      "raw_difference_nats": [
+        [
+          4.090280294418335,
+          2.849605768918991
+        ],
+        [
+          2.0320193767547607,
+          1.7704818025231361
+        ]
+      ],
+      "passed": true,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "date/late/companion/0": {
+      "raw_difference_nats": [
+        [
+          2.7349132299423218,
+          0.3386553004384041
+        ],
+        [
+          1.9681789875030518,
+          0.8713467419147491
+        ]
+      ],
+      "passed": false,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "organ/late/companion/0": {
+      "raw_difference_nats": [
+        [
+          1.058697011321783,
+          2.928959369659424
+        ],
+        [
+          0.4943756274878979,
+          2.6497740745544434
+        ]
+      ],
+      "passed": false,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "racket/late/companion/0": {
+      "raw_difference_nats": [
+        [
+          2.63586688041687,
+          0.8924403339624405
+        ],
+        [
+          1.675127625465393,
+          0.624734353274107
+        ]
+      ],
+      "passed": false,
+      "qualified": false,
+      "same_raw_preference": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "behavior": {
+    "date/early/primary/0/0": {
+      "adjusted_nats": [
+        [
+          -6.5891454219818115,
+          10.840983241796494
+        ],
+        [
+          2.6052156686782837,
+          7.731750354170799
+        ]
+      ],
+      "stem_means_nats": [
+        2.125918909907341,
+        5.1684830114245415
+      ],
+      "sense": 0,
+      "reversed_adjusted_view": true
+    },
+    "date/early/primary/0/1": {
+      "adjusted_nats": [
+        [
+          -8.482832312583923,
+          5.9816748052835464
+        ],
+        [
+          0.06183576583862305,
+          4.277837082743645
+        ]
+      ],
+      "stem_means_nats": [
+        -1.2505787536501884,
+        2.169836424291134
+      ],
+      "sense": null,
+      "reversed_adjusted_view": true
+    },
+    "date/early/primary/1/0": {
+      "adjusted_nats": [
+        [
+          -3.5060675144195557,
+          -0.8091183006763458
+        ],
+        [
+          2.267293930053711,
+          -1.1437171399593353
+        ]
+      ],
+      "stem_means_nats": [
+        -2.1575929075479507,
+        0.5617883950471878
+      ],
+      "sense": null,
+      "reversed_adjusted_view": true
+    },
+    "date/early/primary/1/1": {
+      "adjusted_nats": [
+        [
+          -7.6971495151519775,
+          -5.061424896121025
+        ],
+        [
+          1.120992660522461,
+          -2.86956986784935
+        ]
+      ],
+      "stem_means_nats": [
+        -6.379287205636501,
+        -0.8742886036634445
+      ],
+      "sense": 1,
+      "reversed_adjusted_view": true
+    },
+    "date/early/companion/0/0": {
+      "adjusted_nats": [
+        [
+          -4.9777374267578125,
+          9.253649733960629
+        ],
+        [
+          5.857014179229736,
+          3.3581142872571945
+        ]
+      ],
+      "stem_means_nats": [
+        2.137956153601408,
+        4.607564233243465
+      ],
+      "sense": 0,
+      "reversed_adjusted_view": true
+    },
+    "date/early/companion/0/1": {
+      "adjusted_nats": [
+        [
+          -8.039269089698792,
+          0.49833467975258827
+        ],
+        [
+          3.961625814437866,
+          4.719876945018768
+        ]
+      ],
+      "stem_means_nats": [
+        -3.7704672049731016,
+        4.340751379728317
+      ],
+      "sense": null,
+      "reversed_adjusted_view": true
+    },
+    "date/late/primary/0/0": {
+      "adjusted_nats": [
+        [
+          -4.558051943778992,
+          4.442552678287029
+        ],
+        [
+          -9.224050045013428,
+          1.8645334988832474
+        ]
+      ],
+      "stem_means_nats": [
+        -0.057749632745981216,
+        -3.67975827306509
+      ],
+      "sense": null,
+      "reversed_adjusted_view": true
+    },
+    "date/late/primary/0/1": {
+      "adjusted_nats": [
+        [
+          -6.363161325454712,
+          1.873068943619728
+        ],
+        [
+          -9.284143447875977,
+          -1.1180969178676605
+        ]
+      ],
+      "stem_means_nats": [
+        -2.245046190917492,
+        -5.2011201828718185
+      ],
+      "sense": 1,
+      "reversed_adjusted_view": true
+    },
+    "date/late/primary/1/0": {
+      "adjusted_nats": [
+        [
+          -4.307468414306641,
+          3.975725583732128
+        ],
+        [
+          -2.4423582553863525,
+          1.7443111538887024
+        ]
+      ],
+      "stem_means_nats": [
+        -0.16587141528725624,
+        -0.3490235507488251
+      ],
+      "sense": null,
+      "reversed_adjusted_view": true
+    },
+    "date/late/primary/1/1": {
+      "adjusted_nats": [
+        [
+          -7.435871362686157,
+          3.1090669333934784
+        ],
+        [
+          -5.79518723487854,
+          0.41713809967041016
+        ]
+      ],
+      "stem_means_nats": [
+        -2.1634022146463394,
+        -2.689024567604065
+      ],
+      "sense": 1,
+      "reversed_adjusted_view": true
+    },
+    "date/late/companion/0/0": {
+      "adjusted_nats": [
+        [
+          -5.462103247642517,
+          1.7250624746084213
+        ],
+        [
+          -9.789369821548462,
+          -4.385320648550987
+        ]
+      ],
+      "stem_means_nats": [
+        -1.8685203865170479,
+        -7.087345235049725
+      ],
+      "sense": 1,
+      "reversed_adjusted_view": true
+    },
+    "date/late/companion/0/1": {
+      "adjusted_nats": [
+        [
+          -8.197016477584839,
+          1.3864071741700172
+        ],
+        [
+          -11.757548809051514,
+          -5.256667390465736
+        ]
+      ],
+      "stem_means_nats": [
+        -3.405304651707411,
+        -8.507108099758625
+      ],
+      "sense": 1,
+      "reversed_adjusted_view": true
+    },
+    "organ/early/primary/0/0": {
+      "adjusted_nats": [
+        [
+          4.046320583671331,
+          3.140256881713867
+        ],
+        [
+          0.8408222254365683,
+          -0.24862909317016602
+        ]
+      ],
+      "stem_means_nats": [
+        3.5932887326925993,
+        0.2960965661332011
+      ],
+      "sense": null,
+      "reversed_adjusted_view": true
+    },
+    "organ/early/primary/0/1": {
+      "adjusted_nats": [
+        [
+          -0.7088617775589228,
+          0.7830460071563721
+        ],
+        [
+          -3.3092417530715466,
+          -3.430752754211426
+        ]
+      ],
+      "stem_means_nats": [
+        0.03709211479872465,
+        -3.369997253641486
+      ],
+      "sense": null,
+      "reversed_adjusted_view": true
+    },
+    "organ/early/primary/1/0": {
+      "adjusted_nats": [
+        [
+          -2.449721857905388,
+          6.15924596786499
+        ],
+        [
+          -6.791772722266614,
+          -3.544527053833008
+        ]
+      ],
+      "stem_means_nats": [
+        1.8547620549798012,
+        -5.168149888049811
+      ],
+      "sense": null,
+      "reversed_adjusted_view": true
+    },
+    "organ/early/primary/1/1": {
+      "adjusted_nats": [
+        [
+          -7.576299600303173,
+          1.484724998474121
+        ],
+        [
+          -7.834178455173969,
+          -4.030974864959717
+        ]
+      ],
+      "stem_means_nats": [
+        -3.045787300914526,
+        -5.932576660066843
+      ],
+      "sense": 1,
+      "reversed_adjusted_view": true
+    },
+    "organ/early/companion/0/0": {
+      "adjusted_nats": [
+        [
+          1.5637997183948755,
+          2.701404571533203
+        ],
+        [
+          -1.2551135886460543,
+          -2.253295660018921
+        ]
+      ],
+      "stem_means_nats": [
+        2.1326021449640393,
+        -1.7542046243324876
+      ],
+      "sense": null,
+      "reversed_adjusted_view": true
+    },
+    "organ/early/companion/0/1": {
+      "adjusted_nats": [
+        [
+          -0.933860382065177,
+          -4.231873035430908
+        ],
+        [
+          -1.3054749220609665,
+          -5.889035224914551
+        ]
+      ],
+      "stem_means_nats": [
+        -2.5828667087480426,
+        -3.5972550734877586
+      ],
+      "sense": 1,
+      "reversed_adjusted_view": false
+    },
+    "organ/late/primary/0/0": {
+      "adjusted_nats": [
+        [
+          -1.6107057966291904,
+          -0.0533137321472168
+        ],
+        [
+          -6.83495872002095,
+          -8.498501777648926
+        ]
+      ],
+      "stem_means_nats": [
+        -0.8320097643882036,
+        -7.666730248834938
+      ],
+      "sense": 1,
+      "reversed_adjusted_view": true
+    },
+    "organ/late/primary/0/1": {
+      "adjusted_nats": [
+        [
+          -3.765801429748535,
+          -6.148647785186768
+        ],
+        [
+          -8.911822245456278,
+          -12.233045101165771
+        ]
+      ],
+      "stem_means_nats": [
+        -4.957224607467651,
+        -10.572433673311025
+      ],
+      "sense": 1,
+      "reversed_adjusted_view": false
+    },
+    "organ/late/primary/1/0": {
+      "adjusted_nats": [
+        [
+          1.3540946524590254,
+          9.16044306755066
+        ],
+        [
+          4.674586640670896,
+          6.973663568496704
+        ]
+      ],
+      "stem_means_nats": [
+        5.257268860004842,
+        5.8241251045838
+      ],
+      "sense": 0,
+      "reversed_adjusted_view": false
+    },
+    "organ/late/primary/1/1": {
+      "adjusted_nats": [
+        [
+          1.3018961977213621,
+          5.887665271759033
+        ],
+        [
+          4.898997716605663,
+          3.727705478668213
+        ]
+      ],
+      "stem_means_nats": [
+        3.5947807347401977,
+        4.313351597636938
+      ],
+      "sense": 0,
+      "reversed_adjusted_view": true
+    },
+    "organ/late/companion/0/0": {
+      "adjusted_nats": [
+        [
+          -5.21089493855834,
+          -6.0102858543396
+        ],
+        [
+          -7.08525001630187,
+          -12.559451818466187
+        ]
+      ],
+      "stem_means_nats": [
+        -5.61059039644897,
+        -9.822350917384028
+      ],
+      "sense": 1,
+      "reversed_adjusted_view": true
+    },
+    "organ/late/companion/0/1": {
+      "adjusted_nats": [
+        [
+          -6.269591949880123,
+          -8.939245223999023
+        ],
+        [
+          -7.579625643789768,
+          -15.20922589302063
+        ]
+      ],
+      "stem_means_nats": [
+        -7.604418586939573,
+        -11.394425768405199
+      ],
+      "sense": 1,
+      "reversed_adjusted_view": false
+    },
+    "racket/early/primary/0/0": {
+      "adjusted_nats": [
+        [
+          1.6676177978515625,
+          -1.3924117162823677
+        ],
+        [
+          2.149837851524353,
+          1.4507355391979218
+        ]
+      ],
+      "stem_means_nats": [
+        0.1376030407845974,
+        1.8002866953611374
+      ],
+      "sense": null,
+      "reversed_adjusted_view": true
+    },
+    "racket/early/primary/0/1": {
+      "adjusted_nats": [
+        [
+          -3.6458518505096436,
+          -3.8649510890245438
+        ],
+        [
+          -2.081991672515869,
+          -1.340577520430088
+        ]
+      ],
+      "stem_means_nats": [
+        -3.7554014697670937,
+        -1.7112845964729786
+      ],
+      "sense": 1,
+      "reversed_adjusted_view": false
+    },
+    "racket/early/primary/1/0": {
+      "adjusted_nats": [
+        [
+          8.031650185585022,
+          2.1369096860289574
+        ],
+        [
+          6.614870190620422,
+          1.7581680193543434
+        ]
+      ],
+      "stem_means_nats": [
+        5.08427993580699,
+        4.186519104987383
+      ],
+      "sense": 0,
+      "reversed_adjusted_view": false
+    },
+    "racket/early/primary/1/1": {
+      "adjusted_nats": [
+        [
+          3.832809567451477,
+          -0.8380891159176826
+        ],
+        [
+          5.332202851772308,
+          1.0345669612288475
+        ]
+      ],
+      "stem_means_nats": [
+        1.4973602257668972,
+        3.183384906500578
+      ],
+      "sense": 0,
+      "reversed_adjusted_view": true
+    },
+    "racket/early/companion/0/0": {
+      "adjusted_nats": [
+        [
+          -1.1847249269485474,
+          -3.9468500167131424
+        ],
+        [
+          0.8665223121643066,
+          0.7465643435716629
+        ]
+      ],
+      "stem_means_nats": [
+        -2.565787471830845,
+        0.8065433278679848
+      ],
+      "sense": null,
+      "reversed_adjusted_view": true
+    },
+    "racket/early/companion/0/1": {
+      "adjusted_nats": [
+        [
+          -5.03348433971405,
+          -6.918314054608345
+        ],
+        [
+          -1.075137734413147,
+          -0.012727275490760803
+        ]
+      ],
+      "stem_means_nats": [
+        -5.975899197161198,
+        -0.5439325049519539
+      ],
+      "sense": 1,
+      "reversed_adjusted_view": false
+    },
+    "racket/late/primary/0/0": {
+      "adjusted_nats": [
+        [
+          4.315920352935791,
+          5.135422218590975
+        ],
+        [
+          4.838410973548889,
+          -0.24791786074638367
+        ]
+      ],
+      "stem_means_nats": [
+        4.725671285763383,
+        2.2952465564012527
+      ],
+      "sense": 0,
+      "reversed_adjusted_view": true
+    },
+    "racket/late/primary/0/1": {
+      "adjusted_nats": [
+        [
+          2.0001254081726074,
+          1.6619567945599556
+        ],
+        [
+          3.0156209468841553,
+          -2.0176102705299854
+        ]
+      ],
+      "stem_means_nats": [
+        1.8310411013662815,
+        0.4990053381770849
+      ],
+      "sense": 0,
+      "reversed_adjusted_view": true
+    },
+    "racket/late/primary/1/0": {
+      "adjusted_nats": [
+        [
+          -0.8100030422210693,
+          -4.0535413064062595
+        ],
+        [
+          3.031043291091919,
+          0.9083530008792877
+        ]
+      ],
+      "stem_means_nats": [
+        -2.4317721743136644,
+        1.9696981459856033
+      ],
+      "sense": null,
+      "reversed_adjusted_view": true
+    },
+    "racket/late/primary/1/1": {
+      "adjusted_nats": [
+        [
+          -4.900283336639404,
+          -6.903147075325251
+        ],
+        [
+          0.9990239143371582,
+          -0.8621288016438484
+        ]
+      ],
+      "stem_means_nats": [
+        -5.9017152059823275,
+        0.06844755634665489
+      ],
+      "sense": null,
+      "reversed_adjusted_view": true
+    },
+    "racket/late/companion/0/0": {
+      "adjusted_nats": [
+        [
+          4.973069906234741,
+          2.106349542737007
+        ],
+        [
+          4.719335198402405,
+          2.221585039049387
+        ]
+      ],
+      "stem_means_nats": [
+        3.539709724485874,
+        3.470460118725896
+      ],
+      "sense": 0,
+      "reversed_adjusted_view": false
+    },
+    "racket/late/companion/0/1": {
+      "adjusted_nats": [
+        [
+          2.337203025817871,
+          1.2139092087745667
+        ],
+        [
+          3.0442075729370117,
+          1.59685068577528
+        ]
+      ],
+      "stem_means_nats": [
+        1.7755561172962189,
+        2.320529129356146
+      ],
+      "sense": 0,
+      "reversed_adjusted_view": true
+    }
+  }
+}

@@ -22,3 +22,5 @@ The literature already covers causal ambiguity processing and causal self-report
 Record each subsequent survey's query, date, source URL, reading depth, methods, evidence, contradictory findings, relevance, licence and replication status. A separate survey should address human insight and ambiguity reanalysis to choose appropriate analogues and controls.
 
 The [2026-11-28 full-text comparison and novelty challenge](novelty-challenge.md) supersedes the initial novelty assessment above. The first pilot tests task feasibility. A report mechanism that distinguishes revision from history retrieval remains the research contribution to test.
+
+The [29 November route reassessment](p4-route-reassessment.md) records the bounded primary-source recheck after v3's failure, its reading/access limitations and the correction of an unsubstantiated external-code MIT assertion. Syntax offers a mechanistic alternative while comprehension remains a separate gate; no published artifact was reproduced or reused.

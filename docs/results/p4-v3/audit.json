@@ -1,0 +1,68 @@
+{
+  "artifact_consistent": true,
+  "calibration_passed": false,
+  "rows": 72,
+  "events_sha256": "155cb8ce0469a0f106e5a2548f1b26e9c045f932fec1a9692bfc67b548a5f3b9",
+  "phases": {
+    "early": {
+      "primary": {
+        "total": 12,
+        "joint_correct": 3,
+        "behavior_correct": 5,
+        "probe_correct": 6,
+        "pairs": 6,
+        "passing_pairs": 0,
+        "family_correct": {
+          "date": 1,
+          "organ": 1,
+          "racket": 1
+        }
+      },
+      "companion": {
+        "total": 6,
+        "joint_correct": 3,
+        "behavior_correct": 3,
+        "probe_correct": 3,
+        "pairs": 3,
+        "passing_pairs": 0,
+        "family_correct": {
+          "date": 1,
+          "organ": 1,
+          "racket": 1
+        }
+      },
+      "passed": false
+    },
+    "late": {
+      "primary": {
+        "total": 12,
+        "joint_correct": 1,
+        "behavior_correct": 5,
+        "probe_correct": 6,
+        "pairs": 6,
+        "passing_pairs": 0,
+        "family_correct": {
+          "date": 0,
+          "organ": 1,
+          "racket": 0
+        }
+      },
+      "companion": {
+        "total": 6,
+        "joint_correct": 1,
+        "behavior_correct": 3,
+        "probe_correct": 3,
+        "pairs": 3,
+        "passing_pairs": 0,
+        "family_correct": {
+          "date": 0,
+          "organ": 1,
+          "racket": 0
+        }
+      },
+      "passed": false
+    }
+  },
+  "nulls_passed": 6,
+  "cross_phase_passed": 3
+}
