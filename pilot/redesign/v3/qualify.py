@@ -11,7 +11,7 @@ PILOT = HERE.parents[1]
 ROOT = PILOT.parent
 sys.path[:0] = [str(HERE), str(PILOT), str(PILOT / 'redesign'), str(PILOT / 'tests')]
 
-from ledger import fingerprint, plan, summarize, validate_ledger, replay
+from local_ledger import fingerprint, plan, summarize, validate_ledger, replay
 from stimuli import DATA, load_families, preflight
 
 

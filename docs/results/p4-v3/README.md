@@ -41,6 +41,8 @@ python pilot/tests/audit_v3_calibration.py D:/ic-data/p4-v3-local-calibration
 D:/ic-data/venv/Scripts/python.exe pilot/tests/v3_capture_fixture.py
 ```
 
+After scoring, synchronization discovered parallel remote preparation commits `544a03b` and `1fa5ab1`. Their CUDA runner, full rendered-truth audit and reducer are preserved. To avoid overwriting either implementation, the exact local reducer was renamed `local_ledger.py`; the remote reducer retains `ledger.py`. Imports were reconciled without changing score logic. The measured source remains `14aba16`, with exact original file bytes archived under the raw output's `source-snapshot/` directory. The auditor checks those recorded hashes when current files have changed and requires the current local reducer to match the measured reducer's hash exactly. Both 72-row local and 78-row flat remote synthetic fixtures passed after integration. The two row counts differ because the local artifact nests its six repeats; these are the same 78 planned calls, not independent calibration samples. No additional model inference occurred during integration.
+
 ## Disposition
 
 V2 and v3 are the two unsuccessful redesigns following v1. Honor the stopping rule: stop this lexical instrument route, preserve every failure, and reassess syntax plus the comprehension requirement before another model batch. [Route reassessment](../../p4-route-reassessment.md). The pinned model remains locally available for a separately frozen baseline; no further lexical tuning, manipulated histories, reports or confirmation reading is licensed by these results.

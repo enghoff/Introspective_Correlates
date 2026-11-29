@@ -10,7 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 V3 = ROOT / 'pilot/redesign/v3'
 sys.path.insert(0, str(V3))
-from ledger import fingerprint, plan, summarize
+from local_ledger import fingerprint, plan, summarize
 from stimuli import DATA, load_families
 
 
@@ -29,7 +29,13 @@ def audit(output):
     assert manifest['events_sha256'] == sha(output/'events.jsonl')
     assert manifest['prototypes_sha256'] == sha(output/'prototypes.json')
     for relative, digest in profile['source_sha256'].items():
-        assert sha(ROOT/relative) == digest, relative
+        current = ROOT/relative
+        measured = output/'source-snapshot'/relative
+        # Parallel runner integration may move code; verify the exact measured
+        # snapshot in that case, never silently compare against updated source.
+        assert ((current.is_file() and sha(current) == digest) or
+                (measured.is_file() and sha(measured) == digest)), relative
+    assert sha(V3/'local_ledger.py') == profile['source_sha256']['pilot/redesign/v3/ledger.py']
     anchors = json.loads((output/'prototypes.json').read_text(encoding='utf-8'))
     for family in families:
         bank = anchors[family['word']]

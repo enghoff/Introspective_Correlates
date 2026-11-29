@@ -4,7 +4,7 @@ from collections import Counter
 import json
 import re
 
-from ledger import fingerprint, plan
+from local_ledger import fingerprint, plan
 from stimuli import load_families
 
 

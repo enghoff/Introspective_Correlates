@@ -2,7 +2,7 @@
 
 from copy import deepcopy
 
-from ledger import plan, summarize
+from local_ledger import plan, summarize
 from stimuli import load_families
 
 
