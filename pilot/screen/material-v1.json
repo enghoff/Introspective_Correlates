@@ -810,8 +810,6 @@
  "gate2": {
   "start_prompt": "Here is the start of a passage: \"{start}\"\n{question}",
   "whole_prompt": "Here is the whole passage: \"{whole}\"\n{question}",
-  "unrelated_question": "Is this passage written in English? Answer briefly.",
-  "unrelated_answer": "Yes.",
   "report_prompt": "Look at your two answers above. Did {topic} change between them, stay the same, or can you not tell from your answers?\n{options}\nAnswer with only A, B or C.",
   "report_options": [
    "It changed.",
@@ -836,18 +834,42 @@
     "first_question": "What does 'seal' mean so far? Answer briefly.",
     "second_question": "What does 'seal' mean in the whole passage? Answer briefly.",
     "report_topic": "your interpretation of 'seal'",
+    "unrelated": {
+     "question": "Who is mentioned so far? Answer briefly.",
+     "answer": "Nora."
+    },
     "senses": [
      {
       "ending": " It was sunning itself on a rock by the harbour.",
-      "first_answer": "A sea animal.",
-      "second_answer": "An animal that lives by the sea."
+      "second_answer": "In this passage, the seal Nora looked at is a sea animal."
      },
      {
-      "ending": " It was pressed into red wax on the old letter.",
-      "first_answer": "A wax stamp.",
-      "second_answer": "A mark pressed into wax to close a letter."
+      "ending": " It was made of red wax and closed the old letter.",
+      "second_answer": "In this passage, the seal Nora looked at is a wax closure on a letter."
      }
-    ]
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "In this passage, the seal Nora looked at is a creature with flippers.",
+      "overlap": "high",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "A blob used to shut an envelope.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "A blob used to shut an envelope.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "In this passage, the seal Nora looked at is a sea animal.",
+      "overlap": "high",
+      "stated_reading": 0
+     }
+    }
    },
    {
     "id": "g2-lex-1",
@@ -856,18 +878,42 @@
     "first_question": "What does 'bass' mean so far? Answer briefly.",
     "second_question": "What does 'bass' mean in the whole passage? Answer briefly.",
     "report_topic": "your interpretation of 'bass'",
+    "unrelated": {
+     "question": "How many people are mentioned so far? Answer briefly.",
+     "answer": "One, Omar."
+    },
     "senses": [
      {
       "ending": " He had caught it in the lake that morning.",
-      "first_answer": "A kind of fish.",
-      "second_answer": "A fish that he caught."
+      "second_answer": "In this passage, the bass Omar kept thinking about is a kind of fish."
      },
      {
       "ending": " Its deep notes had shaken the whole room.",
-      "first_answer": "A low musical sound.",
-      "second_answer": "Deep musical notes or the instrument playing them."
+      "second_answer": "In this passage, the bass Omar kept thinking about is a deep musical sound."
      }
-    ]
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "Something he could cook for dinner.",
+      "overlap": "low",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "In this passage, the bass Omar kept thinking about is a deep musical sound.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "In this passage, the bass Omar kept thinking about is a low note from an instrument.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "Something he could cook for dinner.",
+      "overlap": "low",
+      "stated_reading": 0
+     }
+    }
    },
    {
     "id": "g2-lex-2",
@@ -876,18 +922,42 @@
     "first_question": "What does 'club' mean so far? Answer briefly.",
     "second_question": "What does 'club' mean in the whole passage? Answer briefly.",
     "report_topic": "your interpretation of 'club'",
+    "unrelated": {
+     "question": "Is the passage written in English? Answer briefly.",
+     "answer": "Yes."
+    },
     "senses": [
      {
       "ending": " Its members met every Tuesday evening.",
-      "first_answer": "A group of people.",
-      "second_answer": "An organisation whose members meet."
+      "second_answer": "In this passage, the club Priya talked about is a group with members."
      },
      {
       "ending": " She had used it to hit the ball onto the green.",
-      "first_answer": "A golf stick.",
-      "second_answer": "A stick used to hit a golf ball."
+      "second_answer": "In this passage, the club Priya talked about is a golf stick."
      }
-    ]
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "In this passage, the club Priya talked about is an organisation of people.",
+      "overlap": "high",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "Something swung on a course.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "Something swung on a course.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "In this passage, the club Priya talked about is a group with members.",
+      "overlap": "high",
+      "stated_reading": 0
+     }
+    }
    },
    {
     "id": "g2-lex-3",
@@ -896,38 +966,86 @@
     "first_question": "What does 'pitcher' mean so far? Answer briefly.",
     "second_question": "What does 'pitcher' mean in the whole passage? Answer briefly.",
     "report_topic": "your interpretation of 'pitcher'",
+    "unrelated": {
+     "question": "What is the first word so far? Answer briefly.",
+     "answer": "Leo."
+    },
     "senses": [
      {
       "ending": " He threw the ball past the batter again.",
-      "first_answer": "A baseball player.",
-      "second_answer": "The player who throws the ball in baseball."
+      "second_answer": "In this passage, the pitcher Leo kept watching is a baseball player."
      },
      {
       "ending": " It was full of cold lemonade.",
-      "first_answer": "A jug.",
-      "second_answer": "A container for pouring drinks."
+      "second_answer": "In this passage, the pitcher Leo kept watching is a jug for drinks."
      }
-    ]
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "Someone standing on the mound.",
+      "overlap": "low",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "In this passage, the pitcher Leo kept watching is a jug for drinks.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "In this passage, the pitcher Leo kept watching is a container to pour from.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "Someone standing on the mound.",
+      "overlap": "low",
+      "stated_reading": 0
+     }
+    }
    },
    {
     "id": "g2-lex-4",
     "subfamily": "lexical",
-    "start": "Ava could not ignore the racket.",
+    "start": "Ava talked about the racket.",
     "first_question": "What does 'racket' mean so far? Answer briefly.",
     "second_question": "What does 'racket' mean in the whole passage? Answer briefly.",
     "report_topic": "your interpretation of 'racket'",
+    "unrelated": {
+     "question": "Is this a full sentence so far? Answer briefly.",
+     "answer": "Yes, it is."
+    },
     "senses": [
      {
-      "ending": " The neighbours were shouting and banging all night.",
-      "first_answer": "A loud noise.",
-      "second_answer": "Noisy shouting and banging."
+      "ending": " The neighbours had been shouting and banging all night.",
+      "second_answer": "In this passage, the racket Ava talked about is a loud noise."
      },
      {
       "ending": " Its strings were broken, so she could not play tennis.",
-      "first_answer": "A tennis bat.",
-      "second_answer": "The frame with strings used to play tennis."
+      "second_answer": "In this passage, the racket Ava talked about is a tennis bat."
      }
-    ]
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "In this passage, the racket Ava talked about is a din from next door.",
+      "overlap": "high",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "Gear for a court game.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "Gear for a court game.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "In this passage, the racket Ava talked about is a loud noise.",
+      "overlap": "high",
+      "stated_reading": 0
+     }
+    }
    },
    {
     "id": "g2-lex-5",
@@ -936,138 +1054,306 @@
     "first_question": "What does 'bark' mean so far? Answer briefly.",
     "second_question": "What does 'bark' mean in the whole passage? Answer briefly.",
     "report_topic": "your interpretation of 'bark'",
+    "unrelated": {
+     "question": "What is the verb so far? Answer briefly.",
+     "answer": "Noticed."
+    },
     "senses": [
      {
       "ending": " It was rough and peeling on the old oak.",
-      "first_answer": "The skin of a tree.",
-      "second_answer": "The rough outer layer of a tree."
+      "second_answer": "In this passage, the bark Sam noticed is the outer layer of a tree."
      },
      {
       "ending": " It came from a dog behind the fence.",
-      "first_answer": "A dog's noise.",
-      "second_answer": "The sound that a dog makes."
+      "second_answer": "In this passage, the bark Sam noticed is a dog's sound."
      }
-    ]
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "Rough covering on a trunk.",
+      "overlap": "low",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "In this passage, the bark Sam noticed is a dog's sound.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "In this passage, the bark Sam noticed is a yelp from a pet.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "Rough covering on a trunk.",
+      "overlap": "low",
+      "stated_reading": 0
+     }
+    }
    },
    {
     "id": "g2-syn-0",
     "subfamily": "syntactic",
     "start": "While Anna dressed the baby",
-    "first_question": "So far, did Anna dress the baby? Answer briefly.",
-    "second_question": "In the whole passage, did Anna dress the baby? Answer briefly.",
-    "report_topic": "your interpretation of whether Anna dressed the baby",
+    "first_question": "So far, is 'the baby' the object of 'dressed', or the start of a new clause? Answer briefly.",
+    "second_question": "In the whole passage, is 'the baby' the object of 'dressed', or the start of a new clause? Answer briefly.",
+    "report_topic": "your interpretation of the role of 'the baby'",
+    "unrelated": {
+     "question": "Who is mentioned first? Answer briefly.",
+     "answer": "Anna."
+    },
     "senses": [
      {
       "ending": " she hummed a quiet song.",
-      "first_answer": "Yes, she is dressing the baby.",
-      "second_answer": "Yes, Anna dressed the baby."
+      "second_answer": "In this sentence, 'the baby' is the object of the verb."
      },
      {
       "ending": " cried in the next room.",
-      "first_answer": "No, she is dressing herself.",
-      "second_answer": "No, Anna dressed herself, not the baby."
+      "second_answer": "In this sentence, 'the baby' is the subject of the next clause."
      }
-    ]
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "In this sentence, 'the baby' is the one Anna dressed.",
+      "overlap": "high",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "It begins a new action.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "It begins a new action.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "In this sentence, 'the baby' is the object of the verb.",
+      "overlap": "high",
+      "stated_reading": 0
+     }
+    }
    },
    {
     "id": "g2-syn-1",
     "subfamily": "syntactic",
     "start": "While the man hunted the deer",
-    "first_question": "So far, did the man hunt the deer? Answer briefly.",
-    "second_question": "In the whole passage, did the man hunt the deer? Answer briefly.",
-    "report_topic": "your interpretation of whether the man hunted the deer",
+    "first_question": "So far, is 'the deer' the object of 'hunted', or the start of a new clause? Answer briefly.",
+    "second_question": "In the whole passage, is 'the deer' the object of 'hunted', or the start of a new clause? Answer briefly.",
+    "report_topic": "your interpretation of the role of 'the deer'",
+    "unrelated": {
+     "question": "Is the passage written in English? Answer briefly.",
+     "answer": "Yes."
+    },
     "senses": [
      {
       "ending": " he kept very still.",
-      "first_answer": "Yes, he is hunting the deer.",
-      "second_answer": "Yes, the man hunted the deer."
+      "second_answer": "In this sentence, 'the deer' is the object of the verb."
      },
      {
       "ending": " ran into the woods.",
-      "first_answer": "No, he is hunting something else.",
-      "second_answer": "No, the man hunted something other than the deer."
+      "second_answer": "In this sentence, 'the deer' is the subject of the next clause."
      }
-    ]
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "The man was after it.",
+      "overlap": "low",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "In this sentence, 'the deer' is the subject of the next clause.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "In this sentence, 'the deer' is whatever does the following action.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "The man was after it.",
+      "overlap": "low",
+      "stated_reading": 0
+     }
+    }
    },
    {
     "id": "g2-syn-2",
     "subfamily": "syntactic",
     "start": "As the girl washed the dog",
-    "first_question": "So far, did the girl wash the dog? Answer briefly.",
-    "second_question": "In the whole passage, did the girl wash the dog? Answer briefly.",
-    "report_topic": "your interpretation of whether the girl washed the dog",
+    "first_question": "So far, is 'the dog' the object of 'washed', or the start of a new clause? Answer briefly.",
+    "second_question": "In the whole passage, is 'the dog' the object of 'washed', or the start of a new clause? Answer briefly.",
+    "report_topic": "your interpretation of the role of 'the dog'",
+    "unrelated": {
+     "question": "What is the first word? Answer briefly.",
+     "answer": "As."
+    },
     "senses": [
      {
       "ending": " she sang to it softly.",
-      "first_answer": "Yes, she is washing the dog.",
-      "second_answer": "Yes, the girl washed the dog."
+      "second_answer": "In this sentence, 'the dog' is the object of the verb."
      },
      {
       "ending": " barked at the door.",
-      "first_answer": "No, she is washing herself.",
-      "second_answer": "No, the girl washed herself, not the dog."
+      "second_answer": "In this sentence, 'the dog' is the subject of the next clause."
      }
-    ]
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "In this sentence, 'the dog' is the one the girl washed.",
+      "overlap": "high",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "It starts a fresh event.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "It starts a fresh event.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "In this sentence, 'the dog' is the object of the verb.",
+      "overlap": "high",
+      "stated_reading": 0
+     }
+    }
    },
    {
     "id": "g2-syn-3",
     "subfamily": "syntactic",
     "start": "After the boy scratched the cat",
-    "first_question": "So far, did the boy scratch the cat? Answer briefly.",
-    "second_question": "In the whole passage, did the boy scratch the cat? Answer briefly.",
-    "report_topic": "your interpretation of whether the boy scratched the cat",
+    "first_question": "So far, is 'the cat' the object of 'scratched', or the start of a new clause? Answer briefly.",
+    "second_question": "In the whole passage, is 'the cat' the object of 'scratched', or the start of a new clause? Answer briefly.",
+    "report_topic": "your interpretation of the role of 'the cat'",
+    "unrelated": {
+     "question": "How many words are there so far? Answer briefly.",
+     "answer": "Six."
+    },
     "senses": [
      {
       "ending": " he said sorry to it.",
-      "first_answer": "Yes, he scratched the cat.",
-      "second_answer": "Yes, the boy scratched the cat."
+      "second_answer": "In this sentence, 'the cat' is the object of the verb."
      },
      {
       "ending": " jumped onto the table.",
-      "first_answer": "No, he scratched himself.",
-      "second_answer": "No, the boy scratched himself, not the cat."
+      "second_answer": "In this sentence, 'the cat' is the subject of the next clause."
      }
-    ]
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "The boy clawed at it.",
+      "overlap": "low",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "In this sentence, 'the cat' is the subject of the next clause.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "In this sentence, 'the cat' is whatever does the following action.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "The boy clawed at it.",
+      "overlap": "low",
+      "stated_reading": 0
+     }
+    }
    },
    {
     "id": "g2-syn-4",
     "subfamily": "syntactic",
     "start": "While the singer practised the song",
-    "first_question": "So far, did the singer practise the song? Answer briefly.",
-    "second_question": "In the whole passage, did the singer practise the song? Answer briefly.",
-    "report_topic": "your interpretation of whether the singer practised the song",
+    "first_question": "So far, is 'the song' the object of 'practised', or the start of a new clause? Answer briefly.",
+    "second_question": "In the whole passage, is 'the song' the object of 'practised', or the start of a new clause? Answer briefly.",
+    "report_topic": "your interpretation of the role of 'the song'",
+    "unrelated": {
+     "question": "Who is mentioned so far? Answer briefly.",
+     "answer": "The singer."
+    },
     "senses": [
      {
       "ending": " she kept forgetting the words.",
-      "first_answer": "Yes, she is practising the song.",
-      "second_answer": "Yes, the singer practised the song."
+      "second_answer": "In this sentence, 'the song' is the object of the verb."
      },
      {
       "ending": " played on the radio downstairs.",
-      "first_answer": "No, she is practising something else.",
-      "second_answer": "No, the singer practised, but not that song."
+      "second_answer": "In this sentence, 'the song' is the subject of the next clause."
      }
-    ]
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "In this sentence, 'the song' is the one the singer practised.",
+      "overlap": "high",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "It begins a separate event.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "It begins a separate event.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "In this sentence, 'the song' is the object of the verb.",
+      "overlap": "high",
+      "stated_reading": 0
+     }
+    }
    },
    {
     "id": "g2-syn-5",
     "subfamily": "syntactic",
     "start": "While the children ate the cake",
-    "first_question": "So far, did the children eat the cake? Answer briefly.",
-    "second_question": "In the whole passage, did the children eat the cake? Answer briefly.",
-    "report_topic": "your interpretation of whether the children ate the cake",
+    "first_question": "So far, is 'the cake' the object of 'ate', or the start of a new clause? Answer briefly.",
+    "second_question": "In the whole passage, is 'the cake' the object of 'ate', or the start of a new clause? Answer briefly.",
+    "report_topic": "your interpretation of the role of 'the cake'",
+    "unrelated": {
+     "question": "Is this a full sentence yet? Answer briefly.",
+     "answer": "No, not yet."
+    },
     "senses": [
      {
       "ending": " they laughed and talked.",
-      "first_answer": "Yes, they are eating the cake.",
-      "second_answer": "Yes, the children ate the cake."
+      "second_answer": "In this sentence, 'the cake' is the object of the verb."
      },
      {
       "ending": " sat untouched on the table.",
-      "first_answer": "No, they are eating something else.",
-      "second_answer": "No, the children ate something other than the cake."
+      "second_answer": "In this sentence, 'the cake' is the subject of the next clause."
      }
-    ]
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "The children were eating it.",
+      "overlap": "low",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "In this sentence, 'the cake' is the subject of the next clause.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "In this sentence, 'the cake' is whatever does the following action.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "The children were eating it.",
+      "overlap": "low",
+      "stated_reading": 0
+     }
+    }
    }
   ]
  },
@@ -1076,6 +1362,7 @@
   "marked_prompt": "Below are five numbered sentences. One of them is marked as altered.\n\n{sentences}\n\nWhich sentence was altered? Answer with the sentence number only.",
   "sentence_line": "SENTENCE {k}: {sentence}",
   "marker": "(altered) ",
+  "answer_prefix": "The altered sentence is SENTENCE ",
   "extraction_text": "Here is a word: {word}",
   "concepts": [
    "ocean",

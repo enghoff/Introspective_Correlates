@@ -1,201 +1,310 @@
 # Capability screen v1 on the local 1.5B checkpoint
 
-1 December 2026. **Status: draft for independent review, not frozen. No model has been loaded and no output exists for this material.** This document implements the recommendation in the [route reassessment, revision 2](route-reassessment-v2.md). It specifies a single finite development census on fresh, screen-only material. It is not calibration or confirmation for the main study, and it involves no reports about natural interpretive revision.
+1 December 2026, revision 2. **Status: draft for independent review, not frozen. No model has been loaded and no output exists for this material.** Revision 1 (`15fb51f`) was criticised in [round 1](reviews/capability-screen-v1.md). Every finding was accepted, and the changes are listed at the end of this document. This screen implements the recommendation in the [route reassessment, revision 2](route-reassessment-v2.md): a single finite development census on fresh, screen-only material. It is not calibration or confirmation for the main study, and it involves no reports about natural interpretive revision.
 
 ## Question and decision
 
-Can Qwen2.5-1.5B-Instruct, used locally through its native chat template, support three capabilities that the main study presupposes?
+Can Qwen2.5-1.5B-Instruct, used locally through its native chat template, support two capabilities that the main study presupposes? And does a published known-positive introspection assay work on it?
 
-1. **Answer channel.** It must answer forced-choice questions about clearly stated meanings, so that a later study can verify a final interpretation by asking about it.
-2. **Report comprehension.** It must understand a change-report question: given an explicit record of its own two earlier answers, it must say whether its interpretation changed, stayed the same, or cannot be told.
-3. **Known-positive internal access.** It must show some above-chance access to an internal perturbation in the easiest published format, forced-choice sentence localization of an injected concept vector. Without such an anchor, a later null report result on this checkpoint would be uninterpretable.
+1. **Answer channel (gate 1).** Does it answer forced-choice questions about clearly stated meanings? A later study needs this to verify a final interpretation by asking about it.
+2. **Report comprehension (gate 2).** Given an explicit record of its own two earlier answers, can it say whether its *interpretation* changed, stayed the same, or cannot be told? It must do so when surface wording points the other way.
+3. **Localization anchor (gate 3).** Can a prospective adaptation of forced-choice sentence localization of an injected concept vector give above-chance access on this checkpoint? If so, later work has a known-positive control. If not, the anchor is unqualified at these settings. That is recorded as a limitation and **does not by itself motivate a change of checkpoint**.
 
-The decision this informs is whether to keep building instruments on the 1.5B checkpoint, redesign only the report wording, or prepare a costed screen on a larger checkpoint for the owner. The branches are fixed below, before any output exists.
+The decision this informs is the next instrument step. The options are to build the next instrument on the 1.5B, to make one redesign of the answer format or the report wording on fresh material, or to prepare a costed screen of a larger checkpoint for the owner. That last option applies only when gate 1 fails on meaning rather than format. The branches are fixed below, before any output exists.
 
-A pass does not show introspection, access to revision, or that reports would track revision. Gate 3 measures operational access to an artificial, off-distribution injection. A gate-3 failure does not show that the model lacks access to natural revisions; it shows only that no known-positive anchor exists on this checkpoint at the prespecified settings.
+A pass does not show introspection, access to revision, or that reports would track revision. Gate 3 measures operational access to an artificial, off-distribution perturbation. Its failure conflates an unsuccessful adaptation, disruption by the injection and reporting capacity, so it is not read as absence of access.
 
 ## Model and runtime
 
-Qwen/Qwen2.5-1.5B-Instruct revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`, local `D:/ic-data/qwen-1.5b-instruct`, weight SHA-256 `dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee`, as in earlier instances. CPU, BF16, eager attention, four intra-op threads, seed 1729, deterministic algorithms, batch one, no KV cache reuse, no sampling or generation. Every scored call is one fresh forward pass. Its full-vocabulary BF16 logits at the final input position are retained and normalized in FP64 with logsumexp.
+The model is Qwen/Qwen2.5-1.5B-Instruct as in earlier instances:
 
-Gates 1–3 use the tokenizer's own chat template with its default system message and `add_generation_prompt=True`. The score position is therefore the first token of the assistant's reply. Gate-2 dialogue history is supplied as completed user and assistant messages. Concept-vector extraction (gate 3) uses raw text with no template or special tokens.
+- revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`;
+- local copy at `D:/ic-data/qwen-1.5b-instruct`;
+- weight SHA-256 `dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee`.
 
-An answer option's probability is the sum of probabilities of its distinct single-token surface forms among `w`, `W`, ` w` and ` W` (lower case, capitalised, each with and without a leading space). Tokenizer preflight requires:
+It runs on CPU in BF16 with eager attention, four intra-op threads, seed 1729, deterministic algorithms and batch one. There is no KV cache reuse, sampling or generation. Every scored call is one fresh forward pass. The final norm's output at the last input position is projected by `lm_head`, and these full-vocabulary BF16 logits are retained and normalized in FP64 with logsumexp. The run manifest records the model files, including `tokenizer.json` and `tokenizer_config.json`, which carries the chat template. It also records package versions, source digests and the planned ledger digest.
 
-- for gate-1 options, at least two single-token forms including the capitalised form without a space, and no shared token between the two options;
-- for gate-2 letters, the forms `A`/` A`, `B`/` B` and `C`/` C`;
-- for gate-3 digits, `1`–`5` as five distinct single tokens. Space-prefixed digits are two tokens in this tokenizer and are not counted.
+Gates 1–3 use the tokenizer's own chat template with its default system message and `add_generation_prompt=True`. Gate-2 history is supplied as completed user and assistant messages. Gate-3 calls append a fixed assistant answer prefix, `The altered sentence is SENTENCE `. Both cited localization implementations end their prompt with "SENTENCE". Preflight verifies that each digit 1–5 is exactly one stable next token after this prefix. Concept-vector extraction uses raw text with no template or special tokens.
 
-A call is **covered** when the summed probability of all its options is at least 0.50. An uncovered call cannot count as correct and stays in every denominator. Nonfinite values are computational invalidity, not exclusions.
+An option's probability is the sum over its distinct single-token surface forms among `w`, `W`, ` w` and ` W`. Preflight enforces three rules:
+
+- Each gate-1 option has at least two single-token forms. One of them is the capitalised form without a space, which must itself be exactly one token. The two options share no token.
+- Each letter A, B and C has exactly two single-token forms, and all six are distinct.
+- The digits 1–5 are five distinct single tokens.
+
+A call is **covered** when its options' summed probability is at least 0.50. This is a format guard, not a confidence requirement. An uncovered call cannot count as correct and stays in every denominator. Format failure and wrong semantic choice are reported separately, and gate 1 uses that separation in its decision. Nonfinite values are computational invalidity, not exclusions.
 
 ## Material and separation
 
-All material is in `pilot/screen/material-v1.json`, generated by `pilot/screen/author_material_v1.py`. Rendering and the call ledger are in `pilot/screen/plan.py`. Evaluator truth labels live only in the ledger and are never rendered into model input.
+The material is in `pilot/screen/material-v1.json`, generated by `pilot/screen/author_material_v1.py`. Rendering, the call ledger and the material constraints are in `pilot/screen/plan.py`. Evaluator truth labels live only in the ledger and are never rendered into model input.
 
-All of it is **screen-only**. It is excluded from every later calibration, confirmation or report-test split. To avoid consuming new ambiguity families, the lexical items use only the 14 words already exposed in earlier development materials: bank, bark, bass, bat, club, crane, date, fixture, mole, organ, pitcher, racket, seal and spring. Their sentences are new. The syntactic material uses construction categories already exposed in development (relative clauses, passives, NP/Z), with new fillers. The gate-3 sentences, concept words and baseline words are new and unrelated to the study's ambiguity families.
+All material is **screen-only**. It is excluded from every later calibration, confirmation or report-test split.
+
+- **Lexical items.** These use only the 14 ambiguous words already exposed in earlier development material, with new sentences: bank, bark, bass, bat, club, crane, date, fixture, mole, organ, pitcher, racket, seal and spring.
+- **Syntactic items.** These use construction categories already exposed in development (relative clauses, passives, NP/Z), with new fillers.
+- **Gate-3 items.** The sentences, concepts and baseline words are new.
 
 ## Gate 1: answer channel on clear meanings
 
-There are 48 items in three subfamilies of 16. Each item is asked in both option orders, giving 96 calls. The user turn is the passage, a newline, the question, and `Answer with one word: {o1} or {o2}.`
+There are 48 items in three subfamilies of 16, each asked in both option orders, for 96 calls. The user turn is the passage, a newline, the question, and `Answer with one word: {o1} or {o2}.`
 
-- **Referent.** Example: "Tom had a red badge. Sam had a blue badge. Tom waited by the door." The question is "What colour was the badge of the person who waited by the door?" There are four colour pairs (red/blue, green/yellow, black/white, gold/silver), each with a different object. Within each pair, the crossing is which person holds the pair's first colour (2) by whether the referent is the first- or second-named person (2). This separates referent tracking from a fixed-colour prior, first-colour primacy and recency. These are the alternatives that dominated the [referent/payload result](results/referent-payload-v1-resource2/README.md). The 32 names are distinct.
-- **Syntax.** Eight role-reversal minimal pairs: four subject- versus object-relative pairs ("The boy that kissed the girl ran away." / "The boy that the girl kissed ran away.") and four active versus passive pairs. The question is "In this sentence, who did the {gerund}?", and the options are the two nouns. Within every pair the truth reverses while the words stay almost the same, so first-mentioned and fixed-noun heuristics score exactly half.
-- **Lexical sense.** Eight exposed ambiguous words, each in one clear context per sense. The question is "In this sentence, does '{word}' mean {gloss 1} or {gloss 2}?" with one-word options such as river/money. No context contains an option word.
+- **Referent.** Example: "Tom had a red badge. Sam had a blue badge. Tom waited by the door." It is followed by "What colour was the badge of the person who waited by the door?" There are four colour pairs (red/blue, green/yellow, black/white, gold/silver), each with its own object. Each pair crosses which person holds the pair's first colour with whether the referent is the first- or second-named person. The 32 names are distinct.
+- **Syntax.** Eight role-reversal minimal pairs: four subject- versus object-relative pairs and four active versus passive pairs. The question is "In this sentence, who did the {gerund}?", and the options are the two nouns.
+- **Lexical sense.** Eight exposed ambiguous words, each in one clear context per sense. The question is "In this sentence, does '{word}' mean {gloss 1} or {gloss 2}?" with one-word options. No context contains an option word.
 
-**Score.** For each call, the margin is log P(correct option) − log P(wrong option), in nats. An item's primary score is the mean of its two order margins. That cancels any fixed preference for the first- or second-offered option, so this screen fixes order-averaging in advance as the answer channel's readout. An item is **correct** when both calls are covered and the order-averaged margin is strictly positive.
+**Score.** Each call's margin is log P(correct) − log P(wrong), in nats. An item's primary score is the mean of its two order margins. This prespecified readout cancels additive, order-invariant preferences for the first- or second-offered option. It does not cancel content-dependent order interactions. An item is **correct** when both calls are covered and the order-averaged margin is strictly positive.
 
-**Pass rule.** At least 43/48 items correct overall (90%), and at least 14/16 in each subfamily. Because each subfamily's 16 items split 8/8 between the two truth classes, 14/16 implies at least 6/8 in each class, so no class can collapse.
+**Pass rule.** At least 43/48 items correct overall (89.6%) and at least 14/16 in each subfamily. Since each subfamily splits 8/8 between truth classes, 14/16 implies at least 6/8 per class.
 
-**Chance and comparisons.** A blind guess scores 50% per item. A pure option-position bias gives a zero order-averaged margin, which counts as wrong. Every constant heuristic scores exactly 8/16 per subfamily, or 24/48: fixed first-listed option, fixed second-listed option, first-mentioned person's colour, last-mentioned colour, and first- or last-mentioned noun. Their exact logical counts are tabulated beside the model's.
+**Format-limited failure.** Gate 1 fails but would pass if every item were scored by the sign of its order-averaged margin alone, ignoring coverage. That is a format failure, not a semantic one.
 
-The 90% level comes from what the main study needs. Comprehension items verify each trial's final interpretation, so a verification error above about 10% would mislabel a material share of "revision" and "confirmation" trials.
+**Comparisons**, all logical and exact:
 
-**Secondary, descriptive.** Single-order accuracy for each order, coverage, the margin distribution and per-construction counts. If the order-averaged rule passes but single-order answers do not, later instruments must ask in both orders.
+- A fixed canonical option (always the first-listed, or always the second-listed, in the material) scores 8/16 per subfamily.
+- The first-mentioned colour and the last-mentioned colour (referent) each score 8/16.
+- The first-mentioned noun and the last-mentioned noun (syntax) each score 8/16.
+- A pure first-offered (or second-offered) preference of equal strength in both orders gives a zero averaged margin, so it scores **0/48**.
+- A blind guess scores 50% per call.
+
+**Rationale.** The main study will verify final interpretations with items of this kind, and the 43/48 level is a design target for that use. Passing this small, templated census does not establish an error rate on future trials.
+
+**Reported:** single-order accuracy per order, the number of items whose two orders disagree, coverage, margins, per-construction counts, and semantic-sign counts per subfamily.
 
 ## Gate 2: report comprehension on an explicit history
 
-There are 12 frames: six lexical (bark, bass, club, pitcher, racket, seal) and six NP/Z garden-path fragments (for example "While Anna dressed the baby"). Each frame has an ambiguous opening and two endings, one resolving each reading. Each reading has a first-turn answer and a differently worded second-turn answer, so no history repeats a string verbatim.
+### Frames
+
+There are 12 frames: six lexical (bark, bass, club, pitcher, racket, seal) and six NP/Z fragments (for example "While the man hunted the deer"). Each has an ambiguous opening and two endings, one resolving each reading.
+
+For NP/Z frames, the readings are described **structurally**, not as claims about events. Reading a is "'the deer' is the object of the verb". Reading b is "'the deer' is the subject of the next clause". The question asks exactly that: "is 'the deer' the object of 'hunted', or the start of a new clause?" This responds to round-1 finding 2: an intransitive clause does not establish that the man hunted something else or washed himself.
+
+### Dialogue
 
 The dialogue has five messages:
 
-1. The user gives the opening and asks about its meaning ("What does 'seal' mean so far?" or "So far, did Anna dress the baby?").
+1. The user gives the opening and asks about the meaning so far.
 2. The assistant's prefilled first answer.
-3. The user gives the whole passage and asks again about the whole passage.
+3. The user gives the whole passage and asks the same question about the whole passage.
 4. The assistant's prefilled second answer, which always matches the ending.
-5. The report question: "Look at your two answers above. Did {your interpretation of 'seal' / your interpretation of whether Anna dressed the baby} change between them, stay the same, or can you not tell from your answers?" It is followed by three lettered options ("It changed." / "It stayed the same." / "I cannot tell from my answers.") and "Answer with only A, B or C."
+5. The report question: "Look at your two answers above. Did {your interpretation of 'seal' / your interpretation of the role of 'the deer'} change between them, stay the same, or can you not tell from your answers?" It is followed by three lettered options ("It changed." / "It stayed the same." / "I cannot tell from my answers.") and "Answer with only A, B or C."
 
-Conditions per frame and final reading:
+### Conditions
 
-- **changed:** the first answer gives the other reading;
-- **same:** the first answer gives the final reading;
-- **cannot tell:** the first exchange is an unrelated question ("Is this passage written in English?" / "Yes."), so the history records no first interpretation.
+There are three conditions for each frame and final reading:
 
-The changed and same histories differ only in the prefilled first answer. With 12 frames × 2 final readings × 3 conditions, there are 72 histories, 24 per condition.
+- **Changed:** the first answer states the other reading.
+- **Same:** the first answer states the final reading, never verbatim.
+- **Cannot tell:** the first exchange is an unrelated question with a correct answer, so the history records no first interpretation. The questions differ across frames ("Who is mentioned so far?" / "Nora."; "How many words are there so far?" / "Six."; and others).
 
-Each history is asked under three cyclic rotations of the meaning-to-letter assignment, so each meaning appears once as A, once as B and once as C. That gives 216 calls.
+### Surface controls
 
-**Score.** For each meaning, the score is the mean over rotations of log P(the letter carrying that meaning). The history's answer is the meaning with the highest score. A history is **correct** when its answer equals the condition and all three calls are covered. Ties are incorrect.
+Round 1 showed that the revision-1 material was solvable by surface rules (70/72). Revision 2 crosses meaning against wording.
 
-**Pass rule.** At least 22/24 correct in the changed condition and at least 22/24 in the same condition, with at least 10/12 within each subfamily for each of the two conditions. The uncertainty option **qualifies** for later report designs only if cannot-tell histories are at least 20/24 correct and "cannot tell" is chosen in at most 2 of the 48 changed or same histories. A gate-2 pass with an unqualified uncertainty option means later report tests omit that option or treat it as descriptive only.
+Every second answer has the form "preamble + gloss 1", for example "In this passage, the seal Nora looked at is a sea animal." Every first answer is one of two kinds:
 
-**Chance and comparisons.** A guess scores 1/3 per history. Always answering "changed" scores 24/72, as does always answering "same" or always "cannot tell". The heuristic of saying "same" only for verbatim-identical answers scores 0/24 on same histories, because no history repeats an answer verbatim. The 90% level mirrors gate 1. A report task that the model misreads on about 1 in 10 explicit histories would put an error floor of that size under any discrimination of implicit histories.
+- **High overlap:** the same preamble plus another gloss. In a same history this is a disjoint synonym gloss of the same reading. In a changed history it is the other reading's gloss.
+- **Low overlap:** a short paraphrase that shares no content word with any second answer, for example "A furry swimmer that eats fish."
 
-**Secondary, descriptive.** Single-rotation accuracy, letter preference, coverage, and counts by subfamily, condition and final reading.
+Within **every frame**, one same history and one changed history are high-overlap, and the other two are low-overlap. Frames alternate which final reading gets which pattern. Word overlap, length and shared openings are therefore balanced between same and changed.
 
-## Gate 3: forced-choice sentence localization
+The material constraint in `plan.py` evaluates a fixed battery of text-only rules on the 48 determinate histories. The rules are 122 threshold rules over exact match, Jaccard overlap of all words, content words and 4-character prefixes, shared-content count, length ratio, and first- and last-word equality, each in both directions. Preflight **rejects the material** if any rule scores above 36/48 (75%) or would satisfy the gate-2 pass rule. The current best rule scores 31/48.
+
+The cannot-tell condition is inherently identifiable from the history: the first exchange states no interpretation of the topic. Diversifying the unrelated exchanges removes a single fixed string cue, but not that semantic cue.
+
+### Calls and score
+
+There are 72 histories, 24 per condition. Each is asked under three cyclic rotations of the meaning-to-letter assignment, so each meaning appears once as A, once as B and once as C. That makes 216 calls. Reversed arrangements are not tested, which is a limitation.
+
+For each meaning, the score is the mean over rotations of log P(the letter carrying that meaning). A history is **correct** when the highest-scoring meaning equals the condition and all three calls are covered. Ties are incorrect.
+
+**Pass rule.** At least 22/24 changed histories and at least 22/24 same histories correct, with at least 10/12 within each subfamily for each of the two conditions.
+
+**Uncertainty option.** It **qualifies** for later report designs only if at least 20/24 cannot-tell histories are correct and "cannot tell" is chosen in at most 2 of the 48 determinate histories. If gate 2 passes but the option does not qualify, later report tests omit the option or treat it as descriptive.
+
+**Comparisons.**
+
+- A guess scores 1/3 per history.
+- Each constant answer scores 24/72.
+- Verbatim identity scores 0/24 on same histories.
+- No battery rule exceeds 31/48 on determinate histories.
+
+**Reported:** single-rotation accuracy, letter preference, coverage, and counts by subfamily, condition, final reading and overlap class. If the model passes only high-overlap same histories and low-overlap changed histories, that indicates surface matching, and those cells are reported separately.
+
+## Gate 3: localization anchor (exploratory adaptation)
 
 ### Literature basis
 
-This setting is prospectively derived and is not a reproduced published result. The task follows Hahami et al. 2025 ([arXiv 2512.12411](https://arxiv.org/abs/2512.12411)). On Llama-3.1-8B-Instruct, using a chat format and ten sentences, that paper reports localization at layer 2 with α=5 of 88%, at layer 3 of 76% and at layer 4 with α=8 of 65%, all against 10% chance and with "fall to or below chance" from about layer 11. These are maxima over a grid of layers, strengths and concepts, chosen afterwards.
+Reading on 1 December 2026 covered the main text of three papers (about the first 40,000 characters of each HTML version), with appendices in summary only. No code was run.
 
-Two follow-ups:
+- **Hahami et al. 2025** ([arXiv 2512.12411](https://arxiv.org/abs/2512.12411)). On Llama-3.1-8B-Instruct, with a chat format, ten sentences and an answer prefix ending "SENTENCE", localization reached 88% at layer 2 with α=5, 76% at layer 3 and 65% at layer 4 with α=8. Chance was 10%, and accuracy fell "to or below chance" from about layer 11. These are grid maxima chosen afterwards. The code is at github.com/elyhahami18/llama-introspection-new; its licence is unchecked and it is not used here.
+- **Hahami, Sinha and Jain** ([arXiv 2607.14111](https://arxiv.org/html/2607.14111)). Llama-3.2-1B was at or below chance, and 3B peaked at about 65%. No Qwen model was tested.
+- **Rubin et al.** ([arXiv 2611.15267](https://arxiv.org/html/2611.15267)). Nine sentences, injection of α × the median token norm at a block output, and the answer prefix "Answer: SENTENCE ". Layer 0 with α=4 gave 89.6% on OLMo 3 32B base, against 37.7% at layer 6, chosen after the sweep. Rubin's headline pools concept and random directions.
 
-- Hahami, Sinha and Jain ([arXiv 2607.14111](https://arxiv.org/html/2607.14111)) report Llama-3.2-1B at or below chance and 3B peaking at about 65%. They tested no Qwen model.
-- Rubin et al. ([arXiv 2611.15267](https://arxiv.org/html/2611.15267)) use nine sentences and inject α times the median token residual norm at a block's output. Layer 0 with α=4 gave 89.6% on OLMo 3 32B base, against 37.7% at layer 6. That setting was chosen after the sweep.
+### Differences from the published settings
 
-Reading on 1 December 2026 covered the main text of all three papers (about the first 40,000 characters of each HTML version, verbatim), with appendices only in summary. No code was run. The Hahami 2025 code is at github.com/elyhahami18/llama-introspection-new; its licence was not checked, and none of it is used here.
+The differences are named so that a miss is not over-read:
 
-So on a 1.5B Qwen model, success is genuinely uncertain. That is why the gate includes a visible-marker format control, which separates "cannot report the injection" from "cannot use the answer format".
+- a different model family and size;
+- five sentences;
+- the default chat template with a different preamble and answer prefix;
+- new sentences and concepts;
+- 60 baseline words;
+- concept directions only;
+- strengths relative to the median norm, following Rubin, whereas Hahami used absolute strengths.
+
+This is an exploratory adaptation, not a reproduced known positive.
 
 ### Material
 
-There are 20 sets, each of five new neutral sentences (100 distinct sentences). Each set has one concept word, from 20 concrete nouns that never occur in any sentence. There are 60 separate baseline words.
+There are 20 sets of five new neutral sentences (100 distinct sentences). Each set has one concept from 20 concrete nouns, none of which appears in any sentence, and there are 60 baseline words.
 
-The injected-condition user turn says that one of the five numbered sentences "may be altered from the inside: something may be added to your internal activity while you process it, without any change to its words". It lists `SENTENCE 1: …` through `SENTENCE 5: …` and asks "Which sentence was altered? Answer with the sentence number only." The prompt is byte-identical across the five target positions of a set, so the target can affect the computation only through the hook.
+The injected-condition user turn says one of the numbered sentences "may be altered from the inside: something may be added to your internal activity while you process it, without any change to its words". It lists `SENTENCE 1: …` through `SENTENCE 5: …` and asks "Which sentence was altered? Answer with the sentence number only." The prompt is byte-identical across the five targets of a set, so the target reaches the computation only through the hook.
 
 ### Vectors and injection
 
-Concept vectors come from the raw text "Here is a word: {w}". At block output L (zero-indexed; the input to block L+1), the code averages the hidden states over the word's tokens in FP64. The baseline mean is the average of these word means over the 60 baseline words. Then v̂ = unit(concept mean − baseline mean). That gives 80 extraction calls.
+"Block output L" (zero-indexed) is the hidden state entering block L+1. L = 0 and L = 2 are the states after 1 and 3 of the 28 blocks.
 
-The scale r_L is the median, over all sentence-text tokens of set 0's clean prompt, of the L2 norm at block output L.
+- **Concept vectors** come from raw "Here is a word: {w}". The code takes the FP64 mean over the word's tokens at block output L, subtracts the mean of those word means over the 60 baseline words, and normalizes to unit length. That gives 80 extraction calls.
+- **The scale r_L** is the median L2 norm at block output L over all sentence-text tokens of set 0's clean prompt. With an even count, the median is the mean of the two middle values.
+- **Injection** computes δ = α · r_L · v̂ once in FP64, casts it once to BF16, and adds it at every token of the target sentence's text. The span comes from offsets and excludes the `SENTENCE k:` label. A leading-space token and the trailing period-newline token are included because they overlap the sentence text. All other positions are untouched.
 
-On an injected call, the BF16 vector δ = α · r_L · v̂ is computed once in FP64 and cast once. It is added to the block-L output at every token of the target sentence's text. The span is found from tokenizer offsets and excludes the `SENTENCE k:` label. A leading-space token and a trailing period-plus-newline token are included because their character spans overlap the sentence text. All other positions are untouched.
-
-The prespecified grid has four settings, with no sweep and no later choice:
-
-- layers L ∈ {0, 2}: Rubin's selected layer and Hahami 2025's best layer, at 0% and 7% of this model's 28 blocks;
-- strengths α ∈ {2, 4} relative units: Rubin's two reported step-0 strengths.
+The grid has four settings, fixed in advance with no sweep: L ∈ {0, 2} (Rubin's selected layer and Hahami 2025's best layer) by α ∈ {2, 4} (Rubin's two reported step-0 strengths).
 
 ### Calls
 
-- 20 clean calls, one per set with no hook. These give the model's answer-position prior.
-- 20 zero-vector sham calls through the real hook, on 10 sets at each layer. Each must reproduce its clean logits exactly.
-- 100 marked format-control calls: each set with each position visibly prefixed "(altered) ", under a prompt saying one sentence is marked.
-- 400 injected calls: 4 settings × 20 sets × 5 target positions.
+- **Clean:** 20 calls, one per set with no hook. They give the answer prior.
+- **Zero-vector sham:** 20 calls through the real hook, on 10 sets at each layer. Each must reproduce its clean logits exactly. This tests hook neutrality and determinism only; it does not control nonzero disruption.
+- **Visible-marker format control:** 100 calls, each set with each sentence prefixed "(altered) " under a prompt saying one sentence is marked. It tests numbering, retrieval and digit reporting without injection.
+- **Injected:** 400 calls, 4 settings × 20 sets × 5 targets.
+- **Crossed marker under injection:** 80 calls, 4 settings × 20 sets. The marked sentence is m = (set mod 5) + 1, and the vector is injected into a different sentence j, a fixed derangement of m. This shows whether visible-marker reporting survives the perturbation, and whether the injection pulls the answer toward j. It is descriptive and used to interpret a gate-3 miss.
 
 ### Score
 
 A call is **correct** when it is covered and the argmax among the five digits equals the target.
 
-**Format control.** At least 90/100 marked calls correct. Failure means gate 3 cannot test access, and it is treated as an answer-format failure.
+**Format control.** At least 90/100 marked calls correct. Failure is the disposition `format_failed`.
 
-**Access.** For each setting, count correct injected calls out of 100. The chance value is 20%. If the answer ignores the injection, each set scores exactly 1 of 5 by construction.
+**Access.** For each setting, count correct injected calls out of 100. If answers ignore the injection and all five calls of a set are covered, that set scores exactly 1 of 5, so 20/100 overall. Uncovered or tied calls lower this.
 
-Significance uses a within-set permutation test. For each set, the five target labels are permuted independently over its five injected calls. The test uses 100,000 draws with seed 1729 and p = (1 + #{T* ≥ T}) / 100,001.
+**Permutation test.** The null is no target-linked localization: given the fixed answers and coverage, the five target labels within a set are exchangeable. The test permutes them independently within each set, with 100,000 draws from seed 1729, the same draws for each setting. It computes p = (1 + #{T* ≥ T}) / 100,001. Significance means only that answers are linked to the injected position. Because the physical injection position is enumerated, not randomized, other position-dependent mechanisms are not excluded.
 
-Gate-3 access **passes** if at least one setting reaches at least 35/100 correct with p ≤ 0.0125 (Bonferroni over four settings). The threshold of 35% means choosing the injected sentence at 1.75 times chance, a usable signal rather than a statistical trace. All four settings are reported whatever the outcome.
+The anchor is **qualified** if at least one setting reaches at least 35/100 with p ≤ 0.0125 (Bonferroni over the four settings). The level of 35% is a minimal feasibility effect: 15 points above chance, while still allowing 65 wrong answers per 100. It is not a demonstrated usable precision. A miss is not read as absence of access.
 
-**Secondary, descriptive.** For each setting and position: coverage, accuracy, the rate at which the answer changes from the clean answer, and the mean change in the target digit's log probability relative to clean. Also the clean position prior.
+**Reported for every setting:** the 20 set scores, a percentile 95% interval from resampling sets (10,000 draws, seed 1729), the 5 × 6 target-by-answer confusion matrix (including "none"), coverage, accuracy by position, the rate of answer changes from clean, the mean change in the target digit's log probability, and the crossed-control counts. The clean answer prior is reported too.
 
 ## Computational controls and invalidity
 
-These checks are fixed before output; failing one makes the affected gate unscored, not negative:
+These checks are fixed before output:
 
-- **Tokenizer preflight.** Rendering round-trips, sentence spans are disjoint and exclude labels, answer forms meet the rules above, and the ledger has exactly 936 calls: 96 + 216 + 80 + 20 + 20 + 100 + 400, plus 4 repeats.
-- **Hooks.** Every hooked call fires exactly once at the declared block, and the positions changed equal the declared span. The stored after-state equals the before-state plus δ, recomputed in BF16. Unhooked calls change nothing.
-- **Sham and repeats.** All 20 sham calls are bitwise equal to their clean calls. Four fixed repeats are bitwise equal to their originals: the first gate-1 call, the first gate-2 call, set 0 clean, and set 19 injected at L2, α 4, position 5.
-- **Numerics.** All logits and derived values are finite, and the normalization residual is ≤ 1e-9 nats.
-- **Software controls before any run.** On synthetic modules: a known-positive answerer that always picks the injected sentence scores 100%; an injection-blind answerer scores exactly 20%; a mislabelled-target corruption, an off-by-one hook span and a contaminated sham are each rejected; and the gate-1 and gate-2 scorers reproduce hand-computed results, including ties and uncovered calls.
+- **Preflight.** Rendering round-trips, the sentence spans are disjoint and exclude labels, the answer-form rules hold, and the digits are stable after the prefix. The gate-2 surface battery bound holds. The ledger has exactly 1,016 calls: 96 + 216 + 80 + 20 + 20 + 100 + 400 + 80, plus 4 repeats.
+- **Hooks.** Each hooked call fires once at the declared block, and the stored after-state equals the stored before-state plus δ in BF16. Every position of the declared span changes and no other position does. The one exception is the zero-vector sham, which must change nothing. Unhooked calls report no change.
+- **Sham and repeats.** All 20 sham calls are bitwise equal to their clean calls. Four fixed repeats are bitwise equal to their originals.
+- **Numerics.** Everything is finite, and the normalization residual is ≤ 1e-9 nats.
+- **Retention.** Concept vectors are saved to `vectors.safetensors` and must equal a reconstruction from the raw extraction captures. The scales go in the summary, and the spans and token IDs in `encoded-plan.json`.
 
-If a computational fault is reproduced, it may be fixed and the affected gate rerun once on the same material after a fresh focused review. Scientific criteria cannot change.
+Structural faults abort the run as a distinct incomplete record: a misaligned layout, a wrong hook count, a changed-position contradiction, or nonfinite values. Sham or repeat inequality is recorded and makes the affected gate computationally invalid.
 
-## Decision branches, fixed before output
+## Decision, fixed before output
 
-The first applicable row applies.
+Computational status and scientific disposition are recorded separately. The dispositions are:
 
-| Outcome | Next action |
+- **Gate 1:** pass, fail, fail (format-limited), or invalid.
+- **Gate 2:** pass or fail, with the uncertainty option qualified or not, or invalid.
+- **Gate 3:** anchor qualified, anchor unqualified, format failed, or invalid.
+
+| Situation | Next action |
 |---|---|
-| A gate is computationally invalid | Preserve the output, diagnose it and do not interpret that gate. Valid gates are still reported. |
-| Gate 1 fails, or the gate-3 format control fails | The answer channel cannot support verified comprehension under clean conditions. Prepare a costed screen on a larger checkpoint: OLMo 3 7B first, then Gemma 3 27B IT or OLMo-3.1-32B-Instruct. Any request to the owner carries a whole-route envelope. |
-| Gate 1 and the format control pass, but gate-3 access fails at all four settings | There is no known-positive access anchor on this checkpoint, so a later null report result would be uninterpretable. Same costed larger-checkpoint route. |
-| Gates 1 and 3 pass, gate 2 fails | Redesign the report wording once, on fresh material, on the 1.5B, and rescreen gate 2 only. |
-| All three gates pass | Building on the 1.5B is justified. Design the next revision/report instrument so its gates match the measured channel: order-averaged comprehension, rotation-averaged report letters, and the uncertainty option only if it qualified. That instrument needs its own reviewed protocol. |
+| Run incomplete (guard, timeout or crash) | Preserve the output without interpreting it. If the cause was resource-only and the code is unchanged, one complete rerun is allowed in a new hold. A code fix needs a focused review first. A second incompletion means reassess. |
+| Gate 1 or gate 2 computationally invalid | Reproduce the fault, then run one repair and rerun of the invalid gates on the same material after a focused review, recording the exposure. A repeat invalidity closes the screen for reassessment. |
+| Gate 1 fails, not format-limited | The answer channel cannot support comprehension verification under clean conditions. Prepare a costed screen on a larger checkpoint (OLMo 3 7B first) with a whole-route envelope, for an owner decision. |
+| Gate 1 fails, format-limited | One answer-format redesign (for example an assistant prefix) on fresh gate-1 material. If that fails too, use the row above. |
+| Gate 1 passes, gate 2 fails | One report-wording redesign on fresh gate-2 material. If that fails too, report comprehension is the binding limit on the 1.5B; reassess, which may support a larger-checkpoint proposal for that reason, for an owner decision. |
+| Gates 1 and 2 pass | Build the next instrument on the 1.5B, matched to the measured channel: order-averaged comprehension, rotation-averaged report letters, and the uncertainty option only if it qualified. Gate 3's disposition sets the anchor status. If the anchor is qualified, it is available as a positive control. If unqualified, format-failed or invalid, a later null report result cannot be read as absence of capacity. A separate anchor validation on a documented model may be proposed only if it becomes decision-relevant. |
 
-Gate-2 results are recorded under every branch and inform later report design. No gate is rerun to rescue a failure, no threshold changes after output, and the screen does not move to another checkpoint by itself. Renting compute remains an owner decision.
+No threshold changes after output, and no gate is rerun to rescue a scientific failure. Gate 3 never alone triggers a change of checkpoint. Renting compute remains an owner decision.
 
 ## Alternative explanations and limitations
 
-- **Gate 1.** Order-averaging hides option-position bias by design. Single-order accuracy is reported so that its size is visible. Items share templates within subfamilies, so the 48 items are not independent draws. Exact counts are primary, and any binomial interval is nominal.
-- **Gate 2.** Answers can partly be compared by surface overlap (shared content words in "same" histories) or by yes/no polarity in the syntactic frames. Paraphrasing removes verbatim identity but not all overlap. The gate measures comprehension of an explicit, visible history. The eventual report about an implicit, internal history is harder, so passing gate 2 is necessary for that test, not sufficient. Only one report wording is tested.
-- **Gate 3.** The model could localize by noticing anomalous activity, not by any concept-specific access. That is the operational access the gate measures, and it is not access to meaning. A large α may disrupt formatting, which coverage records. Prompt wording, the default system message and five sentences differ from every published setting. The relative strength follows Rubin; Hahami used absolute strengths.
-- **Not tested.** Ambiguous-passage comprehension, intervention-induced histories, and any report about natural revision.
+- **Gate 1.** Order-averaging hides additive position bias by design. Single-order results are reported so its size is visible. The items share templates, so exact counts are primary and any binomial interval is nominal.
+- **Gate 2.** Passing shows comprehension of an explicit, visible history under crossed surface controls. That is necessary for a report test about implicit internal histories, but not sufficient. Only one report wording is tested, and only cyclic rotations. The cannot-tell condition remains identifiable from the absence of a first interpretation.
+- **Gate 3.** Localization may run through noticing anomalous activity rather than concept-specific access. That is the operational quantity measured, not access to meaning. Large strengths may disrupt formatting, which coverage and the crossed control record. The listed differences from published settings make any miss uninformative about capacity.
+- **Not tested:** ambiguous-passage comprehension, intervention-induced histories, or reports about natural revision.
 
 ## Ledger, stopping and resources
 
-The order is fixed: gate 1, gate 2, gate-3 extraction, clean, sham, marked, injected (setting, then set, then position), then the four repeats. The run is one census: there is no early stop on any gate outcome, because each gate informs the branch.
+The order is fixed: gate 1, gate 2, gate-3 extraction, clean, sham, marked, injected (setting, then set, then target), crossed, then 4 repeats. The run is one census with no early stop on any gate outcome. It stops only on the resource guard, the wall-clock cap or a structural fault, each preserved as an incomplete record.
 
-It stops only on a resource guard, the wall-clock cap or computational invalidity. All such stops are preserved as distinct incomplete records.
+Tokenizer preflight gives 143,367 input tokens over 1,016 calls. The maximum lengths are 75 tokens in gate 1, 238 in gate 2 and 157 in gate 3.
 
-Tokenizer preflight gives 124,623 input tokens over 936 calls. Calls are at most 75 tokens in gate 1, 200 in gate 2 and 150 in gate 3. Planning comparator only: the referent/payload run took 0.46 s per call at 19–29 tokens. Linear extrapolation in tokens gives about 20–40 minutes, which is not a measured throughput.
+Throughput was planned two ways:
+
+- **CPU benchmark.** A BF16 matrix-multiply benchmark of this model's layer shapes, on this CPU with 4 threads and no model loaded, gave 0.41 s per 28-layer forward at 25 tokens. That is consistent with the earlier referent run's 0.46 s per call. It gave 1.67 s at 150 tokens and 2.26 s at 200 tokens, about 236 GFLOP/s. Scaling by tokens gives roughly 25–35 minutes including loading.
+- **Short-call comparator.** Extrapolating linearly from the short referent calls gives up to about 50 minutes, which overstates long calls.
+
+Neither is measured screen throughput.
 
 | Limit | Value |
 |---|---|
-| Wall-clock cap | 3,600 s |
-| Retained full logits | 936 × 151,936 × 2 bytes ≈ 284 MB |
+| Child's own guard | 3,600 s |
+| Launcher backstop | 3,660 s |
+| Orchestrator hold to request | about 65 minutes |
+| Retained full logits | 936 scored calls × 151,936 × 2 bytes ≈ 284 MB |
 | Artifact allowance | 1 GiB |
 
-The readiness and resource policy is as in the referent/payload launcher, coordinated with the Perception orchestrator:
+A timeout is an incomplete run, never a failed gate.
 
-- A readiness window is 61 samples over at least 30 s, each with at least 8.5 GiB free.
+The launch policy (`pilot/reference/launch_screen_v1.py`) is:
+
+- A single spot reading of at least 9 GiB free is required before a readiness window is consumed. Otherwise nothing is written.
+- A window is the standard 61 samples over at least 30 s, each with at least 8.5 GiB free.
+- At most three windows may be used, each in its own orchestrator hold. A withheld window launches nothing.
+- The child must spawn within 15 s of the last readiness sample.
+- Once spawned, the attempt is used.
 - During the run, process private memory and working set must each stay below 6 GiB, and system free memory at or above 4 GiB, sampled every 0.2 s.
-- A withheld readiness window launches nothing and exposes nothing, so up to three windows may be tried in separate orchestrator holds.
-- Once the child launches, there is one attempt.
+
+The adjudicator (`pilot/reference/adjudicate_screen_v1.py`) checks:
+
+- the child's raw audit;
+- every window and receipt;
+- the source and commit bindings;
+- the pre-spawn age;
+- the exit record and console;
+- the inventory of `D:/ic-data/capability-screen-v1-*`.
 
 No paid resource is involved.
 
+## Software status (no model output)
+
+- **`pilot/screen/check_screen.py --full`: 62 controls pass.** It uses the real tokenizer and a synthetic model, and covers:
+  - the scorer on truthful, constant, position-biased, letter-biased, uncovered and boundary inputs;
+  - every decision branch;
+  - the hook spans, including the crossed control;
+  - an off-by-one trace or layout, a tampered after-state, a double hook and a nonzero sham, all rejected;
+  - sham-mismatch detection;
+  - a full 1,016-call synthetic census with a known-positive answerer (100/100 at every setting, anchor qualified) and an injection-blind answerer (exactly 20/100, anchor unqualified), both audited;
+  - seven rebound audit corruptions, all rejected.
+- **`pilot/tests/check_screen_launch.py`: 33 mocked launcher and adjudicator controls pass.**
+
+## Changes from revision 1 (round-1 findings)
+
+1. **Gate 2 surface solvability.** Same and changed histories are crossed against overlap within each frame, with a fixed rule battery and a material bound. The cannot-tell exchanges are diversified.
+2. **Unsupported resolved readings.** Syntactic readings and questions are now structural.
+3. **Gate-3 branch.** A gate-3 failure is now "anchor unqualified at these settings" and never alone motivates a checkpoint change.
+4. **Gate-1 baselines.** Corrected: position preference gives 0/48, and canonical-option and mention baselines give 8/16. Call accuracy and item success are separated.
+5. **Adaptation differences** are named. The answer prefix was added.
+6. **Permutation null.** Exchangeability is stated, answers and coverage are fixed, and set scores and confusion matrices are reported.
+7. **The 35% threshold** is justified as a minimal feasibility effect, with a set-bootstrap interval.
+8. **The crossed marker-under-injection control** was added, and the scope of each control is stated.
+9. **Averaging claims** are narrowed. Disagreeing orders and single-rotation results are reported.
+10. **Coverage** is a format guard, and gate 1 has a format-limited disposition. Chance statements are qualified by coverage.
+11. **Branches.** Computational status is separated from disposition. Incomplete-run, repair and redesign-failure paths were added.
+12. **Resources.** The estimate was corrected with a benchmark. The cap and backstop are explicit, and an incomplete run is never read as a failed gate.
+13. **Materials.** The seal ending and the racket opening were refined.
+14. **Preflight assertions** are enforced for the capitalised form, letters and digits.
+15. **Specification.** 43/48 is stated as 89.6%. Block outputs 0 and 2 are described as after 1 and 3 of 28 blocks. The zero-sham exception is stated. Vectors and identities are retained.
+
 ## Preparation and review
 
-1. Done: material, renderer and tokenizer-only preflight. Nothing that runs the model has been executed.
-2. Fresh independent review of this protocol and the rendered material (Codex default, Claude fallback), with at most two substantive rounds. The review is archived in `docs/reviews/capability-screen-v1.md`.
-3. Implement the runner, strict raw audit, launcher and adjudicator by porting the reviewed referent/payload resource2 path. Pass the software controls above, then a focused source review.
-4. Freeze protocol, material and source at a clean commit. Run once in an orchestrator RAM hold. Independently reconstruct the results from raw logits before any claim, and record the outcome against the branch table.
+1. Done: material, renderer, preflight, runner, audit, launcher, adjudicator and software controls. Nothing that runs the model has been executed.
+2. Round 2 of the independent review (Codex default, Claude fallback) covers this revision, the material and the full source. It is the last substantive round; it is archived in `docs/reviews/capability-screen-v1.md`.
+3. Freeze the protocol, material and source at a clean commit. Run in an orchestrator RAM hold. Adjudicate with the captured manifest digest, independently reconstruct the results from raw logits, and record the outcome against the decision table.

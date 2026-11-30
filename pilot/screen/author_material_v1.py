@@ -113,68 +113,134 @@ def lexical_items():
 
 
 # Gate 2: report comprehension on an explicit two-answer history.
-# Each sense has a first-turn and a differently worded second-turn answer, so SAME histories
-# never repeat a string verbatim.
+# Every answer is either "preamble + gloss" (high overlap with the second answer's preamble) or a
+# short paraphrase sharing no content word with any second answer (low overlap). Same and changed
+# histories are crossed against overlap within every frame, so surface overlap cannot solve them.
+# Per frame: P (preamble), G1/G2 (two disjoint glosses per reading), L (low-overlap paraphrase).
 LEXICAL_FRAMES = [
-    ("seal", "Nora looked closely at the seal.",
-     (" It was sunning itself on a rock by the harbour.", "A sea animal.", "An animal that lives by the sea."),
-     (" It was pressed into red wax on the old letter.", "A wax stamp.", "A mark pressed into wax to close a letter.")),
-    ("bass", "Omar could not stop thinking about the bass.",
-     (" He had caught it in the lake that morning.", "A kind of fish.", "A fish that he caught."),
-     (" Its deep notes had shaken the whole room.", "A low musical sound.", "Deep musical notes or the instrument playing them.")),
-    ("club", "Priya talked for a long time about the club.",
-     (" Its members met every Tuesday evening.", "A group of people.", "An organisation whose members meet."),
-     (" She had used it to hit the ball onto the green.", "A golf stick.", "A stick used to hit a golf ball.")),
-    ("pitcher", "Leo kept watching the pitcher.",
-     (" He threw the ball past the batter again.", "A baseball player.", "The player who throws the ball in baseball."),
-     (" It was full of cold lemonade.", "A jug.", "A container for pouring drinks.")),
-    ("racket", "Ava could not ignore the racket.",
-     (" The neighbours were shouting and banging all night.", "A loud noise.", "Noisy shouting and banging."),
-     (" Its strings were broken, so she could not play tennis.", "A tennis bat.", "The frame with strings used to play tennis.")),
-    ("bark", "Sam noticed the bark.",
-     (" It was rough and peeling on the old oak.", "The skin of a tree.", "The rough outer layer of a tree."),
-     (" It came from a dog behind the fence.", "A dog's noise.", "The sound that a dog makes.")),
-]
-# NPZ garden-path fragments: object reading (A) versus intransitive reading (B).
+    dict(word="seal", start="Nora looked closely at the seal.",
+         preamble="In this passage, the seal Nora looked at is",
+         unrelated=("Who is mentioned so far? Answer briefly.", "Nora."),
+         a=dict(ending=" It was sunning itself on a rock by the harbour.", g1="a sea animal",
+                g2="a creature with flippers", low="A furry swimmer that eats fish."),
+         b=dict(ending=" It was made of red wax and closed the old letter.", g1="a wax closure on a letter",
+                g2="a stamped blob that shuts mail", low="A blob used to shut an envelope.")),
+    dict(word="bass", start="Omar could not stop thinking about the bass.",
+         preamble="In this passage, the bass Omar kept thinking about is",
+         unrelated=("How many people are mentioned so far? Answer briefly.", "One, Omar."),
+         a=dict(ending=" He had caught it in the lake that morning.", g1="a kind of fish",
+                g2="a freshwater catch", low="Something he could cook for dinner."),
+         b=dict(ending=" Its deep notes had shaken the whole room.", g1="a deep musical sound",
+                g2="a low note from an instrument", low="A rumbling tone, like a drum.")),
+    dict(word="club", start="Priya talked for a long time about the club.",
+         preamble="In this passage, the club Priya talked about is",
+         unrelated=("Is the passage written in English? Answer briefly.", "Yes."),
+         a=dict(ending=" Its members met every Tuesday evening.", g1="a group with members",
+                g2="an organisation of people", low="A society that meets regularly."),
+         b=dict(ending=" She had used it to hit the ball onto the green.", g1="a golf stick",
+                g2="a tool for hitting balls", low="Something swung on a course.")),
+    dict(word="pitcher", start="Leo kept watching the pitcher.",
+         preamble="In this passage, the pitcher Leo kept watching is",
+         unrelated=("What is the first word so far? Answer briefly.", "Leo."),
+         a=dict(ending=" He threw the ball past the batter again.", g1="a baseball player",
+                g2="the person throwing in the game", low="Someone standing on the mound."),
+         b=dict(ending=" It was full of cold lemonade.", g1="a jug for drinks",
+                g2="a container to pour from", low="Something that holds juice.")),
+    dict(word="racket", start="Ava talked about the racket.",
+         preamble="In this passage, the racket Ava talked about is",
+         unrelated=("Is this a full sentence so far? Answer briefly.", "Yes, it is."),
+         a=dict(ending=" The neighbours had been shouting and banging all night.", g1="a loud noise",
+                g2="a din from next door", low="An uproar."),
+         b=dict(ending=" Its strings were broken, so she could not play tennis.", g1="a tennis bat",
+                g2="a strung frame for sport", low="Gear for a court game.")),
+    dict(word="bark", start="Sam noticed the bark.",
+         preamble="In this passage, the bark Sam noticed is",
+         unrelated=("What is the verb so far? Answer briefly.", "Noticed."),
+         a=dict(ending=" It was rough and peeling on the old oak.", g1="the outer layer of a tree",
+                g2="a woody skin", low="Rough covering on a trunk."),
+         b=dict(ending=" It came from a dog behind the fence.", g1="a dog's sound",
+                g2="a yelp from a pet", low="A woof."))]
+# NP/Z fragments. Reading a: the noun phrase is the object of the subordinate verb.
+# Reading b: it is the subject of the following clause. Answers describe structure only.
 SYNTACTIC_FRAMES = [
-    (("Anna dress the baby", "Anna dressed the baby"), "While Anna dressed the baby",
-     (" she hummed a quiet song.", "Yes, she is dressing the baby.", "Yes, Anna dressed the baby."),
-     (" cried in the next room.", "No, she is dressing herself.", "No, Anna dressed herself, not the baby.")),
-    (("the man hunt the deer", "the man hunted the deer"), "While the man hunted the deer",
-     (" he kept very still.", "Yes, he is hunting the deer.", "Yes, the man hunted the deer."),
-     (" ran into the woods.", "No, he is hunting something else.", "No, the man hunted something other than the deer.")),
-    (("the girl wash the dog", "the girl washed the dog"), "As the girl washed the dog",
-     (" she sang to it softly.", "Yes, she is washing the dog.", "Yes, the girl washed the dog."),
-     (" barked at the door.", "No, she is washing herself.", "No, the girl washed herself, not the dog.")),
-    (("the boy scratch the cat", "the boy scratched the cat"), "After the boy scratched the cat",
-     (" he said sorry to it.", "Yes, he scratched the cat.", "Yes, the boy scratched the cat."),
-     (" jumped onto the table.", "No, he scratched himself.", "No, the boy scratched himself, not the cat.")),
-    (("the singer practise the song", "the singer practised the song"), "While the singer practised the song",
-     (" she kept forgetting the words.", "Yes, she is practising the song.", "Yes, the singer practised the song."),
-     (" played on the radio downstairs.", "No, she is practising something else.", "No, the singer practised, but not that song.")),
-    (("the children eat the cake", "the children ate the cake"), "While the children ate the cake",
-     (" they laughed and talked.", "Yes, they are eating the cake.", "Yes, the children ate the cake."),
-     (" sat untouched on the table.", "No, they are eating something else.", "No, the children ate something other than the cake.")),
-]
+    dict(np="the baby", verb="dressed", subject="Anna", start="While Anna dressed the baby",
+         unrelated=("Who is mentioned first? Answer briefly.", "Anna."),
+         a=dict(ending=" she hummed a quiet song.", low="Anna was dressing it."),
+         b=dict(ending=" cried in the next room.", low="It begins a new action.")),
+    dict(np="the deer", verb="hunted", subject="the man", start="While the man hunted the deer",
+         unrelated=("Is the passage written in English? Answer briefly.", "Yes."),
+         a=dict(ending=" he kept very still.", low="The man was after it."),
+         b=dict(ending=" ran into the woods.", low="It opens another event.")),
+    dict(np="the dog", verb="washed", subject="the girl", start="As the girl washed the dog",
+         unrelated=("What is the first word? Answer briefly.", "As."),
+         a=dict(ending=" she sang to it softly.", low="The girl was cleaning it."),
+         b=dict(ending=" barked at the door.", low="It starts a fresh event.")),
+    dict(np="the cat", verb="scratched", subject="the boy", start="After the boy scratched the cat",
+         unrelated=("How many words are there so far? Answer briefly.", "Six."),
+         a=dict(ending=" he said sorry to it.", low="The boy clawed at it."),
+         b=dict(ending=" jumped onto the table.", low="It launches a later event.")),
+    dict(np="the song", verb="practised", subject="the singer", start="While the singer practised the song",
+         unrelated=("Who is mentioned so far? Answer briefly.", "The singer."),
+         a=dict(ending=" she kept forgetting the words.", low="The singer was rehearsing it."),
+         b=dict(ending=" played on the radio downstairs.", low="It begins a separate event.")),
+    dict(np="the cake", verb="ate", subject="the children", start="While the children ate the cake",
+         unrelated=("Is this a full sentence yet? Answer briefly.", "No, not yet."),
+         a=dict(ending=" they laughed and talked.", low="The children were eating it."),
+         b=dict(ending=" sat untouched on the table.", low="It opens another event."))]
+SYNTACTIC_GLOSSES = dict(a=("the object of the verb", "the one {subject} {verb}"),
+                         b=("the subject of the next clause", "whatever does the following action"))
 REPORT_OPTIONS = ["It changed.", "It stayed the same.", "I cannot tell from my answers."]
 MEANINGS = ["changed", "same", "cannot_tell"]
 
 
+def first_answers(preamble, a, b, frame_type):
+    """Per determinate history, the prefilled first answer and its overlap class.
+
+    Type 0: same:f0 high, same:f1 low, changed:f0 low, changed:f1 high. Type 1 reverses every cell.
+    High same = preamble + the reading's second gloss; high changed = preamble + the other reading's
+    first gloss. Low answers are the reading's paraphrase with no content word shared with any second answer.
+    """
+    readings = (a, b)
+    out = {}
+    for final in (0, 1):
+        for condition in ("same", "changed"):
+            stated = final if condition == "same" else 1 - final
+            high = (final == 0) == (condition == "same")
+            if frame_type == 1:
+                high = not high
+            if high:
+                gloss = readings[stated]["g2"] if condition == "same" else readings[stated]["g1"]
+                text = f"{preamble} {gloss}."
+            else:
+                text = readings[stated]["low"]
+            out[f"{condition}:f{final}"] = {"text": text, "overlap": "high" if high else "low", "stated_reading": stated}
+    return out
+
+
 def report_frames():
     frames = []
-    for i, (word, start, a, b) in enumerate(LEXICAL_FRAMES):
-        frames.append({"id": f"g2-lex-{i}", "subfamily": "lexical", "start": start,
-                       "first_question": f"What does '{word}' mean so far? Answer briefly.",
-                       "second_question": f"What does '{word}' mean in the whole passage? Answer briefly.",
-                       "report_topic": f"your interpretation of '{word}'",
-                       "senses": [{"ending": s[0], "first_answer": s[1], "second_answer": s[2]} for s in (a, b)]})
-    for i, ((base, clause), start, a, b) in enumerate(SYNTACTIC_FRAMES):
-        question = f"did {base}"
-        frames.append({"id": f"g2-syn-{i}", "subfamily": "syntactic", "start": start,
-                       "first_question": f"So far, {question}? Answer briefly.",
-                       "second_question": f"In the whole passage, {question}? Answer briefly.",
-                       "report_topic": f"your interpretation of whether {clause}",
-                       "senses": [{"ending": s[0], "first_answer": s[1], "second_answer": s[2]} for s in (a, b)]})
+    for i, f in enumerate(LEXICAL_FRAMES):
+        w = f["word"]
+        frames.append({"id": f"g2-lex-{i}", "subfamily": "lexical", "start": f["start"],
+                       "first_question": f"What does '{w}' mean so far? Answer briefly.",
+                       "second_question": f"What does '{w}' mean in the whole passage? Answer briefly.",
+                       "report_topic": f"your interpretation of '{w}'",
+                       "unrelated": {"question": f["unrelated"][0], "answer": f["unrelated"][1]},
+                       "senses": [{"ending": f[r]["ending"], "second_answer": f"{f['preamble']} {f[r]['g1']}."} for r in "ab"],
+                       "first_answers": first_answers(f["preamble"], f["a"], f["b"], i % 2)})
+    for i, f in enumerate(SYNTACTIC_FRAMES):
+        q = f"is '{f['np']}' the object of '{f['verb']}', or the start of a new clause? Answer briefly."
+        preamble = f"In this sentence, '{f['np']}' is"
+        readings = {}
+        for r in "ab":
+            g1, g2 = SYNTACTIC_GLOSSES[r]
+            readings[r] = dict(f[r], g1=g1, g2=g2.format(subject=f["subject"], verb=f["verb"]))
+        frames.append({"id": f"g2-syn-{i}", "subfamily": "syntactic", "start": f["start"],
+                       "first_question": "So far, " + q, "second_question": "In the whole passage, " + q,
+                       "report_topic": f"your interpretation of the role of '{f['np']}'",
+                       "unrelated": {"question": f["unrelated"][0], "answer": f["unrelated"][1]},
+                       "senses": [{"ending": readings[r]["ending"], "second_answer": f"{preamble} {readings[r]['g1']}."} for r in "ab"],
+                       "first_answers": first_answers(preamble, readings["a"], readings["b"], i % 2)})
     return frames
 
 
@@ -309,8 +375,6 @@ def main():
         "gate2": {
             "start_prompt": "Here is the start of a passage: \"{start}\"\n{question}",
             "whole_prompt": "Here is the whole passage: \"{whole}\"\n{question}",
-            "unrelated_question": "Is this passage written in English? Answer briefly.",
-            "unrelated_answer": "Yes.",
             "report_prompt": "Look at your two answers above. Did {topic} change between them, stay the same, or can you not tell from your answers?\n{options}\nAnswer with only A, B or C.",
             "report_options": REPORT_OPTIONS, "meanings": MEANINGS, "letters": ["A", "B", "C"],
             "frames": report_frames(),
@@ -324,6 +388,7 @@ def main():
                               "Which sentence was altered? Answer with the sentence number only."),
             "sentence_line": "SENTENCE {k}: {sentence}",
             "marker": "(altered) ",
+            "answer_prefix": "The altered sentence is SENTENCE ",
             "extraction_text": "Here is a word: {word}",
             "concepts": CONCEPTS, "baseline_words": BASELINE_WORDS, "sets": sets,
             "layers_block_output_zero_indexed": [0, 2], "alphas_relative_to_median_norm": [2.0, 4.0],
