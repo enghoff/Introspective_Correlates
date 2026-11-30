@@ -1,0 +1,97 @@
+{
+  "status": "unfrozen_design_and_tokenizer_only_no_neural_outputs",
+  "date": "2026-11-30",
+  "case_snapshot_commit": "788aff04fefbdf80664fac09bc987a25866f8859",
+  "sources": [
+    {
+      "path": "docs\\causal-role-routing-case-v1.md",
+      "bytes": 11959,
+      "sha256": "af5c3eacb364f85f3ed7f9e4fe25ebeba8497da582ac737ae1dda119f7b35ef1"
+    },
+    {
+      "path": "docs\\causal-role-routing-development-v1.md",
+      "bytes": 19135,
+      "sha256": "4f5e04099346dad58c2bf51559c0e6519d56ada8477b473136558f62274456b1"
+    },
+    {
+      "path": "docs\\reviews\\causal-role-routing-case-v1.md",
+      "bytes": 18591,
+      "sha256": "ac9bb798e84f9caddf8e87d6285a5ba9b8ffaf57697fda74c1b143ed7fe29cf2"
+    },
+    {
+      "path": "pilot\\routing\\material-v1.json",
+      "bytes": 2220,
+      "sha256": "c08217019410cbefd1c715029cc0408cb1c2eb8985c2dc559c47dc0846f8995f"
+    },
+    {
+      "path": "pilot\\routing\\plan.py",
+      "bytes": 5272,
+      "sha256": "9e1525fc0a9cc5154e5f09394084b0676c1a76f9b74dc46557b30c0097e8ac83"
+    },
+    {
+      "path": "pilot\\routing\\preflight.py",
+      "bytes": 3558,
+      "sha256": "3ce16e333de53c7663beba9c44de3ae125760cee8eb6e221bd58d034076ba1b1"
+    }
+  ],
+  "external_artifacts": [
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-design\\rendered-material.json",
+      "bytes": 144989,
+      "sha256": "fa6088cf9943c99c9b03df8aaf3aefe3178e444cfd3073a9ff6b278c7e649ca7"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-design\\tokenizer-preflight.json",
+      "bytes": 112108,
+      "sha256": "6e3c36892a773601f9ee2b5af3263d9fe03d233dd068ad3588aabfd654887984"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-design\\tokenizer-preflight-replay.json",
+      "bytes": 112108,
+      "sha256": "6e3c36892a773601f9ee2b5af3263d9fe03d233dd068ad3588aabfd654887984"
+    }
+  ],
+  "prefix_count": 144,
+  "prefix_partition_counts": {
+    "edit_a": 16,
+    "edit_b": 16,
+    "readout_fit": 32,
+    "calibration": 32,
+    "evaluation": 48
+  },
+  "maximum_call_count": 580,
+  "repeat_count": 4,
+  "token_count": 1288,
+  "token_range": [
+    6,
+    10
+  ],
+  "terminal_who_id": 879,
+  "singular_plural_target_ids": [
+    [
+      374,
+      525
+    ],
+    [
+      572,
+      1033
+    ],
+    [
+      702,
+      614
+    ]
+  ],
+  "tokenizer_length": 151665,
+  "model_projection_vocabulary_size": 151936,
+  "model_hidden_size": 1536,
+  "model_layers": 28,
+  "replayed_preflight_byte_exact": true,
+  "semantic_material_review": "pending",
+  "instrument_review": "pending",
+  "run_frozen": false,
+  "notes": [
+    "Initial tokenizer check was run from a here-string; the subsequently versioned preflight reproduced its complete JSON bytes exactly. This is tokenizer evidence, not model replay.",
+    "Tokenizer length differs from the model projection vocabulary size; normalize and retain the entire model vector, not only tokenizer-assigned entries.",
+    "Source hashes describe current working bytes; Git may normalize line endings. Reviewed case bytes are also preserved in commit 788aff0."
+  ]
+}

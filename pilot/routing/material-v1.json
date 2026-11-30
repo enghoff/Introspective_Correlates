@@ -1,0 +1,27 @@
+{
+  "schema": "causal-role-routing-material-v1",
+  "contexts": {
+    "ambiguous": "The {H} of the {L} who",
+    "higher_only": "The {H} (beside the {L}) who",
+    "lower_only": "(Beside the {H}) the {L} who"
+  },
+  "targets": [[" is", " are"], [" was", " were"], [" has", " have"]],
+  "groups": [
+    {"id": "assistant-manager", "partition": "edit_a", "H": ["assistant", "assistants"], "L": ["manager", "managers"]},
+    {"id": "daughter-colonel", "partition": "edit_a", "H": ["daughter", "daughters"], "L": ["colonel", "colonels"]},
+    {"id": "friend-artist", "partition": "edit_b", "H": ["friend", "friends"], "L": ["artist", "artists"]},
+    {"id": "colleague-architect", "partition": "edit_b", "H": ["colleague", "colleagues"], "L": ["architect", "architects"]},
+    {"id": "grandson-captain", "partition": "readout_fit", "H": ["grandson", "grandsons"], "L": ["captain", "captains"]},
+    {"id": "secretary-professor", "partition": "readout_fit", "H": ["secretary", "secretaries"], "L": ["professor", "professors"]},
+    {"id": "trainee-engineer", "partition": "readout_fit", "H": ["trainee", "trainees"], "L": ["engineer", "engineers"]},
+    {"id": "employee-accountant", "partition": "readout_fit", "H": ["employee", "employees"], "L": ["accountant", "accountants"]},
+    {"id": "cousin-teacher", "partition": "calibration", "H": ["cousin", "cousins"], "L": ["teacher", "teachers"]},
+    {"id": "neighbor-doctor", "partition": "calibration", "H": ["neighbor", "neighbors"], "L": ["doctor", "doctors"]},
+    {"id": "partner-merchant", "partition": "calibration", "H": ["partner", "partners"], "L": ["merchant", "merchants"]},
+    {"id": "supervisor-driver", "partition": "calibration", "H": ["supervisor", "supervisors"], "L": ["driver", "drivers"]},
+    {"id": "brother-pilot", "partition": "evaluation", "H": ["brother", "brothers"], "L": ["pilot", "pilots"]},
+    {"id": "student-painter", "partition": "evaluation", "H": ["student", "students"], "L": ["painter", "painters"]},
+    {"id": "coach-swimmer", "partition": "evaluation", "H": ["coach", "coaches"], "L": ["swimmer", "swimmers"]},
+    {"id": "advisor-farmer", "partition": "evaluation", "H": ["advisor", "advisors"], "L": ["farmer", "farmers"]}
+  ]
+}
