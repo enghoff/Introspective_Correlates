@@ -1,0 +1,83 @@
+{
+  "record_type": "recorded review summary; not raw captured stdout",
+  "review_date_local": "2026-11-30",
+  "timezone": "Asia/Calcutta",
+  "scope": "Previously completed independent read-only raw reconstruction; this follow-up archives its exact source and already verified measurements without re-execution.",
+  "script_provenance": {
+    "source_session": "C:\\Users\\enghoff\\.codex\\sessions\\2026\\11\\29\\rollout-2026-11-29T23-44-28-01a22883-fcef-7b91-8345-62e13bafc23a.jsonl",
+    "original_tool_call_id": "call_e363ef1b0d37428c9f912420c1d4b8ad",
+    "original_tool_call_timestamp": "2026-11-30T01:54:46.474Z",
+    "original_tool_call_input_sha256": "66a20da4078f8708d360e4f0d02df0cd51cce71fb97294feed8d5b5de9d257ed",
+    "extraction": "Exact Python here-string content decoded from the persisted original functions.exec input; no redesign, retyping or newline normalization. Original PowerShell external-pipeline stdin bytes were not separately captured. Archived source has no trailing newline, matching the here-string content.",
+    "script_sha256": "e3925dfed10b896f2abd8cdb698906362a8aefaac5de4770e21530e4c32223ca",
+    "script_bytes": 10268
+  },
+  "manifest_sha256": "257d04d8cf539344107b267308ab5d4cf9d011abd9e00edf21fed261ea000a68",
+  "counts": {
+    "unique_sequence_calls": 256,
+    "repeat_calls": 4,
+    "total_calls": 260,
+    "hashed_manifest_files": 271,
+    "hashed_pinned_model_files": 5,
+    "input_tokens_including_repeats": 4906,
+    "target_tokens_including_repeats": 1948,
+    "raw_bf16_payload_bytes": 591942656,
+    "maximum_sequence_tokens": 22
+  },
+  "maximum_discrepancies_nats": {
+    "token_score": 1.5600715164154622e-13,
+    "sequence_score": 5.115907697472721e-13,
+    "L": 2.4868995751603507e-13,
+    "link_contrast": 2.2737367544323206e-13,
+    "aggregate": 1.0036416142611415e-13,
+    "independent_grouped_normalization_residual": 1.9984014443252837e-15
+  },
+  "overall_means_nats": {
+    "A": 0.9259156921642271,
+    "B": 0.9853407303235078,
+    "N": -0.30672867637423273,
+    "P": 0.5044140980113931
+  },
+  "minimum_deletion_means_nats": {
+    "A": 0.372374432426349,
+    "B": 0.44480116459012553,
+    "N": -0.8331806833131331,
+    "P": 0.14083986387923067
+  },
+  "thresholds_nats": {
+    "overall_minimum": 0.1,
+    "each_deletion_minimum": 0.05
+  },
+  "gates": {
+    "A": true,
+    "B": true,
+    "N": false,
+    "P": true
+  },
+  "decision": "close_weak_or_alternative_compatible",
+  "main_study_qualified": false,
+  "reference": "Zero nats; binary chance and a population interval are inapplicable to this finite authored development grid.",
+  "readiness": {
+    "samples": 61,
+    "duration_seconds": 30.031000000002678,
+    "minimum_gap_seconds": 0.5,
+    "maximum_gap_seconds": 0.5160000000032596,
+    "minimum_available_bytes": 12139671552,
+    "maximum_available_bytes": 12242563072,
+    "launch_latency_seconds": 0.107757
+  },
+  "terminal": {
+    "exit_code": 0,
+    "elapsed_seconds": 130.59400000001187,
+    "timeout_seconds": 840,
+    "timed_out": false,
+    "child_reaped": true
+  },
+  "review_elapsed_seconds": 12.71799999999348,
+  "limits": [
+    "No independent execution trace or coherent-fabrication exclusion.",
+    "No inference, model loading, downloads, sealed material, or project scorer imports during reconstruction.",
+    "No source/results/model changes or new computation in this archival follow-up.",
+    "Optional inline-script digest printing failed during the original call because PowerShell System.Convert lacked ToHexString; Python reconstruction still completed with exit 0."
+  ]
+}

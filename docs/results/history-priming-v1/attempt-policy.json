@@ -1,0 +1,7 @@
+{
+  "disposition_sha256": "cef8d42c7496c689518ac52db2d22e0757edf7a8aa8c7165f8e8f842867350f6",
+  "readiness_sha256": "44d0697ece61e6fb14c985f5a290b02a2010c3ce1d116034584b91de341c7188",
+  "readiness_exit_sha256": "87850bcea85d0c15e6f79aedf4895d6aeec687a8cd608cee3dae34873c13b8ba",
+  "git_commit": "fef5377cf27441808259910a52dab796978e35eb",
+  "declaration": "single explicit resource-only additional attempt; scientific source/inputs/criteria/runtime guards unchanged"
+}

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "D:\\ic-data\\venv\\Scripts\\python.exe",
+    "D:\\introspective-correlates\\pilot\\syntax\\run_priming_v1.py",
+    "--output",
+    "D:\\ic-data\\history-priming-v1-attempt2"
+  ],
+  "pid": 23076,
+  "started_utc": "2026-11-29T18:11:44.245502+00:00",
+  "ended_utc": "2026-11-29T18:13:54.849873+00:00",
+  "elapsed_seconds": 130.59400000001187,
+  "timeout_seconds": 840,
+  "timed_out": false,
+  "exit_code": 0,
+  "child_reaped": true,
+  "console_sha256": "bce56e4294ef7484b11a54e2aaa8124ed488e5bca006c573996db955ea37ac50",
+  "captured_manifest_sha256": "257d04d8cf539344107b267308ab5d4cf9d011abd9e00edf21fed261ea000a68",
+  "launcher_sha256": "44d7e581fc0a6bfd3a023f3e990a36a88a2e166502693634428f48bb408dd658"
+}

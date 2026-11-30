@@ -1,0 +1,1538 @@
+[
+  {
+    "id": "ranger/nurse/GP/0",
+    "sum_log_probability_nats": -30.284971870034123,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.52811138479592e-14
+  },
+  {
+    "id": "ranger/nurse/GP/1",
+    "sum_log_probability_nats": -34.164622482654,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.599476603559197e-14
+  },
+  {
+    "id": "ranger/nurse/NB/0",
+    "sum_log_probability_nats": -31.798919999013364,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.218847493575595e-14
+  },
+  {
+    "id": "ranger/nurse/NB/1",
+    "sum_log_probability_nats": -37.22336577641765,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.475797344914099e-14
+  },
+  {
+    "id": "ranger/nurse/CUE/0",
+    "sum_log_probability_nats": -29.63816473935496,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.794564910705958e-14
+  },
+  {
+    "id": "ranger/nurse/CUE/1",
+    "sum_log_probability_nats": -30.52237433205284,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.794564910705958e-14
+  },
+  {
+    "id": "ranger/nurse/NC/0",
+    "sum_log_probability_nats": -30.28771347602949,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.762057497804562e-14
+  },
+  {
+    "id": "ranger/nurse/NC/1",
+    "sum_log_probability_nats": -32.21334596352156,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.321121569565548e-14
+  },
+  {
+    "id": "ranger/nurse/TB/0",
+    "sum_log_probability_nats": -29.810170242498543,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.0182080713057076e-14
+  },
+  {
+    "id": "ranger/nurse/TB/1",
+    "sum_log_probability_nats": -33.88830389876653,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.774758283725532e-14
+  },
+  {
+    "id": "ranger/nurse/NOM/0",
+    "sum_log_probability_nats": -30.934583030823426,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.861178292183467e-14
+  },
+  {
+    "id": "ranger/nurse/NOM/1",
+    "sum_log_probability_nats": -33.79118329224794,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.861178292183467e-14
+  },
+  {
+    "id": "ranger/nurse/NOM_NB/0",
+    "sum_log_probability_nats": -32.69124196944057,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.929390229335695e-14
+  },
+  {
+    "id": "ranger/nurse/NOM_NB/1",
+    "sum_log_probability_nats": -36.589425442486615,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.731148640577885e-14
+  },
+  {
+    "id": "ranger/nurse/PASS/0",
+    "sum_log_probability_nats": -32.54410551265798,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.986499936241671e-14
+  },
+  {
+    "id": "ranger/nurse/PASS/1",
+    "sum_log_probability_nats": -36.219119054580254,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.986499936241671e-14
+  },
+  {
+    "id": "ranger/mechanic/GP/0",
+    "sum_log_probability_nats": -24.3680885691817,
+    "target_tokens": 7,
+    "normalization_residual_nats": 1.007943728481564e-13
+  },
+  {
+    "id": "ranger/mechanic/GP/1",
+    "sum_log_probability_nats": -30.402080815601366,
+    "target_tokens": 7,
+    "normalization_residual_nats": 1.007943728481564e-13
+  },
+  {
+    "id": "ranger/mechanic/NB/0",
+    "sum_log_probability_nats": -26.931469925117757,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.317169010117141e-14
+  },
+  {
+    "id": "ranger/mechanic/NB/1",
+    "sum_log_probability_nats": -37.09287832123373,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.322342401190781e-14
+  },
+  {
+    "id": "ranger/mechanic/CUE/0",
+    "sum_log_probability_nats": -22.550013917529455,
+    "target_tokens": 7,
+    "normalization_residual_nats": 1.4256651414967791e-13
+  },
+  {
+    "id": "ranger/mechanic/CUE/1",
+    "sum_log_probability_nats": -25.1841117243574,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.318767565791859e-14
+  },
+  {
+    "id": "ranger/mechanic/NC/0",
+    "sum_log_probability_nats": -23.949376546821085,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.789813073420191e-14
+  },
+  {
+    "id": "ranger/mechanic/NC/1",
+    "sum_log_probability_nats": -30.795072899015082,
+    "target_tokens": 7,
+    "normalization_residual_nats": 9.145462165349727e-14
+  },
+  {
+    "id": "ranger/mechanic/TB/0",
+    "sum_log_probability_nats": -24.034097397003077,
+    "target_tokens": 7,
+    "normalization_residual_nats": 1.137562266606551e-13
+  },
+  {
+    "id": "ranger/mechanic/TB/1",
+    "sum_log_probability_nats": -30.30443916368048,
+    "target_tokens": 7,
+    "normalization_residual_nats": 1.137562266606551e-13
+  },
+  {
+    "id": "ranger/mechanic/NOM/0",
+    "sum_log_probability_nats": -24.063408814843047,
+    "target_tokens": 7,
+    "normalization_residual_nats": 9.9253938401489e-14
+  },
+  {
+    "id": "ranger/mechanic/NOM/1",
+    "sum_log_probability_nats": -28.17803226618938,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.861178292183467e-14
+  },
+  {
+    "id": "ranger/mechanic/NOM_NB/0",
+    "sum_log_probability_nats": -26.798830872550514,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.661338147750939e-14
+  },
+  {
+    "id": "ranger/mechanic/NOM_NB/1",
+    "sum_log_probability_nats": -32.15829325156912,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.96269692007445e-14
+  },
+  {
+    "id": "ranger/mechanic/PASS/0",
+    "sum_log_probability_nats": -28.31843746075092,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.007905118896815e-14
+  },
+  {
+    "id": "ranger/mechanic/PASS/1",
+    "sum_log_probability_nats": -34.376135040385556,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.1458837191376006e-14
+  },
+  {
+    "id": "ranger/farmer/GP/0",
+    "sum_log_probability_nats": -34.83203005260294,
+    "target_tokens": 9,
+    "normalization_residual_nats": 4.962089766857858e-14
+  },
+  {
+    "id": "ranger/farmer/GP/1",
+    "sum_log_probability_nats": -43.3807179506802,
+    "target_tokens": 9,
+    "normalization_residual_nats": 4.962089766857858e-14
+  },
+  {
+    "id": "ranger/farmer/NB/0",
+    "sum_log_probability_nats": -34.28998753016093,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.547217215458474e-13
+  },
+  {
+    "id": "ranger/farmer/NB/1",
+    "sum_log_probability_nats": -42.87722371099724,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.547217215458474e-13
+  },
+  {
+    "id": "ranger/farmer/CUE/0",
+    "sum_log_probability_nats": -31.57681504312508,
+    "target_tokens": 9,
+    "normalization_residual_nats": 9.145462165349727e-14
+  },
+  {
+    "id": "ranger/farmer/CUE/1",
+    "sum_log_probability_nats": -35.925123580057324,
+    "target_tokens": 9,
+    "normalization_residual_nats": 5.751085371819009e-14
+  },
+  {
+    "id": "ranger/farmer/NC/0",
+    "sum_log_probability_nats": -33.28050921981379,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.2151391004522338e-13
+  },
+  {
+    "id": "ranger/farmer/NC/1",
+    "sum_log_probability_nats": -38.42790389895905,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.1401990462900358e-13
+  },
+  {
+    "id": "ranger/farmer/TB/0",
+    "sum_log_probability_nats": -34.778366846826195,
+    "target_tokens": 9,
+    "normalization_residual_nats": 8.263008333120325e-14
+  },
+  {
+    "id": "ranger/farmer/TB/1",
+    "sum_log_probability_nats": -42.92402423073823,
+    "target_tokens": 9,
+    "normalization_residual_nats": 8.263008333120325e-14
+  },
+  {
+    "id": "ranger/farmer/NOM/0",
+    "sum_log_probability_nats": -30.623171849854966,
+    "target_tokens": 9,
+    "normalization_residual_nats": 6.861178292183467e-14
+  },
+  {
+    "id": "ranger/farmer/NOM/1",
+    "sum_log_probability_nats": -34.22866156602767,
+    "target_tokens": 9,
+    "normalization_residual_nats": 6.861178292183467e-14
+  },
+  {
+    "id": "ranger/farmer/NOM_NB/0",
+    "sum_log_probability_nats": -33.47946799374895,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.535317012413273e-13
+  },
+  {
+    "id": "ranger/farmer/NOM_NB/1",
+    "sum_log_probability_nats": -38.30654786326044,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.535317012413273e-13
+  },
+  {
+    "id": "ranger/farmer/PASS/0",
+    "sum_log_probability_nats": -34.432898464481994,
+    "target_tokens": 9,
+    "normalization_residual_nats": 7.002731727823175e-14
+  },
+  {
+    "id": "ranger/farmer/PASS/1",
+    "sum_log_probability_nats": -43.365355457539415,
+    "target_tokens": 9,
+    "normalization_residual_nats": 7.002731727823175e-14
+  },
+  {
+    "id": "ranger/chef/GP/0",
+    "sum_log_probability_nats": -24.52034690223406,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.241051954068098e-14
+  },
+  {
+    "id": "ranger/chef/GP/1",
+    "sum_log_probability_nats": -29.682236887085566,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.241051954068098e-14
+  },
+  {
+    "id": "ranger/chef/NB/0",
+    "sum_log_probability_nats": -24.268556490017037,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.3869795029440866e-14
+  },
+  {
+    "id": "ranger/chef/NB/1",
+    "sum_log_probability_nats": -32.45783258176062,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.395683899678261e-14
+  },
+  {
+    "id": "ranger/chef/CUE/0",
+    "sum_log_probability_nats": -22.452987325643182,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.533662499919046e-14
+  },
+  {
+    "id": "ranger/chef/CUE/1",
+    "sum_log_probability_nats": -24.129354159860053,
+    "target_tokens": 7,
+    "normalization_residual_nats": 9.903189379656396e-14
+  },
+  {
+    "id": "ranger/chef/NC/0",
+    "sum_log_probability_nats": -22.073834605979005,
+    "target_tokens": 7,
+    "normalization_residual_nats": 1.0527689831008047e-13
+  },
+  {
+    "id": "ranger/chef/NC/1",
+    "sum_log_probability_nats": -26.656347401369825,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.362377208939506e-14
+  },
+  {
+    "id": "ranger/chef/TB/0",
+    "sum_log_probability_nats": -24.02692137885395,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.680977827575816e-14
+  },
+  {
+    "id": "ranger/chef/TB/1",
+    "sum_log_probability_nats": -28.612810765365836,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.680977827575816e-14
+  },
+  {
+    "id": "ranger/chef/NOM/0",
+    "sum_log_probability_nats": -24.97626987108321,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.861178292183467e-14
+  },
+  {
+    "id": "ranger/chef/NOM/1",
+    "sum_log_probability_nats": -26.680590332769597,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.861178292183467e-14
+  },
+  {
+    "id": "ranger/chef/NOM_NB/0",
+    "sum_log_probability_nats": -25.44513806692041,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.83026943495679e-14
+  },
+  {
+    "id": "ranger/chef/NOM_NB/1",
+    "sum_log_probability_nats": -29.105564015881214,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.6978419498391304e-14
+  },
+  {
+    "id": "ranger/chef/PASS/0",
+    "sum_log_probability_nats": -27.27487911979171,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.963496197911809e-14
+  },
+  {
+    "id": "ranger/chef/PASS/1",
+    "sum_log_probability_nats": -31.747482315708858,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.986499936241671e-14
+  },
+  {
+    "id": "guard/nurse/GP/0",
+    "sum_log_probability_nats": -31.67229518294455,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.815970093361102e-14
+  },
+  {
+    "id": "guard/nurse/GP/1",
+    "sum_log_probability_nats": -36.71279687130058,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.815970093361102e-14
+  },
+  {
+    "id": "guard/nurse/NB/0",
+    "sum_log_probability_nats": -30.77701420310071,
+    "target_tokens": 7,
+    "normalization_residual_nats": 9.237055564881302e-14
+  },
+  {
+    "id": "guard/nurse/NB/1",
+    "sum_log_probability_nats": -36.56337179629837,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.793765632868599e-14
+  },
+  {
+    "id": "guard/nurse/CUE/0",
+    "sum_log_probability_nats": -30.02631321017504,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.248957072964913e-14
+  },
+  {
+    "id": "guard/nurse/CUE/1",
+    "sum_log_probability_nats": -31.132303268108895,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.248957072964913e-14
+  },
+  {
+    "id": "guard/nurse/NC/0",
+    "sum_log_probability_nats": -29.14836910339584,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.2513549064769904e-14
+  },
+  {
+    "id": "guard/nurse/NC/1",
+    "sum_log_probability_nats": -33.16023848213578,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.1094237467877974e-14
+  },
+  {
+    "id": "guard/nurse/TB/0",
+    "sum_log_probability_nats": -30.284546797001703,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.794564910705958e-14
+  },
+  {
+    "id": "guard/nurse/TB/1",
+    "sum_log_probability_nats": -35.78832060828307,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.794564910705958e-14
+  },
+  {
+    "id": "guard/nurse/NOM/0",
+    "sum_log_probability_nats": -31.86948989439005,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.3576253716537394e-14
+  },
+  {
+    "id": "guard/nurse/NOM/1",
+    "sum_log_probability_nats": -36.20287434279925,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.3576253716537394e-14
+  },
+  {
+    "id": "guard/nurse/NOM_NB/0",
+    "sum_log_probability_nats": -30.321318720418024,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.1736392947532295e-14
+  },
+  {
+    "id": "guard/nurse/NOM_NB/1",
+    "sum_log_probability_nats": -35.48426303059233,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.6851411639181606e-14
+  },
+  {
+    "id": "guard/nurse/PASS/0",
+    "sum_log_probability_nats": -29.03205317611407,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.782663402622347e-14
+  },
+  {
+    "id": "guard/nurse/PASS/1",
+    "sum_log_probability_nats": -33.312720256737364,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.782663402622347e-14
+  },
+  {
+    "id": "guard/mechanic/GP/0",
+    "sum_log_probability_nats": -26.898187326971303,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.815970093361102e-14
+  },
+  {
+    "id": "guard/mechanic/GP/1",
+    "sum_log_probability_nats": -35.56584492597028,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.815970093361102e-14
+  },
+  {
+    "id": "guard/mechanic/NB/0",
+    "sum_log_probability_nats": -27.102799949646975,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.494005416219807e-14
+  },
+  {
+    "id": "guard/mechanic/NB/1",
+    "sum_log_probability_nats": -36.48849948529771,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.494005416219807e-14
+  },
+  {
+    "id": "guard/mechanic/CUE/0",
+    "sum_log_probability_nats": -24.48359410951546,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.248957072964913e-14
+  },
+  {
+    "id": "guard/mechanic/CUE/1",
+    "sum_log_probability_nats": -29.27019801524077,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.248957072964913e-14
+  },
+  {
+    "id": "guard/mechanic/NC/0",
+    "sum_log_probability_nats": -25.37733446985128,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.020605904817785e-14
+  },
+  {
+    "id": "guard/mechanic/NC/1",
+    "sum_log_probability_nats": -33.66358149446282,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.829470157119431e-14
+  },
+  {
+    "id": "guard/mechanic/TB/0",
+    "sum_log_probability_nats": -25.72816434592456,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.850875339774575e-14
+  },
+  {
+    "id": "guard/mechanic/TB/1",
+    "sum_log_probability_nats": -34.94928208204481,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.850875339774575e-14
+  },
+  {
+    "id": "guard/mechanic/NOM/0",
+    "sum_log_probability_nats": -27.30536204370563,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.3576253716537394e-14
+  },
+  {
+    "id": "guard/mechanic/NOM/1",
+    "sum_log_probability_nats": -34.00521758450382,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.3576253716537394e-14
+  },
+  {
+    "id": "guard/mechanic/NOM_NB/0",
+    "sum_log_probability_nats": -26.702804540894697,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.6851411639181606e-14
+  },
+  {
+    "id": "guard/mechanic/NOM_NB/1",
+    "sum_log_probability_nats": -35.711994633920604,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.6851411639181606e-14
+  },
+  {
+    "id": "guard/mechanic/PASS/0",
+    "sum_log_probability_nats": -27.11090417064242,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.661338147750939e-14
+  },
+  {
+    "id": "guard/mechanic/PASS/1",
+    "sum_log_probability_nats": -33.94928415312672,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.333822355486518e-14
+  },
+  {
+    "id": "guard/farmer/GP/0",
+    "sum_log_probability_nats": -32.801043573846826,
+    "target_tokens": 9,
+    "normalization_residual_nats": 7.815970093361102e-14
+  },
+  {
+    "id": "guard/farmer/GP/1",
+    "sum_log_probability_nats": -42.562749534263155,
+    "target_tokens": 9,
+    "normalization_residual_nats": 7.815970093361102e-14
+  },
+  {
+    "id": "guard/farmer/NB/0",
+    "sum_log_probability_nats": -32.070787170651776,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.5787978563386318e-13
+  },
+  {
+    "id": "guard/farmer/NB/1",
+    "sum_log_probability_nats": -41.71962378588863,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.5787978563386318e-13
+  },
+  {
+    "id": "guard/farmer/CUE/0",
+    "sum_log_probability_nats": -30.051318172679483,
+    "target_tokens": 9,
+    "normalization_residual_nats": 8.248957072964913e-14
+  },
+  {
+    "id": "guard/farmer/CUE/1",
+    "sum_log_probability_nats": -35.06343740921897,
+    "target_tokens": 9,
+    "normalization_residual_nats": 8.248957072964913e-14
+  },
+  {
+    "id": "guard/farmer/NC/0",
+    "sum_log_probability_nats": -29.97320156719807,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.1024514634527804e-13
+  },
+  {
+    "id": "guard/farmer/NC/1",
+    "sum_log_probability_nats": -38.550136295514015,
+    "target_tokens": 9,
+    "normalization_residual_nats": 8.149037000748649e-14
+  },
+  {
+    "id": "guard/farmer/TB/0",
+    "sum_log_probability_nats": -31.02446959564502,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.1377357389541487e-13
+  },
+  {
+    "id": "guard/farmer/TB/1",
+    "sum_log_probability_nats": -39.74009735576418,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.1377357389541487e-13
+  },
+  {
+    "id": "guard/farmer/NOM/0",
+    "sum_log_probability_nats": -31.972776727891613,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.2503886814840826e-13
+  },
+  {
+    "id": "guard/farmer/NOM/1",
+    "sum_log_probability_nats": -39.32667698371888,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.2503886814840826e-13
+  },
+  {
+    "id": "guard/farmer/NOM_NB/0",
+    "sum_log_probability_nats": -31.032366212537664,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.0462984645354112e-13
+  },
+  {
+    "id": "guard/farmer/NOM_NB/1",
+    "sum_log_probability_nats": -39.52035378782935,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.0462984645354112e-13
+  },
+  {
+    "id": "guard/farmer/PASS/0",
+    "sum_log_probability_nats": -31.271316557847012,
+    "target_tokens": 9,
+    "normalization_residual_nats": 9.220575691859523e-14
+  },
+  {
+    "id": "guard/farmer/PASS/1",
+    "sum_log_probability_nats": -38.71856532130077,
+    "target_tokens": 9,
+    "normalization_residual_nats": 9.220575691859523e-14
+  },
+  {
+    "id": "guard/chef/GP/0",
+    "sum_log_probability_nats": -25.923882828926065,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.815970093361102e-14
+  },
+  {
+    "id": "guard/chef/GP/1",
+    "sum_log_probability_nats": -33.43941651905185,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.815970093361102e-14
+  },
+  {
+    "id": "guard/chef/NB/0",
+    "sum_log_probability_nats": -24.035937539734405,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.494005416219807e-14
+  },
+  {
+    "id": "guard/chef/NB/1",
+    "sum_log_probability_nats": -34.346223892511446,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.494005416219807e-14
+  },
+  {
+    "id": "guard/chef/CUE/0",
+    "sum_log_probability_nats": -21.558953395299845,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.248957072964913e-14
+  },
+  {
+    "id": "guard/chef/CUE/1",
+    "sum_log_probability_nats": -24.46047340954175,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.248957072964913e-14
+  },
+  {
+    "id": "guard/chef/NC/0",
+    "sum_log_probability_nats": -22.40244634135624,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.211697822777751e-14
+  },
+  {
+    "id": "guard/chef/NC/1",
+    "sum_log_probability_nats": -29.82556746860612,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.930988785010413e-14
+  },
+  {
+    "id": "guard/chef/TB/0",
+    "sum_log_probability_nats": -24.330075351806183,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.439293542825908e-14
+  },
+  {
+    "id": "guard/chef/TB/1",
+    "sum_log_probability_nats": -31.95663480676565,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.439293542825908e-14
+  },
+  {
+    "id": "guard/chef/NOM/0",
+    "sum_log_probability_nats": -24.469383173457906,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.3576253716537394e-14
+  },
+  {
+    "id": "guard/chef/NOM/1",
+    "sum_log_probability_nats": -28.20219658201858,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.3576253716537394e-14
+  },
+  {
+    "id": "guard/chef/NOM_NB/0",
+    "sum_log_probability_nats": -24.57284232017072,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.6851411639181606e-14
+  },
+  {
+    "id": "guard/chef/NOM_NB/1",
+    "sum_log_probability_nats": -33.26896453200906,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.6851411639181606e-14
+  },
+  {
+    "id": "guard/chef/PASS/0",
+    "sum_log_probability_nats": -24.33087462567518,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.333822355486518e-14
+  },
+  {
+    "id": "guard/chef/PASS/1",
+    "sum_log_probability_nats": -30.369430535379465,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.333822355486518e-14
+  },
+  {
+    "id": "tourist/nurse/GP/0",
+    "sum_log_probability_nats": -33.07070077809482,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.3639757646142243e-14
+  },
+  {
+    "id": "tourist/nurse/GP/1",
+    "sum_log_probability_nats": -35.96236184967085,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.3639757646142243e-14
+  },
+  {
+    "id": "tourist/nurse/NB/0",
+    "sum_log_probability_nats": -30.454364660655752,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.243405957841787e-14
+  },
+  {
+    "id": "tourist/nurse/NB/1",
+    "sum_log_probability_nats": -34.23850027221676,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.243405957841787e-14
+  },
+  {
+    "id": "tourist/nurse/CUE/0",
+    "sum_log_probability_nats": -29.870579285951337,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.503131366741854e-14
+  },
+  {
+    "id": "tourist/nurse/CUE/1",
+    "sum_log_probability_nats": -29.999917908911733,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.503131366741854e-14
+  },
+  {
+    "id": "tourist/nurse/NC/0",
+    "sum_log_probability_nats": -29.176816884030266,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.09512440519211e-14
+  },
+  {
+    "id": "tourist/nurse/NC/1",
+    "sum_log_probability_nats": -30.78750850078857,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.09512440519211e-14
+  },
+  {
+    "id": "tourist/nurse/TB/0",
+    "sum_log_probability_nats": -32.519791237064695,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.189493362285248e-14
+  },
+  {
+    "id": "tourist/nurse/TB/1",
+    "sum_log_probability_nats": -35.576848421717024,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.189493362285248e-14
+  },
+  {
+    "id": "tourist/nurse/NOM/0",
+    "sum_log_probability_nats": -32.71591363798561,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.086420008457935e-14
+  },
+  {
+    "id": "tourist/nurse/NOM/1",
+    "sum_log_probability_nats": -35.725351309555876,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.262457136723242e-14
+  },
+  {
+    "id": "tourist/nurse/NOM_NB/0",
+    "sum_log_probability_nats": -30.949882331442527,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.039613253960852e-14
+  },
+  {
+    "id": "tourist/nurse/NOM_NB/1",
+    "sum_log_probability_nats": -34.557508545372855,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.1514348342607263e-14
+  },
+  {
+    "id": "tourist/nurse/PASS/0",
+    "sum_log_probability_nats": -33.186860772284916,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.907185768843192e-14
+  },
+  {
+    "id": "tourist/nurse/PASS/1",
+    "sum_log_probability_nats": -36.593143819618625,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.40321129452559e-14
+  },
+  {
+    "id": "tourist/mechanic/GP/0",
+    "sum_log_probability_nats": -24.55318946264038,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.019806626980426e-14
+  },
+  {
+    "id": "tourist/mechanic/GP/1",
+    "sum_log_probability_nats": -33.14870839076811,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.129230373768223e-14
+  },
+  {
+    "id": "tourist/mechanic/NB/0",
+    "sum_log_probability_nats": -24.871241022850835,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.243405957841787e-14
+  },
+  {
+    "id": "tourist/mechanic/NB/1",
+    "sum_log_probability_nats": -32.58147488103792,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.243405957841787e-14
+  },
+  {
+    "id": "tourist/mechanic/CUE/0",
+    "sum_log_probability_nats": -21.327943452831512,
+    "target_tokens": 7,
+    "normalization_residual_nats": 1.1367295993380822e-13
+  },
+  {
+    "id": "tourist/mechanic/CUE/1",
+    "sum_log_probability_nats": -27.381952560935673,
+    "target_tokens": 7,
+    "normalization_residual_nats": 1.0844103393026217e-13
+  },
+  {
+    "id": "tourist/mechanic/NC/0",
+    "sum_log_probability_nats": -21.644975905792236,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.09512440519211e-14
+  },
+  {
+    "id": "tourist/mechanic/NC/1",
+    "sum_log_probability_nats": -28.492623813009125,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.09512440519211e-14
+  },
+  {
+    "id": "tourist/mechanic/TB/0",
+    "sum_log_probability_nats": -24.908112859601054,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.189493362285248e-14
+  },
+  {
+    "id": "tourist/mechanic/TB/1",
+    "sum_log_probability_nats": -34.800089747074,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.189493362285248e-14
+  },
+  {
+    "id": "tourist/mechanic/NOM/0",
+    "sum_log_probability_nats": -24.63359967410234,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.086420008457935e-14
+  },
+  {
+    "id": "tourist/mechanic/NOM/1",
+    "sum_log_probability_nats": -33.05243752386752,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.086420008457935e-14
+  },
+  {
+    "id": "tourist/mechanic/NOM_NB/0",
+    "sum_log_probability_nats": -25.890412377987413,
+    "target_tokens": 7,
+    "normalization_residual_nats": 1.0347278589506459e-13
+  },
+  {
+    "id": "tourist/mechanic/NOM_NB/1",
+    "sum_log_probability_nats": -33.868409505862125,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.3290705182007514e-14
+  },
+  {
+    "id": "tourist/mechanic/PASS/0",
+    "sum_log_probability_nats": -25.54791961840376,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.296563105299356e-14
+  },
+  {
+    "id": "tourist/mechanic/PASS/1",
+    "sum_log_probability_nats": -34.37683626929738,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.519406988061746e-14
+  },
+  {
+    "id": "tourist/farmer/GP/0",
+    "sum_log_probability_nats": -27.578553248593735,
+    "target_tokens": 9,
+    "normalization_residual_nats": 3.064215547965432e-14
+  },
+  {
+    "id": "tourist/farmer/GP/1",
+    "sum_log_probability_nats": -34.9522635371198,
+    "target_tokens": 9,
+    "normalization_residual_nats": 3.019806626980426e-14
+  },
+  {
+    "id": "tourist/farmer/NB/0",
+    "sum_log_probability_nats": -25.55478370770667,
+    "target_tokens": 9,
+    "normalization_residual_nats": 8.243405957841787e-14
+  },
+  {
+    "id": "tourist/farmer/NB/1",
+    "sum_log_probability_nats": -35.18141958383758,
+    "target_tokens": 9,
+    "normalization_residual_nats": 8.243405957841787e-14
+  },
+  {
+    "id": "tourist/farmer/CUE/0",
+    "sum_log_probability_nats": -23.984140159958063,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.3078427230084344e-13
+  },
+  {
+    "id": "tourist/farmer/CUE/1",
+    "sum_log_probability_nats": -30.072968849355348,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.0722455909273343e-13
+  },
+  {
+    "id": "tourist/farmer/NC/0",
+    "sum_log_probability_nats": -23.718499591697185,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.029263480001319e-13
+  },
+  {
+    "id": "tourist/farmer/NC/1",
+    "sum_log_probability_nats": -30.95180711511617,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.029263480001319e-13
+  },
+  {
+    "id": "tourist/farmer/TB/0",
+    "sum_log_probability_nats": -28.515804634399135,
+    "target_tokens": 9,
+    "normalization_residual_nats": 7.291389714225716e-14
+  },
+  {
+    "id": "tourist/farmer/TB/1",
+    "sum_log_probability_nats": -34.91641362562155,
+    "target_tokens": 9,
+    "normalization_residual_nats": 6.189493362285248e-14
+  },
+  {
+    "id": "tourist/farmer/NOM/0",
+    "sum_log_probability_nats": -27.743284576659736,
+    "target_tokens": 9,
+    "normalization_residual_nats": 3.8191672047105385e-14
+  },
+  {
+    "id": "tourist/farmer/NOM/1",
+    "sum_log_probability_nats": -35.29166207892398,
+    "target_tokens": 9,
+    "normalization_residual_nats": 3.8191672047105385e-14
+  },
+  {
+    "id": "tourist/farmer/NOM_NB/0",
+    "sum_log_probability_nats": -28.275068327880955,
+    "target_tokens": 9,
+    "normalization_residual_nats": 8.511941151922997e-14
+  },
+  {
+    "id": "tourist/farmer/NOM_NB/1",
+    "sum_log_probability_nats": -35.97471792869516,
+    "target_tokens": 9,
+    "normalization_residual_nats": 8.511941151922997e-14
+  },
+  {
+    "id": "tourist/farmer/PASS/0",
+    "sum_log_probability_nats": -28.46718392263955,
+    "target_tokens": 9,
+    "normalization_residual_nats": 5.757894161462218e-14
+  },
+  {
+    "id": "tourist/farmer/PASS/1",
+    "sum_log_probability_nats": -34.819930595118315,
+    "target_tokens": 9,
+    "normalization_residual_nats": 6.730727086790012e-14
+  },
+  {
+    "id": "tourist/chef/GP/0",
+    "sum_log_probability_nats": -23.261630339169887,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.9960036108132044e-14
+  },
+  {
+    "id": "tourist/chef/GP/1",
+    "sum_log_probability_nats": -31.996515623144564,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.019806626980426e-14
+  },
+  {
+    "id": "tourist/chef/NB/0",
+    "sum_log_probability_nats": -20.74007069847143,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.243405957841787e-14
+  },
+  {
+    "id": "tourist/chef/NB/1",
+    "sum_log_probability_nats": -29.955487706736854,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.243405957841787e-14
+  },
+  {
+    "id": "tourist/chef/CUE/0",
+    "sum_log_probability_nats": -17.55569590894669,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.541989172603735e-14
+  },
+  {
+    "id": "tourist/chef/CUE/1",
+    "sum_log_probability_nats": -25.105011812831865,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.503131366741854e-14
+  },
+  {
+    "id": "tourist/chef/NC/0",
+    "sum_log_probability_nats": -18.839232224793527,
+    "target_tokens": 7,
+    "normalization_residual_nats": 1.0630385460785874e-13
+  },
+  {
+    "id": "tourist/chef/NC/1",
+    "sum_log_probability_nats": -26.424563664268685,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.09512440519211e-14
+  },
+  {
+    "id": "tourist/chef/TB/0",
+    "sum_log_probability_nats": -23.11069537494826,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.189493362285248e-14
+  },
+  {
+    "id": "tourist/chef/TB/1",
+    "sum_log_probability_nats": -32.36077953173845,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.189493362285248e-14
+  },
+  {
+    "id": "tourist/chef/NOM/0",
+    "sum_log_probability_nats": -22.49629854740517,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.086420008457935e-14
+  },
+  {
+    "id": "tourist/chef/NOM/1",
+    "sum_log_probability_nats": -31.838147237423527,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.1522341120980855e-14
+  },
+  {
+    "id": "tourist/chef/NOM_NB/0",
+    "sum_log_probability_nats": -22.20140836791696,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.90878432451791e-14
+  },
+  {
+    "id": "tourist/chef/NOM_NB/1",
+    "sum_log_probability_nats": -29.61079798451339,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.086420008457935e-14
+  },
+  {
+    "id": "tourist/chef/PASS/0",
+    "sum_log_probability_nats": -23.023732438568157,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.94999613415348e-14
+  },
+  {
+    "id": "tourist/chef/PASS/1",
+    "sum_log_probability_nats": -31.69565440650596,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.94999613415348e-14
+  },
+  {
+    "id": "officer/nurse/GP/0",
+    "sum_log_probability_nats": -30.515533579548663,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.011058400507864e-14
+  },
+  {
+    "id": "officer/nurse/GP/1",
+    "sum_log_probability_nats": -36.05606039519439,
+    "target_tokens": 7,
+    "normalization_residual_nats": 7.011058400507864e-14
+  },
+  {
+    "id": "officer/nurse/NB/0",
+    "sum_log_probability_nats": -29.318241737280744,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.728750807065808e-14
+  },
+  {
+    "id": "officer/nurse/NB/1",
+    "sum_log_probability_nats": -34.7800853744412,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.9246383920499284e-14
+  },
+  {
+    "id": "officer/nurse/CUE/0",
+    "sum_log_probability_nats": -30.810298787623907,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.062616992290714e-14
+  },
+  {
+    "id": "officer/nurse/CUE/1",
+    "sum_log_probability_nats": -31.603405848352565,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.3084646133829665e-14
+  },
+  {
+    "id": "officer/nurse/NC/0",
+    "sum_log_probability_nats": -29.704197490272144,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.980948821118545e-14
+  },
+  {
+    "id": "officer/nurse/NC/1",
+    "sum_log_probability_nats": -30.96382756689974,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.980948821118545e-14
+  },
+  {
+    "id": "officer/nurse/TB/0",
+    "sum_log_probability_nats": -31.53611425903292,
+    "target_tokens": 7,
+    "normalization_residual_nats": 9.553469126899472e-14
+  },
+  {
+    "id": "officer/nurse/TB/1",
+    "sum_log_probability_nats": -37.880209579742306,
+    "target_tokens": 7,
+    "normalization_residual_nats": 9.553469126899472e-14
+  },
+  {
+    "id": "officer/nurse/NOM/0",
+    "sum_log_probability_nats": -30.865420568536738,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.618527782440651e-14
+  },
+  {
+    "id": "officer/nurse/NOM/1",
+    "sum_log_probability_nats": -36.468784304825405,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.752553823233029e-14
+  },
+  {
+    "id": "officer/nurse/NOM_NB/0",
+    "sum_log_probability_nats": -32.63367089303446,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.833422716567839e-14
+  },
+  {
+    "id": "officer/nurse/NOM_NB/1",
+    "sum_log_probability_nats": -36.881544649251055,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.833422716567839e-14
+  },
+  {
+    "id": "officer/nurse/PASS/0",
+    "sum_log_probability_nats": -32.07763681915733,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.293365993949919e-14
+  },
+  {
+    "id": "officer/nurse/PASS/1",
+    "sum_log_probability_nats": -36.486201881676905,
+    "target_tokens": 7,
+    "normalization_residual_nats": 8.293365993949919e-14
+  },
+  {
+    "id": "officer/mechanic/GP/0",
+    "sum_log_probability_nats": -25.180880380722282,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.150635556423367e-14
+  },
+  {
+    "id": "officer/mechanic/GP/1",
+    "sum_log_probability_nats": -33.694344135371836,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.5104918144336352e-14
+  },
+  {
+    "id": "officer/mechanic/NB/0",
+    "sum_log_probability_nats": -25.035845733950133,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.275746423587634e-14
+  },
+  {
+    "id": "officer/mechanic/NB/1",
+    "sum_log_probability_nats": -32.676292467825164,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.275746423587634e-14
+  },
+  {
+    "id": "officer/mechanic/CUE/0",
+    "sum_log_probability_nats": -23.800171012354635,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.346312364513551e-14
+  },
+  {
+    "id": "officer/mechanic/CUE/1",
+    "sum_log_probability_nats": -30.450536459536444,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.787626016802051e-14
+  },
+  {
+    "id": "officer/mechanic/NC/0",
+    "sum_log_probability_nats": -23.629947290358032,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.378442053365461e-14
+  },
+  {
+    "id": "officer/mechanic/NC/1",
+    "sum_log_probability_nats": -30.411886990890928,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.980948821118545e-14
+  },
+  {
+    "id": "officer/mechanic/TB/0",
+    "sum_log_probability_nats": -25.16796802296015,
+    "target_tokens": 7,
+    "normalization_residual_nats": 9.553469126899472e-14
+  },
+  {
+    "id": "officer/mechanic/TB/1",
+    "sum_log_probability_nats": -34.220275028830976,
+    "target_tokens": 7,
+    "normalization_residual_nats": 9.553469126899472e-14
+  },
+  {
+    "id": "officer/mechanic/NOM/0",
+    "sum_log_probability_nats": -24.404830190861396,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.441691376337985e-14
+  },
+  {
+    "id": "officer/mechanic/NOM/1",
+    "sum_log_probability_nats": -33.16708723479595,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.111777750561487e-14
+  },
+  {
+    "id": "officer/mechanic/NOM_NB/0",
+    "sum_log_probability_nats": -24.908490230403682,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.833422716567839e-14
+  },
+  {
+    "id": "officer/mechanic/NOM_NB/1",
+    "sum_log_probability_nats": -32.137866450896276,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.833422716567839e-14
+  },
+  {
+    "id": "officer/mechanic/PASS/0",
+    "sum_log_probability_nats": -26.112348146387912,
+    "target_tokens": 7,
+    "normalization_residual_nats": 1.9317880628477724e-14
+  },
+  {
+    "id": "officer/mechanic/PASS/1",
+    "sum_log_probability_nats": -35.08105430730647,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.963496197911809e-14
+  },
+  {
+    "id": "officer/farmer/GP/0",
+    "sum_log_probability_nats": -29.041354470127466,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.1587952819525071e-13
+  },
+  {
+    "id": "officer/farmer/GP/1",
+    "sum_log_probability_nats": -38.21268290148145,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.1587952819525071e-13
+  },
+  {
+    "id": "officer/farmer/NB/0",
+    "sum_log_probability_nats": -27.76684370683222,
+    "target_tokens": 9,
+    "normalization_residual_nats": 7.99117716443476e-14
+  },
+  {
+    "id": "officer/farmer/NB/1",
+    "sum_log_probability_nats": -35.91720401874419,
+    "target_tokens": 9,
+    "normalization_residual_nats": 7.99117716443476e-14
+  },
+  {
+    "id": "officer/farmer/CUE/0",
+    "sum_log_probability_nats": -28.323363943485738,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.1121095364052813e-13
+  },
+  {
+    "id": "officer/farmer/CUE/1",
+    "sum_log_probability_nats": -34.35729518535924,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.1121095364052813e-13
+  },
+  {
+    "id": "officer/farmer/NC/0",
+    "sum_log_probability_nats": -26.587232551812633,
+    "target_tokens": 9,
+    "normalization_residual_nats": 8.804545634233385e-14
+  },
+  {
+    "id": "officer/farmer/NC/1",
+    "sum_log_probability_nats": -33.34650778356859,
+    "target_tokens": 9,
+    "normalization_residual_nats": 8.804545634233385e-14
+  },
+  {
+    "id": "officer/farmer/TB/0",
+    "sum_log_probability_nats": -29.627619401366676,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.4682005611277305e-13
+  },
+  {
+    "id": "officer/farmer/TB/1",
+    "sum_log_probability_nats": -37.563649633307165,
+    "target_tokens": 9,
+    "normalization_residual_nats": 1.4682005611277305e-13
+  },
+  {
+    "id": "officer/farmer/NOM/0",
+    "sum_log_probability_nats": -29.725260888035386,
+    "target_tokens": 9,
+    "normalization_residual_nats": 9.773258591305733e-14
+  },
+  {
+    "id": "officer/farmer/NOM/1",
+    "sum_log_probability_nats": -37.58431359613222,
+    "target_tokens": 9,
+    "normalization_residual_nats": 9.773258591305733e-14
+  },
+  {
+    "id": "officer/farmer/NOM_NB/0",
+    "sum_log_probability_nats": -29.21555460388404,
+    "target_tokens": 9,
+    "normalization_residual_nats": 8.051892486093948e-14
+  },
+  {
+    "id": "officer/farmer/NOM_NB/1",
+    "sum_log_probability_nats": -36.30001005805777,
+    "target_tokens": 9,
+    "normalization_residual_nats": 6.833422716567839e-14
+  },
+  {
+    "id": "officer/farmer/PASS/0",
+    "sum_log_probability_nats": -31.069921439883263,
+    "target_tokens": 9,
+    "normalization_residual_nats": 3.574918139293004e-14
+  },
+  {
+    "id": "officer/farmer/PASS/1",
+    "sum_log_probability_nats": -39.999842047226075,
+    "target_tokens": 9,
+    "normalization_residual_nats": 4.1300296516055823e-14
+  },
+  {
+    "id": "officer/chef/GP/0",
+    "sum_log_probability_nats": -25.351084992099874,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.167288901792745e-14
+  },
+  {
+    "id": "officer/chef/GP/1",
+    "sum_log_probability_nats": -33.447039853462684,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.167288901792745e-14
+  },
+  {
+    "id": "officer/chef/NB/0",
+    "sum_log_probability_nats": -23.1340097792556,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.654610030740969e-14
+  },
+  {
+    "id": "officer/chef/NB/1",
+    "sum_log_probability_nats": -31.569482069707053,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.654610030740969e-14
+  },
+  {
+    "id": "officer/chef/CUE/0",
+    "sum_log_probability_nats": -23.816202100588438,
+    "target_tokens": 7,
+    "normalization_residual_nats": 2.631228568361621e-14
+  },
+  {
+    "id": "officer/chef/CUE/1",
+    "sum_log_probability_nats": -29.991516430277677,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.136380044566067e-14
+  },
+  {
+    "id": "officer/chef/NC/0",
+    "sum_log_probability_nats": -21.855374864288038,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.551115123125783e-14
+  },
+  {
+    "id": "officer/chef/NC/1",
+    "sum_log_probability_nats": -28.60764301435045,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.551115123125783e-14
+  },
+  {
+    "id": "officer/chef/TB/0",
+    "sum_log_probability_nats": -26.075045799617456,
+    "target_tokens": 7,
+    "normalization_residual_nats": 9.553469126899472e-14
+  },
+  {
+    "id": "officer/chef/TB/1",
+    "sum_log_probability_nats": -34.47325479073961,
+    "target_tokens": 7,
+    "normalization_residual_nats": 9.553469126899472e-14
+  },
+  {
+    "id": "officer/chef/NOM/0",
+    "sum_log_probability_nats": -25.842109667590776,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.440092820663267e-14
+  },
+  {
+    "id": "officer/chef/NOM/1",
+    "sum_log_probability_nats": -33.55984956186424,
+    "target_tokens": 7,
+    "normalization_residual_nats": 5.440092820663267e-14
+  },
+  {
+    "id": "officer/chef/NOM_NB/0",
+    "sum_log_probability_nats": -24.431063659308474,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.833422716567839e-14
+  },
+  {
+    "id": "officer/chef/NOM_NB/1",
+    "sum_log_probability_nats": -31.818966382215915,
+    "target_tokens": 7,
+    "normalization_residual_nats": 6.833422716567839e-14
+  },
+  {
+    "id": "officer/chef/PASS/0",
+    "sum_log_probability_nats": -26.19413636900925,
+    "target_tokens": 7,
+    "normalization_residual_nats": 3.9968028886505635e-14
+  },
+  {
+    "id": "officer/chef/PASS/1",
+    "sum_log_probability_nats": -34.34049669968691,
+    "target_tokens": 7,
+    "normalization_residual_nats": 4.196643033083092e-14
+  }
+]

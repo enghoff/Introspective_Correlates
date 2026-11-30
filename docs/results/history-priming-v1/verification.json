@@ -1,0 +1,16 @@
+{
+  "manifest_sha256": "257d04d8cf539344107b267308ab5d4cf9d011abd9e00edf21fed261ea000a68",
+  "artifact_files_verified": 271,
+  "unique_rows": 256,
+  "repeats": 4,
+  "raw_tensor_files": 260,
+  "maximum_normalization_residual_nats": 1.5787978563386318e-13,
+  "readiness_to_launch_seconds": 0.107757,
+  "original_audit_stdout_sha256": "db0bb0b8b0e9ba760098b6ef310c1a2727f503cb236449987c862dbc20d748d6",
+  "original_audit_stdout_encoding": "utf-16",
+  "normalized_audit_copy": "UTF-8 JSON; same parsed content",
+  "review_status": "completed independent raw reconstruction; exact archived source and recorded summary retained",
+  "source_commit": "fef5377cf27441808259910a52dab796978e35eb",
+  "independent_review_script_sha256": "e3925dfed10b896f2abd8cdb698906362a8aefaac5de4770e21530e4c32223ca",
+  "independent_review_summary_sha256": "2983cd7d06bbf52c87abdaa0a05fddfc433ea7b3a910d921ba0fe7934b99c4be"
+}
