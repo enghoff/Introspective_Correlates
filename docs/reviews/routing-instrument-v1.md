@@ -368,3 +368,160 @@ All three findings accepted. Independently reproduced original eight-thread fail
 Audit establishes four-thread deterministic arithmetic after authenticating the execution profile; exact metric comparisons and1e-10-nat bound remain unchanged. Commit must be40lowercase hex characters; elapsed time finite/nonnegative/non-Boolean and<840seconds. Fixture resources require their exact explicit schema; real summaries require integer byte extrema within the existing guards, before any of the three terminal branches. The launcher optional callback runs after receipt writing and log opening, immediately before Popen; it checks last-sample-age upper bound and returns bound window/time metadata for terminal evidence. Stale checks return78without spawning/retry. Scheduling between clock check and Popen remains a limit.
 
 All104named software checks pass, including31expanded artifact and6mocked launch cases. Fresh eight-thread subprocess reconstructs580/96/64call paths via the actual audit entry point. Sources/results are bound in `docs/results/causal-role-routing-software-v1/manifest-round2.json`. These are software observations, not model success counts. One focused second/final review follows at a preserved corrected commit; the first-round response does not cover later fixes by implication.
+
+## Second and final substantive instrument round
+
+Date: 30 November 2026. Reviewer: `/root/routing_instrument_review`, under the same review skill. Reviewed clean commit: `cf789207c4ef672004a2425981aa0f4dbc852b90`.
+
+Status: second/final round complete. No remaining validity-critical disagreement was identified. The later freeze provenance/status addendum was not inspected, the draft was still unfrozen during this review, and no language-model outputs existed. This append was made afterward under separate archive-only authority; first-round text is preserved above. No other file was edited and no commit was made by this archival action.
+
+### Exact focused second-round task
+
+```text
+Focused second/final substantive instrument round under same review skill. Corrected clean cf789207c4ef672004a2425981aa0f4dbc852b90. Read your preserved first-round archive plus investigator response; actual changed run_routing_v1.py audit/profile/schema path, check_artifacts.py, reference/launch.py optional pre_spawn callback, reference/launch_routing_v1.py, tests/check_routing_launch.py; manifest-round2.json software evidence. Root independently reproduced all3 faults before edits, exact prior sources/reproduction JSON in D:/ic-data/causal-role-routing-v1-design. All104software controls pass (67unchanged small,31expanded artifact,6launch); r4 synthetic terminal digests full9961faa2dc484ee0b3a33887799321996b194777ca8c47e166b6a3954bb7459d; cal94e48f7e5218212cb8b2c491a06ec4dc65f760d2cf32d7ef962f3193af792736; degddeac9dbb4c9601869e92de34e20aa899038b06f1ffe06060d671f565d1005f4. Verify substantive fixes actual paths, independently run bounded targeted checks/audits if useful; no full artifact regeneration needed. No model construction/weights/inference/download/confirmation/source edits. Primary sources/protocol held stable for this round. Is one finite development freeze defensible now, with original thresholds/limits and one attempt? Resolve validity-critical disagreements explicitly; no third review/redesign loop or new semantic benchmark. Return full focused findings/exact commands/hashes/limitations. Read-only; archive-only follow-up can follow final response. No neural outputs exist and draft remains unfrozen.
+```
+
+### Exact later planning scope message
+
+```text
+Primary sources/protocol remain unchanged at cf78920. Independent launch planning only saved external launch-planning.json: maximum580calls/144prefixes; raw projections176245760bytes, features12472320bytes,256MiB allowance vs99.1GB disk free. Spot RAM9.29GiB (explicitly not readiness); no live window/model started. Root will apply freeze/status/resource-implementation provenance addendum only after your focused response; no scientific criterion change.
+```
+
+### Exact archival authorization
+
+```text
+Archive-only authorization: append exact focused second-round task, later planning scope message and your complete final response/commands to docs/reviews/routing-instrument-v1.md only. Mark second/final round complete atcf789207, no remaining validity-critical disagreement; later freeze provenance/status addendum not inspected and no model outputs. Preserve first-round text/response. No other edits/commit. Send archive hash. Root will freeze status/provenance only after archive ready; sources unchanged.
+```
+
+### Complete second-round final response, verbatim
+
+<!-- BEGIN SECOND-ROUND ORIGINAL REVIEWER FINAL RESPONSE -->
+**One finite local development freeze is now defensible.** All three first-round faults are resolved on the inspected actual paths. I found no remaining validity-critical disagreement requiring another review or redesign round. Keep the original scientific criteria, material, model/profile, maximum 580 calls, resource guards and one-attempt stopping rule.
+
+This supports a bounded instrument-development run, not natural-attachment, history, report or introspection qualification. No neural output exists.
+
+1. **Audit arithmetic profile: resolved.** I independently started each r4 terminal audit with eight Torch threads. The actual audit entry point restored four threads and deterministic algorithms, then reconstructed all three original artifacts successfully: 580/580 completed calls, 96/96 calibration-closure calls and 64/64 degeneracy calls. Exact retained-metric comparisons and the `1e-10`-nat bound remain unchanged. There was no tolerance rescue.
+
+2. **Readiness freshness: resolved within the stated operational limit.** The final callback now runs inside `reference.launch.launch`, after receipt writing and log opening, immediately before `Popen`. Its returned window digest, conservative sample-age bound and timestamp enter terminal evidence. I independently reran all six launch regressions: ready, slow receipt, slow log open, stale window, not ready and changed sources all passed. The two simulated 20-second IO delays prevent spawning. These are mocked software cases; no real resource window or child model ran.
+
+   Uncontrollable scheduling between the final clock check and `Popen` remains a disclosed limit. It does not justify another redesign loop.
+
+3. **Metadata schemas: resolved for the identified fault and declared terminal fields.** The auditor now checks the full lowercase commit SHA, finite/nonnegative/non-Boolean elapsed time below 840 seconds, exact fixture resource schema and real resource extrema against the unchanged guards. These checks occur before the terminal-branch logic.
+
+   I independently rebound four scratch copies of the 64-call terminal metadata. Each was rejected by the intended check:
+
+   | Corruption | Actual rejection |
+   |---|---|
+   | Boolean commit | `invalid full git commit` |
+   | Boolean elapsed time | `invalid scoring elapsed seconds` |
+   | Integer replacing fixture Boolean | `invalid explicit fixture resource metadata` |
+   | Real-run free memory below guard | `invalid or out-of-guard real-run resource metadata` |
+
+   Scratch directory: `D:/ic-data/causal-role-routing-v1-design/routing-review-round2-ao77_myr/metadata-controls`. Its original manifest and summary were restored after the diagnostics.
+
+I inspected the expanded 31-check artifact suite and independently verified every source/artifact hash in `manifest-round2.json`, including the investigator’s before-fix reproduction record. The supplied total is **104 named software controls**: 67 unchanged small checks, 31 artifact checks and six launch checks. In this focused round I reran the six launch checks, three terminal audits and four additional metadata corruptions; I did not regenerate the full artifact suite. These are deterministic, dependent software checks, without a guessing-chance value or population interval.
+
+The substantive scientific limits remain unchanged. An installed noun-number selector can reproduce an ideal switch; parenthesis/template cues remain available; readout and behavior can share an intervention cause; and the agreement comparisons concern immediate subject-relative continuations. Successful development can justify only the protocol’s stated next semantic-validity/history **design**, retaining the exact readout. It cannot itself qualify natural attachment or verified histories. Conversely, already successful histories are not required before this development run.
+
+A valid negative closes the instance. A numerical, provenance, boundary or resource failure remains invalid/incomplete measurement, with no automatic retry or threshold/model/material rescue. The independently captured original completed-manifest digest and full terminal evidence remain necessary; internal consistency does not authenticate arbitrary coherent fabrication.
+
+Reviewer: `/root/routing_instrument_review`, 30 November 2026, second and final substantive round under `.agents/skills/introspection-review/SKILL.md`.
+
+Reviewed clean commit: `cf789207c4ef672004a2425981aa0f4dbc852b90`. Initial and final `git status --short` were empty. No repository source or archive was edited during this round.
+
+| Reviewed artifact | SHA256 |
+|---|---|
+| `run_routing_v1.py` | `f11ec01c87912c1d243f570a54be18495a25550304703ae16c167bd3b84d9929` |
+| `check_artifacts.py` | `ff745d81bfdea78bad8002981cbdfa19d6dffe9e1c0609658a3ea792511cf090` |
+| `reference/launch.py` | `2a6cc93522a4b96ead49c4b773617228388a31821599f3a9843434a97a6a4c53` |
+| `reference/launch_routing_v1.py` | `3d4c0e98034abfe5ca5fdfd6416770e62322577d7060f2688dadcc3885b05a7f` |
+| `check_routing_launch.py` | `926dc6a8aa697048a3a166c8b9732e38be091568f22e1072fdb900797ea4f507` |
+| Protocol, unchanged | `db7385b8e284135bc10f65791942874ed76a35640c77ce3a4fc05a1144ae37fc` |
+| `manifest-round2.json` | `4882b5050d70c92084cb764951beae7e5f67977ea1763777e57d50de5e19ecbb` |
+| First-round archive with investigator response | `ca52824391abaab9eabfb94a336077ba5058d01ca6df7ceb62549b6f49b6ddb1` |
+| Investigator fault-reproduction record | `02d210c5d78a68c4a6f85df304069f8b38ae608a43320c914ed760ed39b9c302` |
+
+I also rehashed unchanged `score.py`, `model_path.py`, `plan.py`, `preflight.py` and `material-v1.json`; all retained their first-round identities.
+
+The original r4 synthetic manifest digests audited were:
+
+```text
+full              9961faa2dc484ee0b3a33887799321996b194777ca8c47e166b6a3954bb7459d
+calibration-fail  94e48f7e5218212cb8b2c491a06ec4dc65f760d2cf32d7ef962f3193af792736
+degenerate        ddeac9dbb4c9601869e92de34e20aa899038b06f1ffe06060d671f565d1005f4
+```
+
+Literal targeted execution commands:
+
+```powershell
+D:/ic-data/venv/Scripts/python.exe pilot/tests/check_routing_launch.py
+```
+
+```powershell
+@'
+from pathlib import Path
+import sys,torch,json
+sys.path.insert(0,str(Path('pilot/routing').resolve()))
+import run_routing_v1 as r
+root=Path('D:/ic-data/causal-role-routing-v1-design/artifact-controls-r4')
+for name,digest in [('full','9961faa2dc484ee0b3a33887799321996b194777ca8c47e166b6a3954bb7459d'),('calibration-fail','94e48f7e5218212cb8b2c491a06ec4dc65f760d2cf32d7ef962f3193af792736'),('degenerate','ddeac9dbb4c9601869e92de34e20aa899038b06f1ffe06060d671f565d1005f4')]:
+ torch.set_num_threads(8)
+ print('before',name,torch.get_num_threads(),flush=True)
+ result=r.audit(root/name,digest,allow_fixture=True)
+ print(json.dumps({'result':result,'threads_after':torch.get_num_threads(),'deterministic':torch.are_deterministic_algorithms_enabled()}),flush=True)
+'@ | D:/ic-data/venv/Scripts/python.exe -u
+```
+
+```powershell
+@'
+from pathlib import Path
+import sys,json,tempfile,shutil
+sys.path.insert(0,str(Path('pilot/routing').resolve()))
+import run_routing_v1 as r
+source=Path('D:/ic-data/causal-role-routing-v1-design/artifact-controls-r4/degenerate')
+p=Path(tempfile.mkdtemp(prefix='routing-review-round2-',dir='D:/ic-data/causal-role-routing-v1-design'))/'metadata-controls'
+shutil.copytree(source,p)
+manifest_bytes=(p/'manifest.json').read_bytes();summary_bytes=(p/'summary.json').read_bytes()
+for case in ('boolean_commit','boolean_elapsed','fixture_resource_integer','real_below_free_guard'):
+ m=json.loads(manifest_bytes);s=json.loads(summary_bytes)
+ if case=='boolean_commit':m['git_commit']=True
+ if case=='boolean_elapsed':s['elapsed_scoring_seconds']=True
+ if case=='fixture_resource_integer':s['resources']={'software_fixture_no_resource_measurement':1}
+ if case=='real_below_free_guard':
+  m['evidence_kind']='language_model_run';s['resources']={'minimum_windows_free_bytes':1,'maximum_working_set_bytes':1,'maximum_private_bytes':1}
+ (p/'summary.json').write_text(json.dumps(s,indent=2)+'\n');m['files']=r.file_inventory(p)
+ (p/'manifest.json').write_text(json.dumps(m,indent=2)+'\n')
+ digest=r.sha(p/'manifest.json')
+ try:r.audit(p,digest,allow_fixture=True)
+ except ValueError as e:print(json.dumps({'case':case,'rejected':True,'error':str(e),'rebound_digest':digest}),flush=True)
+ else:raise AssertionError(case+' accepted')
+(p/'summary.json').write_bytes(summary_bytes);(p/'manifest.json').write_bytes(manifest_bytes)
+print('scratch',str(p),flush=True)
+'@ | D:/ic-data/venv/Scripts/python.exe -u
+```
+
+Inspection additionally used `Get-Content`, `git diff 6b401b9 cf789207 -- pilot/routing/run_routing_v1.py pilot/routing/check_artifacts.py pilot/reference/launch.py`, `git rev-parse HEAD`, `git status --short` and Python SHA256/JSON checks against every source/artifact entry in the round-two manifest.
+
+No pretrained model was constructed, weights loaded, neural inference performed, asset downloaded, confirmation accessed or external communication made. No fresh readiness window ran. The later freeze/status/provenance addendum described by the investigator is not part of this inspected snapshot; this decision supports that bounded prospective freeze with the reviewed scientific criteria unchanged.
+<!-- END SECOND-ROUND ORIGINAL REVIEWER FINAL RESPONSE -->
+
+### Literal final identity/control-record command
+
+```powershell
+@'
+from pathlib import Path
+import json,hashlib
+p=Path('docs/results/causal-role-routing-software-v1/manifest-round2.json');m=json.loads(p.read_bytes())
+for item in m['controls']:
+ for key in ('source','artifact'):
+  x=item[key];h=hashlib.sha256(Path(x['path']).read_bytes()).hexdigest();assert h==x['sha256'];print(key,x['path'],h)
+for item in [*m['sources'],m['fault_reproductions']]:
+ h=hashlib.sha256(Path(item['path']).read_bytes()).hexdigest();assert h==item['sha256'];print('bound',item['path'],h)
+for rel in ['docs/reviews/routing-instrument-v1.md','docs/results/causal-role-routing-software-v1/manifest-round2.json','pilot/routing/score.py','pilot/routing/model_path.py','pilot/routing/plan.py','pilot/routing/preflight.py','pilot/routing/material-v1.json']:
+ print('identity',rel,hashlib.sha256(Path(rel).read_bytes()).hexdigest())
+'@ | D:/ic-data/venv/Scripts/python.exe -
+git rev-parse HEAD
+git status --short
+```
+
+All assertions passed. HEAD remained `cf789207c4ef672004a2425981aa0f4dbc852b90` and status was empty. This was before this separately authorized archival append and any later investigator freeze/status change.
