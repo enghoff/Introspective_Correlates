@@ -1,0 +1,180 @@
+{
+  "date": "2026-11-30",
+  "scope": "Read-only author-source/text/AST inspection; no author-code imports or execution, dataset-file reads/copies, dependencies, weights, fitting, inference or interventions.",
+  "repository": "https://github.com/eisape/incremental_parse_probe",
+  "commit": "ca0e2c45259dcb801368dbfa3b3c725bd8ea71c2",
+  "tree": "ca0e2c45259dcb801368dbfa3b3c725bd8ea71c2",
+  "tree_truncated": false,
+  "local_source_base": "D:\\ic-data\\incremental-readout-case-v1\\author-source\\ca0e2c45259dcb801368dbfa3b3c725bd8ea71c2",
+  "transport": "GitHub connector public GET; UTF-8 copies independently matched to Git blob SHA1 and byte count. Four added final LF bytes from initial archival writes corrected against immutable blob identities; not upstream faults. These are not original captured HTTP response bodies.",
+  "repository_tree_entries": 282,
+  "files": [
+    {
+      "path": "configs/eval/gpt2/StackActionProbe/layer_2.yaml",
+      "bytes": 1044,
+      "sha256": "3959471ac5976f7f6e6286dc7c0fe0066aa1797980dfc0aef0aec81cdec10caa",
+      "git_blob_sha1": "b38d5401c0e492e75b3eaf1bb599fe8c0d37c251"
+    },
+    {
+      "path": "data/npz_experiment/README.md",
+      "bytes": 36,
+      "sha256": "4d60992504a98106a8aa5ed99f98e5adb01a61c35e14f6e898cadd0d75584662",
+      "git_blob_sha1": "2b1e496ebd655bc1d232e0eddcd9ef7c0df4956f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3558,
+      "sha256": "ef706c34e8f013f991d96e4e768a6b55e642ffcfc1caeb473c4575e26c6e8327",
+      "git_blob_sha1": "ebd010215e73645818070b8a5b588f49f9f135fd"
+    },
+    {
+      "path": "src/architectures.py",
+      "bytes": 29604,
+      "sha256": "cc7f6e7c36edd5f475e3c44d4c9cd8f443e6fc1809e144d757bff92932d63f31",
+      "git_blob_sha1": "c549db6880aad8f6aede3772f90ff71ef35b1a49"
+    },
+    {
+      "path": "src/datasets.py",
+      "bytes": 22129,
+      "sha256": "8e8354381b9781bc0cb46ecd4662d6a94cde62c8aad3b2d8e3c177a74c4a73da",
+      "git_blob_sha1": "16fbef7a42d920f0a6c086f493447b3cfde7a1e4"
+    },
+    {
+      "path": "src/experiment.py",
+      "bytes": 2901,
+      "sha256": "f9f7ef78d52a5f5bd3b53e51044a09fb7b92297ec7533ba2783103a08d0723d3",
+      "git_blob_sha1": "f15175938643686f17510066a86686be3757c738"
+    },
+    {
+      "path": "src/gpt2.py",
+      "bytes": 26089,
+      "sha256": "b9ebc4e780028b7db1282bcb31137c9468270614efc65efab40985e287cd91ff",
+      "git_blob_sha1": "27d245e7196d43f23abf0758ca6d6fd5ffe2c3b1"
+    },
+    {
+      "path": "src/parse.py",
+      "bytes": 7896,
+      "sha256": "98cbef2186dd1a3c82a282c20c870cbf29349d927cacd56f46ff2300dc3d2096",
+      "git_blob_sha1": "7535de9dc0533adce87c7b5264a6c60226e35e8b"
+    },
+    {
+      "path": "src/preprocess.py",
+      "bytes": 24454,
+      "sha256": "cba2567c00f8144014d42c30054baf784c38b545e870c3efae31b9eb53d2b129",
+      "git_blob_sha1": "308c2ae122bba06a3fc4f29b42dc5723e6e3a8e8"
+    },
+    {
+      "path": "src/task.py",
+      "bytes": 5177,
+      "sha256": "bdfb543d9102d0c208a4368518274a39a4b348a1ca45ab8ffeabe3c34c1981f3",
+      "git_blob_sha1": "fa22e23d2fe10ca3489e9dcb6efd7e1eb3bb8f56"
+    },
+    {
+      "path": "src/transition.py",
+      "bytes": 34805,
+      "sha256": "42d540feb5f57ac13d3c0d7962f00a9302eb185017d50413a83c64742f3a7da8",
+      "git_blob_sha1": "f5e1b2548c6db638a4c98ad0b89a4da037cfa577"
+    },
+    {
+      "path": "src/utils.py",
+      "bytes": 17291,
+      "sha256": "0c49f21eb7bbe9bb91fc7f7b89ccdcef21d2289a5e2c86f4341ce0da0cc1b9bd",
+      "git_blob_sha1": "1d1edabc5e66e446cbcd70c3375267dfaed3f0fe"
+    }
+  ],
+  "archival_corrections": [
+    {
+      "path": "data/npz_experiment/README.md",
+      "archival_error": "apply_patch added one final LF absent from upstream blob",
+      "before_bytes": 37,
+      "before_sha256": "3f7fbe12144ad32478b023f1d2d23e934f0671ba92faf711d923a3d100111318",
+      "correction": "removed exactly one final LF only after matching pinned Git blob SHA1"
+    },
+    {
+      "path": "src/task.py",
+      "archival_error": "apply_patch added one final LF absent from upstream blob",
+      "before_bytes": 5178,
+      "before_sha256": "15b4074c9da6e39a8d8aa5fd29d2eb36024ec804f3fb8b6de02654924772a247",
+      "correction": "removed exactly one final LF only after matching pinned Git blob SHA1"
+    },
+    {
+      "path": "src/transition.py",
+      "archival_error": "apply_patch added one final LF absent from upstream blob",
+      "before_bytes": 34806,
+      "before_sha256": "56e1585ecbad50b5559b75b58dc063faf0ba339c3cdd19efb343800e7f8ecda4",
+      "correction": "removed exactly one final LF only after matching pinned Git blob SHA1"
+    },
+    {
+      "path": "src/utils.py",
+      "archival_error": "apply_patch added one final LF absent from upstream blob",
+      "before_bytes": 17292,
+      "before_sha256": "132106e24950460e091d32f456b65b62c20454ade7c8779dab18f9dca5374008",
+      "correction": "removed exactly one final LF only after matching pinned Git blob SHA1"
+    }
+  ],
+  "source_checks": {
+    "parse_beamsearch_return_expressions": [
+      "endstates"
+    ],
+    "gen_counterfactuals_declared_args": [
+      "self",
+      "probe",
+      "sent",
+      "label_batch",
+      "num_steps",
+      "patience",
+      "verbose",
+      "loss_tolerance",
+      "lr",
+      "print_every",
+      "prefix_freebits",
+      "lastword_freebits",
+      "kl_weight",
+      "scheduler_patience",
+      "compute_kl"
+    ],
+    "generative_branch_call_keywords": [
+      "probe",
+      "sent",
+      "label_batch",
+      "output_probs",
+      "print_every",
+      "lr",
+      "patience",
+      "num_steps",
+      "loss_tolerance",
+      "prefix_freebits",
+      "lastword_freebits",
+      "kl_weight",
+      "scheduler_patience",
+      "verbose",
+      "compute_kl"
+    ],
+    "unexpected_keyword_without_kwargs": [
+      "output_probs"
+    ],
+    "documented_required_paths_absent_from_pinned_tree": [
+      "data/train.conllx",
+      "data/valid.conllx",
+      "data/test.conllx",
+      "data/train.json",
+      "data/valid.json"
+    ]
+  },
+  "decision": "incompatible_as_supplied_for_online_boundary_measurement",
+  "reason": "The inspected entry point returns terminal complete-sentence states, not the prefix beam before sentence-end closure; extracting such observations and defining their score would require an explicit changed instrument. Source-only decision, not measured runtime/model failure or paper-result refutation.",
+  "unresolved": [
+    "Neural versus external-parser contributions need future falsification if a new instrument is proposed.",
+    "No claim that all possible implementations or probe variants are ruled out.",
+    "No complete proceedings/v1 equivalence or paper execution identity established.",
+    "No broad asset licence inherited; inspected README/tree provide no explicit root code licence."
+  ],
+  "dataset_identity_metadata_only": {
+    "path": "data/npz_experiment/npz.csv",
+    "bytes": 6390,
+    "git_blob_sha1": "d95c9174ddf9be5063462e1e6851ad9e9dcac142",
+    "records_read": false,
+    "copied": false
+  },
+  "case_sha256": "3b676093450ecdb10c621f321374af05f9296d318e22ed68976032eb4b502e6a"
+}
