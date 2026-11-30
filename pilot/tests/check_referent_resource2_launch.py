@@ -174,7 +174,9 @@ def main():
     real = w.sources()
     previous = resource1.sources()
     assert all(real[k] == v for k, v in previous.items() if k != "pilot/reference/launch_referent_v1_resource.py")
-    assert set(real) - set(previous) == {"pilot/reference/launch_referent_v1_resource2.py", "docs/referent-payload-resource-disposition-v2.md"}
+    assert set(real) - set(previous) == {"pilot/reference/launch_referent_v1_resource2.py", "docs/referent-payload-resource-disposition-v2.md",
+                                         "pilot/reference/adjudicate_referent_v1_resource2.py"}
+    assert set(previous) - set(real) == {"pilot/reference/launch_referent_v1_resource.py"}
     passed.append("binds_resource1_sources_plus_supplement")
     assert w.frozen(ROOT / "docs/referent-payload-development-v1.md")
     passed.append("exact_status_line_base_protocol")
@@ -185,6 +187,37 @@ def main():
         exact.write_text("# Title\n\n" + w.STATUS + " Rest.\n", encoding="utf-8")
         assert not w.frozen(quoted) and w.frozen(exact)
     passed.append("quoted_status_rejected_exact_status_accepted")
+    # Constants the port changed are pinned to their independent sources.
+    sys.path[:0] = [str(ROOT / "pilot/syntax"), str(ROOT / "pilot/referent"), str(ROOT / "pilot")]
+    import check_headroom
+    import referent_resources
+    import run_referent_v1
+    from datetime import datetime, timezone
+    assert w.WINDOW_FLOOR == check_headroom.THRESHOLD == int(8.5 * GiB)
+    assert w.TIMEOUT == referent_resources.MAX_SECONDS == run_referent_v1.PROFILE["runtime_cap_seconds"] == 1800
+    assert w.CHILD.resolve() == (ROOT / "pilot/referent/run_referent_v1.py").resolve()
+    assert w.DEADLINE_UTC == datetime(2026, 12, 1, 18, 30, tzinfo=timezone.utc)
+    assert (w.SPOT_FLOOR, w.MAX_SPOTS, w.MIN_SPACING_SECONDS, w.MAX_DELAY) == (9 * GiB, 8, 300, 15)
+    assert w.ATTEMPT == Path("D:/ic-data/referent-payload-v1-qwen15-resource2")
+    assert w.PRIOR_WINDOWS == {"referent-payload-v1-qwen15-attempt1-headroom.json", "referent-payload-v1-qwen15-resource1-headroom.json"}
+    passed.append("constants_pinned_to_helper_guard_child_profile")
+    with tempfile.TemporaryDirectory(prefix="referent-resource2-command-") as scratch:
+        output, spots_path, state, spot_value, codes = run_case("ready", Path(scratch))
+        receipt = json.loads(output.with_name(output.name + "-readiness-launch.json").read_bytes())
+        assert receipt["command"] == [sys.executable, str(w.CHILD), "--model-dir", "D:/ic-data/qwen-1.5b-instruct", "--output", str(output.resolve())]
+        assert receipt["terminal"]["timeout_seconds"] == 1800
+    passed.append("exact_child_command_and_timeout")
+    with tempfile.TemporaryDirectory(prefix="referent-resource2-base-") as scratch, \
+         patch.object(w, "ATTEMPT", Path(scratch) / NAME), patch.object(w, "frozen", lambda path: path != w.BASE_PROTOCOL), \
+         patch.object(w.subprocess, "check_output", lambda *a, **k: ""):
+        try:
+            w.main(Path(scratch) / NAME)
+        except ValueError as error:
+            assert "unfrozen" in str(error)
+        else:
+            raise AssertionError("unfrozen base protocol accepted")
+        assert not list(Path(scratch).iterdir())
+    passed.append("unfrozen_base_protocol_refused")
     print(json.dumps({"scope": "mock clocks/spot/readiness/child; no resource window or model", "checks": len(passed), "passed": passed}, indent=2))
 
 

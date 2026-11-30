@@ -72,7 +72,8 @@ def frozen(path):
 
 
 def sources():
-    paths = [Path(__file__), CHILD, PROTOCOL, PRIOR_SUPPLEMENT, BASE_PROTOCOL, ROOT / "pilot/reference/launch.py",
+    paths = [Path(__file__), ROOT / "pilot/reference/adjudicate_referent_v1_resource2.py", CHILD, PROTOCOL,
+             PRIOR_SUPPLEMENT, BASE_PROTOCOL, ROOT / "pilot/reference/launch.py",
              ROOT / "pilot/syntax/check_headroom.py", ROOT / "pilot/resources.py",
              ROOT / "pilot/referent/referent_resources.py"]
     return {p.resolve().relative_to(ROOT).as_posix(): sha(p) for p in paths}
