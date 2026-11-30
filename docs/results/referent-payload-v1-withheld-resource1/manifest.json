@@ -1,0 +1,30 @@
+{
+  "schema": "referent-payload-withheld-readiness-v1",
+  "scope": "second resource-only window; zero model calls",
+  "freeze_commit": "a7b4a13d2d180a41bf9235fb555ff8b5e5942d1c",
+  "frozen_protocol_sha256": "bbe54f41d4f078a6e5feddfa6069d60f2dcaccd76d5edf5a3ad80393a8783bd9",
+  "samples": 61,
+  "elapsed_last_sample_seconds": 30.39000000001397,
+  "threshold_bytes": 9126805504,
+  "minimum_free_bytes": 6823436288,
+  "maximum_free_bytes": 7266979840,
+  "minimum_free_GiB": 6.354820251464844,
+  "maximum_free_GiB": 6.767902374267578,
+  "samples_meeting_floor": 0,
+  "model_launched": false,
+  "neural_calls": 0,
+  "maximum_scientific_calls": 788,
+  "native_readiness_status": 78,
+  "outer_exec_observed_exit_code": 1,
+  "external_files": {
+    "D:\\ic-data\\referent-payload-v1-qwen15-resource1-headroom.json": {
+      "sha256": "01904300067bf174a77e2f82c2c354f27438c5ea219a7c36e1229115cb7273e6",
+      "bytes": 7010
+    },
+    "D:\\ic-data\\referent-payload-v1-qwen15-resource1-readiness-launch.json": {
+      "sha256": "c7cc200c7db1b8080b9f454f9a2c1d704bc680c9394ed3fd5eb5b2c5ae1a26b4",
+      "bytes": 1607
+    }
+  },
+  "decision": "both authorized standard-loading windows consumed; preserve zero-output withholding and qualify separate mapped engineering instance"
+}

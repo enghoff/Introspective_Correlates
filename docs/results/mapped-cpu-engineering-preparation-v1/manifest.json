@@ -1,0 +1,95 @@
+{
+  "schema": "mapped-cpu-engineering-software-checkpoint-v1",
+  "evidence_kind": "software_only_no_installed_model_forward",
+  "controls": {
+    "tiny_model": 27,
+    "retained_artifact": 19,
+    "mock_launch": 8,
+    "mock_resources": 8,
+    "mock_headroom": 5,
+    "total": 67
+  },
+  "source_files": {
+    "pilot/mapped/check_artifacts.py": {
+      "sha256": "634a86b55efe104a07bffe1faae0ae586279f252245336abfd6d6c8f0418ce89",
+      "bytes": 7884
+    },
+    "pilot/mapped/check_loader.py": {
+      "sha256": "725b30121b9f9f8d2c05f8aed7107067ab089cf446a7266c6dbcaa9d9d19d82e",
+      "bytes": 8271
+    },
+    "pilot/mapped/loader.py": {
+      "sha256": "2f0cb77573534fa28035b4ca9e17f16e2768b6d322f7ec1fa466de50a4206c46",
+      "bytes": 9000
+    },
+    "pilot/mapped/mapped_resources.py": {
+      "sha256": "ea9659afef3ce97260f3fd355006c2a001813747231c6afcfa9ab77bc9d2a30e",
+      "bytes": 817
+    },
+    "pilot/mapped/run_mapped_preflight_v1.py": {
+      "sha256": "e48a8ce9c892305da91f38d456f710e1d6cb49ffc2a6abd0b59640f6166a68ee",
+      "bytes": 15796
+    },
+    "pilot/reference/check_mapped_headroom.py": {
+      "sha256": "2810feac407dca643327cb990524da17c1a4f5e4dd8a1ce8d43c045a322f73d0",
+      "bytes": 2172
+    },
+    "pilot/reference/launch_mapped_cpu_v1.py": {
+      "sha256": "0cd5cac381275cca5d35f03cd5eb71a114327f84f34422c9ab958bc345d7ba7a",
+      "bytes": 6072
+    },
+    "pilot/tests/check_mapped_headroom.py": {
+      "sha256": "c220d56d92176591ef73f6b3da634f1456cd3ef80b1229282c88ec19d9e6f8f8",
+      "bytes": 2149
+    },
+    "pilot/tests/check_mapped_launch.py": {
+      "sha256": "536cb70dd703252baf2e8055ab71b3fd3d1abad65d1b94be83b129266924749c",
+      "bytes": 4538
+    },
+    "pilot/tests/check_mapped_resources.py": {
+      "sha256": "f1cc49f83c71c243aabd01d28ac23feb5f54e85bc9b2b5dacb3e1dce0e0852c2",
+      "bytes": 1756
+    },
+    "pilot/reference/launch.py": {
+      "sha256": "2a6cc93522a4b96ead49c4b773617228388a31821599f3a9843434a97a6a4c53",
+      "bytes": 2621
+    },
+    "pilot/resources.py": {
+      "sha256": "94cb7fc5a044ae91ed566120b5749af42dafbda3fccc12b34977375adb18d049",
+      "bytes": 4042
+    },
+    "docs/mapped-cpu-preflight-v1.md": {
+      "sha256": "347a6f5d79844dda88f99ceac8ccb7992c1ae3a1b9896216475c60018138cc19",
+      "bytes": 9832
+    }
+  },
+  "external_files": {
+    "D:\\ic-data\\mapped-cpu-v1-preparation\\controls-v3\\controls.json": {
+      "sha256": "ea2abff0d2e93a7298bef1b499ac3ce0f9ec78d8176215186608a849c8b49851",
+      "bytes": 1264
+    },
+    "D:\\ic-data\\mapped-cpu-v1-preparation\\artifact-controls-v3\\controls.json": {
+      "sha256": "ad0ea0bc1aca6b9a6494d6f4d9e21f864c76a93396549d19a951769eaa1b21cb",
+      "bytes": 921
+    },
+    "D:\\ic-data\\mapped-cpu-v1-preparation\\artifact-controls-v3\\complete\\manifest.json": {
+      "sha256": "dd9f931659bb9ed8ecd089249cc7209fc979c74dbf3120ef56f20591298f6ded",
+      "bytes": 4383
+    },
+    "D:\\ic-data\\mapped-cpu-v1-preparation\\mock-launch-v1.json": {
+      "sha256": "ac8e7322295cf81f0379b622e4c33a29b741b0134c911b65dd2622f63f25e88e",
+      "bytes": 292
+    },
+    "D:\\ic-data\\mapped-cpu-v1-preparation\\mock-resources-v1.json": {
+      "sha256": "d2c628764fdf86930d4235dd648ebf408fd2f388ad5566b8e8bea29746cf6559",
+      "bytes": 334
+    },
+    "D:\\ic-data\\mapped-cpu-v1-preparation\\mock-headroom-v1.json": {
+      "sha256": "5c7d714eae35e9ecaf2a40fe54d87eab26794a962197d2e82c71a079f8686a63",
+      "bytes": 226
+    }
+  },
+  "complete_fixture_manifest_sha256": "dd9f931659bb9ed8ecd089249cc7209fc979c74dbf3120ef56f20591298f6ded",
+  "history": "27tiny controls remain valid for unchanged loader; artifact v1/v2 preserved as earlier checkpoints before final draft bytes; current full fixture v3 audited from captured original digest",
+  "next": "fresh bounded independent source review before prospective freeze"
+}

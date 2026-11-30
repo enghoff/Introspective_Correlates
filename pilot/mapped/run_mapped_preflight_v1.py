@@ -99,9 +99,19 @@ def check_baseline():
     if strict((BASELINE/"encoded-inputs.json").read_text(encoding="utf-8"))[0]["ids"]!=IDS:
         raise ValueError("reference IDs differ")
     baseline=strict((BASELINE/"manifest.json").read_text(encoding="utf-8"))
-    if baseline["signature"]["revision"]!="989aa7980e4cf806f80c7fef2b1adb7bc71aa306":
+    signature=baseline["signature"]
+    if (signature["revision"]!="989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+            or any(signature[k]!=v for k,v in {"device":"cpu","precision":"bfloat16","threads":4,
+                                               "seed":1729,"attention":"eager","batch_size":1}.items())):
         raise ValueError("reference model revision differs")
-    return baseline["signature"]["model_files_sha256"]
+    return signature["model_files_sha256"]
+
+
+def check_runtime(packages,python):
+    expected={"torch":"2.6.0+cpu","transformers":"4.51.3","tokenizers":"0.21.1",
+              "safetensors":"0.5.3","huggingface-hub":"0.30.2","numpy":"2.5.5"}
+    if (not python.startswith("3.12.10 ") or any(packages.get(k)!=v for k,v in expected.items())):
+        raise ValueError("pinned engineering runtime differs")
 
 
 def decide(raws,records,setup):
@@ -128,6 +138,8 @@ def run(model_dir,output):
     import torch
     from safetensors.torch import save_file
     torch.set_num_threads(4);torch.manual_seed(1729);torch.use_deterministic_algorithms(True)
+    packages={p.metadata["Name"]:p.version for p in metadata.distributions()}
+    check_runtime(packages,sys.version)
     model_files=check_baseline()
     for name,digest in model_files.items():
         if sha(model_dir/name)!=digest:raise ValueError("current asset differs from historical reference")
@@ -138,7 +150,7 @@ def run(model_dir,output):
               "git_commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
               "working_tree_dirty":False,"python":sys.version,"platform":platform.platform(),
               "weight_header_sha256":hashlib.sha256(layout["header_bytes"]).hexdigest(),
-              "packages":{p.metadata["Name"]:p.version for p in metadata.distributions()},
+              "packages":packages,
               "source_sha256":{p:sha(ROOT/p) for p in (*SOURCES,PROTOCOL.relative_to(ROOT).as_posix())}}
     output.mkdir(parents=True)
     for rel in manifest["source_sha256"]:
@@ -168,6 +180,8 @@ def run(model_dir,output):
              "trim_seconds":reader.trimmer.elapsed_seconds,"resources":guard.read(),"result":decide(raws,records,setup),
              "elapsed_seconds":time.monotonic()-started}
     write_json(output/"summary.json",summary)
+    if sum(p.stat().st_size for p in output.rglob("*") if p.is_file())>64*1024**2:
+        raise ValueError("engineering artifact reserve exceeded")
     manifest["files"]=inventory(output);pending=output/"manifest.completed.pending";write_json(pending,manifest);pending.replace(output/"manifest.json")
     print(json.dumps({"manifest_sha256":sha(output/"manifest.json"),"summary":summary},indent=2),flush=True)
 
@@ -184,7 +198,10 @@ def audit(output,digest,*,allow_fixture=False):
             or not exact(m["profile"],PROFILE) or m["working_tree_dirty"] is not False
             or m["model"]!="Qwen/Qwen2.5-1.5B-Instruct" or m["revision"]!="989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
             or type(m["git_commit"]) is not str or re.fullmatch("[0-9a-f]{40}",m["git_commit"]) is None):raise ValueError("changed execution identity")
+    check_runtime(m["packages"],m["python"])
     if not exact(inventory(output),m["files"]):raise ValueError("changed artifact inventory")
+    if sum(p.stat().st_size for p in output.rglob("*") if p.is_file())>64*1024**2:
+        raise ValueError("engineering artifact reserve exceeded")
     sources=set(SOURCES)|{PROTOCOL.relative_to(ROOT).as_posix()}
     if set(m["source_sha256"])!=sources:raise ValueError("changed source inventory")
     for rel,d in m["source_sha256"].items():

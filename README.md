@@ -36,3 +36,5 @@ Status on 30 November 2026. The [noun-routing recovery](docs/results/causal-role
 Execution update: the [fresh RAM window](docs/results/referent-payload-v1-withheld/README.md) withheld the referent/payload launch: 0/61 samples met 8.5 GiB, free range 6.287-6.720 GiB, and 0/788 study calls ran. No model output exists. The frozen protocol is unchanged; local memory-engineering preparation continues without an automatic retry.
 
 A later spot reading rose to9.65GiB. The [resource-only supplement](docs/referent-payload-resource-disposition-v1.md) permits one additional sustained8.5-GiBwindow and one unchanged CPU study attempt. The separate mapped-loader prototype remains unqualified and unused.
+
+Both authorized standard-loading windows have now [withheld launch](docs/results/referent-payload-v1-withheld-resource1/README.md), cumulatively0/788study calls. Continue separate mapped-CPU engineering qualification; no model is running or scientific result available.

@@ -1,6 +1,6 @@
 # Project plan
 
-Updated 2026-11-30. Main history/report gates remain unmet; introspection is untested. The first referent/payload RAM window withheld launch at0/61samples>=8.5GiB and0/788calls. A later spot query rose to9.65GiBfree. An explicit resource-only supplement now permits one additional sustained8.5-GiBwindow and one actual attempt with the unchanged reviewed CPU instrument, original scientific criteria and1800-second guards. Next commit cleanly and launch that wrapper, then audit/review the fixed outcome. A separate read-only mapped-loader prototype passes27tiny software controls but has no installed-model qualification and is not used.
+Updated 2026-11-30. Main history/report gates remain unmet; introspection is untested. [Both referent/payload readiness windows](results/referent-payload-v1-withheld-resource1/README.md) withheld the unchanged standard loader, each0/61samples>=8.5GiB and cumulatively0/788study calls. Second free range6.355-6.768GiB. No model is running. The scientific protocol remains frozen, with no further standard-loading attempt. Continue the separate read-only mapped-loader engineering qualification: all67software controls pass (27tiny,19retention/audit,8launch,8guard,5readiness). Complete fresh bounded source critique before a single finite installed-model preflight. No owner input or spend is needed.
 
 | ID | Task and deliverable | Depends on | Status |
 |---|---|---|---|
