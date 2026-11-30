@@ -1,0 +1,32 @@
+{
+  "schema": "mapped-cpu-preflight-withheld-v1",
+  "scope": "resource-only withholding; no installed-model or study forward",
+  "freeze_commit": "89aea65303b9d559c14b1b0883e995bfb24cd0b2",
+  "frozen_protocol_sha256": "2b7fdf91e581752f900325c1d29d8a84f7142a623b0b73b189c49ad630b79d81",
+  "samples": 61,
+  "elapsed_last_sample_seconds": 30.04700000002049,
+  "threshold_bytes": 6442450944,
+  "minimum_free_bytes": 6324219904,
+  "maximum_free_bytes": 6665506816,
+  "minimum_free_GiB": 5.889888763427734,
+  "maximum_free_GiB": 6.207736968994141,
+  "samples_meeting_floor": 30,
+  "model_launched": false,
+  "engineering_calls": 0,
+  "maximum_engineering_calls": 3,
+  "scientific_calls": 0,
+  "maximum_scientific_calls": 788,
+  "native_readiness_status": 78,
+  "outer_exec_observed_exit_code": 1,
+  "external_files": {
+    "D:\\ic-data\\mapped-cpu-preflight-v1-attempt1-headroom.json": {
+      "sha256": "7198dc92d00bffeeb0d20033577721adac75e5f44f07b8dbb960dafa13d77028",
+      "bytes": 6901
+    },
+    "D:\\ic-data\\mapped-cpu-preflight-v1-attempt1-readiness-launch.json": {
+      "sha256": "5ad0f038acbab68a259bf14e3961abfb78376fae5b88777f8ddbf296fe4c2b91",
+      "bytes": 1652
+    }
+  },
+  "decision": "preserve withheld preflight and closed readiness instance; no automatic retry/lower floor; installed-model parity/resource/throughput remain unmeasured"
+}
