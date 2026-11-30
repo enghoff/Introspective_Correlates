@@ -54,5 +54,5 @@
     "D:/ic-data/mapped-cpu-preflight-v1-attempt2-adjudication.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "analysis_command": "D:/ic-data/venv/Scripts/python.exe -B pilot/reference/adjudicate_mapped_cpu_v1_resource.py --audit D:/ic-data/mapped-cpu-preflight-v1-attempt2 --manifest-sha256 9a6366032bc92458d59da1cd244bbfc1211e536e0787c3a5f0c3924d0dd4860f",
-  "independent_outcome_review": "pending"
+  "independent_outcome_review": "docs/reviews/mapped-cpu-preflight-result-v1.md; no validity-critical defect"
 }
