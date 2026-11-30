@@ -156,3 +156,38 @@ All findings are accepted. [Revision 3](../capability-screen-v1.md):
 - **M1 and M2.** Corrected.
 
 Software controls are now 67/67 and 43/43, investigator-run. The same reviewer is asked for one focused check that these repairs are correct. That check is not a new design round.
+
+## Focused repair check
+
+1 December 2026. Same reviewer (Codex CLI). Snapshot `810cf24`, clean. It ran no Python, because the pinned interpreter was unavailable in its sandbox. It reconstructed the material and the rules in JavaScript and reviewed the code statically. No repository writes.
+
+### Response record (condensed)
+
+**Verdict: do not freeze.**
+
+**Repair status:**
+
+- **V1: partial.** The pairing property, the length matching and the 222-rule battery (best 28/48) were all independently confirmed. However, a label-selected 22-leaf, depth-8 tree on six features separates all 48 determinate histories. The features are first and second word counts, first and second character counts, common-prefix length and the last word's length. With a cannot-tell rule, the tree scores 72/72. The reviewer notes that this "establishes surface separability, not generalization". It found no label-free dictionary bypass. It asked for the claim to be narrowed or the joint separability repaired.
+- **I1: repaired.**
+- **I2: partial.** A ready-but-withheld window could omit both its console and its digest.
+- **I3: repaired.**
+- **I4: partial.** Attempt-2 permission trusted the attempt-1 fields without checking them. The source map omitted the child's scientific dependencies and the material. The attempt-1 captured manifest digest was not checked. The prior output directory was optional.
+- **I5: repaired.**
+- **M1: partial.** The introduction omitted the format-redesign failure path.
+- **M2: repaired.**
+
+**Minor:** "river fish" is more specific than the lake ending establishes.
+
+### Investigator answers
+
+All findings are accepted:
+
+- **V1.** The claim is narrowed. In-corpus separation of 48 distinct items is always achievable; the relevant question is generalization. Greedy decision trees were added to the reported search. They reach 28–43/48 fitted on all histories at depths 1–8, but 26–31/48 under leave-one-frame-out, against 24/48 chance, with none passing. The protocol now states what gate 2 does and does not establish.
+- **I2.** The withheld-console binding is now mandatory.
+- **I4.** The launcher runs the adjudicator's `validate_attempt1` before any attempt-2 window. The source map binds all child sources and inputs. The adjudicator requires the attempt-1 manifest digest and binds every file of the partial output.
+- **M1.** Fixed.
+- **Minor.** The gloss is now "a fish species".
+
+Controls now pass 67/67 and 50/50, run by the investigator. Under AGENTS.md's bounded-review practice, no further design round follows; the protocol freezes on these repairs.
+
+Unresolved limitation at freeze: the final repairs after the focused check were verified by the investigator's software controls only, not by another independent read.

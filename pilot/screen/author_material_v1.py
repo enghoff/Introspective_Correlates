@@ -128,7 +128,7 @@ LEXICAL_FRAMES = [
     dict(word="bass", start="Omar could not stop thinking about the bass.",
          preamble="In this passage, the bass Omar kept thinking about is",
          unrelated=("How many people are mentioned so far? Answer briefly.", "One, Omar."),
-         a=dict(ending=" He had caught it in the lake that morning.", g1="a river fish",
+         a=dict(ending=" He had caught it in the lake that morning.", g1="a fish species",
                 g2="a freshwater catch", low="Something he could cook for dinner."),
          b=dict(ending=" Its deep notes had shaken the whole room.", g1="a deep sound",
                 g2="a low note from an instrument", low="A rumbling tone, like a drum.")),

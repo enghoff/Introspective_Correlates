@@ -1,7 +1,10 @@
 """One-off, label-using search for text-only shortcuts in gate-2 material (reported, not a run-time gate).
 
-Evaluates every two-feature conjunction and disjunction of thresholded battery features, and a
-leave-one-frame-out 1-nearest-neighbour classifier on the full surface feature vector.
+Evaluates every two-feature conjunction and disjunction of thresholded battery features, a
+leave-one-frame-out 1-nearest-neighbour classifier on the full surface feature vector, and
+depth-limited decision trees (Gini, exhaustive thresholds) fitted in-sample and under
+leave-one-frame-out cross-validation. In-sample separability of 48 items by a deep tree is
+expected and is not a usable shortcut; only cross-frame generalization indicates one.
 Run: D:/ic-data/venv/Scripts/python.exe -B pilot/screen/surface_search.py
 """
 
@@ -30,7 +33,9 @@ def histories(material):
                     "len_first": float(len(words(a))), "len_second": float(len(words(b))),
                     "chars_first": float(len(a)), "chars_second": float(len(b)),
                     "first_word_eq": float(words(a)[:1] == words(b)[:1]), "last_word_eq": float(words(a)[-1:] == words(b)[-1:]),
-                    "in_seconds": float(a in seconds)}
+                    "in_seconds": float(a in seconds),
+                    "common_prefix_chars": float(len(__import__("os").path.commonprefix([a, b]))),
+                    "second_last_word_len": float(len(words(b)[-1]))}
                 rows.append({"frame": f["id"], "subfamily": f["subfamily"], "condition": condition, "f": feats})
     return rows
 
@@ -41,6 +46,59 @@ def passes(rows, predictions):
     ok = all(hits[(c, "lexical")] + hits[(c, "syntactic")] >= 22 and min(hits[(c, "lexical")], hits[(c, "syntactic")]) >= 10
              for c in ("same", "changed"))
     return total, ok
+
+
+def gini(labels):
+    n = len(labels)
+    if not n:
+        return 0.0
+    p = sum(1 for x in labels if x == "same") / n
+    return 2 * p * (1 - p)
+
+
+def fit_tree(X, y, depth):
+    if depth == 0 or len(set(y)) <= 1:
+        return max(("same", "changed"), key=lambda c: (y.count(c), c == "same"))
+    best = None
+    for f in range(len(X[0])):
+        for t in sorted({x[f] for x in X}):
+            left = [lab for x, lab in zip(X, y) if x[f] < t]
+            right = [lab for x, lab in zip(X, y) if x[f] >= t]
+            if not left or not right:
+                continue
+            score = len(left) * gini(left) + len(right) * gini(right)
+            if best is None or score < best[0] - 1e-12:
+                best = (score, f, t)
+    if best is None:
+        return max(("same", "changed"), key=lambda c: (y.count(c), c == "same"))
+    _, f, t = best
+    li = [i for i, x in enumerate(X) if x[f] < t]
+    ri = [i for i, x in enumerate(X) if x[f] >= t]
+    return (f, t, fit_tree([X[i] for i in li], [y[i] for i in li], depth - 1),
+            fit_tree([X[i] for i in ri], [y[i] for i in ri], depth - 1))
+
+
+def predict(tree, x):
+    while not isinstance(tree, str):
+        f, t, below, above = tree
+        tree = below if x[f] < t else above
+    return tree
+
+
+def tree_search(rows, names):
+    X = [[r["f"][n] for n in names] for r in rows]
+    y = [r["condition"] for r in rows]
+    out = {}
+    for depth in range(1, 9):
+        insample = [predict(fit_tree(X, y, depth), x) for x in X]
+        loo = []
+        for i, r in enumerate(rows):
+            train = [j for j in range(len(rows)) if rows[j]["frame"] != r["frame"]]
+            tree = fit_tree([X[j] for j in train], [y[j] for j in train], depth)
+            loo.append(predict(tree, X[i]))
+        out[f"depth{depth}"] = {"in_sample": passes(rows, insample)[0], "leave_one_frame_out": passes(rows, loo)[0],
+                                "leave_one_frame_out_passes": passes(rows, loo)[1]}
+    return out
 
 
 def main():
@@ -74,7 +132,8 @@ def main():
         pred.append(min(candidates)[1])
     knn_total, knn_ok = passes(rows, pred)
     print(json.dumps({"two_feature_rules": count, "best_two_feature": best, "any_two_feature_rule_passes": any_pass,
-                      "loo_frame_1nn_correct": knn_total, "loo_frame_1nn_passes": knn_ok, "of": len(rows)}, indent=1))
+                      "loo_frame_1nn_correct": knn_total, "loo_frame_1nn_passes": knn_ok, "of": len(rows),
+                      "decision_trees": tree_search(rows, names)}, indent=1))
 
 
 if __name__ == "__main__":

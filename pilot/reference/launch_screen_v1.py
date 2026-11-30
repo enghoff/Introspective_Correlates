@@ -64,10 +64,13 @@ def frozen(path):
 
 
 def sources():
-    paths = [Path(__file__), ROOT / "pilot/reference/adjudicate_screen_v1.py", CHILD, PROTOCOL,
-             ROOT / "pilot/reference/launch.py", ROOT / "pilot/syntax/check_headroom.py",
-             ROOT / "pilot/resources.py", ROOT / "pilot/screen/screen_resources.py"]
-    return {p.resolve().relative_to(ROOT).as_posix(): sha(p) for p in paths}
+    """Every launcher, adjudicator, child source and child input, so attempt 2 can require them unchanged."""
+    sys.path.insert(0, str(ROOT / "pilot/screen"))
+    import run_screen_v1
+    paths = {Path(__file__).resolve(), (ROOT / "pilot/reference/adjudicate_screen_v1.py").resolve(), PROTOCOL.resolve(),
+             (ROOT / "pilot/reference/launch.py").resolve(), (ROOT / "pilot/syntax/check_headroom.py").resolve()}
+    paths |= {(ROOT / rel).resolve() for rel in (*run_screen_v1.SOURCES, *run_screen_v1.INPUTS)}
+    return {p.relative_to(ROOT).as_posix(): sha(p) for p in sorted(paths)}
 
 
 def spot():
@@ -130,6 +133,8 @@ def main(output):
         first = ATTEMPTS[0].resolve()
         if not resource_only_incomplete(first):
             raise ValueError("attempt 2 requires a resource-only incompletion of attempt 1")
+        import adjudicate_screen_v1
+        adjudicate_screen_v1.validate_attempt1(sources())  # full binding check before any attempt-2 window
         required_sources = launched_receipt(first)["sources_sha256"]
     else:
         if any(p.exists() for n in range(1, MAX_WINDOWS + 1) for p in window_paths(ATTEMPTS[1].resolve(), n)):

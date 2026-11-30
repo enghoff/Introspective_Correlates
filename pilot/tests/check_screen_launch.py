@@ -73,7 +73,10 @@ def run_case(scratch, *, ready=True, spot=10 * GiB, age=1.0, frozen=True, dirty=
         log.write_text("console", encoding="utf-8")
         pre = before_spawn()
         output.mkdir()
-        record = {"command": command, "exit_code": exit_code, "timed_out": False, "pre_spawn": pre, "timeout_seconds": timeout}
+        record = {"command": command, "pid": 4321, "started_utc": "x", "ended_utc": "y", "elapsed_seconds": 10.0,
+                  "timeout_seconds": timeout, "timed_out": False, "exit_code": exit_code, "child_reaped": True,
+                  "console_sha256": sha_text(log), "captured_manifest_sha256": None,
+                  "launcher_sha256": sha_text(ROOT / "pilot/reference/launch.py"), "pre_spawn": pre}
         output.with_name(output.name + "-exit.json").write_text(json.dumps(record), encoding="utf-8")
         return record
 
@@ -144,6 +147,11 @@ def launcher_controls():
         run_case(Path(d), exit_code=75)
         reject("attempt2_refused_when_sources_changed", lambda: run_case(Path(d), target=1, source_tag="edited"))
     with tempfile.TemporaryDirectory() as d:
+        first, _ = run_case(Path(d), exit_code=75)
+        first.with_suffix(".log").write_text("edited console", encoding="utf-8")
+        reject("attempt2_refused_when_attempt1_console_changed", lambda: run_case(Path(d), target=1))
+        check("attempt2_refusal_wrote_nothing", not list(Path(d).glob(f"{NAME}-attempt2*")))
+    with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "p.md"
         p.write_text("# Title\n\n1 December 2026. **Status: frozen before neural inference.** More.\n", encoding="utf-8")
         ok = w.frozen(p)
@@ -164,6 +172,9 @@ def write_window(output, n, *, launched, ready=True, withheld=None, attempt=1):
                "model_launched": False}
     if withheld:
         receipt["launch_withheld_reason"] = withheld
+        console = output.with_name(f"{output.name}-window{n}-withheld.log")
+        console.write_text("withheld console", encoding="utf-8")
+        receipt["withheld_log_sha256"] = sha_text(console)
     receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
     return receipt
 
@@ -246,6 +257,10 @@ def adjudicator_controls():
         "orphan_window_record": (simple, lambda outs: w.window_paths(outs[0], 3)[0].write_text("{}", encoding="utf-8")),
         "extra_inventory": (simple, lambda outs: (outs[0].parent / f"{NAME}-copy").mkdir()),
         "console_changed": (simple, lambda outs: outs[0].with_suffix(".log").write_text("edited", encoding="utf-8")),
+        "withheld_console_deleted_with_digest": (with_withheld, lambda outs: (
+            outs[0].with_name(f"{NAME}-window2-withheld.log").unlink(),
+            edit_receipt(2, lambda r: r.pop("withheld_log_sha256"))(outs))),
+        "withheld_console_edited": (with_withheld, lambda outs: outs[0].with_name(f"{NAME}-window2-withheld.log").write_text("x", encoding="utf-8")),
     }
     for name, (build, mutate) in cases.items():
         reject(f"adjudicate_rejects_{name}", lambda b=build, m=mutate: run(b, m))
@@ -264,6 +279,16 @@ def adjudicator_controls():
     check("adjudicate_attempt2_after_resource_exit", run(two_attempts(75), target=1)["external"]["prior_attempt"]["exit_code"] == 75)
     check("adjudicate_attempt2_after_timeout", run(two_attempts(-9, True), target=1)["external"]["attempt"] == 2)
     reject("adjudicate_rejects_attempt2_after_crash", lambda: run(two_attempts(1), target=1))
+
+    def captured_prior(outs):
+        write_launch(outs[0], 1, exit_code=75)
+        return write_launch(outs[1], 1, attempt=2)
+    check("adjudicate_attempt2_binds_prior_partial_output",
+          "manifest.json" in run(captured_prior, target=1)["external"]["prior_attempt"]["partial_output_files_sha256"])
+    import shutil
+    reject("adjudicate_rejects_deleted_prior_output", lambda: run(captured_prior, lambda outs: shutil.rmtree(outs[0]), target=1))
+    reject("adjudicate_rejects_changed_prior_manifest",
+           lambda: run(captured_prior, lambda outs: (outs[0] / "manifest.json").write_text("{}", encoding="utf-8"), target=1))
     reject("adjudicate_rejects_other_output", lambda: adj.adjudicate(Path("D:/ic-data/elsewhere"), "0" * 64, audit=fake_audit))
 
 

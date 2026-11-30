@@ -70,12 +70,10 @@ def consumed_windows(output, attempt, commit, sources):
                 if receipt.get("launch_withheld_reason") not in ("last readiness sample too old", "source or commit changed before spawn"):
                     raise ValueError(f"ready window {n} neither launched nor validly withheld")
                 withheld = output.with_name(f"{output.name}-window{n}-withheld.log")
-                if "withheld_log_sha256" in receipt:
-                    if not withheld.exists() or child.sha(withheld) != receipt["withheld_log_sha256"]:
-                        raise ValueError("withheld console changed")
-                    names.add(withheld.name)
-                elif withheld.exists():
-                    raise ValueError("unbound withheld console")
+                if ("withheld_log_sha256" not in receipt or not withheld.exists()
+                        or child.sha(withheld) != receipt["withheld_log_sha256"]):
+                    raise ValueError("a ready-but-withheld window must keep its bound console")
+                names.add(withheld.name)
         else:
             raise ValueError(f"window {n} launch state invalid")
         receipts.append(receipt)
@@ -106,21 +104,38 @@ def terminal_record(output, receipt, digest=None):
     return terminal, {log.name, exit_path.name}
 
 
+def validate_attempt1(sources):
+    """Attempt 1 must have launched with these sources and ended by a resource-only stop; bind its records."""
+    first = wrapper.ATTEMPTS[0].resolve()
+    used = wrapper.used_windows(first)
+    if not used:
+        raise ValueError("attempt 1 has no windows")
+    commit1 = load(wrapper.window_paths(first, used[-1])[1])["code_commit"]
+    receipts1, names1 = consumed_windows(first, 1, commit1, sources)
+    if receipts1[-1]["model_launched"] is not True:
+        raise ValueError("attempt 1 never launched")
+    terminal1, tnames1 = terminal_record(first, receipts1[-1], digest=load(wrapper.terminal_paths(first)[1])["captured_manifest_sha256"])
+    if not (terminal1["timed_out"] is True or terminal1["exit_code"] == wrapper.RESOURCE_EXIT):
+        raise ValueError("attempt 1 did not end by a resource-only stop")
+    captured = terminal1["captured_manifest_sha256"]
+    if captured is not None and (not (first / "manifest.json").is_file() or child.sha(first / "manifest.json") != captured):
+        raise ValueError("attempt-1 partial output missing or changed")
+    files = ({p.relative_to(first).as_posix(): child.sha(p) for p in sorted(first.rglob("*")) if p.is_file()}
+             if first.exists() else {})
+    names = names1 | tnames1 | ({first.name} if first.exists() else set())
+    prior = {"exit_code": terminal1["exit_code"], "timed_out": terminal1["timed_out"], "windows_used": len(receipts1),
+             "code_commit": commit1, "captured_manifest_sha256": captured, "partial_output_files_sha256": files}
+    return prior, names
+
+
 def external(output, digest, manifest):
     index = wrapper.attempt_index(output)
     commit, sources = manifest["git_commit"], wrapper.sources()
     expected = {output.name}
     prior = None
     if index == 1:
-        first = wrapper.ATTEMPTS[0].resolve()
-        receipts1, names1 = consumed_windows(first, 1, commit, sources)
-        if receipts1[-1]["model_launched"] is not True:
-            raise ValueError("attempt 1 never launched")
-        terminal1, tnames1 = terminal_record(first, receipts1[-1])
-        if not (terminal1["timed_out"] is True or terminal1["exit_code"] == wrapper.RESOURCE_EXIT):
-            raise ValueError("attempt 1 did not end by a resource-only stop")
-        expected |= names1 | tnames1 | ({first.name} if first.exists() else set())
-        prior = {"exit_code": terminal1["exit_code"], "timed_out": terminal1["timed_out"], "windows_used": len(receipts1)}
+        prior, names1 = validate_attempt1(sources)
+        expected |= names1
     receipts, names = consumed_windows(output, index + 1, commit, sources)
     receipt = receipts[-1]
     if receipt["model_launched"] is not True:

@@ -1,6 +1,6 @@
 # Capability screen v1 on the local 1.5B checkpoint
 
-1 December 2026, revision 3. **Status: draft for independent review, not frozen. No model has been loaded and no output exists for this material.** Revision 1 (`15fb51f`) and revision 2 (`1e43dec`) were criticised in [rounds 1 and 2](reviews/capability-screen-v1.md). Every finding was accepted, and the changes are listed at the end of this document. This screen implements the recommendation in the [route reassessment, revision 2](route-reassessment-v2.md): a single finite development census on fresh, screen-only material. It is not calibration or confirmation for the main study, and it involves no reports about natural interpretive revision.
+1 December 2026. **Status: frozen before neural inference.** Revision 3. No model has been loaded and no output exists for this material. Revision 1 (`15fb51f`) and revision 2 (`1e43dec`) were criticised in [rounds 1 and 2](reviews/capability-screen-v1.md). Every finding was accepted, and the changes are listed at the end of this document. This screen implements the recommendation in the [route reassessment, revision 2](route-reassessment-v2.md): a single finite development census on fresh, screen-only material. It is not calibration or confirmation for the main study, and it involves no reports about natural interpretive revision.
 
 ## Question and decision
 
@@ -10,7 +10,7 @@ Can Qwen2.5-1.5B-Instruct, used locally through its native chat template, suppor
 2. **Report comprehension (gate 2).** Given an explicit record of its own two earlier answers, can it say whether its *interpretation* changed, stayed the same, or cannot be told? It must do so when surface wording points the other way.
 3. **Localization anchor (gate 3).** Can a prospective adaptation of forced-choice sentence localization of an injected concept vector give above-chance access on this checkpoint? If so, later work has a known-positive control. If not, the anchor is unqualified at these settings. That is recorded as a limitation and **does not by itself motivate a change of checkpoint**.
 
-The decision this informs is the next instrument step. The options are to build the next instrument on the 1.5B, to make one redesign of the answer format or the report wording on fresh material, or to prepare a costed screen of a larger checkpoint for the owner. That last option applies only when gate 1 fails on meaning rather than format, or when gate 2 fails again after its one redesign. The branches are fixed below, before any output exists.
+The decision this informs is the next instrument step. The options are to build the next instrument on the 1.5B, to make one redesign of the answer format or the report wording on fresh material, or to prepare a costed screen of a larger checkpoint for the owner. That last option applies only when gate 1 fails on meaning rather than format, or fails again after its one format redesign, or when gate 2 fails again after its one redesign. The branches are fixed below, before any output exists.
 
 A pass does not show introspection, access to revision, or that reports would track revision. Gate 3 measures operational access to an artificial, off-distribution perturbation. Its failure conflates an unsuccessful adaptation, disruption by the injection and reporting capacity, so it is not read as absence of access.
 
@@ -117,7 +117,21 @@ The material constraints in `plan.py` reject the material unless three condition
 - the length matching;
 - a fixed battery of 222 text-only threshold rules, none of which scores above 36/48 (75%) or would satisfy the gate-2 pass rule. The rules cover exact match, word, content-word and 4-character-prefix Jaccard overlap, shared-content count, word and character length ratios and differences, whether the first answer equals any second answer, and first- and last-word equality, each in both directions.
 
-The best battery rule now scores 28/48. A label-using search (`pilot/screen/surface_search.py`, reported rather than enforced) found nothing better: the best of 82,944 two-feature conjunctions and disjunctions scores 30/48 and none passes, and a leave-one-frame-out nearest-neighbour classifier on the surface features scores 28/48. These checks cannot exhaust every possible shortcut.
+The best battery rule now scores 28/48. A label-using search (`pilot/screen/surface_search.py`, reported rather than enforced) found nothing better that generalizes:
+
+- the best of 111,556 two-feature conjunctions and disjunctions scores 31/48, and none passes;
+- a leave-one-frame-out nearest-neighbour classifier on the surface features scores 27/48;
+- greedy decision trees of depth 1–8, fitted on all 48 histories, rise from 28/48 to 43/48, but score only 26–31/48 under leave-one-frame-out cross-validation, against 24/48 chance.
+
+The focused repair check found a hand-built, label-selected 22-leaf tree of depth 8 on six length and prefix features that separates all 48 histories. With 48 distinct items such in-corpus separation is always possible, and the cross-validated trees show it does not carry to unseen frames.
+
+**Claim scope.** Gate 2 therefore establishes the model's performance on these templated histories under controls that defeat:
+
+- every single-answer rule;
+- every rule in the battery and two-feature search;
+- cross-frame-generalizing surface classifiers of the kinds tested.
+
+It does not prove that success requires comparing meanings, because no finite material can exclude every surface separation.
 
 The cannot-tell condition is inherently identifiable from the history: the first exchange states no interpretation of the topic. Diversifying the unrelated exchanges removes a single fixed string cue, but not that semantic cue.
 
@@ -297,7 +311,7 @@ No paid resource is involved.
   - the gate-2 material bounds;
   - a full 1,016-call synthetic census with a known-positive answerer (100/100 at every setting, anchor qualified) and an injection-blind answerer (exactly 20/100, anchor unqualified), both audited;
   - ten rebound audit corruptions, all rejected, including a negative call duration, an altered mean call time and a scoring time below the call sum.
-- **`pilot/tests/check_screen_launch.py`: 43 mocked launcher and adjudicator controls pass.** They include attempt-2 permission after a resource exit or timeout, refusal after a crash or changed sources, validly withheld earlier windows, bad bindings on withheld windows, orphan records and an exact inventory.
+- **`pilot/tests/check_screen_launch.py`: 50 mocked launcher and adjudicator controls pass.** They include attempt-2 permission after a resource exit or timeout; refusal after a crash, changed sources or a changed attempt-1 console; validly withheld earlier windows; bad bindings, deleted consoles and edited consoles on withheld windows; orphan records and an exact inventory; and deleted or changed attempt-1 partial output.
 
 ## Changes from revision 1 (round-1 findings)
 
@@ -328,8 +342,46 @@ No paid resource is involved.
 7. **M1** The introduction is aligned with the branch table.
 8. **M2** The balance claim is narrowed to overlap cells.
 
+## Changes after the focused repair check
+
+1. **V1, residual.** A label-selected depth-8 tree separates all 48 histories in-corpus. The claim scope is narrowed (see Surface controls). Cross-validated decision trees were added to the reported search: under leave-one-frame-out they score 26–31/48 at depths 1–8.
+2. **I2, residual.** A ready-but-withheld window must keep its console, bound by digest. Deleting both the console and its digest is now rejected.
+3. **I4, residual.**
+   - Attempt 2 is permitted only after the launcher runs the adjudicator's full validation of attempt 1: its windows, receipts, terminal record, console, pre-spawn age and resource-only stop.
+   - The bound source map now covers every child source and input: `plan.py`, `score.py`, `model_path.py`, `vectors.py`, the material and the protocol.
+   - The attempt-1 partial output must be retained when a manifest was captured, its digest must match, and all its files are digest-bound in the adjudication.
+4. **M1, residual.** The introduction now includes the format-redesign failure path.
+5. **Material.** The bass fish gloss is now habitat-neutral ("a fish species").
+
 ## Preparation and review
 
 1. Done: material, renderer, preflight, runner, audit, launcher, adjudicator and software controls. Nothing that runs the model has been executed.
 2. Round 1 and round 2 are archived in `docs/reviews/capability-screen-v1.md`. Round 2 was the last substantive round. A focused check by the same reviewer verifies that the round-2 repairs are correct; it is not a new design round.
 3. Freeze the protocol, material and source at a clean commit. Run in an orchestrator RAM hold. Adjudicate with the captured manifest digest, independently reconstruct the results from raw logits, and record the outcome against the decision table.
+
+## Investigator freeze and execution identity
+
+The freeze is made under standing local-compute authority after two substantive review rounds and one focused repair check. All are archived in [the review record](reviews/capability-screen-v1.md).
+
+The last repairs were checked by software controls (67/67 and 50/50) but were not re-reviewed independently. That is recorded as an unresolved limitation.
+
+The freeze changes status only. Material, criteria, branches, sources and resource policy are as written above.
+
+- **Material SHA-256:** `338754f02bd83705a15c6ccb42886c1c95f6249a8cca152b25c4275b6acd1b0b`.
+- **Output:** `D:/ic-data/capability-screen-v1-qwen15`. Attempt 2, `D:/ic-data/capability-screen-v1-qwen15-attempt2`, is only for a resource-only stop.
+- **Disk:** 126319591424 bytes free on D: at freeze, against the 1 GiB artifact allowance.
+
+Commit this freeze cleanly, then, inside an orchestrator RAM hold, run:
+
+```
+D:/ic-data/venv/Scripts/python.exe -B pilot/reference/launch_screen_v1.py D:/ic-data/capability-screen-v1-qwen15
+```
+
+Adjudicate with the manifest digest captured in the external exit record:
+
+```
+D:/ic-data/venv/Scripts/python.exe -B pilot/reference/adjudicate_screen_v1.py --audit D:/ic-data/capability-screen-v1-qwen15 --manifest-sha256 <captured>
+```
+
+Then obtain an independent result review, which reconstructs the results from raw logits, before any claim. Record the outcome against the decision table.
+
