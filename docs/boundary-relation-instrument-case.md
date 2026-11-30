@@ -1,5 +1,7 @@
 # Boundary relation readout: staged original-instrument case
 
+Disposition, 30 November: the [independent critique](reviews/boundary-relation-case-v1.md) supported a model-free truth audit only. That [completed audit](boundary-relation-truth-audit-v1.md) did not supply a sufficiently specified positive semantic-validity observation beyond grammatical-label classification; close the interpretation-measure case before fitting. The reviewed draft remains at `d86e8d3`, SHA256 `ba96a19ae3c7556e1767f2a9cf7dbccfc401996987052b28f24d852bb67b5f67`. No dataset, layer, classifier, architecture or model run followed. This does not rule out a future materially justified instrument or require successful histories before all development.
+
 30 November 2026. Investigator proposal for one critical decision, not an experimental protocol or a new classifier/architecture search. The [supplied incremental parser](results/incremental-parse-source-v1/README.md) stays closed as an unchanged online instrument. This case asks whether an independently authored observation at the **current neural boundary**, without a carried external parse trajectory, merits specification. No task pool, fitting, intervention or new neural output exists.
 
 ## Original-aim question and positive alternatives
@@ -24,7 +26,8 @@ Do not select a layer, classifier family, feature combination, scaling rule or f
 |---|---|---|
 | Positive early alternatives cannot be specified without future truth or supplied commitments | Reject before data/model work | All original gates |
 | A finite prospective calibration fails known-answer, cue/null, extraction or held-out criteria | Close this authored instance; no second layer/classifier/task/model variant chosen from its evaluation | Whether a different measure could work; no model incapacity or introspection null |
-| The exact structural labels and one frozen readout recover clear-context truths at both boundary types beyond declared control explanations | Permit only specification of an ambiguous-prefix **instrument** qualification using the same labels, preprocessing, coordinates and fitted operator | Independent ordinary comprehension, model-specific ambiguous preferences, matched histories, reports and event/trace access |
+| The exact structural labels and one frozen readout recover externally defined clear-context grammar at both boundary types beyond declared cue controls | Establish grammatical-label decoding only; this alone cannot permit ambiguous-state qualification | Positive operational interpretation validity, ordinary comprehension, model-specific ambiguous preferences, matched histories, reports and event/trace access |
+| A separately specified positive semantic-validity observation supports the intended operational preference, with a concrete competing cue account predicting a different result | Only then consider ambiguous-prefix instrument qualification with the unchanged operator/classes; no such prospective test is supplied by this case or its completed audit | Original-history, behavioral/final-state, report and event/trace qualification still remain |
 
 Unlike the rejected binding case, no change from attribute classes to syntactic classes, replacement classifier weights, new label semantics or new extraction operator is proposed at transfer. Any actual change would require explicit new qualification. This is direct development of a named original-study channel, not an auxiliary task whose relation to the aim is deferred until after a pass.
 
