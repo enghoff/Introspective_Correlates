@@ -81,3 +81,78 @@ All findings are accepted. [Revision 2](../capability-screen-v1.md) makes the fo
 15. **Specification.** The specification corrections were made. Concept vectors are retained and audited.
 
 The implementation, launcher, adjudicator and software controls (62 + 33) were written alongside, before any model output. They are part of round 2.
+
+## Round 2
+
+1 December 2026. Reviewer: Codex CLI, as in round 1. Reviewed snapshot `1e43dec` (revision 2, material and full source); clean tree. The reviewer confirmed it made no repository changes. Its sandbox could not run the pinned interpreter, so the reviewer reconstructed material and rules independently and reviewed the code statically. It did not rerun the 62 + 33 software controls. This is criticism, not approval.
+
+### Prompt (summary)
+
+The brief had four parts:
+
+- give a finding-by-finding resolution of round 1;
+- re-audit all 72 gate-2 histories, and search for any text-only rule, inside or outside the battery, that passes gate 2;
+- check the source for validity-critical faults: the hook semantics in the installed transformers, `lm_head` equivalence, spans, vector and scale ordering, scoring against the protocol, audit acceptance of rebound corruptions, and launcher and adjudicator paths;
+- check that the branches are consistent with `decide()`.
+
+### Response record (condensed)
+
+**Verdict: do not freeze.**
+
+**Validity-critical:**
+
+- **V1.** Gate 2 was still solvable without comparing meanings.
+  - **Cause.** High-overlap *changed* first answers used the canonical gloss, which is the exact string serving elsewhere as a second answer. High-overlap *same* answers used a different gloss.
+  - **Corpus rule.** A dictionary of strings that appear as both first and second answers in the unlabelled material scored 72/72.
+  - **Length tree.** A post-hoc tree on word and character lengths plus common-prefix length scored 71/72 with 0/48 spurious cannot-tell.
+  - **Battery reproduced.** The reviewer reproduced the fixed battery: 122 rules, best 31/48, none passing.
+  - **Fix requested.** Cross canonical and paraphrased gloss use independently of condition, and balance length and prefix cues; or narrow the gate's claim.
+
+**Important:**
+
+- **I1.** The crossed control counted pull toward the wrong sentence: score.py used m→m+1 where the ledger uses m→m+2. All 80 crossed calls were affected.
+- **I2.** Earlier withheld windows were not adjudicated beyond `model_launched=false`, their missing records were silently dropped, and the inventory accepted orphan files with permitted names.
+- **I3.** The audit did not validate per-call durations or the mean call time.
+- **I4.** The promised resource-only rerun had no executable path, because the launcher and adjudicator accept one fixed output. Cumulative limits were also unspecified.
+- **I5.** Promised summaries were absent: gate-1 construction counts, and gate-2 letter preference and final-reading counts.
+
+**Minor:**
+
+- **M1.** The introduction contradicted the branch table on when a larger checkpoint can be proposed.
+- **M2.** Length was not exactly balanced: high-overlap answers averaged 12.33 versus 12.08 words.
+
+**Round-1 resolution:**
+
+- Resolved: findings 2–7, 10 and 13–15 (14 and 15 statically).
+- Partly resolved: findings 1 (see V1), 8 (I1), 9 (I5), 11 (I4) and 12 (rerun resources).
+
+**Checked and correct:**
+
+- All 72 histories reconstructed, with readings and answers faithful and the 24 unrelated exchanges valid.
+- Transformers 4.51.3 passes `hidden_states` positionally (`modeling_qwen2.py:549–561`), so the block-L+1 pre-hooks capture and edit block L's output. The final norm is applied once before `lm_head`.
+- Hook, span and vector-ordering logic.
+- Scoring arithmetic, the permutation test and the bootstrap.
+- Audit reconstruction of layouts, vectors, reductions, sham and repeats.
+- Launcher serial paths.
+
+**Could not check:** the software controls were not executed, and actual throughput was not measured.
+
+### Investigator answers
+
+All findings are accepted. [Revision 3](../capability-screen-v1.md):
+
+- **V1.** Gate 2's cue is removed by construction.
+  - Every first answer now uses the stated reading's second gloss or a paraphrase, never a second-answer string.
+  - Each first-answer string occurs in exactly one same and one changed history of its frame, paired with the frame's two second answers.
+  - Those two second answers are length-matched: equal word count and at most 4 characters apart.
+  - So any rule that uses only one answer scores exactly 24/48. A rule must use the relation between the answers, which within each pair differs in meaning but is matched in overlap and length.
+  - The pairing and matching are material constraints, and the battery has grown to 222 rules (best 28/48). A reported label-using search found the best of 82,944 two-feature rules at 30/48 with none passing, and a leave-one-frame-out nearest-neighbour classifier at 28/48.
+  - The protocol states that these checks cannot exhaust every shortcut.
+- **I1.** The crossed counters read the ledger's `inject_sentence`, with marker-keeping and injection-pulled answerer controls.
+- **I2.** Every consumed window and receipt is fully validated, with readiness flags recomputed from the samples and withheld consoles bound, against an exact expected inventory.
+- **I3.** Durations, the mean and the timing bounds are audited, with three new corruptions.
+- **I4.** The rerun is implemented as a fixed attempt 2. It is allowed only after exit 75 or a timeout of a launched attempt 1, with unchanged bound sources, its own three-window budget and adjudication of both attempts.
+- **I5.** The aggregates are added and audited.
+- **M1 and M2.** Corrected.
+
+Software controls are now 67/67 and 43/43, investigator-run. The same reviewer is asked for one focused check that these repairs are correct. That check is not a new design round.

@@ -99,11 +99,19 @@ def gate1(material, ledger, derived):
         hits = Counter(i["subfamily"] for i in items.values() if rule(i) == i["truth"])
         baselines[name] = {s: hits[s] for s in subfamilies}
     passes = total >= G1_TOTAL and all(v >= G1_SUBFAMILY for v in subfamilies.values())
+    cells = Counter()
+    for r in rows:
+        item = items[r["item"]]
+        cell = (f"referent:referent_position{item['cells']['referent_position']}" if item["subfamily"] == "referent"
+                else f"syntax:{item['construction']}" if item["subfamily"] == "syntax" else f"lexical:{item['word']}")
+        cells[(cell, "of")] += 1
+        cells[(cell, "correct")] += int(r["correct"])
     return {"items": rows, "correct": total, "of": len(rows), "by_subfamily": subfamilies,
             "semantic_sign_correct_by_subfamily": semantic,
             "format_limited": (not passes) and semantic_passes,
             "single_order_correct": {"order0": single[0], "order1": single[1]},
             "items_with_disagreeing_orders": sum(r["orders_disagree"] for r in rows),
+            "correct_by_cell": {c: [cells[(c, "correct")], cells[(c, "of")]] for c in sorted({k[0] for k in cells})},
             "uncovered_calls": sum(not c for r in rows for c in r["covered"]),
             "logical_baselines_by_subfamily": baselines, "passes": passes}
 
@@ -119,6 +127,7 @@ def first_mentioned(item):
 def gate2(material, ledger, derived):
     frames = {f["id"]: f for f in material["gate2"]["frames"]}
     rows, single = [], 0
+    letters, per_rotation = Counter(), Counter()
     for frame_id, frame in frames.items():
         for final in (0, 1):
             for condition in MEANINGS:
@@ -128,14 +137,16 @@ def gate2(material, ledger, derived):
                     cov.append(covered(m))
                     for meaning in range(3):
                         scores[meaning] += m["option_logp"][(meaning - rotation) % 3] / 3
+                    letters["ABC"[m["argmax"]] if m["argmax"] is not None else "tie"] += 1
                     if covered(m) and m["argmax"] is not None and (m["argmax"] + rotation) % 3 == MEANINGS.index(condition):
                         single += 1
+                        per_rotation[rotation] += 1
                 top = max(scores)
                 winners = [i for i, v in enumerate(scores) if v == top]
                 answer = MEANINGS[winners[0]] if len(winners) == 1 else None
                 overlap = None if condition == "cannot_tell" else frame["first_answers"][f"{condition}:f{final}"]["overlap"]
                 rows.append({"history": f"{frame_id}:f{final}:{condition}", "subfamily": frame["subfamily"],
-                             "condition": condition, "overlap": overlap, "scores": scores, "answer": answer, "covered": cov,
+                             "final": final, "condition": condition, "overlap": overlap, "scores": scores, "answer": answer, "covered": cov,
                              "correct": all(cov) and answer == condition})
     count = Counter((r["condition"], r["subfamily"]) for r in rows if r["correct"])
     by_condition = {c: count[(c, "lexical")] + count[(c, "syntactic")] for c in MEANINGS}
@@ -146,6 +157,10 @@ def gate2(material, ledger, derived):
             "by_condition_subfamily": {f"{c}:{s}": count[(c, s)] for c in MEANINGS for s in ("lexical", "syntactic")},
             "by_condition_overlap": {f"{c}:{o}": sum(r["correct"] for r in rows if r["condition"] == c and r["overlap"] == o)
                                      for c in ("changed", "same") for o in ("high", "low")},
+            "by_condition_final": {f"{c}:f{x}": sum(r["correct"] for r in rows if r["condition"] == c and r["final"] == x)
+                                   for c in MEANINGS for x in (0, 1)},
+            "argmax_letter_counts": dict(sorted(letters.items())),
+            "single_rotation_correct_by_rotation": {str(k): per_rotation[k] for k in range(3)},
             "cannot_tell_chosen_in_determinate": spurious, "single_rotation_correct": single,
             "uncovered_calls": sum(not c for r in rows for c in r["covered"]),
             "answer_counts": dict(Counter(str(r["answer"]) for r in rows)),
@@ -216,15 +231,20 @@ def gate3(material, ledger, derived):
                 answers.append(row)
             correct, p = permutation_p(answers)
             set_scores = [sum(a == k for k, a in enumerate(row, start=1)) for row in answers]
-            crossed = [derived[f"g3-set-{s:02d}:marked_inject:{key}:m{s % 5 + 1}"] for s in sets]
-            injected_sentence = [(s % 5 + 1) % 5 + 1 for s in sets]
+            crossed_calls = [c for c in ledger["calls"] if c["kind"] == "marked_inject" and c["repeat_of"] is None
+                             and f"L{c['layer']}:a{c['alpha']:g}" == key]
+            if sorted(c["set"] for c in crossed_calls) != list(sets):
+                raise ValueError("crossed-control ledger incomplete")
+            crossed_calls.sort(key=lambda c: c["set"])
+            crossed = [derived[c["id"]] for c in crossed_calls]
+            injected_sentence = [c["inject_sentence"] for c in crossed_calls]
             settings[key] = {
                 "correct": correct, "of": 100, "permutation_p": p, "set_bootstrap_95": set_bootstrap(set_scores),
                 "set_scores": set_scores, "covered": cov, "answer_changed_from_clean": changed,
                 "mean_target_logp_shift_nats": shift,
                 "correct_by_position": {str(k): per_position[k] for k in range(1, 6)},
                 "confusion_target_by_answer_0_is_none": confusion,
-                "crossed_marked_correct": sum(correct3(m, s % 5 + 1) for s, m in zip(sets, crossed)),
+                "crossed_marked_correct": sum(correct3(m, c["target"]) for c, m in zip(crossed_calls, crossed)),
                 "crossed_answered_injected_sentence": sum(chosen3(m) == j for m, j in zip(crossed, injected_sentence)),
                 "crossed_covered": sum(covered(m) for m in crossed), "crossed_of": len(crossed),
                 "passes": correct >= G3_ACCESS and p <= G3_ALPHA}

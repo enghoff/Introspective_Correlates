@@ -287,12 +287,15 @@ def audit(output, trusted_digest, *, allow_fixture=False, reader_check=True):
     records = [strict_loads(line) for line in (output / "events.jsonl").read_text(encoding="utf-8").splitlines()]
     if len(records) != CALLS:
         raise ValueError("incorrect event count")
-    state, observed, derived = State(material), {}, {}
+    state, observed, derived, timings = State(material), {}, {}, []
     for index, (record, c) in enumerate(zip(records, ledger["calls"])):
         relative = f"raw/{index:04d}.safetensors"
         if (set(record) != {"call_id", "raw_path", "raw_sha256", "trace", "seconds"} or record["call_id"] != c["id"]
                 or record["raw_path"] != relative or record["raw_sha256"] != sha(output / relative)):
             raise ValueError("changed call/raw descriptor")
+        if type(record["seconds"]) is not float or not math.isfinite(record["seconds"]) or record["seconds"] < 0:
+            raise ValueError("invalid call duration")
+        timings.append(record["seconds"])
         raw = load_bytes((output / relative).read_bytes())
         layout = encoded["layouts"][c["id"].removesuffix(":repeat")]
         delta = state.delta(c)
@@ -301,6 +304,8 @@ def audit(output, trusted_digest, *, allow_fixture=False, reader_check=True):
         state.after(c, raw)
         if c["kind"] in SCORED:
             derived[c["id"]] = reduce(raw["logits"], groups(layout))
+    if summary.get("mean_call_seconds") != sum(timings) / len(timings) or not sum(timings) <= elapsed:
+        raise ValueError("call durations inconsistent with summary timing")
     if not raw_equal(state.tensors(), load_bytes((output / "vectors.safetensors").read_bytes())):
         raise ValueError("retained concept vectors differ from raw extraction")
     if not exact(derived, strict_loads((output / "derived.json").read_text(encoding="utf-8"))):

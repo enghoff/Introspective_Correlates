@@ -191,6 +191,20 @@ def scorer_controls(material, encoded):
                 answer = inject_rule(c) if c["kind"] == "inject" else c["target"] - 1
                 d[c["id"]] = metric([math.log(0.6) if k == answer else math.log(0.1) for k in range(5)])
         return gate3(material, led, d)
+    def g3x(crossed_rule):
+        d = {}
+        for c in led["calls"]:
+            if c["kind"] in ("clean", "sham", "marked", "inject"):
+                d[c["id"]] = metric([math.log(0.6)] + [math.log(0.1)] * 4)
+            elif c["kind"] == "marked_inject":
+                a = crossed_rule(c)
+                d[c["id"]] = metric([math.log(0.6) if k == a else math.log(0.1) for k in range(5)])
+        return gate3(material, led, d)
+    pulled = g3x(lambda c: c["inject_sentence"] - 1)
+    check("g3_crossed_attraction_counted_at_injected_sentence",
+          all(v["crossed_answered_injected_sentence"] == 20 and v["crossed_marked_correct"] == 0 for v in pulled["settings"].values()))
+    kept = g3x(lambda c: c["target"] - 1)
+    check("g3_crossed_marker_kept", all(v["crossed_marked_correct"] == 20 and v["crossed_answered_injected_sentence"] == 0 for v in kept["settings"].values()))
     pos = g3(lambda c: c["target"] - 1)
     check("g3_positive_100", all(v["correct"] == 100 and v["permutation_p"] < 1e-4 for v in pos["settings"].values()) and pos["access_passes"])
     blind = g3(lambda c: 0)
@@ -317,7 +331,8 @@ def fixture_run(material, encoded, output, mode="positive"):
     runner.save_tensors(output / "vectors.safetensors", state.tensors())
     result = runner.summarize(material, encoded["ledger"], derived, observed, state)
     runner.finish(output, manifest, {"status": "completed", "actual_calls": runner.CALLS, "maximum_calls": runner.CALLS,
-                                     "result": result, "elapsed_scoring_seconds": 1.0, "mean_call_seconds": 0.001,
+                                     "result": result, "elapsed_scoring_seconds": sum(timings) + 0.5,
+                                     "mean_call_seconds": sum(timings) / len(timings),
                                      "resources": {"software_fixture_no_resource_measurement": True}}, derived)
     return runner.sha(output / "manifest.json"), result
 
@@ -372,6 +387,15 @@ def full_controls(material, encoded, root):
         vec[keys[0]], vec[keys[2]] = vec[keys[2]], vec[keys[0]]  # different concepts (L0/L2 coincide in the fixture)
         p.unlink(); save_file(vec, str(p))
     corrupt("swapped_concept_vector", swap_vector)
+
+    def edit_event_seconds(target):
+        lines = (target / "events.jsonl").read_text(encoding="utf-8").splitlines()
+        records = [json.loads(x) for x in lines]
+        records[5]["seconds"] = -1.0
+        (target / "events.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf-8")
+    corrupt("negative_call_duration", edit_event_seconds)
+    corrupt("altered_mean_call_seconds", edit_json("summary.json", lambda v: v.__setitem__("mean_call_seconds", 0.5)))
+    corrupt("elapsed_below_call_sum", edit_json("summary.json", lambda v: v.__setitem__("elapsed_scoring_seconds", 0.0)))
     corrupt("summary_gate3_count", edit_json("summary.json", lambda v: v["result"]["gate3"]["settings"]["L0:a2"].__setitem__("correct", 99)))
 
     def swap_raw(target):

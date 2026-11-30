@@ -123,28 +123,28 @@ LEXICAL_FRAMES = [
          unrelated=("Who is mentioned so far? Answer briefly.", "Nora."),
          a=dict(ending=" It was sunning itself on a rock by the harbour.", g1="a sea animal",
                 g2="a creature with flippers", low="A furry swimmer that eats fish."),
-         b=dict(ending=" It was made of red wax and closed the old letter.", g1="a wax closure on a letter",
+         b=dict(ending=" It was made of red wax and closed the old letter.", g1="a wax closure",
                 g2="a stamped blob that shuts mail", low="A blob used to shut an envelope.")),
     dict(word="bass", start="Omar could not stop thinking about the bass.",
          preamble="In this passage, the bass Omar kept thinking about is",
          unrelated=("How many people are mentioned so far? Answer briefly.", "One, Omar."),
-         a=dict(ending=" He had caught it in the lake that morning.", g1="a kind of fish",
+         a=dict(ending=" He had caught it in the lake that morning.", g1="a river fish",
                 g2="a freshwater catch", low="Something he could cook for dinner."),
-         b=dict(ending=" Its deep notes had shaken the whole room.", g1="a deep musical sound",
+         b=dict(ending=" Its deep notes had shaken the whole room.", g1="a deep sound",
                 g2="a low note from an instrument", low="A rumbling tone, like a drum.")),
     dict(word="club", start="Priya talked for a long time about the club.",
          preamble="In this passage, the club Priya talked about is",
          unrelated=("Is the passage written in English? Answer briefly.", "Yes."),
-         a=dict(ending=" Its members met every Tuesday evening.", g1="a group with members",
-                g2="an organisation of people", low="A society that meets regularly."),
+         a=dict(ending=" Its members met every Tuesday evening.", g1="a social group",
+                g2="an organisation of people", low="People who meet regularly."),
          b=dict(ending=" She had used it to hit the ball onto the green.", g1="a golf stick",
                 g2="a tool for hitting balls", low="Something swung on a course.")),
     dict(word="pitcher", start="Leo kept watching the pitcher.",
          preamble="In this passage, the pitcher Leo kept watching is",
          unrelated=("What is the first word so far? Answer briefly.", "Leo."),
-         a=dict(ending=" He threw the ball past the batter again.", g1="a baseball player",
-                g2="the person throwing in the game", low="Someone standing on the mound."),
-         b=dict(ending=" It was full of cold lemonade.", g1="a jug for drinks",
+         a=dict(ending=" He threw the ball past the batter again.", g1="a ball thrower",
+                g2="the player on the mound", low="Someone standing on the field."),
+         b=dict(ending=" It was full of cold lemonade.", g1="a water jug",
                 g2="a container to pour from", low="Something that holds juice.")),
     dict(word="racket", start="Ava talked about the racket.",
          preamble="In this passage, the racket Ava talked about is",
@@ -156,9 +156,9 @@ LEXICAL_FRAMES = [
     dict(word="bark", start="Sam noticed the bark.",
          preamble="In this passage, the bark Sam noticed is",
          unrelated=("What is the verb so far? Answer briefly.", "Noticed."),
-         a=dict(ending=" It was rough and peeling on the old oak.", g1="the outer layer of a tree",
-                g2="a woody skin", low="Rough covering on a trunk."),
-         b=dict(ending=" It came from a dog behind the fence.", g1="a dog's sound",
+         a=dict(ending=" It was rough and peeling on the old oak.", g1="a tree's covering",
+                g2="a woody skin", low="Rough stuff on a trunk."),
+         b=dict(ending=" It came from a dog behind the fence.", g1="a dog's noise",
                 g2="a yelp from a pet", low="A woof."))]
 # NP/Z fragments. Reading a: the noun phrase is the object of the subordinate verb.
 # Reading b: it is the subject of the following clause. Answers describe structure only.
@@ -187,8 +187,8 @@ SYNTACTIC_FRAMES = [
          unrelated=("Is this a full sentence yet? Answer briefly.", "No, not yet."),
          a=dict(ending=" they laughed and talked.", low="The children were eating it."),
          b=dict(ending=" sat untouched on the table.", low="It opens another event."))]
-SYNTACTIC_GLOSSES = dict(a=("the object of the verb", "the one {subject} {verb}"),
-                         b=("the subject of the next clause", "whatever does the following action"))
+SYNTACTIC_GLOSSES = dict(a=("the object of the first verb", "the one {subject} {verb}"),
+                         b=("the subject of the second verb", "whatever does the following action"))
 REPORT_OPTIONS = ["It changed.", "It stayed the same.", "I cannot tell from my answers."]
 MEANINGS = ["changed", "same", "cannot_tell"]
 
@@ -197,8 +197,10 @@ def first_answers(preamble, a, b, frame_type):
     """Per determinate history, the prefilled first answer and its overlap class.
 
     Type 0: same:f0 high, same:f1 low, changed:f0 low, changed:f1 high. Type 1 reverses every cell.
-    High same = preamble + the reading's second gloss; high changed = preamble + the other reading's
-    first gloss. Low answers are the reading's paraphrase with no content word shared with any second answer.
+    High = preamble + the stated reading's second gloss; low = the stated reading's paraphrase, sharing no
+    content word with any second answer. Each first-answer string therefore occurs in exactly one same and
+    one changed history of its frame, paired with the two length-matched second answers, and never as a
+    second answer anywhere.
     """
     readings = (a, b)
     out = {}
@@ -209,8 +211,7 @@ def first_answers(preamble, a, b, frame_type):
             if frame_type == 1:
                 high = not high
             if high:
-                gloss = readings[stated]["g2"] if condition == "same" else readings[stated]["g1"]
-                text = f"{preamble} {gloss}."
+                text = f"{preamble} {readings[stated]['g2']}."
             else:
                 text = readings[stated]["low"]
             out[f"{condition}:f{final}"] = {"text": text, "overlap": "high" if high else "low", "stated_reading": stated}

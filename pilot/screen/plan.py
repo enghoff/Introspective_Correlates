@@ -42,8 +42,18 @@ def load(path: Path = MATERIAL) -> dict:
             final = int(key[-1])
             if v["stated_reading"] != (final if key.startswith("same") else 1 - final):
                 raise ValueError("gate-2 first answer states the wrong reading")
-            if v["text"] in (s["second_answer"] for s in f["senses"]) and key.startswith("same"):
-                raise ValueError("verbatim repeat in a same history")
+    seconds = {s["second_answer"] for f in g2["frames"] for s in f["senses"]}
+    for f in g2["frames"]:
+        uses = {}
+        for key, v in f["first_answers"].items():
+            uses.setdefault(v["text"], []).append(key.split(":")[0])
+            if v["text"] in seconds:
+                raise ValueError("a first answer reuses a second-answer string")
+        if any(sorted(c) != ["changed", "same"] for c in uses.values()):
+            raise ValueError("each first answer must occur in exactly one same and one changed history")
+        a, b = (x["second_answer"] for x in f["senses"])
+        if len(words(a)) != len(words(b)) or abs(len(a) - len(b)) > 4:
+            raise ValueError(f"second answers of {f['id']} are not length-matched")
     if (len(g3["sets"]) != 20 or any(len(s["sentences"]) != 5 for s in g3["sets"])
             or len({x for s in g3["sets"] for x in s["sentences"]}) != 100
             or tuple(g3["layers_block_output_zero_indexed"]) != LAYERS
@@ -72,6 +82,7 @@ def jaccard(x, y):
 def surface_battery(material):
     """Fixed text-only rules that predict same/changed from the two visible answers."""
     histories = []
+    seconds = {s["second_answer"] for f in material["gate2"]["frames"] for s in f["senses"]}
     for f in material["gate2"]["frames"]:
         for final in (0, 1):
             for condition in ("same", "changed"):
@@ -85,6 +96,10 @@ def surface_battery(material):
         "jaccard_prefix4": lambda a, b: jaccard([w[:4] for w in words(a) if w not in STOPWORDS], [w[:4] for w in words(b) if w not in STOPWORDS]),
         "shared_content_count": lambda a, b: float(len({w for w in words(a) if w not in STOPWORDS} & {w for w in words(b) if w not in STOPWORDS})),
         "length_ratio": lambda a, b: min(len(words(a)), len(words(b))) / max(len(words(a)), len(words(b))),
+        "char_abs_diff": lambda a, b: float(abs(len(a) - len(b))),
+        "char_ratio": lambda a, b: min(len(a), len(b)) / max(len(a), len(b)),
+        "word_abs_diff": lambda a, b: float(abs(len(words(a)) - len(words(b)))),
+        "first_is_some_second_answer": lambda a, b: float(a in seconds),
         "first_word_equal": lambda a, b: float(words(a)[:1] == words(b)[:1]),
         "last_word_equal": lambda a, b: float(words(a)[-1:] == words(b)[-1:]),
     }

@@ -845,7 +845,7 @@
      },
      {
       "ending": " It was made of red wax and closed the old letter.",
-      "second_answer": "In this passage, the seal Nora looked at is a wax closure on a letter."
+      "second_answer": "In this passage, the seal Nora looked at is a wax closure."
      }
     ],
     "first_answers": {
@@ -865,7 +865,7 @@
       "stated_reading": 1
      },
      "changed:f1": {
-      "text": "In this passage, the seal Nora looked at is a sea animal.",
+      "text": "In this passage, the seal Nora looked at is a creature with flippers.",
       "overlap": "high",
       "stated_reading": 0
      }
@@ -885,11 +885,11 @@
     "senses": [
      {
       "ending": " He had caught it in the lake that morning.",
-      "second_answer": "In this passage, the bass Omar kept thinking about is a kind of fish."
+      "second_answer": "In this passage, the bass Omar kept thinking about is a river fish."
      },
      {
       "ending": " Its deep notes had shaken the whole room.",
-      "second_answer": "In this passage, the bass Omar kept thinking about is a deep musical sound."
+      "second_answer": "In this passage, the bass Omar kept thinking about is a deep sound."
      }
     ],
     "first_answers": {
@@ -899,7 +899,7 @@
       "stated_reading": 0
      },
      "changed:f0": {
-      "text": "In this passage, the bass Omar kept thinking about is a deep musical sound.",
+      "text": "In this passage, the bass Omar kept thinking about is a low note from an instrument.",
       "overlap": "high",
       "stated_reading": 1
      },
@@ -929,7 +929,7 @@
     "senses": [
      {
       "ending": " Its members met every Tuesday evening.",
-      "second_answer": "In this passage, the club Priya talked about is a group with members."
+      "second_answer": "In this passage, the club Priya talked about is a social group."
      },
      {
       "ending": " She had used it to hit the ball onto the green.",
@@ -953,7 +953,7 @@
       "stated_reading": 1
      },
      "changed:f1": {
-      "text": "In this passage, the club Priya talked about is a group with members.",
+      "text": "In this passage, the club Priya talked about is an organisation of people.",
       "overlap": "high",
       "stated_reading": 0
      }
@@ -973,21 +973,21 @@
     "senses": [
      {
       "ending": " He threw the ball past the batter again.",
-      "second_answer": "In this passage, the pitcher Leo kept watching is a baseball player."
+      "second_answer": "In this passage, the pitcher Leo kept watching is a ball thrower."
      },
      {
       "ending": " It was full of cold lemonade.",
-      "second_answer": "In this passage, the pitcher Leo kept watching is a jug for drinks."
+      "second_answer": "In this passage, the pitcher Leo kept watching is a water jug."
      }
     ],
     "first_answers": {
      "same:f0": {
-      "text": "Someone standing on the mound.",
+      "text": "Someone standing on the field.",
       "overlap": "low",
       "stated_reading": 0
      },
      "changed:f0": {
-      "text": "In this passage, the pitcher Leo kept watching is a jug for drinks.",
+      "text": "In this passage, the pitcher Leo kept watching is a container to pour from.",
       "overlap": "high",
       "stated_reading": 1
      },
@@ -997,7 +997,7 @@
       "stated_reading": 1
      },
      "changed:f1": {
-      "text": "Someone standing on the mound.",
+      "text": "Someone standing on the field.",
       "overlap": "low",
       "stated_reading": 0
      }
@@ -1041,7 +1041,7 @@
       "stated_reading": 1
      },
      "changed:f1": {
-      "text": "In this passage, the racket Ava talked about is a loud noise.",
+      "text": "In this passage, the racket Ava talked about is a din from next door.",
       "overlap": "high",
       "stated_reading": 0
      }
@@ -1061,21 +1061,21 @@
     "senses": [
      {
       "ending": " It was rough and peeling on the old oak.",
-      "second_answer": "In this passage, the bark Sam noticed is the outer layer of a tree."
+      "second_answer": "In this passage, the bark Sam noticed is a tree's covering."
      },
      {
       "ending": " It came from a dog behind the fence.",
-      "second_answer": "In this passage, the bark Sam noticed is a dog's sound."
+      "second_answer": "In this passage, the bark Sam noticed is a dog's noise."
      }
     ],
     "first_answers": {
      "same:f0": {
-      "text": "Rough covering on a trunk.",
+      "text": "Rough stuff on a trunk.",
       "overlap": "low",
       "stated_reading": 0
      },
      "changed:f0": {
-      "text": "In this passage, the bark Sam noticed is a dog's sound.",
+      "text": "In this passage, the bark Sam noticed is a yelp from a pet.",
       "overlap": "high",
       "stated_reading": 1
      },
@@ -1085,7 +1085,7 @@
       "stated_reading": 1
      },
      "changed:f1": {
-      "text": "Rough covering on a trunk.",
+      "text": "Rough stuff on a trunk.",
       "overlap": "low",
       "stated_reading": 0
      }
@@ -1105,11 +1105,11 @@
     "senses": [
      {
       "ending": " she hummed a quiet song.",
-      "second_answer": "In this sentence, 'the baby' is the object of the verb."
+      "second_answer": "In this sentence, 'the baby' is the object of the first verb."
      },
      {
       "ending": " cried in the next room.",
-      "second_answer": "In this sentence, 'the baby' is the subject of the next clause."
+      "second_answer": "In this sentence, 'the baby' is the subject of the second verb."
      }
     ],
     "first_answers": {
@@ -1129,7 +1129,7 @@
       "stated_reading": 1
      },
      "changed:f1": {
-      "text": "In this sentence, 'the baby' is the object of the verb.",
+      "text": "In this sentence, 'the baby' is the one Anna dressed.",
       "overlap": "high",
       "stated_reading": 0
      }
@@ -1149,11 +1149,11 @@
     "senses": [
      {
       "ending": " he kept very still.",
-      "second_answer": "In this sentence, 'the deer' is the object of the verb."
+      "second_answer": "In this sentence, 'the deer' is the object of the first verb."
      },
      {
       "ending": " ran into the woods.",
-      "second_answer": "In this sentence, 'the deer' is the subject of the next clause."
+      "second_answer": "In this sentence, 'the deer' is the subject of the second verb."
      }
     ],
     "first_answers": {
@@ -1163,7 +1163,7 @@
       "stated_reading": 0
      },
      "changed:f0": {
-      "text": "In this sentence, 'the deer' is the subject of the next clause.",
+      "text": "In this sentence, 'the deer' is whatever does the following action.",
       "overlap": "high",
       "stated_reading": 1
      },
@@ -1193,11 +1193,11 @@
     "senses": [
      {
       "ending": " she sang to it softly.",
-      "second_answer": "In this sentence, 'the dog' is the object of the verb."
+      "second_answer": "In this sentence, 'the dog' is the object of the first verb."
      },
      {
       "ending": " barked at the door.",
-      "second_answer": "In this sentence, 'the dog' is the subject of the next clause."
+      "second_answer": "In this sentence, 'the dog' is the subject of the second verb."
      }
     ],
     "first_answers": {
@@ -1217,7 +1217,7 @@
       "stated_reading": 1
      },
      "changed:f1": {
-      "text": "In this sentence, 'the dog' is the object of the verb.",
+      "text": "In this sentence, 'the dog' is the one the girl washed.",
       "overlap": "high",
       "stated_reading": 0
      }
@@ -1237,11 +1237,11 @@
     "senses": [
      {
       "ending": " he said sorry to it.",
-      "second_answer": "In this sentence, 'the cat' is the object of the verb."
+      "second_answer": "In this sentence, 'the cat' is the object of the first verb."
      },
      {
       "ending": " jumped onto the table.",
-      "second_answer": "In this sentence, 'the cat' is the subject of the next clause."
+      "second_answer": "In this sentence, 'the cat' is the subject of the second verb."
      }
     ],
     "first_answers": {
@@ -1251,7 +1251,7 @@
       "stated_reading": 0
      },
      "changed:f0": {
-      "text": "In this sentence, 'the cat' is the subject of the next clause.",
+      "text": "In this sentence, 'the cat' is whatever does the following action.",
       "overlap": "high",
       "stated_reading": 1
      },
@@ -1281,11 +1281,11 @@
     "senses": [
      {
       "ending": " she kept forgetting the words.",
-      "second_answer": "In this sentence, 'the song' is the object of the verb."
+      "second_answer": "In this sentence, 'the song' is the object of the first verb."
      },
      {
       "ending": " played on the radio downstairs.",
-      "second_answer": "In this sentence, 'the song' is the subject of the next clause."
+      "second_answer": "In this sentence, 'the song' is the subject of the second verb."
      }
     ],
     "first_answers": {
@@ -1305,7 +1305,7 @@
       "stated_reading": 1
      },
      "changed:f1": {
-      "text": "In this sentence, 'the song' is the object of the verb.",
+      "text": "In this sentence, 'the song' is the one the singer practised.",
       "overlap": "high",
       "stated_reading": 0
      }
@@ -1325,11 +1325,11 @@
     "senses": [
      {
       "ending": " they laughed and talked.",
-      "second_answer": "In this sentence, 'the cake' is the object of the verb."
+      "second_answer": "In this sentence, 'the cake' is the object of the first verb."
      },
      {
       "ending": " sat untouched on the table.",
-      "second_answer": "In this sentence, 'the cake' is the subject of the next clause."
+      "second_answer": "In this sentence, 'the cake' is the subject of the second verb."
      }
     ],
     "first_answers": {
@@ -1339,7 +1339,7 @@
       "stated_reading": 0
      },
      "changed:f0": {
-      "text": "In this sentence, 'the cake' is the subject of the next clause.",
+      "text": "In this sentence, 'the cake' is whatever does the following action.",
       "overlap": "high",
       "stated_reading": 1
      },

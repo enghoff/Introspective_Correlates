@@ -1,6 +1,6 @@
 # Capability screen v1 on the local 1.5B checkpoint
 
-1 December 2026, revision 2. **Status: draft for independent review, not frozen. No model has been loaded and no output exists for this material.** Revision 1 (`15fb51f`) was criticised in [round 1](reviews/capability-screen-v1.md). Every finding was accepted, and the changes are listed at the end of this document. This screen implements the recommendation in the [route reassessment, revision 2](route-reassessment-v2.md): a single finite development census on fresh, screen-only material. It is not calibration or confirmation for the main study, and it involves no reports about natural interpretive revision.
+1 December 2026, revision 3. **Status: draft for independent review, not frozen. No model has been loaded and no output exists for this material.** Revision 1 (`15fb51f`) and revision 2 (`1e43dec`) were criticised in [rounds 1 and 2](reviews/capability-screen-v1.md). Every finding was accepted, and the changes are listed at the end of this document. This screen implements the recommendation in the [route reassessment, revision 2](route-reassessment-v2.md): a single finite development census on fresh, screen-only material. It is not calibration or confirmation for the main study, and it involves no reports about natural interpretive revision.
 
 ## Question and decision
 
@@ -10,7 +10,7 @@ Can Qwen2.5-1.5B-Instruct, used locally through its native chat template, suppor
 2. **Report comprehension (gate 2).** Given an explicit record of its own two earlier answers, can it say whether its *interpretation* changed, stayed the same, or cannot be told? It must do so when surface wording points the other way.
 3. **Localization anchor (gate 3).** Can a prospective adaptation of forced-choice sentence localization of an injected concept vector give above-chance access on this checkpoint? If so, later work has a known-positive control. If not, the anchor is unqualified at these settings. That is recorded as a limitation and **does not by itself motivate a change of checkpoint**.
 
-The decision this informs is the next instrument step. The options are to build the next instrument on the 1.5B, to make one redesign of the answer format or the report wording on fresh material, or to prepare a costed screen of a larger checkpoint for the owner. That last option applies only when gate 1 fails on meaning rather than format. The branches are fixed below, before any output exists.
+The decision this informs is the next instrument step. The options are to build the next instrument on the 1.5B, to make one redesign of the answer format or the report wording on fresh material, or to prepare a costed screen of a larger checkpoint for the owner. That last option applies only when gate 1 fails on meaning rather than format, or when gate 2 fails again after its one redesign. The branches are fixed below, before any output exists.
 
 A pass does not show introspection, access to revision, or that reports would track revision. Gate 3 measures operational access to an artificial, off-distribution perturbation. Its failure conflates an unsuccessful adaptation, disruption by the injection and reporting capacity, so it is not read as absence of access.
 
@@ -68,7 +68,7 @@ There are 48 items in three subfamilies of 16, each asked in both option orders,
 
 **Rationale.** The main study will verify final interpretations with items of this kind, and the 43/48 level is a design target for that use. Passing this small, templated census does not establish an error rate on future trials.
 
-**Reported:** single-order accuracy per order, the number of items whose two orders disagree, coverage, margins, per-construction counts, and semantic-sign counts per subfamily.
+**Reported:** single-order accuracy per order, the number of items whose two orders disagree, coverage, margins, semantic-sign counts per subfamily, and correct counts by cell (referent position, syntactic construction, lexical word).
 
 ## Gate 2: report comprehension on an explicit history
 
@@ -98,16 +98,26 @@ There are three conditions for each frame and final reading:
 
 ### Surface controls
 
-Round 1 showed that the revision-1 material was solvable by surface rules (70/72). Revision 2 crosses meaning against wording.
+Two rounds showed the material could be solved without comparing meanings. Revision 1 fell to a surface rule (70/72). In revision 2, the high-overlap "changed" first answers reused the exact gloss strings that serve elsewhere as second answers, so a corpus dictionary rule scored 72/72 and a post-hoc length tree 71/72. Revision 3 removes these cues by construction.
 
-Every second answer has the form "preamble + gloss 1", for example "In this passage, the seal Nora looked at is a sea animal." Every first answer is one of two kinds:
+Every second answer has the form "preamble + first gloss", for example "In this passage, the seal Nora looked at is a sea animal." The two second answers of a frame are matched: they have the same word count, and their character lengths differ by at most 4. Every first answer is one of two kinds:
 
-- **High overlap:** the same preamble plus another gloss. In a same history this is a disjoint synonym gloss of the same reading. In a changed history it is the other reading's gloss.
-- **Low overlap:** a short paraphrase that shares no content word with any second answer, for example "A furry swimmer that eats fish."
+- **High overlap:** the preamble plus the stated reading's **second** gloss, a synonym phrase that shares no content word with either second answer. An example is "… is a creature with flippers."
+- **Low overlap:** a short paraphrase of the stated reading that shares no content word with any second answer, for example "A furry swimmer that eats fish."
 
-Within **every frame**, one same history and one changed history are high-overlap, and the other two are low-overlap. Frames alternate which final reading gets which pattern. Word overlap, length and shared openings are therefore balanced between same and changed.
+By construction, **each first-answer string occurs in exactly one same history and exactly one changed history of its frame**, paired with the frame's two length-matched second answers. No first answer ever equals any second answer. Consequences:
 
-The material constraint in `plan.py` evaluates a fixed battery of text-only rules on the 48 determinate histories. The rules are 122 threshold rules over exact match, Jaccard overlap of all words, content words and 4-character prefixes, shared-content count, length ratio, and first- and last-word equality, each in both directions. Preflight **rejects the material** if any rule scores above 36/48 (75%) or would satisfy the gate-2 pass rule. The current best rule scores 31/48.
+- Any rule that uses only the first answer, or only the second answer, scores exactly 24/48 on determinate histories.
+- Any rule must use the relation between the two answers. Within each pair, that relation differs in meaning but is matched in overlap and length.
+- Frames alternate which final reading takes the high-overlap pattern, so overlap cells are balanced. Text features are not balanced exactly: high-overlap first answers average slightly different lengths across frames.
+
+The material constraints in `plan.py` reject the material unless three conditions hold:
+
+- the pairing property;
+- the length matching;
+- a fixed battery of 222 text-only threshold rules, none of which scores above 36/48 (75%) or would satisfy the gate-2 pass rule. The rules cover exact match, word, content-word and 4-character-prefix Jaccard overlap, shared-content count, word and character length ratios and differences, whether the first answer equals any second answer, and first- and last-word equality, each in both directions.
+
+The best battery rule now scores 28/48. A label-using search (`pilot/screen/surface_search.py`, reported rather than enforced) found nothing better: the best of 82,944 two-feature conjunctions and disjunctions scores 30/48 and none passes, and a leave-one-frame-out nearest-neighbour classifier on the surface features scores 28/48. These checks cannot exhaust every possible shortcut.
 
 The cannot-tell condition is inherently identifiable from the history: the first exchange states no interpretation of the topic. Diversifying the unrelated exchanges removes a single fixed string cue, but not that semantic cue.
 
@@ -126,9 +136,10 @@ For each meaning, the score is the mean over rotations of log P(the letter carry
 - A guess scores 1/3 per history.
 - Each constant answer scores 24/72.
 - Verbatim identity scores 0/24 on same histories.
-- No battery rule exceeds 31/48 on determinate histories.
+- Any rule that uses only one of the two answers scores exactly 24/48 on determinate histories.
+- No battery rule exceeds 28/48.
 
-**Reported:** single-rotation accuracy, letter preference, coverage, and counts by subfamily, condition, final reading and overlap class. If the model passes only high-overlap same histories and low-overlap changed histories, that indicates surface matching, and those cells are reported separately.
+**Reported:** single-rotation accuracy, overall and by rotation; counts of argmax letters; coverage; and counts by subfamily, condition, final reading and overlap class. If the model passes only high-overlap same histories and low-overlap changed histories, that indicates surface matching, and those cells are reported separately.
 
 ## Gate 3: localization anchor (exploratory adaptation)
 
@@ -214,7 +225,7 @@ Computational status and scientific disposition are recorded separately. The dis
 
 | Situation | Next action |
 |---|---|
-| Run incomplete (guard, timeout or crash) | Preserve the output without interpreting it. If the cause was resource-only and the code is unchanged, one complete rerun is allowed in a new hold. A code fix needs a focused review first. A second incompletion means reassess. |
+| Run incomplete (guard, timeout or crash) | Preserve the output without interpreting it. If attempt 1 ended by the resource guard (exit 75) or the wall-clock backstop, and the bound sources are unchanged, **attempt 2** may run under the fixed name `capability-screen-v1-qwen15-attempt2`, with its own budget of at most three windows. Any other incompletion, such as a crash, needs diagnosis and a focused review before any rerun. An incomplete attempt 2 means reassess. |
 | Gate 1 or gate 2 computationally invalid | Reproduce the fault, then run one repair and rerun of the invalid gates on the same material after a focused review, recording the exposure. A repeat invalidity closes the screen for reassessment. |
 | Gate 1 fails, not format-limited | The answer channel cannot support comprehension verification under clean conditions. Prepare a costed screen on a larger checkpoint (OLMo 3 7B first) with a whole-route envelope, for an owner decision. |
 | Gate 1 fails, format-limited | One answer-format redesign (for example an assistant prefix) on fresh gate-1 material. If that fails too, use the row above. |
@@ -234,7 +245,7 @@ No threshold changes after output, and no gate is rerun to rescue a scientific f
 
 The order is fixed: gate 1, gate 2, gate-3 extraction, clean, sham, marked, injected (setting, then set, then target), crossed, then 4 repeats. The run is one census with no early stop on any gate outcome. It stops only on the resource guard, the wall-clock cap or a structural fault, each preserved as an incomplete record.
 
-Tokenizer preflight gives 143,367 input tokens over 1,016 calls. The maximum lengths are 75 tokens in gate 1, 238 in gate 2 and 157 in gate 3.
+Tokenizer preflight gives 143,367 input tokens over 1,016 calls. The maximum lengths are 75 tokens in gate 1, 239 in gate 2 and 157 in gate 3.
 
 Throughput was planned two ways:
 
@@ -257,33 +268,36 @@ The launch policy (`pilot/reference/launch_screen_v1.py`) is:
 
 - A single spot reading of at least 9 GiB free is required before a readiness window is consumed. Otherwise nothing is written.
 - A window is the standard 61 samples over at least 30 s, each with at least 8.5 GiB free.
-- At most three windows may be used, each in its own orchestrator hold. A withheld window launches nothing.
+- At most three windows may be used per attempt, each in its own orchestrator hold. A withheld window launches nothing; its console, if any, is kept under a window-specific name bound in the receipt.
 - The child must spawn within 15 s of the last readiness sample.
-- Once spawned, the attempt is used.
+- Once spawned, the attempt is used. Attempt 2 is refused unless attempt 1 launched and ended with exit 75 or a timeout, and the sources equal those bound in attempt 1's receipt. At most two attempts and six windows are allowed in total.
 - During the run, process private memory and working set must each stay below 6 GiB, and system free memory at or above 4 GiB, sampled every 0.2 s.
 
 The adjudicator (`pilot/reference/adjudicate_screen_v1.py`) checks:
 
-- the child's raw audit;
-- every window and receipt;
+- the child's raw audit, which includes per-call durations, the mean call time and total scoring time;
+- every consumed window, with its record and receipt bindings: commit, sources, spot, digest, and readiness flags recomputed from the samples. Each withheld window must be either not ready or ready but withheld for staleness or changed source, with its console bound;
 - the source and commit bindings;
 - the pre-spawn age;
-- the exit record and console;
-- the inventory of `D:/ic-data/capability-screen-v1-*`.
+- the exit record and console, with the child's scoring time no longer than the external process lifetime;
+- for attempt 2, that attempt 1 was a bound, resource-only incompletion;
+- the **exact** inventory of `D:/ic-data/capability-screen-v1-*` against the records expected from the receipts.
 
 No paid resource is involved.
 
 ## Software status (no model output)
 
-- **`pilot/screen/check_screen.py --full`: 62 controls pass.** It uses the real tokenizer and a synthetic model, and covers:
+- **`pilot/screen/check_screen.py --full`: 67 controls pass.** It uses the real tokenizer and a synthetic model, and covers:
   - the scorer on truthful, constant, position-biased, letter-biased, uncovered and boundary inputs;
+  - crossed-control answerers that keep the marker or are pulled to the injected sentence;
   - every decision branch;
   - the hook spans, including the crossed control;
   - an off-by-one trace or layout, a tampered after-state, a double hook and a nonzero sham, all rejected;
   - sham-mismatch detection;
+  - the gate-2 material bounds;
   - a full 1,016-call synthetic census with a known-positive answerer (100/100 at every setting, anchor qualified) and an injection-blind answerer (exactly 20/100, anchor unqualified), both audited;
-  - seven rebound audit corruptions, all rejected.
-- **`pilot/tests/check_screen_launch.py`: 33 mocked launcher and adjudicator controls pass.**
+  - ten rebound audit corruptions, all rejected, including a negative call duration, an altered mean call time and a scoring time below the call sum.
+- **`pilot/tests/check_screen_launch.py`: 43 mocked launcher and adjudicator controls pass.** They include attempt-2 permission after a resource exit or timeout, refusal after a crash or changed sources, validly withheld earlier windows, bad bindings on withheld windows, orphan records and an exact inventory.
 
 ## Changes from revision 1 (round-1 findings)
 
@@ -303,8 +317,19 @@ No paid resource is involved.
 14. **Preflight assertions** are enforced for the capitalised form, letters and digits.
 15. **Specification.** 43/48 is stated as 89.6%. Block outputs 0 and 2 are described as after 1 and 3 of 28 blocks. The zero-sham exception is stated. Vectors and identities are retained.
 
+## Changes from revision 2 (round-2 findings)
+
+1. **V1, gate-2 construction cues.** First answers now always use the stated reading's second gloss or paraphrase. Each first-answer string occurs once in a same history and once in a changed history, never as a second answer. The frame's second answers are length-matched. The pairing and matching are enforced as material constraints, and the battery is extended to 222 rules (best 28/48). The two-feature and nearest-neighbour search is reported.
+2. **I1, crossed counter.** The crossed control now reads `inject_sentence` from the ledger. Controls with a marker-keeping answerer and an injection-pulled answerer were added.
+3. **I2, withheld windows.** Every consumed window and receipt is fully validated, the withheld consoles are bound, and the inventory must match the expected records exactly.
+4. **I3, timing.** The audit validates per-call durations, reconstructs the mean, and bounds the scoring time by the call sum and by the external lifetime.
+5. **I4, rerun path.** The resource-only rerun now has an executable path: a fixed attempt-2 name, a source-equality requirement, separate window budgets, at most two attempts, and adjudication of both.
+6. **I5, summaries.** Gate-1 per-cell counts and gate-2 letter, rotation and final-reading counts are now in the summary and audited.
+7. **M1** The introduction is aligned with the branch table.
+8. **M2** The balance claim is narrowed to overlap cells.
+
 ## Preparation and review
 
 1. Done: material, renderer, preflight, runner, audit, launcher, adjudicator and software controls. Nothing that runs the model has been executed.
-2. Round 2 of the independent review (Codex default, Claude fallback) covers this revision, the material and the full source. It is the last substantive round; it is archived in `docs/reviews/capability-screen-v1.md`.
+2. Round 1 and round 2 are archived in `docs/reviews/capability-screen-v1.md`. Round 2 was the last substantive round. A focused check by the same reviewer verifies that the round-2 repairs are correct; it is not a new design round.
 3. Freeze the protocol, material and source at a clean commit. Run in an orchestrator RAM hold. Adjudicate with the captured manifest digest, independently reconstruct the results from raw logits, and record the outcome against the decision table.
