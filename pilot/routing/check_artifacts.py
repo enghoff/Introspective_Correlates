@@ -3,6 +3,8 @@
 import argparse
 from copy import deepcopy
 import json
+import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -135,12 +137,14 @@ def main():
     def json_at(relative):
         return json.loads((directory / relative).read_bytes())
 
-    def fault(name, mutate):
+    def fault(name, mutate, mutate_manifest=None):
         originals.clear()
         try:
             mutate()
             manifest = json.loads(original_manifest)
             manifest["files"] = runner.file_inventory(directory)
+            if mutate_manifest is not None:
+                mutate_manifest(manifest)
             (directory / "manifest.json").write_bytes((json.dumps(manifest, indent=2) + "\n").encode())
             rebound = runner.sha(directory / "manifest.json")
             try:
@@ -176,6 +180,25 @@ def main():
         data["trace"]["hook_calls"]["10"] = True
         lines[0] = json.dumps(data)
         (directory / "events.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+    fault("rebound_boolean_git_commit", lambda: None, lambda value: value.update(git_commit=True))
+    fault("rebound_short_git_commit", lambda: None, lambda value: value.update(git_commit="abc"))
+    for name, value in (("boolean", True), ("negative", -1), ("out_of_guard", 840)):
+        def change_elapsed(value=value):
+            data = json_at("summary.json")
+            data["elapsed_scoring_seconds"] = value
+            put("summary.json", data)
+        fault("rebound_" + name + "_elapsed", change_elapsed)
+    def resources_fault(value):
+        data = json_at("summary.json")
+        data["resources"] = value
+        put("summary.json", data)
+    fault("rebound_fixture_resource_schema", lambda: resources_fault({"software_fixture_no_resource_measurement": 1}))
+    for name, value in (("boolean", {"minimum_windows_free_bytes": True, "maximum_working_set_bytes": 1, "maximum_private_bytes": 1}),
+                        ("below_free_guard", {"minimum_windows_free_bytes": 1, "maximum_working_set_bytes": 1, "maximum_private_bytes": 1}),
+                        ("process_at_guard", {"minimum_windows_free_bytes": 9 * 1024 ** 3, "maximum_working_set_bytes": 6 * 1024 ** 3, "maximum_private_bytes": 1})):
+        fault("rebound_real_resource_" + name, lambda value=value: resources_fault(value),
+              lambda manifest: manifest.update(evidence_kind="language_model_run"))
 
     fault("rebound_derived_metric", change_derived)
     fault("rebound_unsupported_claim", change_summary)
@@ -253,6 +276,23 @@ def main():
     finally:
         (directory / "manifest.json").write_bytes(original_manifest)
     check("original_positive_fixture_restored", runner.audit(directory, trusted, allow_fixture=True)["calls"] == 580)
+    # A separate process deliberately starts with the wrong arithmetic profile.
+    # It must reconstruct all terminal paths via the entry point's own setup.
+    script = """from pathlib import Path
+import sys, torch
+sys.path.insert(0, sys.argv[1])
+import run_routing_v1 as runner
+torch.set_num_threads(8)
+assert torch.get_num_threads() == 8
+for name in ('full', 'calibration-fail', 'degenerate'):
+    p = Path(sys.argv[2]) / name
+    result = runner.audit(p, runner.sha(p / 'manifest.json'), allow_fixture=True)
+    assert torch.get_num_threads() == 4
+    print(name, result['calls'])
+"""
+    child = subprocess.run([sys.executable, "-c", script, str(runner.HERE), str(args.output.resolve())],
+                           capture_output=True, text=True, timeout=180, check=True)
+    check("fresh_eight_thread_process_reconstructs_three_terminal_paths", child.stdout.splitlines() == ["full 580", "calibration-fail 96", "degenerate 64"])
     result = {"status": "synthetic_software_artifacts_only_no_language_model_loading_or_inference", "checks": len(passed), "passed": passed}
     runner.write_json(args.output / "control-results.json", result)
     print(json.dumps(result, indent=2), flush=True)

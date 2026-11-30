@@ -6,7 +6,9 @@ The distinctive module name preserves pilot/run.py's checkpoint dependency.
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -223,6 +225,12 @@ def audit(output, trusted_digest, *, allow_fixture=False):
         raise ValueError("changed pinned model identity")
     if not exact({key: signature[key] for key in PROFILE}, PROFILE):
         raise ValueError("changed execution profile")
+    # Reductions depend on thread count even in FP64. Reconstruct with the
+    # recorded profile, including when invoked from a fresh default process.
+    torch.set_num_threads(PROFILE["threads"])
+    torch.use_deterministic_algorithms(True)
+    if not isinstance(manifest.get("git_commit"), str) or re.fullmatch(r"[0-9a-f]{40}", manifest["git_commit"]) is None:
+        raise ValueError("invalid full git commit")
     if set(signature["executable_sources_sha256"]) != set(SOURCES) or set(signature["input_sources_sha256"]) != set(INPUTS):
         raise ValueError("changed source inventory")
     for relative, digest in {**signature["executable_sources_sha256"], **signature["input_sources_sha256"]}.items():
@@ -246,6 +254,20 @@ def audit(output, trusted_digest, *, allow_fixture=False):
     layouts = {r["row_id"]: r for r in encoded["rows"]}
     records = [strict_loads(line) for line in (output / "events.jsonl").read_text(encoding="utf-8").splitlines()]
     summary = strict_loads((output / "summary.json").read_text(encoding="utf-8"))
+    elapsed = summary.get("elapsed_scoring_seconds")
+    if type(elapsed) not in (int, float) or not math.isfinite(elapsed) or not 0 <= elapsed < 840:
+        raise ValueError("invalid scoring elapsed seconds")
+    resources = summary.get("resources")
+    if kind == "software_fixture":
+        if not exact(resources, {"software_fixture_no_resource_measurement": True}):
+            raise ValueError("invalid explicit fixture resource metadata")
+    else:
+        keys = {"minimum_windows_free_bytes", "maximum_working_set_bytes", "maximum_private_bytes"}
+        if (not isinstance(resources, dict) or set(resources) != keys
+                or any(type(value) is not int or value <= 0 for value in resources.values())
+                or resources["minimum_windows_free_bytes"] < 4 * 1024 ** 3
+                or max(resources["maximum_working_set_bytes"], resources["maximum_private_bytes"]) >= 6 * 1024 ** 3):
+            raise ValueError("invalid or out-of-guard real-run resource metadata")
     expected_count = {"degenerate_instrument": 64, "calibration_failed": 96, "completed": 580}.get(summary["status"])
     if len(records) != expected_count or type(summary["actual_calls"]) is not int or summary["actual_calls"] != expected_count or summary["maximum_calls"] != 580:
         raise ValueError("incomplete/incorrect terminal count")

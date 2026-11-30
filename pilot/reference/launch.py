@@ -19,7 +19,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def launch(command, output, timeout=MAX_SECONDS):
+def launch(command, output, timeout=MAX_SECONDS, *, before_spawn=None):
     if output.exists(): raise ValueError('Refuse existing reference output')
     log, terminal = output.with_suffix('.log'), output.with_name(output.name+'-exit.json')
     if log.exists() or terminal.exists(): raise ValueError('Refuse existing launch records')
@@ -27,6 +27,9 @@ def launch(command, output, timeout=MAX_SECONDS):
     start = time.monotonic()
     timed_out = False
     with log.open('x', encoding='utf-8') as stream:
+        # A caller may enforce fresh readiness after all potentially blocking
+        # pre-launch IO. No IO is performed between this check and Popen.
+        pre_spawn = before_spawn() if before_spawn is not None else None
         child = subprocess.Popen(command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT,
             creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
         try:
@@ -42,6 +45,8 @@ def launch(command, output, timeout=MAX_SECONDS):
         child_reaped=child.poll() is not None, console_sha256=digest(log),
         captured_manifest_sha256=digest(manifest) if manifest.is_file() else None,
         launcher_sha256=digest(Path(__file__)))
+    if pre_spawn is not None:
+        record['pre_spawn'] = pre_spawn
     terminal.write_text(json.dumps(record, indent=2)+'\n', encoding='utf-8')
     return record
 

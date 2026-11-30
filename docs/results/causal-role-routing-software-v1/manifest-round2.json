@@ -1,0 +1,104 @@
+{
+  "status": "software_only_no_language_model_inference",
+  "historical_manifest_preserved": "manifest.json",
+  "total_named_checks": 104,
+  "controls": [
+    {
+      "source": {
+        "path": "pilot\\routing\\check_score.py",
+        "bytes": 6929,
+        "sha256": "1093c584093c58d6bf03b1cee0faa9756dfa1efab049e3aca40ef6076ced9bb9"
+      },
+      "artifact": {
+        "path": "D:\\ic-data\\causal-role-routing-v1-design\\check_score-r1.json",
+        "bytes": 1016,
+        "sha256": "ee05831e1efc097b402a7fc883b97471a6669b9b9258c019be84554b672603ac"
+      },
+      "checks": 27
+    },
+    {
+      "source": {
+        "path": "pilot\\routing\\check_model_path.py",
+        "bytes": 6382,
+        "sha256": "6e26c9ea60cf2f016afa76e0f7eeff20a62b6243dea6a3869049d2d1b62ad9b2"
+      },
+      "artifact": {
+        "path": "D:\\ic-data\\causal-role-routing-v1-design\\check_model_path-r1.json",
+        "bytes": 1549,
+        "sha256": "9790e8ee219317ee786ac623660970841868efb55b41c0b511b5972f40f2bc88"
+      },
+      "checks": 36
+    },
+    {
+      "source": {
+        "path": "pilot\\tests\\check_routing_coverage.py",
+        "bytes": 2837,
+        "sha256": "a105ce1691a15fbe6e78b4cfbd85beb7050e82b37c3ddb275170f20d81c062f4"
+      },
+      "artifact": {
+        "path": "D:\\ic-data\\causal-role-routing-v1-design\\coverage-controls.json",
+        "bytes": 324,
+        "sha256": "1c4d6b24dc10a77734de8009ebf1ad0e2faca63ba589ae78c6322f87a8f6c55f"
+      },
+      "checks": 4
+    },
+    {
+      "source": {
+        "path": "pilot\\routing\\check_artifacts.py",
+        "bytes": 15141,
+        "sha256": "ff745d81bfdea78bad8002981cbdfa19d6dffe9e1c0609658a3ea792511cf090"
+      },
+      "artifact": {
+        "path": "D:\\ic-data\\causal-role-routing-v1-design\\artifact-controls-r4\\control-results.json",
+        "bytes": 6017,
+        "sha256": "8d7b9d54df6cb522b86a744aa59e909f46b43cf45c78feaa3a33b5789de2744b"
+      },
+      "checks": 31
+    },
+    {
+      "source": {
+        "path": "pilot\\tests\\check_routing_launch.py",
+        "bytes": 4185,
+        "sha256": "926dc6a8aa697048a3a166c8b9732e38be091568f22e1072fdb900797ea4f507"
+      },
+      "artifact": {
+        "path": "D:\\ic-data\\causal-role-routing-v1-design\\launch-controls-r1.json",
+        "bytes": 213,
+        "sha256": "f4e8c464cdc5669f31340a39ece252f6f20ca498490e740b76a2ce9fc3b75659"
+      },
+      "checks": 6
+    }
+  ],
+  "fault_reproductions": {
+    "path": "D:\\ic-data\\causal-role-routing-v1-design\\instrument-round1-fault-reproductions.json",
+    "bytes": 1217,
+    "sha256": "02d210c5d78a68c4a6f85df304069f8b38ae608a43320c914ed760ed39b9c302"
+  },
+  "sources": [
+    {
+      "path": "pilot\\routing\\run_routing_v1.py",
+      "bytes": 17743,
+      "sha256": "f11ec01c87912c1d243f570a54be18495a25550304703ae16c167bd3b84d9929"
+    },
+    {
+      "path": "pilot\\reference\\launch.py",
+      "bytes": 2621,
+      "sha256": "2a6cc93522a4b96ead49c4b773617228388a31821599f3a9843434a97a6a4c53"
+    },
+    {
+      "path": "pilot\\reference\\launch_routing_v1.py",
+      "bytes": 5857,
+      "sha256": "3d4c0e98034abfe5ca5fdfd6416770e62322577d7060f2688dadcc3885b05a7f"
+    },
+    {
+      "path": "docs\\causal-role-routing-development-v1.md",
+      "bytes": 20114,
+      "sha256": "db7385b8e284135bc10f65791942874ed76a35640c77ce3a4fc05a1144ae37fc"
+    }
+  ],
+  "original_synthetic_terminal_digests": {
+    "full": "9961faa2dc484ee0b3a33887799321996b194777ca8c47e166b6a3954bb7459d",
+    "calibration-fail": "94e48f7e5218212cb8b2c491a06ec4dc65f760d2cf32d7ef962f3193af792736",
+    "degenerate": "ddeac9dbb4c9601869e92de34e20aa899038b06f1ffe06060d671f565d1005f4"
+  }
+}

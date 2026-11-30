@@ -1,6 +1,6 @@
 # Routing instrument software controls
 
-30 November 2026. **All 88 named software checks pass; no language-model weights were loaded or inference performed.** These are deterministic actual-path controls, not 88 independent semantic trials, a model success rate or a hypothesis test. No chance value/population interval applies. The [prospective protocol](../../causal-role-routing-development-v1.md) remains unfrozen pending fresh protocol/source criticism. The [manifest](manifest.json) binds current sources, exact external control artifacts and preserved fault reproductions.
+30 November 2026. **The original 88 named software checks passed within their test process; the subsequent independent review found an audit-profile fault that those checks missed. No language-model weights were loaded or inference performed.** These are deterministic actual-path controls, not 88 independent semantic trials, a model success rate or a hypothesis test. No chance value/population interval applies. The [prospective protocol](../../causal-role-routing-development-v1.md) remains unfrozen pending fresh protocol/source criticism. The [historical manifest](manifest.json) binds that earlier snapshot and its sources, exact external control artifacts and preserved fault reproductions.
 
 | Actual path | Checks | Evidence |
 |---|---:|---|
@@ -27,3 +27,15 @@ D:/ic-data/venv/Scripts/python.exe pilot/routing/check_artifacts.py --output NEW
 ```
 
 The final command deliberately uses a new directory; all earlier attempts remain outside git. Independent protocol/source criticism is next. No main comprehension/history/report gate changes.
+
+## Independent first-round findings and bounded fixes
+
+The [fresh protocol/source critique](../../reviews/routing-instrument-v1.md), at clean `6b401b9` plus the explicitly supplied launch wrapper, found three concrete faults. The investigator independently reproduced all three before editing; exact earlier sources and `instrument-round1-fault-reproductions.json` remain under `D:/ic-data/causal-role-routing-v1-design/`.
+
+1. In a fresh eight-thread process, the untouched original full artifact failed exact reconstruction. Four-thread reconstruction passed: the first normalization residual differed by 2.220446049250313e-16 nats, although both values met the unchanged 1e-10-nat numerical bound. Audit now establishes the recorded four-thread deterministic profile itself. No comparison tolerance changed.
+2. A mocked 20-second receipt-write delay permitted a stale launch while recording zero delay. The launcher now offers an optional check immediately after log opening and before process creation. The routing wrapper checks the conservative last-sample age there, withholds stale launches without retry, and binds the checked window/time in terminal evidence. Normal scheduling between the last check and process creation remains an operational limitation.
+3. A rebound synthetic artifact accepted Boolean commit/elapsed metadata. Audit now requires a full 40-character hexadecimal commit, finite nonnegative non-Boolean scoring time below 840 seconds, and separate strict schemas for labeled fixtures versus real guard summaries. Real recorded byte extrema must satisfy the existing 4-GiB free/6-GiB process guards. These checks do not prove execution or detect coherent fabrication.
+
+The original 88-check record remains historical evidence with its identified gap; the new checks and source identities are recorded separately. No scientific criterion, material, intervention, checkpoint or model output was changed. One focused second review will assess these fixes; it is the final substantive instrument-review round for this checkpoint.
+
+Post-fix verification completed: **104 named checks** (27 reducer +36 model path +4 coverage +31 artifact +6 mocked launch). The expanded artifact suite includes fresh-process reconstruction of all three terminal paths starting from eight threads, plus commit/time/resource metadata corruptions. All31artifact checks pass. The six launch cases use the actual wrapper/launcher with mocked clocks/readiness/process creation; no resource window or model ran. The [second-round software manifest](manifest-round2.json) binds exact sources/results. Old controls whose sources did not change were not needlessly repeated; the first reviewer independently reran all67small checks. Focused source review remains distinct from these investigator controls.
