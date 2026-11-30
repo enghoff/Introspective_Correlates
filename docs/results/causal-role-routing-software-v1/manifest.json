@@ -1,0 +1,176 @@
+{
+  "status": "software_validation_only_no_language_model_inference",
+  "date": "2026-11-30",
+  "controls": [
+    {
+      "source": {
+        "path": "pilot\\routing\\check_score.py",
+        "bytes": 6929,
+        "sha256": "1093c584093c58d6bf03b1cee0faa9756dfa1efab049e3aca40ef6076ced9bb9"
+      },
+      "artifact": {
+        "path": "D:\\ic-data\\causal-role-routing-v1-design\\check_score-r1.json",
+        "bytes": 1016,
+        "sha256": "ee05831e1efc097b402a7fc883b97471a6669b9b9258c019be84554b672603ac"
+      },
+      "checks": 27
+    },
+    {
+      "source": {
+        "path": "pilot\\routing\\check_model_path.py",
+        "bytes": 6382,
+        "sha256": "6e26c9ea60cf2f016afa76e0f7eeff20a62b6243dea6a3869049d2d1b62ad9b2"
+      },
+      "artifact": {
+        "path": "D:\\ic-data\\causal-role-routing-v1-design\\check_model_path-r1.json",
+        "bytes": 1549,
+        "sha256": "9790e8ee219317ee786ac623660970841868efb55b41c0b511b5972f40f2bc88"
+      },
+      "checks": 36
+    },
+    {
+      "source": {
+        "path": "pilot\\routing\\check_artifacts.py",
+        "bytes": 12674,
+        "sha256": "c6c7054ab9d40ab6e7d3dc4ada2d6e0d6f5701e521f110aaba0694be94c2ed93"
+      },
+      "artifact": {
+        "path": "D:\\ic-data\\causal-role-routing-v1-design\\artifact-controls-r3\\control-results.json",
+        "bytes": 3711,
+        "sha256": "3b7483c2b645dd2c3c44a040671da27c1886c4c12626d502709380c68375377b"
+      },
+      "checks": 21
+    },
+    {
+      "source": {
+        "path": "pilot\\tests\\check_routing_coverage.py",
+        "bytes": 2837,
+        "sha256": "a105ce1691a15fbe6e78b4cfbd85beb7050e82b37c3ddb275170f20d81c062f4"
+      },
+      "artifact": {
+        "path": "D:\\ic-data\\causal-role-routing-v1-design\\coverage-controls.json",
+        "bytes": 324,
+        "sha256": "1c4d6b24dc10a77734de8009ebf1ad0e2faca63ba589ae78c6322f87a8f6c55f"
+      },
+      "checks": 4
+    }
+  ],
+  "total_named_checks": 88,
+  "protocol": {
+    "path": "docs\\causal-role-routing-development-v1.md",
+    "bytes": 20114,
+    "sha256": "db7385b8e284135bc10f65791942874ed76a35640c77ce3a4fc05a1144ae37fc"
+  },
+  "sources": [
+    {
+      "path": "pilot\\routing\\check_artifacts.py",
+      "bytes": 12674,
+      "sha256": "c6c7054ab9d40ab6e7d3dc4ada2d6e0d6f5701e521f110aaba0694be94c2ed93"
+    },
+    {
+      "path": "pilot\\routing\\check_model_path.py",
+      "bytes": 6382,
+      "sha256": "6e26c9ea60cf2f016afa76e0f7eeff20a62b6243dea6a3869049d2d1b62ad9b2"
+    },
+    {
+      "path": "pilot\\routing\\check_score.py",
+      "bytes": 6929,
+      "sha256": "1093c584093c58d6bf03b1cee0faa9756dfa1efab049e3aca40ef6076ced9bb9"
+    },
+    {
+      "path": "pilot\\routing\\model_path.py",
+      "bytes": 9924,
+      "sha256": "507dff4cd39c7cca1e10ee1958d0c4003e1691e34d874e6bf68b5dfd57f913f9"
+    },
+    {
+      "path": "pilot\\routing\\plan.py",
+      "bytes": 5272,
+      "sha256": "9e1525fc0a9cc5154e5f09394084b0676c1a76f9b74dc46557b30c0097e8ac83"
+    },
+    {
+      "path": "pilot\\routing\\preflight.py",
+      "bytes": 3558,
+      "sha256": "3ce16e333de53c7663beba9c44de3ae125760cee8eb6e221bd58d034076ba1b1"
+    },
+    {
+      "path": "pilot\\routing\\run_routing_v1.py",
+      "bytes": 16309,
+      "sha256": "42f492fe0d83cc1d37d3f95a13e0228f2b700c1233e2bc6886381ff4d7eff458"
+    },
+    {
+      "path": "pilot\\routing\\score.py",
+      "bytes": 9951,
+      "sha256": "b9a0e30fd98a5427066b65002f68fc3e4cdb519ef74e5d74cd38ac89f9b8eafe"
+    }
+  ],
+  "historical_attempts": [
+    {
+      "artifact": {
+        "path": "D:\\ic-data\\causal-role-routing-v1-design\\artifact-controls-r1\\control-results.json",
+        "bytes": 2043,
+        "sha256": "8127eb258ae08a7f5ea9f76eead60c3c613f476cb1ed6adb736094daed67860e"
+      },
+      "scope": "14 completed checks before seven additional raw/inventory fault tests"
+    },
+    {
+      "artifact": {
+        "path": "D:\\ic-data\\causal-role-routing-v1-design\\artifact-controls-r2-failure.json",
+        "bytes": 1071,
+        "sha256": "7ecbc33eefa031a1a2093ee5951c33896c26888958a3614e2880ac2428499017"
+      },
+      "scope": "interrupted test expansion due Windows in-place mapped-file overwrite; preserved before byte-loaded mutation fix; not an empirical measurement failure"
+    }
+  ],
+  "other_reproductions": [
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-design\\hook-count-fault-reproduction.json",
+      "bytes": 302,
+      "sha256": "16d9a4bd70cf6d31b0c3df3f8b721063543f505d067e690dc4a3ab348ce1c47b"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-design\\model-path-before-schema-fix.py",
+      "bytes": 9671,
+      "sha256": "94e183f600f581269d29d724f5502db1d0dc51e35512e68bc15678a3b3c8cfd6"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-design\\import-name-fault-reproduction.json",
+      "bytes": 386,
+      "sha256": "df15dd60643a96d203d60cde6eec5f7ba5e0536433d2ff1a48fbfe2d5739145f"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-design\\run-before-name-fix.py",
+      "bytes": 15204,
+      "sha256": "874b065239f2d562a44b0aee9bbdf953aa063a95552c84d2441e3c3d46715f03"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-design\\clear-label-baselines.json",
+      "bytes": 339,
+      "sha256": "f5a47d5d6301fd63482203762ceb402ad76bc963c100b22aaf125a4f94e38e53"
+    }
+  ],
+  "synthetic_full_manifest": {
+    "path": "D:\\ic-data\\causal-role-routing-v1-design\\artifact-controls-r3\\full\\manifest.json",
+    "bytes": 62287,
+    "sha256": "433affc2f1337f6f46963a301583c7753d225bc779fd93d5344656d99ff83b54"
+  },
+  "synthetic_calibration_fail_manifest": {
+    "path": "D:\\ic-data\\causal-role-routing-v1-design\\artifact-controls-r3\\calibration-fail\\manifest.json",
+    "bytes": 15823,
+    "sha256": "dcef4eb8351b08940b6d9b0de0c9e4b9a1ab007fc3d1ac2141c4f8d02c371895"
+  },
+  "synthetic_degenerate_manifest": {
+    "path": "D:\\ic-data\\causal-role-routing-v1-design\\artifact-controls-r3\\degenerate\\manifest.json",
+    "bytes": 12569,
+    "sha256": "7705c45ed91b7ba0e039f4dc6cfecbf24a87ea224d08364f9f94d1bfe9ed2446"
+  },
+  "review": "pending independent protocol/source critique",
+  "scientific_protocol_frozen": false,
+  "notes": [
+    "All artifacts here are software controls or tokenizer/material checks, not model behavior, neural history qualification or introspection evidence.",
+    "The artifact fixture explicitly patches model loading/forward, resource readings and the protocol/clean-tree launch conditions in isolated mocks. It uses the actual run/retention/reducer/auditor paths and hashes existing local assets but never loads their weights.",
+    "Artifact manifests label evidence_kind=software_fixture; production audit rejects that kind by default.",
+    "The original completed-manifest digests were captured from actual test output and independently re-read for this record; local rebound digests in fault injection are not external original trust.",
+    "Initial Boolean hook-count acceptance and module-name shadowing were reproduced and sources archived before fixes.",
+    "Raw retention starts after forward returns; pre-return exceptions and failed writes can leave no raw projection. Trace checks bind recorded selected vectors/arithmetic; unretained all-position states and coherent fabrication are not independently authenticated."
+  ]
+}

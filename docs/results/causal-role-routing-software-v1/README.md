@@ -1,0 +1,29 @@
+# Routing instrument software controls
+
+30 November 2026. **All 88 named software checks pass; no language-model weights were loaded or inference performed.** These are deterministic actual-path controls, not 88 independent semantic trials, a model success rate or a hypothesis test. No chance value/population interval applies. The [prospective protocol](../../causal-role-routing-development-v1.md) remains unfrozen pending fresh protocol/source criticism. The [manifest](manifest.json) binds current sources, exact external control artifacts and preserved fault reproductions.
+
+| Actual path | Checks | Evidence |
+|---|---:|---|
+| Scoring/decision reducer | 27 | Known complete switches, fixed-bias/gain/probe-only counterexamples, route/inflection/readout failures, restricted claims, strict finite/type/JSON/schema checks |
+| Hook/fitting/normalization path | 36 | Identity-block software fixture exercises the real one-site hook, every arm/location/sign, hook removal, sham/raw equality, disjoint means, readout geometry and full-vocabulary normalization; rejects Boolean counts/IDs and truncated output vocabulary |
+| Production runner/retention/auditor | 21 | Explicitly labeled synthetic artifacts exercise 64-call degeneracy, 96-call calibration closure and the complete 580-call/four-repeat path. Rebound raw, derived, summary, tokenizer, feature, fitting, repeat, sham, event and archive corruptions fail actual audit |
+| Low-support/stratum counterexamples | 4 | A correct switch shape with low target mass fails; separate group/class/number-cell failures block calibration even with 28/32 total correct |
+
+The complete synthetic artifact path has original manifest SHA256 `433affc2f1337f6f46963a301583c7753d225bc779fd93d5344656d99ff83b54`. Its raw tensors are fabricated software inputs, **not Qwen outputs**. The fixture mocks model construction/forward, resource readings and launch-freeze/clean-tree conditions; it does not change real protocol authority. Existing local assets are hashed for the actual provenance checker without loading weights. Production audit rejects `evidence_kind=software_fixture` unless an explicit test-only Python argument is supplied. Consistency and original-digest checks do not authenticate arbitrary coherent fabrication or independently prove model execution.
+
+The original 14-check artifact suite completed before seven additional raw/inventory controls were added. That expansion first stopped on Windows error 1224: the mutation fixture attempted to overwrite an active safetensors mapped section, and its restoration write also failed. Preserve that attempt and exact source snapshot. Its raw file still matched the pre-fault manifest after process exit. Reading mutation inputs from bytes fixes the test-only mapping conflict; the complete expanded 21-check suite then passed. Production raw retention writes new files and atomically renames them; it was not the failing in-place path.
+
+Two earlier implementation faults were also reproduced before fixes: Python accepted a Boolean hook count as integer one, and a routing module named `run.py` shadowed the existing checkpoint dependency. Preserve their exact source archives/reproduction records; integer-only checks and the distinct `run_routing_v1.py` name resolve them. No model result or scientific threshold was changed.
+
+These controls are necessary software evidence, not full semantic validation, live pretrained-model execution or independent instrument approval. Selected vectors and applied arithmetic are retained; unchanged positions have an in-process trace, not an archived complete hidden-state tensor. A forward exception before raw return or a write failure may leave no projection. The independently criticized [material](../../reviews/routing-material-v1.md) still admits an outside-parentheses rule (128/128 clear number labels versus 96/128 for fixed first/last selectors), and an installed number-selection gate remains compatible with a later positive neural result. Those logical counts were separately reconstructed without model inference.
+
+Reproduction on the existing environment:
+
+```powershell
+D:/ic-data/venv/Scripts/python.exe pilot/routing/check_score.py
+D:/ic-data/venv/Scripts/python.exe pilot/routing/check_model_path.py
+D:/ic-data/venv/Scripts/python.exe pilot/tests/check_routing_coverage.py
+D:/ic-data/venv/Scripts/python.exe pilot/routing/check_artifacts.py --output NEW_EMPTY_CONTROL_DIRECTORY
+```
+
+The final command deliberately uses a new directory; all earlier attempts remain outside git. Independent protocol/source criticism is next. No main comprehension/history/report gate changes.
