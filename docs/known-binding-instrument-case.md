@@ -1,5 +1,7 @@
 # Known-binding neural instrument: bounded decision case
 
+Disposition, 30 November 2026: **rejected without inference** after the [independent decision critique](reviews/known-binding-case-v1.md). The reviewed proposal below is preserved at commit `9cba958`; the [completed transfer audit](qualification-methods-synthesis-v1.md) found no decision-changing bridge to the original instrument. No revised binding benchmark follows. Staged development of a genuinely different original-aim instrument remains authorized.
+
 30 November 2026. Proposal for criticism only, not a protocol freeze or permission to run an experiment. Preserve the [closed priming result](results/history-priming-v1/README.md) and all lexical/question-format/native closures. The [primary-source reassessment](readout-route-survey-v1.md) motivates asking whether a different **instrument-control task** is useful; it does not validate it.
 
 ## Question and decision value

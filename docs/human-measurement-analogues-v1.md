@@ -1,0 +1,36 @@
+# Human measurement analogues: separating change from its report
+
+30 November 2026, Asia/Calcutta. Bounded methods survey under the existing plan's human-insight/no-report comparison. Question: which measurement distinctions should a future interpretation-revision instrument preserve? Decision: refine the construct requirements, without selecting another model, task pool or experiment. Stop at two primary studies read through relevant methods/results and one current partial-access lead. This is not an exhaustive search or novelty assessment.
+
+## Search, depth and provenance
+
+Searched for Danek/Wiley false-insight methods, human insight and solution accuracy, Frässle binocular-rivalry no-report measures, and a current 2026 surprise/expectation study. Followed the original no-report lead to its empirical primary study. Other search hits were not used as evidence. No human study, dataset, code or stimulus was reproduced or imported.
+
+| Primary source | Actual reading and evidence | Terms / reproduction |
+|---|---|---|
+| [Danek & Wiley (2017), What about False Insights?](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.02077/full), DOI 10.3389/fpsyg.2016.02077 | Methods: magic-trick explanations, global Aha rating and separate experiential dimensions, solution timing, independent response coding; relevant results and discussion/conclusion. Aha ratings can accompany incorrect solutions. Correctness is judged separately, and the authors call for a measure of restructuring itself. Ratings were collected without correctness feedback. | Article states CC BY. Its videos, coding manual, external datasets and code have separate unverified terms. No assets acquired; no replication. |
+| [Frässle et al. (2014), Binocular Rivalry](https://pmc.ncbi.nlm.nih.gov/articles/PMC6827584/), DOI 10.1523/JNEUROSCI.4403-13.2014 | Experimental design, OKN/pupil extraction, active-report calibration, replay comparison, report-condition results and relevant discussion. Ocular measures permit tracking perceptual alternations without concurrent button reports, after comparison with reports. Passive viewing versus reporting also changes some measured dynamics. | PMC displays author copyright; no general code/data reuse grant verified. No eye data, MATLAB code or stimuli acquired; no replication. |
+| [Gega, Dzaferi & Becker (2026), Aha-related surprise tracks violated expectations at multiple levels in perceptual insight](https://pubmed.ncbi.nlm.nih.gov/42526324/), DOI 10.1016/j.cognition.2026.106672 | **Partial access only:** publisher search-visible abstract/introduction/section previews and PubMed abstract. Describes pre-solution expectations and post-solution dimensions, separating solvability-related from content-related mismatch. Complete methods, exclusions, models and effect estimates were not inspected. | Direct publisher full-page request returned HTTP 403; no bypass attempted. Paper licence and external asset terms unverified. No replication or imported assets. This remains a lead, not evidence for a quantitative design choice. |
+
+The latest paper has an online article date of 29 July 2026 and a November 2026 issue date in the PubMed record; those are different dates, not competing identities. No published percentage, threshold or human effect size is borrowed as local model power or an acceptance criterion.
+
+## Implications for this project's measurement contract
+
+The following are investigator inferences, not claims that these human methods already validate a language-model instrument.
+
+| Distinction | Requirement for a future original-aim case | What would still be missing |
+|---|---|---|
+| A report of sudden understanding versus a correct solution | Record report dimensions separately from independently assessed task content; do not label revision from Aha wording or final correctness alone. | Neither correctness nor a feeling establishes which interpretation changed, or when. |
+| Report-free measurement versus complete independence from report | Name how an external state indicator was calibrated and what construct it tracks. Maintain that indicator across report and no-report branches rather than defining the state from the report being evaluated. | A calibrated proxy is still a proxy. Removing an explicit report does not guarantee equivalent processing or uniquely true latent-state labels. |
+| Monitoring versus an unchanged underlying process | Place the original state measurement before the report branch and examine whether report instructions themselves alter subsequent states. | An instruction effect cannot be interpreted as access to an otherwise unchanged revision event. Human perceptual dynamics do not establish this effect in a language model. |
+| Content revision versus unexpected success or difficulty | Preserve the design's separate confidence/surprise alternatives; a common global insight scale would mix candidate explanations. | The 2026 partial-access lead supplies no validated local intervention or nuisance estimator. Token surprisal and a self-report of surprise are distinct quantities. |
+
+The [rejected binding case](known-binding-instrument-case.md) cannot become a semantic-history instrument by borrowing a human analogy. The [transfer contract](qualification-methods-synthesis-v1.md) still requires a named meaning measure, a decision-changing same-text contrast and a finite prospective specification. In particular, agreement between two measures is insufficient when both can follow a shared cue.
+
+## Bounded disposition
+
+Complete this methods comparison as an internal design constraint record. Keep ordinary comprehension, verified interpretation change, report-task understanding and event-specific causal access as separate qualifications. Do not substitute human Aha ratings, ocular switches or the inaccessible study's abstract for model-state truth. This survey changes no original aim, protocol gate, stopped route or model choice and establishes no local feasibility.
+
+The documentary comparison with [study-design.md](study-design.md) is complete. Its “Stimuli and branching” section already places state measurements before the report branch and separately records confidence and clue surprisal. “Measurement and causal specificity” already distinguishes assignment from measured revision, identifies report-only effects and preserves comprehension. There is no need to rewrite those proposals as a new protocol. Three details remain for a future report-stage specification: qualify understanding of the change question separately from optional abruptness ratings; define a check for report-instruction effects on later semantic processing; and distinguish any elicited surprise judgment from token surprisal. These are prospective omissions to resolve if that stage becomes justified, not newly imposed reasons to block instrument development.
+
+A later development case may qualify one named part of an original-aim instrument at a time. It needs a concrete transfer/decision contract; it need not already have a successful same-text history contrast. This comparison supplies measurement cautions, not the missing working semantic instrument or another empirical launch rationale.
