@@ -1,0 +1,44 @@
+# Known-binding neural instrument: bounded decision case
+
+30 November 2026. Proposal for criticism only, not a protocol freeze or permission to run an experiment. Preserve the [closed priming result](results/history-priming-v1/README.md) and all lexical/question-format/native closures. The [primary-source reassessment](readout-route-survey-v1.md) motivates asking whether a different **instrument-control task** is useful; it does not validate it.
+
+## Question and decision value
+
+Question: can a readout trained on independently supplied literal bindings recover **which attribute belongs to the queried entity**, rather than merely detecting attribute words present somewhere in the context? Evaluate the distinction on a frozen neural model whose hidden coordinates are learned, not assigned by an investigator. A finite result would decide whether a separately scoped state-measurement primitive deserves further specification, or whether to stop local instrument expansion and synthesize the qualification failures. It cannot qualify natural interpretation, revision, causal reporting or P4/P5.
+
+The published [Legible Failures study](https://arxiv.org/html/2609.11216v1) supplies a task-specific precedent for a query counterfactual and prospective probe selection; its scope is synthetic binding maintenance, not reinterpretation. Our existing model is Instruct while its same-size Qwen is base. Any local task would therefore be a declared adaptation, without new weights or a claim to reproduce published numbers.
+
+Potential benefit to the original aim: the original representation channel failed truth calibration, while its prototype coordinates also changed across phases. A task with resampled assignments and fixed query-dependent truths could separately test readout identity, label permutation, query sensitivity and held-out generalization **before** using a probe to label an unknown interpretive state. This is an empirical instrument question, not evidence that a wrong response hides correct meaning. It does not waive the existing requirement for independently qualified behavior/semantics before original-history or self-report evaluation.
+
+The strongest objection is that this would be another auxiliary benchmark or assignment-readout rescue after stopped routes. Reject this case if the controls cannot provide a concrete additional qualification fact beyond the completed toy functions and failed lexical instruments. Do not justify it merely by being cheap or likely to pass.
+
+## Proposed scope, still to specify
+
+Use only already staged pinned Qwen2.5-1.5B-Instruct CPU BF16/four threads. No new model, language-model training, SAE, access, spend, natural-semantic intervention, report query or held-out material. Author new task records; do not import the paper's datasets, word lists or code. A small classifier fit, if warranted, is development of an evaluator readout, not a change to the frozen language model.
+
+Each record would contain a list of randomized entity-to-attribute declarations and a query for one entity. Keep evaluator labels, fold assignment and null/corruption flags out of model input. A matched query pair must keep **all declarations, their order and any irrelevant text identical**, changing only the queried entity; its whole group stays in one split. Resample bindings so entity identity alone is not a stable answer. A contextual task label is known externally; it is not ground truth about an internal interpretation.
+
+Before output, fix exact pools/tokenization, renderer, context lengths, query positions, scoring support, input bytes, folds, group/family definitions, seeds, data fingerprint and finite counts. Tokenizer inspection must reject multi-token targets if a single-token protocol is chosen; do not search vocabulary after model scores. Use benign authored distractors initially if any: arbitrary vocabulary IDs can insert special tokens or hidden task cues, so their sampling/exclusions need prospective specification, not inherited publication choices.
+
+Split lexical/entity blocks and matched context groups prospectively, with all preprocessing/classifier fitting on training only, layer/hyperparameter selection on calibration only and a read-once development evaluation fold. Explicitly explain what is and is not independent; the same attributes/classes may need to remain shared for a classifier, which is a known limitation rather than disjoint ambiguity-family confirmation. Nothing here counts as confirmation under the original study.
+
+Store original query-position residuals and raw full-vocabulary logits before validation, exact model/source/input/fold provenance and every eligible trial. Select a single read layer and classifier using only the declared calibration procedure. A later record cannot silently change prototypes, standardization or coordinates between two phases.
+
+## Required falsifications and interpretation limits
+
+- A context-only/attribute-presence readout and a most-recent-attribute rule must fail to follow the matched query when the required answer changes. Evaluate pair correctness and query sensitivity separately; a predictor can change its answer while being wrong twice.
+- A shuffled-label control and a deliberately misaligned query/feature control test whether the fitted readout learns the declared binding rather than row order, shared targets or leakage. The exact null sampling and its reference distribution must be fixed, not called “chance 50%” by default.
+- A known synthetic feature table tests the classifier/reducer's ability to recover labels; a null table and broken extraction/alignment test rejection. These software controls cannot validate neural meaning.
+- Report full-vocabulary argmax/coverage and target-pool probability mass alongside any restricted-pool classification. “Model error” under a restricted class pool is not automatically a native generated-answer error or failed comprehension. Fix the distinction prospectively.
+- State pool-size and present-set baselines with units/denominators. The reference for a uniform choice over M eligible classes is 1/M; a context-presence-only baseline has a different denominator. Include all trials plus any predeclared model-error stratum without selective exclusions or an optimized failure-count cutoff.
+- A positive probe result is query-conditioned decodability of task labels in this assay. It need not show a persistent semantic belief, the computation used for the answer, revision awareness or introspective access. No steering/patching branch is included.
+
+Practical effects, sample size, null expectations, held-out group coverage and pass/fail dispositions are **not yet fixed**. They must be independently criticized and frozen before neural outputs; no model-backed preflight may choose a favorable task variant. A method specification may be rejected if the needed control/precision/behavior bridge is not interpretable. Do not borrow a published percentage as a local gate.
+
+## Resources, stopping and next checkpoint
+
+Start with model-free rendering, grouping/leakage/shortcut tests and tokenizer-only feasibility if the case survives criticism. Then estimate the full declared extraction budget from measured local throughput and a separate nonscientific context-length/memory check. The completed short-sequence runtime does not prove a longer binding list fits; preserve the 6-GiB-process/4-GiB-free guards and <=840-second outer bound per explicitly planned child. Any fold/batch partition must be fixed before outputs, with all scheduled folds retained; it is not a way to bypass a failed gate or sample until success.
+
+At most one finite **new** authored instrument instance after its complete review/freeze; no pool, layer-selection rule, classifier family, model, distractor or effect-threshold search in response to evaluation. Arithmetic/extraction/control faults invalidate the measurement; failed task/readout/behavior gates close the instance. Even a pass only permits considering a separately reviewed bridge to original interpretation-state measurement. It does not restart closed lexical, native or priming experiments.
+
+Requested critical decision: **proceed to specification only or reject**, with the cheapest decisive reason. Assess whether this differs enough from failed v3 assignments and finite reference-function controls; whether a meaningful original-aim bridge exists; whether fold/group/target support and counterfactual controls can identify more than trivial token presence; and whether finite CPU work has enough decision value to justify another auxiliary assay. If rejected, proceed with an internal methods/failure synthesis instead of silently redesigning this case or acquiring another checkpoint. Routine local development is authorized; no reviewer approval or owner permission requirement is invented.
