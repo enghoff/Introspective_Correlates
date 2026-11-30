@@ -3,7 +3,6 @@
   "scope": "Read-only author-source/text/AST inspection; no author-code imports or execution, dataset-file reads/copies, dependencies, weights, fitting, inference or interventions.",
   "repository": "https://github.com/eisape/incremental_parse_probe",
   "commit": "ca0e2c45259dcb801368dbfa3b3c725bd8ea71c2",
-  "tree": "ca0e2c45259dcb801368dbfa3b3c725bd8ea71c2",
   "tree_truncated": false,
   "local_source_base": "D:\\ic-data\\incremental-readout-case-v1\\author-source\\ca0e2c45259dcb801368dbfa3b3c725bd8ea71c2",
   "transport": "GitHub connector public GET; UTF-8 copies independently matched to Git blob SHA1 and byte count. Four added final LF bytes from initial archival writes corrected against immutable blob identities; not upstream faults. These are not original captured HTTP response bodies.",
@@ -176,5 +175,19 @@
     "records_read": false,
     "copied": false
   },
-  "case_sha256": "3b676093450ecdb10c621f321374af05f9296d318e22ed68976032eb4b502e6a"
+  "case_sha256": "3b676093450ecdb10c621f321374af05f9296d318e22ed68976032eb4b502e6a",
+  "root_tree_sha1": "1b9f8c46f0e12e7aab50ff815417b861180f07fa",
+  "tree_response_sha": "ca0e2c45259dcb801368dbfa3b3c725bd8ea71c2",
+  "tree_query_ref": "ca0e2c45259dcb801368dbfa3b3c725bd8ea71c2",
+  "root_tree_verification": {
+    "reviewer": "canonical root plus selected subtree serialization",
+    "investigator": "all16tree objects reconstructed from flat entries; every subtree SHA1 matches; root matches branch commit root tree",
+    "tree_objects_rebuilt": 16,
+    "raw_archives_unchanged": true,
+    "correction": "old tree field mislabeled the returned commit/reference SHA as the root tree",
+    "reviewed_pre_correction_commit": "0365946",
+    "reviewed_pre_correction_manifest_sha256": "c41b19761fab10d289dbd82d1e4642f2ebbfca7b5108662be006a1fad2391792",
+    "git_canonical_pre_correction_manifest_sha256": "b0a8bf8e06bcff81ffa756d53129ac54b74015e24fe154282e2610360fb2acaa",
+    "reviewed_byte_reconstruction": "Git 0365946 stored LF-normalized JSON; replace each LF byte with CRLF to reconstruct reviewed Windows file exactly, then verify reviewed SHA256. Source README/case blobs match their reviewed SHA256 directly."
+  }
 }

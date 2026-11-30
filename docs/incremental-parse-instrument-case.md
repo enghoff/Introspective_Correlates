@@ -1,5 +1,7 @@
 # Incremental parse instrument: original-aim transfer case
 
+Completed disposition, 30 November: [independent case criticism](reviews/incremental-parse-case-v1.md) supported one source audit only. The [completed pinned-source audit](results/incremental-parse-source-v1/README.md) and [independent source critique](reviews/incremental-parse-source-v1.md) find the supplied terminal-parse API incompatible with the proposed online observation. Close this supplied implementation without execution or repair; this does not rule out future explicitly authored structural instruments. Reviewed case bytes are preserved at `0365946`. The [positive-alternative/uncertainty contract](incremental-interpretation-estimand-v1.md) records the next design requirement without selecting a new probe.
+
 30 November 2026. A bounded **source/design case**, not a new neural experiment or permission to reopen a stopped lexical, question-format, native-token or priming instance. This follows the [staged transfer contract](qualification-methods-synthesis-v1.md); the rejected binding case stays closed. The question is whether a fixed incremental syntactic readout can measure the very NP/Z interpretation used by a future original-history comparison, rather than qualifying a different task and postponing transfer.
 
 ## Source boundary
