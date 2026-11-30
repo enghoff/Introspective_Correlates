@@ -1,0 +1,61 @@
+{
+  "schema": "referent-payload-preparation-round2-v1",
+  "evidence_kind": "software_only_no_neural_inference",
+  "reviewed_base_commit": "dd807f8c3fb2afe321bc742b140ebf427d643e73",
+  "sources_sha256": {
+    "docs/referent-payload-development-v1.md": "c7de87aef1850aa19b4ee9aa1b58eb9f61c2272ccc655964005d13a3f2a1c8d1",
+    "pilot/referent/check_artifacts.py": "e372189cb14fc92a07c4ff8dab13026450e194dbb92c2e667ed667217aed3c9d",
+    "pilot/referent/check_model_path.py": "579e389e2235905a625d41aeae2a7984c3690a69b17fcf696e222e6a822f2222",
+    "pilot/referent/check_score.py": "1c97161f877a1ee3c25d66740101a01db266591886d6a0ff6787be2b8382b38e",
+    "pilot/referent/model_path.py": "1f0f7d20970bb49bd3909f4e8fa0508079002dc9050d60065067b7b1435d131f",
+    "pilot/referent/plan.py": "97667f962476bb1afbecb0c8633e258e86ae7222814569090dd1f11813429902",
+    "pilot/referent/preflight.py": "84417bd7d990c4a191a12e6a0b5e9898c2a0eae0ee91f18419da7a84ee8f2715",
+    "pilot/referent/referent_resources.py": "69c4b53b2420ef799112a1d68f517d8fb6ba2829f7e918c649b95e72869792ad",
+    "pilot/referent/run_referent_v1.py": "5f164c4529c5e4c1753da9a67d40e5001549c53ad1e975cd3a308ad038a81d73",
+    "pilot/referent/score.py": "3401ea40fed3f688a3f04aa54ba6f54150c1097f92c9da9f31549ccd16e72112",
+    "pilot/referent/material-v1.json": "6c5540b7e0ca7cb374902e6e26667f17c19cacef402fd163a1b77ddf865d6157",
+    "pilot/reference/launch_referent_v1.py": "ebf019c5e3a86ab562740c737edf7cf1eeb357187654a6b05642d3a4ea45cc51",
+    "pilot/tests/check_referent_launch.py": "4a0307f164d503d90a1b3c7f32103c625d08738ab35571791205ef2f6eb9e73f",
+    "pilot/tests/check_referent_resources.py": "b801a482c033767ff4c935aff71ba3a00716b0b9d98b1c353e59ad1bf209bcec"
+  },
+  "retained_external_artifacts": {
+    "D:/ic-data/referent-payload-v1-preparation/artifact-controls-v2/controls.json": {
+      "sha256": "2d7768d3299805b96bdaaea6a013dc484bf687384eb94cdf5bfcedf156a16af9",
+      "bytes": 6248
+    },
+    "D:/ic-data/referent-payload-v1-preparation/artifact-controls-v2/degenerate/manifest.json": {
+      "sha256": "3529425a459e2897753b447e615b9b8bd4597f8bd77f382d8e1c4985835b4b65",
+      "bytes": 9856
+    },
+    "D:/ic-data/referent-payload-v1-preparation/artifact-controls-v2/calibration-fail/manifest.json": {
+      "sha256": "5cca00b42ed329f816a732b1bfb68919427ffb6d0fb8882d6292780a0868a5c2",
+      "bytes": 19254
+    },
+    "D:/ic-data/referent-payload-v1-preparation/artifact-controls-v2/full/manifest.json": {
+      "sha256": "fd985841b7ef12f597bc3d9c4910b810e828d54c47bfc12efc94a33c80ea284a",
+      "bytes": 82614
+    }
+  },
+  "checks": {
+    "score": 41,
+    "actual_path": 51,
+    "retained_runner_audit": 32,
+    "unchanged_mock_launch": 8,
+    "unchanged_mock_guard": 9,
+    "total": 141
+  },
+  "required_raw_controls": {
+    "sham_exact": 32,
+    "repeat_exact": 4,
+    "branch_exact": 320,
+    "prefix_exact": 48,
+    "host_origin_exact": 580
+  },
+  "full_fixture_total_file_bytes": 255970575,
+  "repairs": [
+    "host before boundary/actual wrong-site vectors tied to prefix-only host for576evaluationcalls+4repeats",
+    "contrast-only per-suffix/joint mismatch fractions separated from readout/margin/mass conjunction",
+    "explicit internal development roles, one ambiguity family"
+  ],
+  "scope": "Fresh labeled synthetic artifacts; focused second/final independent source review in progress; no model run or scientific freeze."
+}

@@ -64,7 +64,7 @@ def fixture(ledger, account="host_selector", wrong_effect=0., mismatch_effect=Tr
 
 def main():
     ledger = render()
-    controls = {"sham_exact": 32, "repeat_exact": 4, "branch_exact": 320, "prefix_exact": 48}
+    controls = {"sham_exact": 32, "repeat_exact": 4, "branch_exact": 320, "prefix_exact": 48, "host_origin_exact": 580}
     passed = []
 
     def check(name, condition):
@@ -89,6 +89,26 @@ def main():
     check("mismatched_identity_selector_is_not_semantic_gate", positive["matched_minus_mismatch_mean_contrasts_nats"] == [0.,0.]
           and all(g["nominal_pairs_out_of_8"] == 8 for g in positive["mismatch_identity_diagnostic"].values()))
     check("inert_mismatch_does_not_change_bridge", summarize(ledger,fixture(ledger,mismatch_effect=False),controls)["decision"] == positive["decision"])
+    unresolved_mismatch = fixture(ledger)
+    for c in ledger["calls"]:
+        if c["arm"] == "mismatch":
+            unresolved_mismatch[c["id"]]["r"] = 0.
+    diagnostic = summarize(ledger,unresolved_mismatch,controls)
+    counts = diagnostic["descriptive_contrast_only_pairs"]
+    check("mismatch_contrast_only_is_distinct_from_readout_conjunction",counts["mismatched"]["joint_successes"] == 32
+          and counts["mismatched"]["successes_by_suffix"] == [32,32]
+          and counts["mismatched"]["eligible_pairs"] == 32
+          and sum(g["nominal_pairs_out_of_8"] for g in diagnostic["mismatch_identity_diagnostic"].values()) == 0)
+    check("matched_mismatch_contrast_fractions_reported_without_gate",diagnostic["matched_minus_mismatch_contrast_only_joint_fraction"] == 0.
+          and diagnostic["matched_minus_mismatch_contrast_only_fractions_by_suffix"] == [0.,0.]
+          and diagnostic["decision"] == positive["decision"])
+    single_suffix = fixture(ledger)
+    for c in ledger["calls"]:
+        if c["arm"] == "mismatch" and c["suffix"] == 1:
+            single_suffix[c["id"]] = metric(single_suffix[c["id"]]["r"],0.)
+    counts = summarize(ledger,single_suffix,controls)["descriptive_contrast_only_pairs"]["mismatched"]
+    check("mismatch_per_suffix_and_joint_counts_are_separate",counts["successes_by_suffix"] == [32,0]
+          and counts["joint_successes"] == 0 and counts["fractions_by_suffix"] == [1.,0.] and counts["joint_fraction"] == 0.)
     for account in ("donor_copy", "fixed_red", "unchanged_host_first", "source_ordinal", "mixed_suffix",
                     "unresolved_readout", "donor_contamination", "source_order_contamination", "uncovered_disagreement"):
         result = summarize(ledger,fixture(ledger,account),controls)

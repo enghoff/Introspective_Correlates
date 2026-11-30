@@ -30,7 +30,7 @@ PROFILE = {"renderer": "raw_prefix_no_special_tokens", "system": None, "use_cach
            "edit_block_input_zero_indexed": 14, "readout_block_input_zero_indexed": 24,
            "interchange": "exact_one_vector_BF16_copy", "generation": None, "seed": 1729,
            "deterministic_algorithms": True, "runtime_cap_seconds": 1800}
-BOUNDARY_FIELDS = {"h14_boundary_before", "h14_boundary_after", "edit_before", "edit_after", "h24"}
+BOUNDARY_FIELDS = {"h14_boundary_before", "h14_wrong_before", "h14_boundary_after", "edit_before", "edit_after", "h24"}
 
 
 def sha(path):
@@ -73,8 +73,12 @@ def raw_controls(ledger,observed,*,calibration_only=False):
     calls = [c for c in ledger["calls"] if c["id"] in observed]
     by_row = {c["row_id"]:observed[c["id"]] for c in calls if c["suffix"] is None}
     branches,clean,sham = {},{},{}
-    counts = {"sham_exact":0,"repeat_exact":0,"branch_exact":0,"prefix_exact":0}
+    counts = {"sham_exact":0,"repeat_exact":0,"branch_exact":0,"prefix_exact":0,"host_origin_exact":0}
     for c in calls:
+        if c["phase"] == "evaluation_diagnostic" or c["repeat_of"]:
+            if not raw_equal(observed[c["id"]],by_row[c["row_id"]],{"h14_boundary_before","h14_wrong_before"}):
+                raise ValueError("intervention before-state differs from stored host prefix")
+            counts["host_origin_exact"] += 1
         if c["repeat_of"]:
             if not raw_equal(observed[c["id"]],observed[c["repeat_of"]]):
                 raise ValueError("raw repeat differs")
@@ -98,8 +102,8 @@ def raw_controls(ledger,observed,*,calibration_only=False):
         if not raw_equal(value,clean[key]):
             raise ValueError("actual sham differs from clean")
         counts["sham_exact"] += 1
-    expected = {"sham_exact":0,"repeat_exact":0,"branch_exact":32,"prefix_exact":32} if calibration_only else {
-        "sham_exact":32,"repeat_exact":4,"branch_exact":320,"prefix_exact":48}
+    expected = {"sham_exact":0,"repeat_exact":0,"branch_exact":32,"prefix_exact":32,"host_origin_exact":0} if calibration_only else {
+        "sham_exact":32,"repeat_exact":4,"branch_exact":320,"prefix_exact":48,"host_origin_exact":580}
     if counts != expected:
         raise ValueError("incomplete computational control inventory")
     return counts

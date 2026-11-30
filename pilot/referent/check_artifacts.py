@@ -75,7 +75,7 @@ def main():
         logits[encoded["target_ids"][1]] = -L/2
         if mode == "invalid_projection":
             logits[0] = float("nan")
-        raw = {"h14_boundary_before":before,"h14_boundary_after":boundary_after,
+        raw = {"h14_boundary_before":before,"h14_wrong_before":before.clone(),"h14_boundary_after":boundary_after,
                "edit_before":edit_before,"edit_after":edit_after,"h24":h24,"projected_logits":logits}
         trace = {"hook_calls":{"14":1,"24":1},"boundary_index":layout["boundary_index"],
                  "edit_position":position,"changed_positions":[] if torch.equal(edit_before,edit_after) else [position]}
@@ -194,6 +194,22 @@ def main():
         data["m"][0] += .1
         save_file(data,str(directory/"fitted.safetensors"))
 
+    def coordinated_before_change(arm):
+        records = [json.loads(s) for s in (directory/"events.jsonl").read_text(encoding="utf-8").splitlines()]
+        cell = next(r["call"]["cell_id"] for r in records if r["call"]["arm"] == arm
+                    and r["call"]["row_id"].startswith("eval02:"))
+        for record in records:
+            if record["call"]["arm"] == arm and record["call"]["cell_id"] == cell:
+                relative = record["raw_path"]
+                retain(relative)
+                data = load_bytes((directory/relative).read_bytes())
+                data["h14_wrong_before" if arm == "wrong" else "h14_boundary_before"].fill_(7)
+                data["edit_before"].fill_(7)
+                save_file(data,str(directory/relative))
+                record["raw_sha256"] = runner.sha(directory/relative)
+        retain("events.jsonl")
+        (directory/"events.jsonl").write_text("".join(json.dumps(r)+"\n" for r in records),encoding="utf-8",newline="\n")
+
     fault("reject_rebound_derived",derived_change)
     fault("reject_rebound_scientific_decision",decision_change)
     fault("reject_rebound_fitted_coordinates",fitted_change)
@@ -209,6 +225,8 @@ def main():
     main_index = next(i for i,c in enumerate(ledger["calls"]) if c["arm"] == "main")
     fault("reject_source_descriptor_swap",lambda:event_change(lambda records:records[main_index]["call"].update(source_id="cal01:clear:o0:h0:i0")))
     fault("reject_rebound_copy_bytes",lambda:raw_change(main_index,"edit_after",lambda t:t.add_(1)))
+    for arm in ("main","mismatch","wrong"):
+        fault("reject_coordinated_host_before_"+arm,lambda arm=arm:coordinated_before_change(arm))
     cal_branch = next(i for i,c in enumerate(ledger["calls"]) if c["phase"] == "calibration_diagnostic" and c["suffix"] == 1)
     fault("reject_rebound_branch_boundary_mutation",lambda:raw_change(cal_branch,"h24",lambda t:t.add_(.125)))
     repeat_index = 784

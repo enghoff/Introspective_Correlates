@@ -1,0 +1,35 @@
+{
+  "schema": "referent-payload-round1-fault-preservation-v1",
+  "source_before_commit": "dd807f8c3fb2afe321bc742b140ebf427d643e73",
+  "evidence_kind": "software_only_no_neural_outputs",
+  "review_sha256": "ba11d3b7fa710f1642f70fe0912cef3050cb94c658cfd1617d877af581b66f28",
+  "retained_root_reproductions": {
+    "D:/ic-data/referent-payload-v1-preparation/root-provenance-fault-before.py": {
+      "sha256": "d2d2c4a661ea6e2f5ee234eeabd64d2a87a6d5d8bc71cf5c38955b8c76fd866f",
+      "bytes": 2051
+    },
+    "D:/ic-data/referent-payload-v1-preparation/root-provenance-fault-before-result.json": {
+      "sha256": "84052294816d34ec192f88d7fff9ee5bd61eebb163f46c9cd4b935d1a0b3e93c",
+      "bytes": 778
+    },
+    "D:/ic-data/referent-payload-v1-preparation/root-provenance-fault-before/manifest.json": {
+      "sha256": "749755cf48f3ace8d0162d839b1eb423fc09ec4b30ba695c4ce65fc30c51ea13",
+      "bytes": 82614
+    },
+    "D:/ic-data/referent-payload-v1-preparation/root-mismatch-report-before.json": {
+      "sha256": "957c4dee93b9c7e518b8a4f6a5143c854965f3dc05a2cdcf6ba2c493e2fc3b69",
+      "bytes": 379
+    },
+    "D:/ic-data/referent-payload-v1-preparation/check-model-path-round2-first-failure.json": {
+      "sha256": "0ef0ad24e262c432d88a2e7974b0055a3234685d67d9daad92b29b4288718c06",
+      "bytes": 556
+    }
+  },
+  "original_full_fixture_manifest_sha256": "034c6d3fbfcf3d12b88d54e6d1fa82420d66d2fbe1c09a84e14e748c27d7b972",
+  "original_fixture_changed": false,
+  "faults": [
+    "coordinated branch before-states internally disagree with stored host prefix but accepted under rebound scratch hashes",
+    "declared contrast-only mismatch fractions absent while stronger readout conjunction count present"
+  ],
+  "test_only_repair": "A newly added corruption control attempted in-place mutation of an inference tensor; preserve failure and deepcopy before mutation. No neural fault or criterion change."
+}

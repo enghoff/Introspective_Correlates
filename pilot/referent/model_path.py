@@ -43,6 +43,7 @@ def forward(reader, layout, arm="clean", source=None, suffix=None):
         if hidden.dtype != torch.bfloat16 or tuple(hidden.shape) != (1, len(ids), 1536):
             raise ValueError("unexpected block-14 input")
         raw["h14_boundary_before"] = hidden[0,boundary].detach().cpu().clone().contiguous()
+        raw["h14_wrong_before"] = hidden[0,wrong].detach().cpu().clone().contiguous()
         raw["edit_before"] = hidden[0,position].detach().cpu().clone().contiguous()
         proposed = hidden
         if arm != "clean":
@@ -90,7 +91,7 @@ def check_trace(raw, trace, layout, arm, source=None):
     changes = trace["changed_positions"]
     if type(changes) is not list or len(changes) > 1 or any(type(p) is not int or p != position for p in changes):
         raise ValueError("invalid changed-position trace")
-    fields = {"h14_boundary_before", "h14_boundary_after", "edit_before", "edit_after", "h24", "projected_logits"}
+    fields = {"h14_boundary_before", "h14_wrong_before", "h14_boundary_after", "edit_before", "edit_after", "h24", "projected_logits"}
     if set(raw) != fields:
         raise ValueError("unexpected raw fields")
     for key,value in raw.items():
@@ -112,6 +113,8 @@ def check_trace(raw, trace, layout, arm, source=None):
     if arm == "wrong":
         if not torch.equal(raw["h14_boundary_before"],raw["h14_boundary_after"]):
             raise ValueError("wrong-site hook changed boundary")
+        if not torch.equal(raw["edit_before"],raw["h14_wrong_before"]):
+            raise ValueError("wrong-site before differs from retained first-name state")
     elif (not torch.equal(raw["h14_boundary_before"],raw["edit_before"])
           or not torch.equal(raw["h14_boundary_after"],raw["edit_after"])):
         raise ValueError("boundary/edit tensors disagree")

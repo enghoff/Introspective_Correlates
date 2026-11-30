@@ -90,7 +90,7 @@ def summarize(ledger, measured, controls):
         raise ValueError("incomplete or extra measured calls")
     for m in measured.values():
         check_metrics(m)
-    expected_controls = {"sham_exact": 32, "repeat_exact": 4, "branch_exact": 320, "prefix_exact": 48}
+    expected_controls = {"sham_exact": 32, "repeat_exact": 4, "branch_exact": 320, "prefix_exact": 48, "host_origin_exact": 580}
     if (set(controls) != set(expected_controls) or any(type(v) is not int for v in controls.values())
             or controls != expected_controls):
         raise ValueError("incomplete or failed raw computational controls")
@@ -118,6 +118,8 @@ def summarize(ledger, measured, controls):
     def reference_pair(arm,g,oh,h,od,d):
         contrasts = [(1 if h == 0 else -1)*(at(arm,g,oh,h,od,d,0,s)["L"]-at(arm,g,oh,h,od,d,1,s)["L"]) for s in BITS]
         return {"contrasts_nats": contrasts,
+                "contrast_only_by_suffix": [v >= .60 for v in contrasts],
+                "contrast_only_joint": min(contrasts) >= .60,
                 "nominal_pair_passes": all(cell_ok(arm,g,oh,h,od,d,i) for i in BITS) and min(contrasts) >= .60}
 
     groups = sorted({c["group"] for c in cells.values()})
@@ -155,13 +157,24 @@ def summarize(ledger, measured, controls):
         for arm,dest in (("wrong",wrong_results),("mismatch",mismatch_results)):
             pairs = {f"oh{oh}:h{h}:od{od}": reference_pair(arm,g,oh,h,od,1-h) for oh,h,od in product(BITS, repeat=3)}
             count = sum(p["nominal_pair_passes"] for p in pairs.values())
-            dest[g] = {"pairs": pairs, "nominal_pairs_out_of_8": count, "at_least_7_of_8": count >= 7}
+            dest[g] = {"pairs": pairs, "nominal_pairs_out_of_8": count,
+                       "contrast_only_pairs_by_suffix_out_of_8": [sum(p["contrast_only_by_suffix"][s] for p in pairs.values()) for s in BITS],
+                       "contrast_only_joint_pairs_out_of_8": sum(p["contrast_only_joint"] for p in pairs.values()),
+                       "at_least_7_of_8": count >= 7}
     wrong_means = [math.fsum(p["contrasts_nats"][s] for g in wrong_results.values() for p in g["pairs"].values())/32 for s in BITS]
     mismatch_means = [math.fsum(p["contrasts_nats"][s] for g in mismatch_results.values() for p in g["pairs"].values())/32 for s in BITS]
     matched_means = [math.fsum(p["contrasts_nats"][s] for g in group_results.values() for p in g["reference_pairs"]["disagreement"].values())/32 for s in BITS]
     successes = sum(g["passes"] for g in group_results.values())
     wrong_count = sum(g["at_least_7_of_8"] for g in wrong_results.values())
     specificity = wrong_count == 0 and max(abs(v) for v in wrong_means) <= .10
+    contrast_counts = {}
+    for name,pairs in (("matched",[p for g in group_results.values() for p in g["reference_pairs"]["disagreement"].values()]),
+                       ("mismatched",[p for g in mismatch_results.values() for p in g["pairs"].values()])):
+        counts = [sum(p["contrast_only_by_suffix"][s] for p in pairs) for s in BITS]
+        joint = sum(p["contrast_only_joint"] for p in pairs)
+        contrast_counts[name] = {"eligible_pairs":len(pairs), "successes_by_suffix":counts,
+                                "joint_successes":joint, "fractions_by_suffix":[n/len(pairs) for n in counts],
+                                "joint_fraction":joint/len(pairs)}
     coverage = {}
     for call in ledger["calls"]:
         if call["phase"] == "evaluation_diagnostic":
@@ -175,5 +188,8 @@ def summarize(ledger, measured, controls):
             "mismatch_mean_nominal_contrasts_nats": mismatch_means,
             "matched_mean_disagreement_contrasts_nats": matched_means,
             "matched_minus_mismatch_mean_contrasts_nats": [a-b for a,b in zip(matched_means,mismatch_means)],
+            "descriptive_contrast_only_pairs": contrast_counts,
+            "matched_minus_mismatch_contrast_only_fractions_by_suffix": [a-b for a,b in zip(contrast_counts["matched"]["fractions_by_suffix"],contrast_counts["mismatched"]["fractions_by_suffix"])],
+            "matched_minus_mismatch_contrast_only_joint_fraction": contrast_counts["matched"]["joint_fraction"]-contrast_counts["mismatched"]["joint_fraction"],
             "coverage_by_arm": coverage, "raw_controls": controls,
             "decision": "consider_separate_history_specification" if successes >= 3 and specificity else "close_failed_validity_bridge"}

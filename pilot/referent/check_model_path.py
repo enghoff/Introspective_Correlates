@@ -70,6 +70,7 @@ def main():
 
     prefix,trace = forward(reader,layout)
     check_trace(prefix,trace,layout,"clean")
+    check("actual_wrong_site_before_retained_from_prefix",torch.equal(prefix["h14_wrong_before"],prefix["edit_before"]-5))
     fields = set(prefix)-{"projected_logits"}
     branches = [forward(reader,layout,suffix=s)[0] for s in (0,1)]
     check("actual_causal_branch_prefix_isolation", all(same(prefix,b,fields) for b in branches))
@@ -109,6 +110,10 @@ def main():
     bad["changed_positions"] = []
     reject("false_unchanged_trace",lambda:check_trace(main_raw,bad,layout,"main",source))
     reject("rebound_different_source",lambda:check_trace(main_raw,main_trace,layout,"main",source+1))
+    wrong_raw,wrong_trace = forward(reader,layout,"wrong",source,0)
+    wrong_raw = deepcopy(wrong_raw)
+    wrong_raw["h14_wrong_before"] += 1
+    reject("wrong_site_before_must_match_retained_token",lambda:check_trace(wrong_raw,wrong_trace,layout,"wrong",source))
     reject("missing_source",lambda:forward(reader,layout,"main"))
     reject("source_precision_changed",lambda:forward(reader,layout,"main",source.float()))
     reject("nonfinite_source",lambda:forward(reader,layout,"main",source*float("nan")))
