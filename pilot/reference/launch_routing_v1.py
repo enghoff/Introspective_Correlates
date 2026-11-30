@@ -14,7 +14,8 @@ sys.path[:0] = [str(ROOT / "pilot/reference"), str(ROOT / "pilot/syntax"), str(R
 import check_headroom
 from launch import launch
 
-PROTOCOL = ROOT / "docs/causal-role-routing-development-v1.md"
+PROTOCOL = ROOT / "docs/causal-role-routing-development-v1-1.md"
+BASE_PROTOCOL = ROOT / "docs/causal-role-routing-development-v1.md"
 CHILD = ROOT / "pilot/routing/run_routing_v1.py"
 TIMEOUT = 840
 MAX_DELAY = 15
@@ -30,7 +31,7 @@ def sha(path):
 
 
 def sources():
-    paths = [Path(__file__), CHILD, PROTOCOL, ROOT / "pilot/reference/launch.py",
+    paths = [Path(__file__), CHILD, PROTOCOL, BASE_PROTOCOL, ROOT / "pilot/reference/launch.py",
              ROOT / "pilot/syntax/check_headroom.py", ROOT / "pilot/resources.py"]
     return {p.resolve().relative_to(ROOT).as_posix(): sha(p) for p in paths}
 

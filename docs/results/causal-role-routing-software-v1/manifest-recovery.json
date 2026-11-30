@@ -1,0 +1,92 @@
+{
+  "status": "software_only_recovery_controls_before_new_neural_outputs",
+  "total_named_checks": 109,
+  "counts": {
+    "score": 27,
+    "model_path": 36,
+    "coverage": 4,
+    "artifacts": 31,
+    "launch": 6,
+    "fresh_mass_rounding": 5
+  },
+  "control_artifacts": [
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-incomplete-analysis\\fresh-software-before-fix.json",
+      "bytes": 700,
+      "sha256": "174923361d465a69efc6703057e94b9295c36e7a9a214d3370c9288fb4104fc7"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-incomplete-analysis\\post-fix-small-controls.json",
+      "bytes": 3875,
+      "sha256": "8a61e6a2effee69c889a15c9de77e5112b41b3547d02117460e1627dc9a486c8"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-incomplete-analysis\\post-fix-launch-controls.json",
+      "bytes": 213,
+      "sha256": "f4e8c464cdc5669f31340a39ece252f6f20ca498490e740b76a2ce9fc3b75659"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-incomplete-analysis\\artifact-controls-r5\\control-results.json",
+      "bytes": 6017,
+      "sha256": "2549f0b3b7d3d580c18946c3e84c041d22c172501e9a4497ccd6588c913328cd"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-incomplete-analysis\\post-fix-saved-fitting-reductions.json",
+      "bytes": 11548,
+      "sha256": "d4efb56806d7ee4e8fc5cee9cff8ea8958b33d0817f96e2f31699249d10217a3"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-incomplete-analysis\\implementation-scope-check.json",
+      "bytes": 653,
+      "sha256": "ffc73ea6e5c8c84aa0cb68707d3a0d19573f8cbc0c11afcc861cbc41abac2ca7"
+    }
+  ],
+  "sources": [
+    {
+      "path": "pilot\\routing\\score.py",
+      "bytes": 10113,
+      "sha256": "594466e4aaed9e7daf952cc58ab71b451db921cc5d3eaf831a376631095a775b"
+    },
+    {
+      "path": "pilot\\routing\\model_path.py",
+      "bytes": 9924,
+      "sha256": "507dff4cd39c7cca1e10ee1958d0c4003e1691e34d874e6bf68b5dfd57f913f9"
+    },
+    {
+      "path": "pilot\\routing\\run_routing_v1.py",
+      "bytes": 17743,
+      "sha256": "f11ec01c87912c1d243f570a54be18495a25550304703ae16c167bd3b84d9929"
+    },
+    {
+      "path": "pilot\\routing\\check_artifacts.py",
+      "bytes": 15141,
+      "sha256": "ff745d81bfdea78bad8002981cbdfa19d6dffe9e1c0609658a3ea792511cf090"
+    },
+    {
+      "path": "pilot\\tests\\check_routing_mass_rounding.py",
+      "bytes": 1688,
+      "sha256": "c0000b03bfabba2e274056c381cf9dc8c9342fc8642507f9abca7e33e2a2163e"
+    },
+    {
+      "path": "pilot\\tests\\check_routing_launch.py",
+      "bytes": 4185,
+      "sha256": "926dc6a8aa697048a3a166c8b9732e38be091568f22e1072fdb900797ea4f507"
+    },
+    {
+      "path": "pilot\\reference\\launch_routing_v1.py",
+      "bytes": 5942,
+      "sha256": "936ed4e3f75acd92bee622639be480e06a16ad27cb2576320df0dd357491b890"
+    },
+    {
+      "path": "docs\\causal-role-routing-development-v1.md",
+      "bytes": 23171,
+      "sha256": "5f20774326e03ead869ef52a908411b66b8b7dd78c68c7d67ce4d9d8253a58da"
+    }
+  ],
+  "original_synthetic_terminal_digests": {
+    "full": "0d710605e52b265603568cfb56f23330184d23abfa844df791dee733864f3dec",
+    "calibration-fail": "29a81c259ef7a7f6c34aa48e6dcf4361b94b527b5630a85f05d85d9631da7087",
+    "degenerate": "8b1a75ca18860580e1046c8082db4e13b35c232c98045aca3eaac561c8976244"
+  },
+  "scope": "new recovery authority document will be frozen separately; every science threshold/model path unchanged;109 dependent softwarechecks, no guessingchance/populationinterval"
+}

@@ -40,7 +40,6 @@ def check_metrics(metrics):
     number(metrics["r"])
     if type(metrics["pairs"]) is not list or len(metrics["pairs"]) != 3:
         raise ValueError("three fixed inflection pairs required")
-    mass = 0.0
     for pair in metrics["pairs"]:
         if set(pair) != {"singular_logp", "plural_logp", "y", "mass"}:
             raise ValueError("unexpected pair fields")
@@ -53,7 +52,9 @@ def check_metrics(metrics):
             raise ValueError("inconsistent agreement margin")
         if pair["mass"] != math.exp(singular) + math.exp(plural):
             raise ValueError("inconsistent pair mass")
-        mass += pair["mass"]
+    # Use the producer's accumulation algorithm. Python 3.12 builtin sum
+    # can differ from sequential += even for three finite positive floats.
+    mass = sum(pair["mass"] for pair in metrics["pairs"])
     if number(metrics["six_target_mass"]) != mass or not 0 <= mass <= 1.000000000000001:
         raise ValueError("inconsistent six-target mass")
     if not 0 <= number(metrics["normalization_residual_nats"]) <= 1e-10:
