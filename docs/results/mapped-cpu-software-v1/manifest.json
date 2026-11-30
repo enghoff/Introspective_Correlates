@@ -1,0 +1,33 @@
+{
+  "schema": "mapped-cpu-software-v1",
+  "evidence_kind": "tiny_random_model_software_only",
+  "installed_model_forwards": 0,
+  "scientific_forwards": 0,
+  "current_controls": 27,
+  "source_sha256": {
+    "pilot/mapped/loader.py": "2f0cb77573534fa28035b4ca9e17f16e2768b6d322f7ec1fa466de50a4206c46",
+    "pilot/mapped/check_loader.py": "725b30121b9f9f8d2c05f8aed7107067ab089cf446a7266c6dbcaa9d9d19d82e",
+    "pilot/mapped/mapped_resources.py": "ea9659afef3ce97260f3fd355006c2a001813747231c6afcfa9ab77bc9d2a30e",
+    "pilot/mapped/run_mapped_preflight_v1.py": "cb7076801a722ca91fc5d55a893e9a30d8ca14b56607c84baf3a782eda271ed7",
+    "docs/mapped-cpu-preflight-v1.md": "0c5def636472c0b80a60dd131a87c8ccd67729200b4ea8af56814b1e3837c500"
+  },
+  "external_results": {
+    "D:/ic-data/mapped-cpu-v1-preparation/controls-v1/controls.json": {
+      "sha256": "643d8598a8f542b23045bb6f4de9c5b107df249bd73b6d4df6eb44e3650dfe85",
+      "bytes": 1142
+    },
+    "D:/ic-data/mapped-cpu-v1-preparation/controls-v1/header-fault-before.json": {
+      "sha256": "c56ffedc315184bc4b2c931ba793ce8d3b6eb2d376e09d4c1e45393c653943f1",
+      "bytes": 408
+    },
+    "D:/ic-data/mapped-cpu-v1-preparation/controls-v2/controls.json": {
+      "sha256": "fa52a0227107ec74806f28458e0dbefc58c01e1dd82ac5ee6017593979d1927a",
+      "bytes": 1222
+    },
+    "D:/ic-data/mapped-cpu-v1-preparation/controls-v3/controls.json": {
+      "sha256": "ea2abff0d2e93a7298bef1b499ac3ce0f9ec78d8176215186608a849c8b49851",
+      "bytes": 1264
+    }
+  },
+  "scope": "Loader software parity only. Installed-model preflight runner is a draft, not source-reviewed or run. Mapped path is not used by the referent/payload study."
+}

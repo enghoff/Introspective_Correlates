@@ -1,6 +1,6 @@
 # Project plan
 
-Updated 2026-11-30. Main comprehension/history/report gates remain unmet; introspection is untested. The completed noun-routing recovery is closed at each route and joint switch at 0/4 groups versus >=3/4, with raw reconstruction and historical faults preserved. The new referent/payload study is now prospectively frozen after actual material criticism, 141 software controls and two bounded source-review rounds. It remains one development family with internal fit/clear-check/evaluation roles; no independent-family calibration or confirmation is claimed. Next run the single fresh-readiness/guarded local attempt, then audit and independently reconstruct its fixed outcome. No model process was running at this freeze.
+Updated 2026-11-30. Main history/report gates remain unmet; introspection is untested. The first referent/payload RAM window withheld launch at0/61samples>=8.5GiB and0/788calls. A later spot query rose to9.65GiBfree. An explicit resource-only supplement now permits one additional sustained8.5-GiBwindow and one actual attempt with the unchanged reviewed CPU instrument, original scientific criteria and1800-second guards. Next commit cleanly and launch that wrapper, then audit/review the fixed outcome. A separate read-only mapped-loader prototype passes27tiny software controls but has no installed-model qualification and is not used.
 
 | ID | Task and deliverable | Depends on | Status |
 |---|---|---|---|
@@ -81,3 +81,9 @@ Sync reconciliation: remote commits `544a03b` and `1fa5ab1` independently prepar
 ## Initial publication forecast
 
 The proposal recorded subjective forecasts of 60% for eventual workshop or conference acceptance and 20% for a main-track ACL or NeurIPS paper, contingent on competent execution. These are judgments. The retained novelty is a causal test of access to a revision trace with early-state retrieval challenged. The v1 pilot established an operational lead and exposed measurement limitations. It gives too little evidence to update the numerical forecast.
+
+
+Latest execution update: the [fresh referent/payload readiness window](results/referent-payload-v1-withheld/README.md) withheld launch,0/61samples>=8.5GiB,6.287-6.720GiBfree;0/788calls,no child/modeloutput. Frozen protocol remains immutable, no automaticretry. Native hardware is IntelArc130V and inspected PyTorch builds CPU-only; no GPU inference/new stack is assumed. Next independently develop/test a read-only mapped BF16 CPU loader with owned-process page trimming, then a finite nonscientific resource/parity preflight if warranted. No new study criterion/model/material or owner input is needed for software preparation. Preserve all earlier closures and source-review records.
+
+
+Resource continuation: the [explicit additional-window disposition](referent-payload-resource-disposition-v1.md) preserves the original zero-output withholding and permits exactly one fresh sustained8.5-GiBwindow after the observed9.65-GiBspot reading. Eight new resource-wrapper mocks pass; the active141instrumentcontrols and scientific/code path are unchanged. Cumulative maxima:two readinesswindows,one actualmodelattempt,788scientificcalls. The separate [mapped-loader software preparation](results/mapped-cpu-software-v1/README.md) passes27tiny controls; its unqualified draft runner is unused. Proceed under standing local authority without new owner input; do not change the immutable scientific protocol or substitute the prototype.

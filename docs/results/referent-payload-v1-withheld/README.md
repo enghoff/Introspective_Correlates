@@ -1,0 +1,7 @@
+# Referent/payload v1: launch withheld
+
+30 November 2026. **0/61 RAM samples met the frozen 8.5-GiB floor.** The completed 30-second window ranged from 6.287109 to 6.720249 GiB free. Launch was withheld: **0/788 scientific calls**, no model-output directory, child log or child terminal. No model state or semantic result was produced. No chance baseline, sampling interval or zero-effect estimate applies to this resource observation.
+
+The frozen protocol at clean `4b77abe` remains unchanged. The [small manifest](manifest.json) records exact byte counts and fingerprints of the external61-sample window and readiness-launch receipt. The native readiness status is78; the outer PowerShell execution tool reported exit1. Do not call this a child/model exit or a semantic failure. The historical resource-note hash in the unchanged helper is provenance only.
+
+No automatic retry or lower readiness floor follows. No task-owned model/fixture process was found to reclaim; other applications were left alone. Hardware inspection found Intel Arc130V graphics, no NVIDIA utility and CPU-only PyTorch in both inspected Python environments; no GPU inference, package install or new asset occurred. Continue a separately specified local memory-engineering check using the same installed BF16 weights, preserving this zero-output record and all original scientific criteria. A changed execution path needs its own explicit prospective disposition and validation before the study can run.
