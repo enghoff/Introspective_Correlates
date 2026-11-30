@@ -45,3 +45,6 @@ The [incremental-parse case](incremental-parse-instrument-case.md) is a separate
 
 
 The subsequent [boundary-relation logical audit](boundary-relation-truth-audit-v1.md) is investigator design analysis using these recorded distinctions, not another literature search or empirical result. It closes that interpretation-measure case without fitting because grammatical-label recovery lacks a specified positive model-specific validity contrast. It supplies no universal claim about structural instruments or published methods.
+
+
+The [causal role-routing case](causal-role-routing-case-v1.md) records a bounded 30 November primary-source design recheck: Ravfogel et al. (CoNLL 2021) actual intervention/agreement methods and limits; Davis and van Schijndel (ACL 2020) attachment/recency methods and blocked alternatives; Geiger et al. arXiv2106.02997v1 causal-prediction/selection/partial-success sections; and a CDL2026 attachment-priming abstract-only contrary lead. It proposes a crossed role-versus-output-bias contrast without importing data/code/weights or claiming local reproduction, semantic qualification or novelty. Independent case criticism is pending; the installed marker-by-number gate remains observationally compatible.
