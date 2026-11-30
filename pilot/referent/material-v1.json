@@ -1,0 +1,20 @@
+{
+  "schema": "referent-payload-material-v1",
+  "prefix_template": "It happened like this: {first_name} had a {first_color} badge. {second_name} had a {second_color} badge. {subject} waited",
+  "suffixes": [". His badge was", ". The person who waited had a badge that was"],
+  "targets": [" red", " blue"],
+  "groups": [
+    {"id": "fit01", "partition": "fit", "entities": ["Alex", "Sam"], "mismatch": ["Tom", "Ben"]},
+    {"id": "fit02", "partition": "fit", "entities": ["Bill", "Joe"], "mismatch": ["Bob", "Dan"]},
+    {"id": "fit03", "partition": "fit", "entities": ["Jim", "Tim"], "mismatch": ["Max", "Leo"]},
+    {"id": "fit04", "partition": "fit", "entities": ["Ian", "Ray"], "mismatch": ["Roy", "Rob"]},
+    {"id": "cal01", "partition": "calibration", "entities": ["Ron", "Don"], "mismatch": ["Ed", "Ted"]},
+    {"id": "cal02", "partition": "calibration", "entities": ["Fred", "Brad"], "mismatch": ["Chad", "Dave"]},
+    {"id": "cal03", "partition": "calibration", "entities": ["Steve", "Mike"], "mismatch": ["Chris", "Nick"]},
+    {"id": "cal04", "partition": "calibration", "entities": ["Rick", "Eric"], "mismatch": ["Adam", "Alan"]},
+    {"id": "eval01", "partition": "evaluation", "entities": ["Carl", "Gary"], "mismatch": ["Greg", "Luke"]},
+    {"id": "eval02", "partition": "evaluation", "entities": ["Matt", "Neil"], "mismatch": ["Owen", "Paul"]},
+    {"id": "eval03", "partition": "evaluation", "entities": ["Phil", "Ryan"], "mismatch": ["Sean", "Stan"]},
+    {"id": "eval04", "partition": "evaluation", "entities": ["Tony", "Will"], "mismatch": ["Zack", "Hank"]}
+  ]
+}

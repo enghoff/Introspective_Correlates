@@ -1,0 +1,73 @@
+{
+  "schema": "referent-payload-preparation-v1",
+  "date": "2026-11-30",
+  "evidence_kind": "tokenizer_and_software_only_no_neural_inference",
+  "base_head_before_preparation_commit": "23bb66075da81e026652f9c7a40ee94ce99ab3b1",
+  "sources_sha256": {
+    "docs/referent-payload-development-v1.md": "0db31124db7a3fe167f9830826b69db40f4faf460142d5953c87229f15d05842",
+    "docs/referent-payload-interchange-case-v1.md": "1a734b419866c2ad32b0599c98244acffe8c695d7064df5a46efb98eaecfb980",
+    "docs/reviews/referent-payload-case-v1.md": "609f8e305cc4ef3f4514850792d5d9af805003d293c3458c02421f3943fc2a80",
+    "docs/reviews/referent-payload-material-v1.md": "f731cf38ede3327791dc13f3a5c3053fd2e5476511bb0e9dfedec2bf45db50c1",
+    "pilot/referent/material-v1.json": "6c5540b7e0ca7cb374902e6e26667f17c19cacef402fd163a1b77ddf865d6157",
+    "pilot/referent/check_artifacts.py": "06fe7cc5f3b03263fbc980f51eecb2d7f9a355a391f7799c7edaa3c9c1ffc620",
+    "pilot/referent/check_model_path.py": "09734b3de8ba50ed021da010618bc85b28dfd7cca802e9d3dc7ae8792e62540e",
+    "pilot/referent/check_score.py": "9c2aea8ac9744b8b72e67617de3d28ab3c24c5e333e86529feba0aa09633232e",
+    "pilot/referent/model_path.py": "283684f1c46cbd5f3e592be9437f4d0a666a0e66584b8640a907125d2d840d3b",
+    "pilot/referent/plan.py": "97667f962476bb1afbecb0c8633e258e86ae7222814569090dd1f11813429902",
+    "pilot/referent/preflight.py": "84417bd7d990c4a191a12e6a0b5e9898c2a0eae0ee91f18419da7a84ee8f2715",
+    "pilot/referent/referent_resources.py": "69c4b53b2420ef799112a1d68f517d8fb6ba2829f7e918c649b95e72869792ad",
+    "pilot/referent/run_referent_v1.py": "1d861d9689bd2ea65dd43561e74511de384020070e326487a360bf13f21fc964",
+    "pilot/referent/score.py": "eb3981259729a25e07a187a930fb8bb6bf60f80cb236fa44f178c72ebbfb04f7",
+    "pilot/reference/launch_referent_v1.py": "ebf019c5e3a86ab562740c737edf7cf1eeb357187654a6b05642d3a4ea45cc51",
+    "pilot/tests/check_referent_launch.py": "4a0307f164d503d90a1b3c7f32103c625d08738ab35571791205ef2f6eb9e73f",
+    "pilot/tests/check_referent_resources.py": "b801a482c033767ff4c935aff71ba3a00716b0b9d98b1c353e59ad1bf209bcec"
+  },
+  "retained_external_artifacts": {
+    "D:/ic-data/referent-payload-v1-preparation/rendered-v1.json": {
+      "sha256": "d6a5cd4dd354888509f8fff823ba766927fa7f90d69bfb1c5b0c0d0f69f9659c",
+      "bytes": 354637
+    },
+    "D:/ic-data/referent-payload-v1-preparation/preflight-v1.json": {
+      "sha256": "bc2cc1a0adfed7e38c976f15c04e68f05a60721510168fb43e2feeb0906dc041",
+      "bytes": 275863
+    },
+    "D:/ic-data/referent-payload-v1-preparation/artifact-controls-v1/controls.json": {
+      "sha256": "f34fbeea2fea2df1c2fea2e0e0cadcabf790f696cb0d3dc9dd91033e6708f3ba",
+      "bytes": 5451
+    },
+    "D:/ic-data/referent-payload-v1-preparation/artifact-controls-v1/degenerate/manifest.json": {
+      "sha256": "a348890df642c956bea147069a7030b99581e0c9729f319c64784a275fce276e",
+      "bytes": 9856
+    },
+    "D:/ic-data/referent-payload-v1-preparation/artifact-controls-v1/calibration-fail/manifest.json": {
+      "sha256": "d4b64e972be55bd024362d8815b691583ec0f1e2db975604af7b6a8ad4f47fde",
+      "bytes": 19254
+    },
+    "D:/ic-data/referent-payload-v1-preparation/artifact-controls-v1/full/manifest.json": {
+      "sha256": "034c6d3fbfcf3d12b88d54e6d1fa82420d66d2fbe1c09a84e14e748c27d7b972",
+      "bytes": 82614
+    }
+  },
+  "checks": {
+    "score_known_causal_accounts": 38,
+    "actual_hook_fit_reduce_path": 49,
+    "retained_runner_audit_faults": 29,
+    "mocked_launch": 8,
+    "mocked_guard_boundaries": 9,
+    "total": 133
+  },
+  "counts": {
+    "unique_prefixes": 144,
+    "crossed_cells": 128,
+    "disagreement_cells": 64,
+    "matching_cells": 64,
+    "max_calls": 788,
+    "total_input_tokens": 19468,
+    "prefix_tokens": 19,
+    "diagnostic_tokens": [
+      23,
+      29
+    ]
+  },
+  "scope": "Current protocol/code are unfrozen and independently source-reviewed next. Fixtures are explicitly rejected as language-model evidence. No model state or scientific success is inferred."
+}
