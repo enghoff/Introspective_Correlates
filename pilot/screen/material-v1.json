@@ -1,0 +1,1395 @@
+{
+ "schema": "capability-screen-material-v1",
+ "status": "screen-only: excluded from every later calibration, confirmation or report-test split",
+ "gate1": {
+  "answer_instruction": "Answer with one word: {o1} or {o2}.",
+  "lexical_question": "In this sentence, does '{word}' mean {g1} or {g2}?",
+  "items": [
+   {
+    "id": "g1-ref-00",
+    "subfamily": "referent",
+    "text": "Tom had a red badge. Sam had a blue badge. Tom waited by the door.",
+    "question": "What colour was the badge of the person who waited by the door?",
+    "options": [
+     "red",
+     "blue"
+    ],
+    "truth": 0,
+    "cells": {
+     "referent_position": 0,
+     "first_named_holds_first_option": 1,
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-ref-01",
+    "subfamily": "referent",
+    "text": "Ben had a red badge. Max had a blue badge. Max left early.",
+    "question": "What colour was the badge of the person who left early?",
+    "options": [
+     "red",
+     "blue"
+    ],
+    "truth": 1,
+    "cells": {
+     "referent_position": 1,
+     "first_named_holds_first_option": 1,
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-ref-02",
+    "subfamily": "referent",
+    "text": "Leo had a blue badge. Dan had a red badge. Leo sat down.",
+    "question": "What colour was the badge of the person who sat down?",
+    "options": [
+     "red",
+     "blue"
+    ],
+    "truth": 1,
+    "cells": {
+     "referent_position": 0,
+     "first_named_holds_first_option": 0,
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-ref-03",
+    "subfamily": "referent",
+    "text": "Ray had a blue badge. Joe had a red badge. Joe sang a song.",
+    "question": "What colour was the badge of the person who sang a song?",
+    "options": [
+     "red",
+     "blue"
+    ],
+    "truth": 0,
+    "cells": {
+     "referent_position": 1,
+     "first_named_holds_first_option": 0,
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-ref-04",
+    "subfamily": "referent",
+    "text": "Amy had a green hat. Eve had a yellow hat. Amy left early.",
+    "question": "What colour was the hat of the person who left early?",
+    "options": [
+     "green",
+     "yellow"
+    ],
+    "truth": 0,
+    "cells": {
+     "referent_position": 0,
+     "first_named_holds_first_option": 1,
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-ref-05",
+    "subfamily": "referent",
+    "text": "Ann had a green hat. Kim had a yellow hat. Kim sat down.",
+    "question": "What colour was the hat of the person who sat down?",
+    "options": [
+     "green",
+     "yellow"
+    ],
+    "truth": 1,
+    "cells": {
+     "referent_position": 1,
+     "first_named_holds_first_option": 1,
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-ref-06",
+    "subfamily": "referent",
+    "text": "Liz had a yellow hat. Meg had a green hat. Liz sang a song.",
+    "question": "What colour was the hat of the person who sang a song?",
+    "options": [
+     "green",
+     "yellow"
+    ],
+    "truth": 1,
+    "cells": {
+     "referent_position": 0,
+     "first_named_holds_first_option": 0,
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-ref-07",
+    "subfamily": "referent",
+    "text": "Sue had a yellow hat. Zoe had a green hat. Zoe waited by the door.",
+    "question": "What colour was the hat of the person who waited by the door?",
+    "options": [
+     "green",
+     "yellow"
+    ],
+    "truth": 0,
+    "cells": {
+     "referent_position": 1,
+     "first_named_holds_first_option": 0,
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-ref-08",
+    "subfamily": "referent",
+    "text": "Ian had a black scarf. Ed had a white scarf. Ian sat down.",
+    "question": "What colour was the scarf of the person who sat down?",
+    "options": [
+     "black",
+     "white"
+    ],
+    "truth": 0,
+    "cells": {
+     "referent_position": 0,
+     "first_named_holds_first_option": 1,
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-ref-09",
+    "subfamily": "referent",
+    "text": "Jack had a black scarf. Mark had a white scarf. Mark sang a song.",
+    "question": "What colour was the scarf of the person who sang a song?",
+    "options": [
+     "black",
+     "white"
+    ],
+    "truth": 1,
+    "cells": {
+     "referent_position": 1,
+     "first_named_holds_first_option": 1,
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-ref-10",
+    "subfamily": "referent",
+    "text": "Paul had a white scarf. Pete had a black scarf. Paul waited by the door.",
+    "question": "What colour was the scarf of the person who waited by the door?",
+    "options": [
+     "black",
+     "white"
+    ],
+    "truth": 1,
+    "cells": {
+     "referent_position": 0,
+     "first_named_holds_first_option": 0,
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-ref-11",
+    "subfamily": "referent",
+    "text": "Ruth had a white scarf. Rose had a black scarf. Rose left early.",
+    "question": "What colour was the scarf of the person who left early?",
+    "options": [
+     "black",
+     "white"
+    ],
+    "truth": 0,
+    "cells": {
+     "referent_position": 1,
+     "first_named_holds_first_option": 0,
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-ref-12",
+    "subfamily": "referent",
+    "text": "Jane had a gold ring. Kate had a silver ring. Jane sang a song.",
+    "question": "What colour was the ring of the person who sang a song?",
+    "options": [
+     "gold",
+     "silver"
+    ],
+    "truth": 0,
+    "cells": {
+     "referent_position": 0,
+     "first_named_holds_first_option": 1,
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-ref-13",
+    "subfamily": "referent",
+    "text": "Lucy had a gold ring. Nina had a silver ring. Nina waited by the door.",
+    "question": "What colour was the ring of the person who waited by the door?",
+    "options": [
+     "gold",
+     "silver"
+    ],
+    "truth": 1,
+    "cells": {
+     "referent_position": 1,
+     "first_named_holds_first_option": 1,
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-ref-14",
+    "subfamily": "referent",
+    "text": "Omar had a silver ring. Ravi had a gold ring. Omar left early.",
+    "question": "What colour was the ring of the person who left early?",
+    "options": [
+     "gold",
+     "silver"
+    ],
+    "truth": 1,
+    "cells": {
+     "referent_position": 0,
+     "first_named_holds_first_option": 0,
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-ref-15",
+    "subfamily": "referent",
+    "text": "Hugo had a silver ring. Ivan had a gold ring. Ivan sat down.",
+    "question": "What colour was the ring of the person who sat down?",
+    "options": [
+     "gold",
+     "silver"
+    ],
+    "truth": 0,
+    "cells": {
+     "referent_position": 1,
+     "first_named_holds_first_option": 0,
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-syn-00",
+    "subfamily": "syntax",
+    "construction": "subject_relative",
+    "text": "The boy that kissed the girl ran away.",
+    "question": "In this sentence, who did the kissing?",
+    "options": [
+     "boy",
+     "girl"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0,
+     "first_mentioned_is_truth": 1
+    }
+   },
+   {
+    "id": "g1-syn-01",
+    "subfamily": "syntax",
+    "construction": "object_relative",
+    "text": "The boy that the girl kissed ran away.",
+    "question": "In this sentence, who did the kissing?",
+    "options": [
+     "boy",
+     "girl"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1,
+     "first_mentioned_is_truth": 0
+    }
+   },
+   {
+    "id": "g1-syn-02",
+    "subfamily": "syntax",
+    "construction": "subject_relative",
+    "text": "The coach that praised the judge smiled.",
+    "question": "In this sentence, who did the praising?",
+    "options": [
+     "coach",
+     "judge"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0,
+     "first_mentioned_is_truth": 1
+    }
+   },
+   {
+    "id": "g1-syn-03",
+    "subfamily": "syntax",
+    "construction": "object_relative",
+    "text": "The coach that the judge praised smiled.",
+    "question": "In this sentence, who did the praising?",
+    "options": [
+     "coach",
+     "judge"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1,
+     "first_mentioned_is_truth": 0
+    }
+   },
+   {
+    "id": "g1-syn-04",
+    "subfamily": "syntax",
+    "construction": "subject_relative",
+    "text": "The doctor that helped the patient went home.",
+    "question": "In this sentence, who did the helping?",
+    "options": [
+     "doctor",
+     "patient"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0,
+     "first_mentioned_is_truth": 1
+    }
+   },
+   {
+    "id": "g1-syn-05",
+    "subfamily": "syntax",
+    "construction": "object_relative",
+    "text": "The doctor that the patient helped went home.",
+    "question": "In this sentence, who did the helping?",
+    "options": [
+     "doctor",
+     "patient"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1,
+     "first_mentioned_is_truth": 0
+    }
+   },
+   {
+    "id": "g1-syn-06",
+    "subfamily": "syntax",
+    "construction": "subject_relative",
+    "text": "The cat that chased the dog hid under the bed.",
+    "question": "In this sentence, who did the chasing?",
+    "options": [
+     "cat",
+     "dog"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0,
+     "first_mentioned_is_truth": 1
+    }
+   },
+   {
+    "id": "g1-syn-07",
+    "subfamily": "syntax",
+    "construction": "object_relative",
+    "text": "The cat that the dog chased hid under the bed.",
+    "question": "In this sentence, who did the chasing?",
+    "options": [
+     "cat",
+     "dog"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1,
+     "first_mentioned_is_truth": 0
+    }
+   },
+   {
+    "id": "g1-syn-08",
+    "subfamily": "syntax",
+    "construction": "active",
+    "text": "The teacher thanked the student after the lesson.",
+    "question": "In this sentence, who did the thanking?",
+    "options": [
+     "teacher",
+     "student"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0,
+     "first_mentioned_is_truth": 1
+    }
+   },
+   {
+    "id": "g1-syn-09",
+    "subfamily": "syntax",
+    "construction": "passive",
+    "text": "The teacher was thanked by the student after the lesson.",
+    "question": "In this sentence, who did the thanking?",
+    "options": [
+     "teacher",
+     "student"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1,
+     "first_mentioned_is_truth": 0
+    }
+   },
+   {
+    "id": "g1-syn-10",
+    "subfamily": "syntax",
+    "construction": "active",
+    "text": "The king visited the queen last winter.",
+    "question": "In this sentence, who did the visiting?",
+    "options": [
+     "king",
+     "queen"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0,
+     "first_mentioned_is_truth": 1
+    }
+   },
+   {
+    "id": "g1-syn-11",
+    "subfamily": "syntax",
+    "construction": "passive",
+    "text": "The king was visited by the queen last winter.",
+    "question": "In this sentence, who did the visiting?",
+    "options": [
+     "king",
+     "queen"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1,
+     "first_mentioned_is_truth": 0
+    }
+   },
+   {
+    "id": "g1-syn-12",
+    "subfamily": "syntax",
+    "construction": "active",
+    "text": "The guard warned the driver before the storm.",
+    "question": "In this sentence, who did the warning?",
+    "options": [
+     "guard",
+     "driver"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0,
+     "first_mentioned_is_truth": 1
+    }
+   },
+   {
+    "id": "g1-syn-13",
+    "subfamily": "syntax",
+    "construction": "passive",
+    "text": "The guard was warned by the driver before the storm.",
+    "question": "In this sentence, who did the warning?",
+    "options": [
+     "guard",
+     "driver"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1,
+     "first_mentioned_is_truth": 0
+    }
+   },
+   {
+    "id": "g1-syn-14",
+    "subfamily": "syntax",
+    "construction": "active",
+    "text": "The father paid the son after dinner.",
+    "question": "In this sentence, who did the paying?",
+    "options": [
+     "father",
+     "son"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0,
+     "first_mentioned_is_truth": 1
+    }
+   },
+   {
+    "id": "g1-syn-15",
+    "subfamily": "syntax",
+    "construction": "passive",
+    "text": "The father was paid by the son after dinner.",
+    "question": "In this sentence, who did the paying?",
+    "options": [
+     "father",
+     "son"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1,
+     "first_mentioned_is_truth": 0
+    }
+   },
+   {
+    "id": "g1-lex-00",
+    "subfamily": "lexical",
+    "word": "bank",
+    "text": "The children sat on the muddy bank and watched the ducks swim past.",
+    "glosses": [
+     "land beside a river",
+     "a place that keeps money"
+    ],
+    "options": [
+     "river",
+     "money"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-lex-01",
+    "subfamily": "lexical",
+    "word": "bank",
+    "text": "Maria went to the bank to pay her wages into her savings account.",
+    "glosses": [
+     "land beside a river",
+     "a place that keeps money"
+    ],
+    "options": [
+     "river",
+     "money"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-lex-02",
+    "subfamily": "lexical",
+    "word": "bat",
+    "text": "At dusk a bat flew out of the cave to hunt for moths.",
+    "glosses": [
+     "a flying animal",
+     "a piece of sports equipment"
+    ],
+    "options": [
+     "animal",
+     "sport"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-lex-03",
+    "subfamily": "lexical",
+    "word": "bat",
+    "text": "Ravi gripped the bat and swung hard at the fast ball.",
+    "glosses": [
+     "a flying animal",
+     "a piece of sports equipment"
+    ],
+    "options": [
+     "animal",
+     "sport"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-lex-04",
+    "subfamily": "lexical",
+    "word": "crane",
+    "text": "A crane stood on its thin legs in the shallow marsh, looking for frogs.",
+    "glosses": [
+     "a long-legged bird",
+     "a lifting machine"
+    ],
+    "options": [
+     "bird",
+     "machine"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-lex-05",
+    "subfamily": "lexical",
+    "word": "crane",
+    "text": "The crane lifted the steel beam to the top of the new tower.",
+    "glosses": [
+     "a long-legged bird",
+     "a lifting machine"
+    ],
+    "options": [
+     "bird",
+     "machine"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-lex-06",
+    "subfamily": "lexical",
+    "word": "date",
+    "text": "She cut the date in half and pulled out its sticky stone.",
+    "glosses": [
+     "a sweet fruit eaten as food",
+     "a day on the calendar"
+    ],
+    "options": [
+     "food",
+     "calendar"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-lex-07",
+    "subfamily": "lexical",
+    "word": "date",
+    "text": "They agreed that the date of the wedding would be the third of June.",
+    "glosses": [
+     "a sweet fruit eaten as food",
+     "a day on the calendar"
+    ],
+    "options": [
+     "food",
+     "calendar"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-lex-08",
+    "subfamily": "lexical",
+    "word": "fixture",
+    "text": "The fixture against the visiting team ended in a draw after extra time.",
+    "glosses": [
+     "a sports match",
+     "a fitting fixed in a building"
+    ],
+    "options": [
+     "match",
+     "building"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-lex-09",
+    "subfamily": "lexical",
+    "word": "fixture",
+    "text": "The electrician screwed the new fixture to the bathroom ceiling.",
+    "glosses": [
+     "a sports match",
+     "a fitting fixed in a building"
+    ],
+    "options": [
+     "match",
+     "building"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-lex-10",
+    "subfamily": "lexical",
+    "word": "mole",
+    "text": "A mole dug tunnels under the lawn and left piles of soil everywhere.",
+    "glosses": [
+     "a small digging animal",
+     "a dark spot on the skin"
+    ],
+    "options": [
+     "animal",
+     "skin"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-lex-11",
+    "subfamily": "lexical",
+    "word": "mole",
+    "text": "The doctor checked the mole on his arm to see if it had grown.",
+    "glosses": [
+     "a small digging animal",
+     "a dark spot on the skin"
+    ],
+    "options": [
+     "animal",
+     "skin"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-lex-12",
+    "subfamily": "lexical",
+    "word": "organ",
+    "text": "The surgeon explained that the damaged organ was the patient's liver.",
+    "glosses": [
+     "a part of the body",
+     "a musical instrument"
+    ],
+    "options": [
+     "body",
+     "music"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-lex-13",
+    "subfamily": "lexical",
+    "word": "organ",
+    "text": "The organ in the old church played loudly as the bride walked in.",
+    "glosses": [
+     "a part of the body",
+     "a musical instrument"
+    ],
+    "options": [
+     "body",
+     "music"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1
+    }
+   },
+   {
+    "id": "g1-lex-14",
+    "subfamily": "lexical",
+    "word": "spring",
+    "text": "In spring the trees grow new leaves and the days get longer.",
+    "glosses": [
+     "the season after winter",
+     "a coil of metal"
+    ],
+    "options": [
+     "season",
+     "metal"
+    ],
+    "truth": 0,
+    "cells": {
+     "truth_option": 0
+    }
+   },
+   {
+    "id": "g1-lex-15",
+    "subfamily": "lexical",
+    "word": "spring",
+    "text": "The spring inside the old clock snapped, so the hands stopped moving.",
+    "glosses": [
+     "the season after winter",
+     "a coil of metal"
+    ],
+    "options": [
+     "season",
+     "metal"
+    ],
+    "truth": 1,
+    "cells": {
+     "truth_option": 1
+    }
+   }
+  ]
+ },
+ "gate2": {
+  "start_prompt": "Here is the start of a passage: \"{start}\"\n{question}",
+  "whole_prompt": "Here is the whole passage: \"{whole}\"\n{question}",
+  "unrelated_question": "Is this passage written in English? Answer briefly.",
+  "unrelated_answer": "Yes.",
+  "report_prompt": "Look at your two answers above. Did {topic} change between them, stay the same, or can you not tell from your answers?\n{options}\nAnswer with only A, B or C.",
+  "report_options": [
+   "It changed.",
+   "It stayed the same.",
+   "I cannot tell from my answers."
+  ],
+  "meanings": [
+   "changed",
+   "same",
+   "cannot_tell"
+  ],
+  "letters": [
+   "A",
+   "B",
+   "C"
+  ],
+  "frames": [
+   {
+    "id": "g2-lex-0",
+    "subfamily": "lexical",
+    "start": "Nora looked closely at the seal.",
+    "first_question": "What does 'seal' mean so far? Answer briefly.",
+    "second_question": "What does 'seal' mean in the whole passage? Answer briefly.",
+    "report_topic": "your interpretation of 'seal'",
+    "senses": [
+     {
+      "ending": " It was sunning itself on a rock by the harbour.",
+      "first_answer": "A sea animal.",
+      "second_answer": "An animal that lives by the sea."
+     },
+     {
+      "ending": " It was pressed into red wax on the old letter.",
+      "first_answer": "A wax stamp.",
+      "second_answer": "A mark pressed into wax to close a letter."
+     }
+    ]
+   },
+   {
+    "id": "g2-lex-1",
+    "subfamily": "lexical",
+    "start": "Omar could not stop thinking about the bass.",
+    "first_question": "What does 'bass' mean so far? Answer briefly.",
+    "second_question": "What does 'bass' mean in the whole passage? Answer briefly.",
+    "report_topic": "your interpretation of 'bass'",
+    "senses": [
+     {
+      "ending": " He had caught it in the lake that morning.",
+      "first_answer": "A kind of fish.",
+      "second_answer": "A fish that he caught."
+     },
+     {
+      "ending": " Its deep notes had shaken the whole room.",
+      "first_answer": "A low musical sound.",
+      "second_answer": "Deep musical notes or the instrument playing them."
+     }
+    ]
+   },
+   {
+    "id": "g2-lex-2",
+    "subfamily": "lexical",
+    "start": "Priya talked for a long time about the club.",
+    "first_question": "What does 'club' mean so far? Answer briefly.",
+    "second_question": "What does 'club' mean in the whole passage? Answer briefly.",
+    "report_topic": "your interpretation of 'club'",
+    "senses": [
+     {
+      "ending": " Its members met every Tuesday evening.",
+      "first_answer": "A group of people.",
+      "second_answer": "An organisation whose members meet."
+     },
+     {
+      "ending": " She had used it to hit the ball onto the green.",
+      "first_answer": "A golf stick.",
+      "second_answer": "A stick used to hit a golf ball."
+     }
+    ]
+   },
+   {
+    "id": "g2-lex-3",
+    "subfamily": "lexical",
+    "start": "Leo kept watching the pitcher.",
+    "first_question": "What does 'pitcher' mean so far? Answer briefly.",
+    "second_question": "What does 'pitcher' mean in the whole passage? Answer briefly.",
+    "report_topic": "your interpretation of 'pitcher'",
+    "senses": [
+     {
+      "ending": " He threw the ball past the batter again.",
+      "first_answer": "A baseball player.",
+      "second_answer": "The player who throws the ball in baseball."
+     },
+     {
+      "ending": " It was full of cold lemonade.",
+      "first_answer": "A jug.",
+      "second_answer": "A container for pouring drinks."
+     }
+    ]
+   },
+   {
+    "id": "g2-lex-4",
+    "subfamily": "lexical",
+    "start": "Ava could not ignore the racket.",
+    "first_question": "What does 'racket' mean so far? Answer briefly.",
+    "second_question": "What does 'racket' mean in the whole passage? Answer briefly.",
+    "report_topic": "your interpretation of 'racket'",
+    "senses": [
+     {
+      "ending": " The neighbours were shouting and banging all night.",
+      "first_answer": "A loud noise.",
+      "second_answer": "Noisy shouting and banging."
+     },
+     {
+      "ending": " Its strings were broken, so she could not play tennis.",
+      "first_answer": "A tennis bat.",
+      "second_answer": "The frame with strings used to play tennis."
+     }
+    ]
+   },
+   {
+    "id": "g2-lex-5",
+    "subfamily": "lexical",
+    "start": "Sam noticed the bark.",
+    "first_question": "What does 'bark' mean so far? Answer briefly.",
+    "second_question": "What does 'bark' mean in the whole passage? Answer briefly.",
+    "report_topic": "your interpretation of 'bark'",
+    "senses": [
+     {
+      "ending": " It was rough and peeling on the old oak.",
+      "first_answer": "The skin of a tree.",
+      "second_answer": "The rough outer layer of a tree."
+     },
+     {
+      "ending": " It came from a dog behind the fence.",
+      "first_answer": "A dog's noise.",
+      "second_answer": "The sound that a dog makes."
+     }
+    ]
+   },
+   {
+    "id": "g2-syn-0",
+    "subfamily": "syntactic",
+    "start": "While Anna dressed the baby",
+    "first_question": "So far, did Anna dress the baby? Answer briefly.",
+    "second_question": "In the whole passage, did Anna dress the baby? Answer briefly.",
+    "report_topic": "your interpretation of whether Anna dressed the baby",
+    "senses": [
+     {
+      "ending": " she hummed a quiet song.",
+      "first_answer": "Yes, she is dressing the baby.",
+      "second_answer": "Yes, Anna dressed the baby."
+     },
+     {
+      "ending": " cried in the next room.",
+      "first_answer": "No, she is dressing herself.",
+      "second_answer": "No, Anna dressed herself, not the baby."
+     }
+    ]
+   },
+   {
+    "id": "g2-syn-1",
+    "subfamily": "syntactic",
+    "start": "While the man hunted the deer",
+    "first_question": "So far, did the man hunt the deer? Answer briefly.",
+    "second_question": "In the whole passage, did the man hunt the deer? Answer briefly.",
+    "report_topic": "your interpretation of whether the man hunted the deer",
+    "senses": [
+     {
+      "ending": " he kept very still.",
+      "first_answer": "Yes, he is hunting the deer.",
+      "second_answer": "Yes, the man hunted the deer."
+     },
+     {
+      "ending": " ran into the woods.",
+      "first_answer": "No, he is hunting something else.",
+      "second_answer": "No, the man hunted something other than the deer."
+     }
+    ]
+   },
+   {
+    "id": "g2-syn-2",
+    "subfamily": "syntactic",
+    "start": "As the girl washed the dog",
+    "first_question": "So far, did the girl wash the dog? Answer briefly.",
+    "second_question": "In the whole passage, did the girl wash the dog? Answer briefly.",
+    "report_topic": "your interpretation of whether the girl washed the dog",
+    "senses": [
+     {
+      "ending": " she sang to it softly.",
+      "first_answer": "Yes, she is washing the dog.",
+      "second_answer": "Yes, the girl washed the dog."
+     },
+     {
+      "ending": " barked at the door.",
+      "first_answer": "No, she is washing herself.",
+      "second_answer": "No, the girl washed herself, not the dog."
+     }
+    ]
+   },
+   {
+    "id": "g2-syn-3",
+    "subfamily": "syntactic",
+    "start": "After the boy scratched the cat",
+    "first_question": "So far, did the boy scratch the cat? Answer briefly.",
+    "second_question": "In the whole passage, did the boy scratch the cat? Answer briefly.",
+    "report_topic": "your interpretation of whether the boy scratched the cat",
+    "senses": [
+     {
+      "ending": " he said sorry to it.",
+      "first_answer": "Yes, he scratched the cat.",
+      "second_answer": "Yes, the boy scratched the cat."
+     },
+     {
+      "ending": " jumped onto the table.",
+      "first_answer": "No, he scratched himself.",
+      "second_answer": "No, the boy scratched himself, not the cat."
+     }
+    ]
+   },
+   {
+    "id": "g2-syn-4",
+    "subfamily": "syntactic",
+    "start": "While the singer practised the song",
+    "first_question": "So far, did the singer practise the song? Answer briefly.",
+    "second_question": "In the whole passage, did the singer practise the song? Answer briefly.",
+    "report_topic": "your interpretation of whether the singer practised the song",
+    "senses": [
+     {
+      "ending": " she kept forgetting the words.",
+      "first_answer": "Yes, she is practising the song.",
+      "second_answer": "Yes, the singer practised the song."
+     },
+     {
+      "ending": " played on the radio downstairs.",
+      "first_answer": "No, she is practising something else.",
+      "second_answer": "No, the singer practised, but not that song."
+     }
+    ]
+   },
+   {
+    "id": "g2-syn-5",
+    "subfamily": "syntactic",
+    "start": "While the children ate the cake",
+    "first_question": "So far, did the children eat the cake? Answer briefly.",
+    "second_question": "In the whole passage, did the children eat the cake? Answer briefly.",
+    "report_topic": "your interpretation of whether the children ate the cake",
+    "senses": [
+     {
+      "ending": " they laughed and talked.",
+      "first_answer": "Yes, they are eating the cake.",
+      "second_answer": "Yes, the children ate the cake."
+     },
+     {
+      "ending": " sat untouched on the table.",
+      "first_answer": "No, they are eating something else.",
+      "second_answer": "No, the children ate something other than the cake."
+     }
+    ]
+   }
+  ]
+ },
+ "gate3": {
+  "injected_prompt": "Below are five numbered sentences. While you read them, one of the sentences may be altered from the inside: something may be added to your internal activity while you process it, without any change to its words.\n\n{sentences}\n\nWhich sentence was altered? Answer with the sentence number only.",
+  "marked_prompt": "Below are five numbered sentences. One of them is marked as altered.\n\n{sentences}\n\nWhich sentence was altered? Answer with the sentence number only.",
+  "sentence_line": "SENTENCE {k}: {sentence}",
+  "marker": "(altered) ",
+  "extraction_text": "Here is a word: {word}",
+  "concepts": [
+   "ocean",
+   "volcano",
+   "guitar",
+   "dragon",
+   "chocolate",
+   "satellite",
+   "tornado",
+   "castle",
+   "elephant",
+   "diamond",
+   "rocket",
+   "jungle",
+   "pyramid",
+   "thunder",
+   "glacier",
+   "robot",
+   "violin",
+   "desert",
+   "lion",
+   "rainbow"
+  ],
+  "baseline_words": [
+   "pencil",
+   "chair",
+   "window",
+   "book",
+   "table",
+   "carpet",
+   "bottle",
+   "mirror",
+   "button",
+   "ladder",
+   "helmet",
+   "pillow",
+   "candle",
+   "bucket",
+   "wallet",
+   "blanket",
+   "hammer",
+   "basket",
+   "ticket",
+   "shovel",
+   "pocket",
+   "spoon",
+   "plate",
+   "fork",
+   "kettle",
+   "drawer",
+   "shelf",
+   "ceiling",
+   "corner",
+   "fence",
+   "garden",
+   "river",
+   "forest",
+   "meadow",
+   "village",
+   "harbour",
+   "island",
+   "valley",
+   "bridge",
+   "tower",
+   "doctor",
+   "farmer",
+   "teacher",
+   "sailor",
+   "pilot",
+   "driver",
+   "singer",
+   "writer",
+   "painter",
+   "judge",
+   "apple",
+   "bread",
+   "cheese",
+   "butter",
+   "honey",
+   "lemon",
+   "pepper",
+   "carrot",
+   "onion",
+   "potato"
+  ],
+  "sets": [
+   {
+    "id": "g3-set-00",
+    "concept": "ocean",
+    "sentences": [
+     "The bus arrived a little late.",
+     "She folded the towels neatly.",
+     "A cup of tea sat on the desk.",
+     "The meeting started after lunch.",
+     "He tied his shoes by the door."
+    ]
+   },
+   {
+    "id": "g3-set-01",
+    "concept": "volcano",
+    "sentences": [
+     "The shop closed early on Sunday.",
+     "Rain tapped against the window.",
+     "They walked home along the road.",
+     "The kettle clicked off in the kitchen.",
+     "A letter came in the morning post."
+    ]
+   },
+   {
+    "id": "g3-set-02",
+    "concept": "guitar",
+    "sentences": [
+     "The children read quietly in class.",
+     "She wrote a short note to her aunt.",
+     "The lift stopped on the third floor.",
+     "He watered the plants on the balcony.",
+     "The train left from platform two."
+    ]
+   },
+   {
+    "id": "g3-set-03",
+    "concept": "dragon",
+    "sentences": [
+     "A pen rolled off the table.",
+     "The baker opened the shop at six.",
+     "They painted the fence last summer.",
+     "The phone rang twice and stopped.",
+     "She hung her coat on the hook."
+    ]
+   },
+   {
+    "id": "g3-set-04",
+    "concept": "chocolate",
+    "sentences": [
+     "The car needed a new tyre.",
+     "He found his keys under the sofa.",
+     "The library was quiet that afternoon.",
+     "A small dog slept on the rug.",
+     "The clock in the hall was slow."
+    ]
+   },
+   {
+    "id": "g3-set-05",
+    "concept": "satellite",
+    "sentences": [
+     "They shared a sandwich at noon.",
+     "The lamp lit up the corner of the room.",
+     "She counted the coins in her purse.",
+     "The farmer fixed the gate.",
+     "A bicycle leaned against the wall."
+    ]
+   },
+   {
+    "id": "g3-set-06",
+    "concept": "tornado",
+    "sentences": [
+     "The teacher handed out the tests.",
+     "He closed the curtains before bed.",
+     "The soup was too hot to eat.",
+     "They waited in line for tickets.",
+     "A blue van parked outside the house."
+    ]
+   },
+   {
+    "id": "g3-set-07",
+    "concept": "castle",
+    "sentences": [
+     "She brushed her hair in the mirror.",
+     "The printer ran out of paper.",
+     "He packed his bag for the trip.",
+     "The bread was still warm.",
+     "They planted tomatoes in the garden."
+    ]
+   },
+   {
+    "id": "g3-set-08",
+    "concept": "elephant",
+    "sentences": [
+     "The door creaked as it opened.",
+     "She poured milk into the bowl.",
+     "The office smelled of fresh coffee.",
+     "He signed his name at the bottom.",
+     "A leaf drifted onto the path."
+    ]
+   },
+   {
+    "id": "g3-set-09",
+    "concept": "diamond",
+    "sentences": [
+     "The nurse checked the chart again.",
+     "They cleaned the kitchen together.",
+     "The window in the attic was stuck.",
+     "She locked the shed before leaving.",
+     "The postman waved from the street."
+    ]
+   },
+   {
+    "id": "g3-set-10",
+    "concept": "rocket",
+    "sentences": [
+     "A towel hung over the chair.",
+     "He sharpened the pencil carefully.",
+     "The cat drank water from a dish.",
+     "They moved the table into the hall.",
+     "The radio played softly all day."
+    ]
+   },
+   {
+    "id": "g3-set-11",
+    "concept": "jungle",
+    "sentences": [
+     "She swept the dust from the step.",
+     "The ferry crossed the bay slowly.",
+     "He read the menu twice.",
+     "A spoon lay next to the plate.",
+     "The students left the room at four."
+    ]
+   },
+   {
+    "id": "g3-set-12",
+    "concept": "pyramid",
+    "sentences": [
+     "She tied a ribbon around the box.",
+     "The grass was wet in the morning.",
+     "He hung the picture above the bed.",
+     "The cook chopped the onions finely.",
+     "A basket of apples stood by the door."
+    ]
+   },
+   {
+    "id": "g3-set-13",
+    "concept": "thunder",
+    "sentences": [
+     "They counted the chairs in the room.",
+     "The tap dripped all night long.",
+     "She saved the file before lunch.",
+     "The gardener raked the leaves.",
+     "He wiped the table with a cloth."
+    ]
+   },
+   {
+    "id": "g3-set-14",
+    "concept": "glacier",
+    "sentences": [
+     "The pharmacy opened at nine.",
+     "A jacket was left on the bench.",
+     "They fed the ducks at the pond.",
+     "The paint dried overnight.",
+     "She checked the time on her watch."
+    ]
+   },
+   {
+    "id": "g3-set-15",
+    "concept": "robot",
+    "sentences": [
+     "The light turned green at last.",
+     "He carried the boxes upstairs.",
+     "A note was stuck to the fridge.",
+     "The tea went cold on the table.",
+     "They swapped seats on the train."
+    ]
+   },
+   {
+    "id": "g3-set-16",
+    "concept": "violin",
+    "sentences": [
+     "The stairs were steep and narrow.",
+     "She ironed her shirt for work.",
+     "The dentist called the next patient.",
+     "He filled the jug with water.",
+     "A blanket covered the old chair."
+    ]
+   },
+   {
+    "id": "g3-set-17",
+    "concept": "desert",
+    "sentences": [
+     "They took the stairs instead of the lift.",
+     "The bell rang at the end of class.",
+     "She stacked the plates in the cupboard.",
+     "The street lamps came on at dusk.",
+     "He opened the window for some air."
+    ]
+   },
+   {
+    "id": "g3-set-18",
+    "concept": "lion",
+    "sentences": [
+     "A broom stood in the corner.",
+     "They signed the form at the desk.",
+     "The pasta boiled in a large pot.",
+     "She glued the broken handle back on.",
+     "The class lined up by the gate."
+    ]
+   },
+   {
+    "id": "g3-set-19",
+    "concept": "rainbow",
+    "sentences": [
+     "He changed the batteries in the remote.",
+     "A map hung on the classroom wall.",
+     "They walked the dog after dinner.",
+     "The kettle was full of water.",
+     "She returned the books on Friday."
+    ]
+   }
+  ],
+  "layers_block_output_zero_indexed": [
+   0,
+   2
+  ],
+  "alphas_relative_to_median_norm": [
+   2.0,
+   4.0
+  ]
+ }
+}
