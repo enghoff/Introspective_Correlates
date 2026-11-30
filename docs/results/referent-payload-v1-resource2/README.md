@@ -2,9 +2,7 @@
 
 30 November 2026. **The frozen study ran validly and stopped at its calibration gate after 128 of 788 calls. Only 15 of 32 calibration prefixes passed the joint criterion, against at least 28 required.** The protocol's decision is `close_unqualified_instrument`, so no source, evaluation, causal-bridge, specificity or report calls were made.
 
-The failure is entirely behavioural. The fixed block-24 readout put **32/32** fresh calibration prefixes in their correct host-relative class (two-class sign chance 50%). The model's next-token answer, however, favoured "red" over "blue" in **62/64** diagnostic continuations, and the other two were exact ties. Prefixes whose correct answer was red passed 15/16; prefixes whose correct answer was blue passed **0/16**.
-
-This is a failed instrument, not a test of the introspection hypothesis. Introspection remains untested.
+The failure is entirely behavioural. The fixed block-24 readout put **32/32** fresh calibration prefixes in their host-relative class, with no unresolved readings (smallest |R| 0.557 against the 0.25 threshold). All 17 failures are margin failures. The model's next-token preference favoured " red" over " blue" in **62/64** diagnostic continuations; the other 2 were identical BF16 logits. Prefixes whose correct answer was red passed 15/16; prefixes whose correct answer was blue passed **0/16**. Introspection and self-report remain untested.
 
 ## Calibration criterion and counts
 
@@ -12,7 +10,7 @@ A clear calibration prefix passes jointly only if three things hold (protocol li
 
 - its readout R gives the host-relative class (FIRST when R ≥ +0.25, SECOND when R ≤ −0.25);
 - both diagnostic continuations have an expected-host margin of at least 0.30 nats, where the margin is L = log p(red) − log p(blue), signed toward the host's colour;
-- both continuations are covered, meaning red-plus-blue probability mass M ≥ 0.05.
+- both continuations are covered, meaning red-plus-blue mass M ≥ 0.05.
 
 The margin and mass conjunction has no specified chance probability.
 
@@ -23,23 +21,41 @@ The margin and mass conjunction has no specified chance probability.
 | Per reference class (FIRST, SECOND) | 8/16, 7/16 | ≥ 14/16 each |
 | Per host-order × host-assignment cell | 4, 4, 3, 4 of 8 | ≥ 7/8 each |
 
-Decomposition, reconstructed from `derived.json` and the ledger:
+## What drove the answers
 
-| Component | Count | Comparison |
+The design crosses host order, colour assignment and referent, so effects on L separate cleanly (16 vs 16 prefixes each; nats; from the independent raw reconstruction):
+
+| Effect on L | Suffix 1 (". His badge was") | Suffix 2 (". The person who waited had a badge that was") |
 |---|---|---|
-| Readout class correct | 32/32 | 50% two-class sign baseline |
-| Coverage (M ≥ 0.05), both suffixes | 64/64 continuations (minimum M 0.051) | all required |
-| Diagnostic L > 0 (red favoured) | 62/64 (the other 2 are L = 0.000); median 1.19 nats, range 0.00–2.13 | — |
-| Both host margins ≥ 0.30, red-expected prefixes | 15/16 | — |
-| Both host margins ≥ 0.30, blue-expected prefixes | 0/16 | — |
+| Overall red offset (mean L) | +1.04 | +1.05 |
+| First-mentioned person is red | +1.37 | +0.71 |
+| Referent tracking (expected colour red vs blue) | +0.23 | +0.18 |
+| Subject is the first-mentioned person | −0.09 | −0.21 |
+| Name or identity main effects | ≤ 0.07 | ≤ 0.07 |
 
-The pass marks follow the expected colour, not the referent or the host order. That pattern is a fixed-colour answer bias of the model's behaviour on this template. The readout separated the host-relative referent on fresh groups, but calibration requires the behavioural answer and the readout to agree. A readout that tracks the referent while the answer ignores it cannot qualify as an instrument for the planned interchange bridge. The protocol fixed this branch in advance: "Failed calibration stops before source/evaluation calls, at 128 calls including fit … Neither failure permits tuning."
+The model's colour preference is mostly a red offset plus a primacy preference for the first-mentioned person's colour, with weak tracking of the explicitly named referent. Within matched pairs that differ only in the referent, the expected-colour difference was positive in 13/16 pairs on suffix 1 (mean +0.23 nats) and 8/16 on suffix 2 (6 zero, mean +0.18). Only 2/16 and 1/16 pairs reached 0.60 nats. The answer therefore tracks the referent weakly rather than ignoring it. A last-colour heuristic is contradicted.
 
-Limits:
+Red-plus-blue mass was small: median 0.116 on suffix 1 and 0.103 on suffix 2, with a minimum of 0.0511 against the 0.05 floor. " red" was the single most likely token in 17/32 suffix-1 branches and 0/32 suffix-2 branches, where " the" led in 29/32; " blue" never led. So the model **favoured** red over blue; it did not simply answer red.
 
-- These are 32 dependent prefixes from four authored groups of one template, so no population interval applies.
-- The readout's 32/32 is a supporting observation, not a qualification: calibration is a conjunction, and the readout is not ground-truth internal meaning.
-- The red preference fits a colour-token prior. The study does not test that or any other cause, and the template and colour words are fixed.
+The protocol's logical comparisons (line 68) on the 32 calibration prefixes:
+
+| Rule | Prefixes it gets right | Sign agreement with the model (64 continuations, ties excluded) | Agreement with the observed pass marks |
+|---|---|---|---|
+| Fixed red | 16/32 | 62/64 | 31/32 |
+| Fixed blue | 16/32 | 0/64 | not tabulated |
+| First-mentioned colour | 16/32 | 32/64 | 17/32 |
+| Last-mentioned colour | 16/32 | 30/64 | not tabulated |
+| Ideal referent | 32/32 | not tabulated | not tabulated |
+
+The observed 15/32 sits below every constant rule's 16/32. Its 15/16 and 0/16 split is one prefix short of fixed red.
+
+**BF16 resolution.** Red and blue logits lie between 17.25 and 20.375, so L moves in steps of 0.125 nats. The 0.30-nat margin therefore acts as 0.375. The decision is robust to this: every blue-expected prefix has a branch at margin −0.375 or worse, and only one passing branch (cal01 o1h0i0, suffix 1, at 0.375) is within one step.
+
+**Readout caveats.** In these clear prefixes the class is fully determined by a surface cue: whether the subject name repeats the first- or second-mentioned name. A shallow "which earlier name does this token repeat" feature would also score 32/32, and nothing here speaks to ambiguous pronoun hosts. R also carries a first-mentioned-colour shift of about +0.35 anchor units, 18% of the 1.96 class separation. By class, FIRST averages 1.03 when the first person is red and 0.65 when blue; SECOND averages −0.95 and −1.28. R is therefore not a pure referent coordinate, and the shift exceeds the bridge's 0.25 tolerance on donor-swap changes in R. The 50% two-colour sign baseline is not the right comparator for a fitted three-outcome readout; none was pre-specified, such as a label-permuted fit, so no chance value is claimed for the 32/32.
+
+**Implication.** Calibration requires the answer and the readout to agree. On this template, without a chat template, Qwen2.5-1.5B's next-token colour preference does not reliably reflect even an explicitly named referent, because primacy and the red offset swamp it. The behavioural channel therefore cannot serve as ground truth here, and the instrument cannot qualify for the planned interchange bridge. The protocol fixed this branch in advance: "Failed calibration stops before source/evaluation calls, at 128 calls including fit … Neither failure permits tuning."
+
+This closes the finite instance as a failed instrument. It does not test introspection or self-report. Because the bridge never ran, it also says nothing about whether past-only transplants carry a referent. The four calibration groups are now exposed. Whether the red offset is a lexical prior on " red" or a template artefact cannot be told apart, because there is no other colour pair or context-free control. These are 32 dependent prefixes from four authored groups of one template, so no population interval applies.
 
 ## Execution
 
@@ -68,7 +84,7 @@ Orchestrator notice used for timing (verbatim):
 
 > Your window is open: 9.81 GiB free at 15:36:51Z (21:06:51 IST), and no Perception Python process over 0.3 GiB is running on the laptop. Perception's heavy job has ended. I hold all heavy Perception work off the laptop until 16:17Z (21:47 IST), or until you report done, whichever is first.
 
-No off-log memory reading was taken between the freeze and the launch; that statement is not digest-bound. The run used a single invocation, executed as a tracked background task of this session because its 30-minute cap exceeds a foreground tool call. It was not detached, and no other invocation ran.
+No off-log memory reading was taken between the freeze and the launch; that statement is not digest-bound. **Logged deviation:** the amendment says to run in the foreground; the single invocation ran as a tracked background task of this session, because its 30-minute cap exceeds a foreground tool call. It was attended and not detached, no other invocation ran, and validity is unaffected. The log's "Sliding Window Attention" warning is spurious: transformers 4.51.3 prints it from the window size alone, while sliding is applied only when `use_sliding_window` is true, and it is false here.
 
 ## Provenance
 
@@ -77,6 +93,6 @@ No off-log memory reading was taken between the freeze and the launch; that stat
 - **Software:** Python 3.12.10, torch 2.6.0+cpu, transformers 4.51.3, safetensors 0.5.3, tokenizers 0.21.1, on Windows 11 10.0.26300.
 - **Raw outputs:** 42,265,794 B, kept outside git at `D:/ic-data/referent-payload-v1-qwen15-resource2`. The [manifest](manifest.json) lists every digest.
 - **Analysis command:** `D:/ic-data/venv/Scripts/python.exe -B pilot/reference/adjudicate_referent_v1_resource2.py --audit D:/ic-data/referent-payload-v1-qwen15-resource2 --manifest-sha256 a8c3fe1fd26654a7b03ec996ab1bdb16e5cf9c1fd0f4cd99fce4e6b995ffadc2`.
-- **Decomposition:** recomputed from `derived.json`, `ledger.json` and `summary.json` with the inline script recorded in the manifest.
+- **Decomposition and effects:** independently reconstructed from the raw tensors by the reviewer's [recon.py and analyze.py](../../reviews/referent-payload-result-v1-scripts/). Run `D:/ic-data/venv/Scripts/python.exe -B docs/reviews/referent-payload-result-v1-scripts/recon.py SCRATCH_DIR`, then `analyze.py SCRATCH_DIR`.
 
-A fresh independent raw result review is pending.
+The [fresh independent raw result review](../../reviews/referent-payload-result-v1.md) reproduced every count from the raw tensors and found no validity-critical defect. It corrected the interpretation above.

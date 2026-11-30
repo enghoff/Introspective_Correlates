@@ -22,6 +22,7 @@
     "tied_continuations": 2,
     "both_margins_ge_0_30_red_expected": [15, 16],
     "both_margins_ge_0_30_blue_expected": [0, 16],
+    "reconstruction_scripts": "docs/reviews/referent-payload-result-v1-scripts/{recon.py,analyze.py}",
     "command": "inline Python over D:/ic-data/referent-payload-v1-qwen15-resource2/{ledger,derived,summary}.json: per calibration row, R class vs row['class'] (FIRST if R>=.25, SECOND if R<=-.25); host margin = L if color_index==0 else -L for both diagnostic suffixes; coverage mass>=.05"
   },
   "resources": {"minimum_windows_free_bytes": 6585344000, "maximum_working_set_bytes": 3877224448, "maximum_private_bytes": 3980849152, "elapsed_scoring_seconds": 58.89100000000326},
@@ -50,5 +51,5 @@
     "D:/ic-data/referent-payload-v1-qwen15-resource2-adjudication.exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
   },
   "analysis_command": "D:/ic-data/venv/Scripts/python.exe -B pilot/reference/adjudicate_referent_v1_resource2.py --audit D:/ic-data/referent-payload-v1-qwen15-resource2 --manifest-sha256 a8c3fe1fd26654a7b03ec996ab1bdb16e5cf9c1fd0f4cd99fce4e6b995ffadc2",
-  "independent_result_review": "pending"
+  "independent_result_review": "docs/reviews/referent-payload-result-v1.md; reproduced from raw tensors; no validity-critical defect"
 }
