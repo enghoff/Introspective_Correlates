@@ -1,0 +1,230 @@
+{
+  "status": "completed_580_calls_production_and_independently_reconstructed",
+  "code_commit": "3a7bd37a6578ee9c2cb77471e43927556b262e19",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "completed_manifest_sha256_captured_by_launcher": "1159ce54c531498f2c5c3c2b52098f3b5bd3c2e5f5390fe710df0e4759c6fead",
+  "terminal": {
+    "command": [
+      "D:\\ic-data\\venv\\Scripts\\python.exe",
+      "D:\\introspective-correlates\\pilot\\routing\\run_routing_v1.py",
+      "--model-dir",
+      "D:/ic-data/qwen-1.5b-instruct",
+      "--output",
+      "D:\\ic-data\\causal-role-routing-v1-1-qwen15-attempt1"
+    ],
+    "pid": 3448,
+    "started_utc": "2026-11-30T07:45:27.129991+00:00",
+    "ended_utc": "2026-11-30T07:48:51.046821+00:00",
+    "elapsed_seconds": 203.90700000000652,
+    "timeout_seconds": 840,
+    "timed_out": false,
+    "exit_code": 0,
+    "child_reaped": true,
+    "console_sha256": "67b9344172b948f80345b6db1259a2e65ba5eb9f6b3da4c0d2985f274d089a2d",
+    "captured_manifest_sha256": "1159ce54c531498f2c5c3c2b52098f3b5bd3c2e5f5390fe710df0e4759c6fead",
+    "launcher_sha256": "2a6cc93522a4b96ead49c4b773617228388a31821599f3a9843434a97a6a4c53",
+    "pre_spawn": {
+      "window_sha256": "91ef40441ab98845ed206d8bc385b3438a6a146c17f387aee63cba84a6de0582",
+      "launch_delay_upper_bound_seconds": 0.062000000005355105,
+      "checked_utc": "2026-11-30T07:45:27.129991+00:00"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-1-qwen15-attempt1\\manifest.json",
+      "bytes": 62289,
+      "sha256": "1159ce54c531498f2c5c3c2b52098f3b5bd3c2e5f5390fe710df0e4759c6fead"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-1-qwen15-attempt1\\summary.json",
+      "bytes": 61998,
+      "sha256": "6adc2805cc48c5c8f92fbf793c5302b3a145c3d96e1804527c507c13a4eaa926"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-1-qwen15-attempt1\\derived.json",
+      "bytes": 404299,
+      "sha256": "b0dc6d12a6ef4be21d012b7265411004640e1ddae7c233804b5a222a2976fbac"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-1-qwen15-attempt1.log",
+      "bytes": 1252,
+      "sha256": "67b9344172b948f80345b6db1259a2e65ba5eb9f6b3da4c0d2985f274d089a2d"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-1-qwen15-attempt1-exit.json",
+      "bytes": 1050,
+      "sha256": "8b85ab1c5b394de400f9cde32363f38b5e9abdc76b9f1bc69266048c9881c63a"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-1-qwen15-attempt1-headroom.json",
+      "bytes": 6916,
+      "sha256": "91ef40441ab98845ed206d8bc385b3438a6a146c17f387aee63cba84a6de0582"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-1-qwen15-attempt1-readiness-launch.json",
+      "bytes": 2977,
+      "sha256": "49319c51de7001521d3d78e2c0d21fa22e5499f00dde29d18a0fa1636bb6d2c1"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-1-analysis\\authority-snapshot-sha256.json",
+      "bytes": 642,
+      "sha256": "45e69dfb7cafa063c511827d3987ab5176c24405c583a97cc946249504d8004d"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-1-analysis\\cross-attempt-raw-gate.json",
+      "bytes": 7159,
+      "sha256": "e6e5df7c989c6d7717f5460eb302bee7fec61c1881050caf1439eeda2294d63f"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-1-analysis\\production-audit.json",
+      "bytes": 174,
+      "sha256": "c0ffffb65c50bed63aaf9c24797e449d9adfe1f00757bff6807502d8b97e10f7"
+    },
+    {
+      "path": "D:\\ic-data\\causal-role-routing-v1-1-analysis\\compact-result.json",
+      "bytes": 2935,
+      "sha256": "d28fd5354b441ea02db97289fa0f011703a14d17f4db03d05f05be3a553103c9"
+    }
+  ],
+  "compact_result": {
+    "calibration": {
+      "eligible": 32,
+      "successes": 31,
+      "by_group": {
+        "cousin-teacher": 8,
+        "neighbor-doctor": 8,
+        "partner-merchant": 8,
+        "supervisor-driver": 7
+      },
+      "by_label": {
+        "H": 15,
+        "L": 16
+      },
+      "by_cell": {
+        "SS": 8,
+        "SP": 7,
+        "PS": 8,
+        "PP": 8
+      },
+      "passes": true
+    },
+    "evaluation_groups": 4,
+    "route_successes_out_of_4": {
+      "a": 0,
+      "b": 0
+    },
+    "joint_successes_out_of_4": 0,
+    "routing_passes": false,
+    "clear_successes_out_of_4": {
+      "a": 1,
+      "b": 2
+    },
+    "nuisance_mean_Q": {
+      "irrelevant": [
+        -0.20703125,
+        -0.19140624999999997,
+        -0.19140625000000003
+      ],
+      "wrong": [
+        -0.078125,
+        -0.046875,
+        -0.05859375
+      ]
+    },
+    "specificity_passes": false,
+    "decision": "close_failed_validity_bridge",
+    "natural_attachment_qualified": false,
+    "histories_qualified": false,
+    "reports_tested": false,
+    "route_descriptive_stats": {
+      "a": {
+        "Q_mean_by_inflection": [
+          -0.023437499999999917,
+          0.023437499999999972,
+          5.551115123125783e-17
+        ],
+        "Q_range_over_12_group_inflection_cells": [
+          -0.1250000000000001,
+          0.2499999999999999
+        ],
+        "shape_passes_out_of_12": 0,
+        "aligned_number_cells_by_group_out_of_4": {
+          "advisor-farmer": 2,
+          "brother-pilot": 0,
+          "coach-swimmer": 0,
+          "student-painter": 0
+        },
+        "coverage_groups_out_of_4": 3,
+        "plus_H_slope_range": [
+          1.3593749999999996,
+          2.046875
+        ],
+        "plus_noncontroller_L_abs_slope_range": [
+          2.515625,
+          5.484375
+        ],
+        "minus_L_slope_range": [
+          2.625,
+          5.109375
+        ],
+        "minus_noncontroller_H_abs_slope_range": [
+          1.140625,
+          1.796875
+        ]
+      },
+      "b": {
+        "Q_mean_by_inflection": [
+          0.16015625000000014,
+          0.1679687500000001,
+          0.1289062500000001
+        ],
+        "Q_range_over_12_group_inflection_cells": [
+          -0.12499999999999989,
+          0.32812500000000033
+        ],
+        "shape_passes_out_of_12": 0,
+        "aligned_number_cells_by_group_out_of_4": {
+          "advisor-farmer": 0,
+          "brother-pilot": 0,
+          "coach-swimmer": 0,
+          "student-painter": 0
+        },
+        "coverage_groups_out_of_4": 3,
+        "plus_H_slope_range": [
+          1.2968750000000004,
+          2.140625
+        ],
+        "plus_noncontroller_L_abs_slope_range": [
+          2.40625,
+          5.421875
+        ],
+        "minus_L_slope_range": [
+          2.6875,
+          5.296875
+        ],
+        "minus_noncontroller_H_abs_slope_range": [
+          1.109375,
+          1.703125
+        ]
+      }
+    },
+    "runtime_resources_gib": {
+      "minimum_windows_free_bytes": 6.42108154296875,
+      "maximum_working_set_bytes": 3.6115684509277344,
+      "maximum_private_bytes": 3.7065963745117188
+    },
+    "readiness_gib": [
+      9.53079605102539,
+      10.089530944824219
+    ]
+  },
+  "independent_review": {
+    "path": "docs\\reviews\\routing-recovery-result-v1.md",
+    "bytes": 51315,
+    "sha256": "f07a00182c1c70bbceeec606ba4ef6ec32ceaa26a2723e4cab7e2af13448814f",
+    "disposition": "complete independent raw reconstruction agrees; no measurement-invalidating fault",
+    "manifest_files_verified": 600,
+    "maximum_complete_result_numeric_difference": 8.881784197001252e-16
+  }
+}
