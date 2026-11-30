@@ -18,13 +18,14 @@ import adjudicate_mapped_cpu_v1_resource as a
 
 GiB = 1024 ** 3
 WINDOW_START = datetime(2026, 11, 30, 15, 0, 0, tzinfo=timezone.utc)
-ACCEPT = ("valid", "earlier_failed_spot", "earlier_failed_spot_other_commit")
+ACCEPT = ("valid", "earlier_failed_spot")
 CASES = ("valid", "guard_exit", "timed_out", "not_reaped", "wrong_manifest", "stale",
          "source_changed", "commit_changed", "short_window", "low_sample", "bad_spacing", "changed_log",
          "original_wrapper_sources", "spot_low", "spot_missing_from_log", "spot_altered", "earlier_failed_spot",
          "earlier_failed_spot_other_commit", "earlier_passed_spot", "unnamed_output", "spot_after_window",
          "spot_stale_before_window", "earlier_lines_deleted", "spots_too_close", "receipt_missing_spot",
-         "earlier_line_marked_failed_but_above_floor")
+         "earlier_line_marked_failed_but_above_floor", "earlier_floor_field_altered", "earlier_line_too_old",
+         "reservation_missing", "reservation_mismatch", "sibling_attempt3_window", "sibling_attempt3_output")
 
 
 def line(index, when, free, commit="a" * 40):
@@ -67,6 +68,12 @@ def main():
             if case == "earlier_line_marked_failed_but_above_floor":
                 earlier = [dict(line(0, spot_time - timedelta(minutes=10), 8 * GiB), passed=False)]
                 final["index"] = 1
+            if case == "earlier_floor_field_altered":
+                earlier = [dict(line(0, spot_time - timedelta(minutes=10), 8 * GiB), passed=False, spot_floor_bytes=9 * GiB)]
+                final["index"] = 1
+            if case == "earlier_line_too_old":
+                earlier = [line(0, spot_time - timedelta(days=31), 6 * GiB)]
+                final["index"] = 1
             if case == "spots_too_close":
                 earlier = [line(0, spot_time - timedelta(minutes=1), 6 * GiB)]
                 final["index"] = 1
@@ -74,6 +81,13 @@ def main():
             sp = output.with_name(output.name + "-spots.jsonl")
             sp.write_text("".join(json.dumps(r) + "\n" for r in logged), encoding="utf-8")
             spots_sha256 = a.child.sha(sp)
+            if case != "reservation_missing":
+                reserved_spot = dict(final, available_physical_bytes=final["available_physical_bytes"] + 1) if case == "reservation_mismatch" else final
+                output.with_name(output.name + "-reservation.json").write_text(json.dumps({"spot": reserved_spot, "spots_sha256": spots_sha256}), encoding="utf-8")
+            if case == "sibling_attempt3_window":
+                (Path(scratch) / "mapped-cpu-preflight-v1-attempt3-headroom.json").write_text("{}", encoding="utf-8")
+            if case == "sibling_attempt3_output":
+                (Path(scratch) / "mapped-cpu-preflight-v1-attempt3").mkdir()
             if case == "earlier_lines_deleted":
                 sp.write_text(json.dumps(final) + "\n", encoding="utf-8")
             sources = a.wrapper.sources()
@@ -106,6 +120,7 @@ def main():
                     assert result["external"]["exit_code"] == 0 and result["external"]["readiness_samples"] == 61
                     assert result["spot_readings"] == len(logged) and result["failed_spots"] == len(logged) - 1
                     assert 0 <= result["spot_to_window_seconds"] <= 60
+                    assert "mapped-cpu-preflight-v1-attempt2-reservation.json" in result["attempt_inventory"]
             passed.append(case)
     print(json.dumps({"scope": "synthetic external receipts plus mocked completed artifact audit; no actual window or child", "count": len(passed), "passed": passed}, indent=2))
 

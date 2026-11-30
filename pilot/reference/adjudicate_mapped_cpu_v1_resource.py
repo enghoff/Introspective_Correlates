@@ -7,7 +7,7 @@ in-process; never import both adjudicators into one process.
 """
 
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sys
@@ -20,6 +20,18 @@ import launch_mapped_cpu_v1_resource as resource_wrapper
 reviewed.wrapper = resource_wrapper
 child = reviewed.child
 wrapper = resource_wrapper
+EARLIEST_UTC = datetime(2026, 11, 30, 14, 0, tzinfo=timezone.utc)  # 19:30 IST, before any freeze
+ATTEMPT1_FILES = {"mapped-cpu-preflight-v1-attempt1-headroom.json", "mapped-cpu-preflight-v1-attempt1-readiness-launch.json"}
+
+
+def siblings(output):
+    """No mapped attempt other than attempt1's two withheld files and attempt2's own records."""
+    own = output.name
+    extra = sorted(p.name for p in output.parent.glob("mapped-cpu-preflight-v1-attempt*")
+                   if p.name not in ATTEMPT1_FILES and not (p.name == own or p.name.startswith(own + "-") or p.name.startswith(own + ".")))
+    if extra:
+        raise ValueError(f"other mapped attempt records exist: {extra}")
+    return sorted(p.name for p in output.parent.glob("mapped-cpu-preflight-v1-attempt*"))
 
 
 def spot_log(output, receipt, window):
@@ -32,22 +44,27 @@ def spot_log(output, receipt, window):
     times = [datetime.fromisoformat(s["measured_utc"]) for s in spots]
     if (any(s["index"] != i for i, s in enumerate(spots))
             or any((b - a).total_seconds() < resource_wrapper.MIN_SPACING_SECONDS for a, b in zip(times, times[1:]))
-            or times[-1] >= resource_wrapper.DEADLINE_UTC):
-        raise ValueError("spot sequence violates index, spacing or deadline")
+            or times[0] < EARLIEST_UTC or times[-1] >= resource_wrapper.DEADLINE_UTC
+            or any(s["spot_floor_bytes"] != resource_wrapper.SPOT_FLOOR or s["code_commit"] != receipt["code_commit"] for s in spots)):
+        raise ValueError("spot sequence violates index, spacing, deadline, floor or commit")
     passed = [s for s in spots if s["passed"] is not False]
     record = receipt["spot"]
     if (len(passed) != 1 or passed[0] is not spots[-1] or not child.exact(spots[-1], record)
             or record["passed"] is not True or type(record["available_physical_bytes"]) is not int
             or record["available_physical_bytes"] < resource_wrapper.SPOT_FLOOR
             or record["spot_floor_bytes"] != resource_wrapper.SPOT_FLOOR or record["code_commit"] != receipt["code_commit"]
-            or any(s["available_physical_bytes"] >= s["spot_floor_bytes"] for s in spots[:-1])):
+            or any(type(s["available_physical_bytes"]) is not int or s["available_physical_bytes"] >= resource_wrapper.SPOT_FLOOR for s in spots[:-1])):
         raise ValueError("invalid spot precondition")
+    reservation_path = output.with_name(output.name + "-reservation.json")
+    if not child.exact(child.strict(reservation_path.read_text(encoding="utf-8")),
+                       {"spot": record, "spots_sha256": receipt["spots_sha256"]}):
+        raise ValueError("reservation does not match the passing spot")
     gap = (datetime.fromisoformat(window["started_utc"]) - times[-1]).total_seconds()
     if not 0 <= gap <= 60:
         raise ValueError("passing spot does not immediately precede the window")
     return {"spot_precondition": record, "spot_readings": len(spots), "failed_spots": len(spots) - 1,
             "spot_to_window_seconds": gap, "spot_commits": sorted({s["code_commit"] for s in spots}),
-            "spots_sha256": receipt["spots_sha256"]}
+            "spots_sha256": receipt["spots_sha256"], "reservation_sha256": child.sha(reservation_path)}
 
 
 def adjudicate(output, digest, *, allow_fixture=False):
@@ -62,9 +79,10 @@ def adjudicate(output, digest, *, allow_fixture=False):
         receipt = child.strict(resolved.with_name(resolved.name + "-readiness-launch.json").read_text(encoding="utf-8"))
         window = child.strict(resolved.with_name(resolved.name + "-headroom.json").read_text(encoding="utf-8"))
         spots = spot_log(resolved, receipt, window)
-    except (KeyError, TypeError, IndexError) as error:
+        inventory = siblings(resolved)
+    except (KeyError, TypeError, IndexError, FileNotFoundError) as error:
         raise ValueError(f"malformed spot evidence: {error!r}") from error
-    return {**result, **spots, "resource_disposition": "docs/mapped-cpu-resource-disposition-v1.md"}
+    return {**result, **spots, "attempt_inventory": inventory, "resource_disposition": "docs/mapped-cpu-resource-disposition-v1.md"}
 
 
 def main():

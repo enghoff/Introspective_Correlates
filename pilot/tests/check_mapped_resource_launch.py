@@ -25,7 +25,8 @@ NAME = "mapped-cpu-preflight-v1-attempt2"
 CASES = ("ready", "slow_receipt", "slow_log_open", "stale", "not_ready", "source_changed",
          "source_changed_at_spawn", "commit_changed_at_spawn", "spot_low", "spot_exact_floor",
          "interrupted_then_reinvoke", "wrong_output_name", "other_window_exists", "spots_exhausted",
-         "spot_too_soon", "earlier_failed_spot_then_pass", "deadline_passed", "broken_gate_spot_floor_zero")
+         "spot_too_soon", "earlier_failed_spot_then_pass", "deadline_passed", "broken_gate_spot_floor_zero",
+         "rerun_after_log_deleted", "rerun_after_reservation_deleted")
 
 
 def failed_line(index, minutes_ago):
@@ -47,7 +48,7 @@ def run_case(case, scratch):
         spots_path.write_text("".join(json.dumps(r) + "\n" for r in prior), encoding="utf-8")
     if case == "other_window_exists":
         (scratch / "mapped-cpu-preflight-v1-attempt3-headroom.json").write_text("{}", encoding="utf-8")
-    interrupted = [case == "interrupted_then_reinvoke"]
+    interrupted = [case in ("interrupted_then_reinvoke", "rerun_after_log_deleted", "rerun_after_reservation_deleted")]
 
     def ready(path):
         state["windows"] += 1
@@ -99,7 +100,11 @@ def run_case(case, scratch):
          patch.object(w.time, "monotonic", lambda: clock[0]), patch.object(w, "save", save), \
          patch.object(Path, "open", open_path), patch.object(w.subprocess, "Popen", popen), \
          contextlib.redirect_stdout(io.StringIO()):
-        for _ in range(2 if case == "interrupted_then_reinvoke" else 1):
+        for attempt in range(2 if interrupted[0] else 1):
+            if attempt == 1 and case == "rerun_after_log_deleted":
+                spots_path.unlink()
+            if attempt == 1 and case == "rerun_after_reservation_deleted":
+                (scratch / (NAME + "-reservation.json")).unlink()
             try:
                 codes.append(w.main(target))
             except KeyboardInterrupt:
@@ -116,12 +121,16 @@ def main():
             output, spots_path, state, spot_value, codes = run_case(case, Path(scratch))
             receipt_path = output.with_name(output.name + "-readiness-launch.json")
             spots = [json.loads(line) for line in spots_path.read_text(encoding="utf-8").splitlines()] if spots_path.exists() else []
-            refused = {"source_changed": "source changed", "interrupted_then_reinvoke": "consumed the single window",
+            refused = {"source_changed": "source changed", "interrupted_then_reinvoke": "preserve existing",
+                       "rerun_after_log_deleted": "preserve existing", "rerun_after_reservation_deleted": "consumed the single window",
                        "wrong_output_name": "named attempt2", "other_window_exists": "another mapped readiness window",
                        "spots_exhausted": "exhausted", "spot_too_soon": "five minutes", "deadline_passed": "deadline"}
-            if case == "interrupted_then_reinvoke":
-                assert codes[0] == "KeyboardInterrupt" and refused[case] in codes[1], codes
-                assert state["windows"] == 1 and state["spawned"] == 0 and len(spots) == 1 and spots[0]["passed"] is True
+            if case in ("interrupted_then_reinvoke", "rerun_after_log_deleted", "rerun_after_reservation_deleted"):
+                # A passing spot writes two records (log line and exclusive reservation);
+                # deleting either one alone still refuses a second window.
+                assert codes[0] == "KeyboardInterrupt" and refused[case] in codes[1], (case, codes)
+                assert state["windows"] == 1 and state["spawned"] == 0
+                assert len(spots) == (0 if case == "rerun_after_log_deleted" else 1)
             elif case == "broken_gate_spot_floor_zero":
                 # Deliberately broken control: removing the floor must let a low spot launch,
                 # proving the ordinary spot_low case depends on the gate.
@@ -145,6 +154,10 @@ def main():
                 receipt = json.loads(receipt_path.read_bytes())
                 assert receipt["spot"] == spots[-1] and spots[-1]["passed"] is True and spots[-1]["index"] == len(spots) - 1
                 assert receipt["spots_sha256"] == w.sha(spots_path)
+                reservation = json.loads((output.parent / (NAME + "-reservation.json")).read_bytes())
+                assert reservation == {"spot": spots[-1], "spots_sha256": receipt["spots_sha256"]}
+                if "command" in receipt:
+                    assert receipt["command"][-1] == str(output.resolve())
                 launched = expected == 0
                 assert state["spawned"] == (1 if launched else 0)
                 assert receipt["model_launched"] is launched

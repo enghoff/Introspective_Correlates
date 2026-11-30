@@ -79,10 +79,12 @@ def main(output):
     output = output.resolve()
     if output != ATTEMPT.resolve():
         raise ValueError("this disposition permits only the named attempt2 output")
+    output = ATTEMPT.resolve()  # canonical spelling for the bound child command
     window_path = output.with_name(output.name + "-headroom.json")
     receipt_path = output.with_name(output.name + "-readiness-launch.json")
     spots_path = output.with_name(output.name + "-spots.jsonl")
-    reserved = [output, window_path, receipt_path, output.with_suffix(".log"), output.with_name(output.name + "-exit.json")]
+    reservation_path = output.with_name(output.name + "-reservation.json")
+    reserved = [output, window_path, receipt_path, reservation_path, output.with_suffix(".log"), output.with_name(output.name + "-exit.json")]
     if any(path.exists() for path in reserved):
         raise ValueError("preserve existing attempt/window/launch records")
     if other_windows(output):
@@ -106,17 +108,21 @@ def main(output):
     frozen_sources = sources()
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     free = spot()
-    record = {"index": len(earlier), "measured_utc": datetime.now(timezone.utc).isoformat(),
+    measured = datetime.now(timezone.utc)
+    record = {"index": len(earlier), "measured_utc": measured.isoformat(),
               "available_physical_bytes": free, "spot_floor_bytes": SPOT_FLOOR,
-              "passed": free >= SPOT_FLOOR, "code_commit": commit}
+              "passed": free >= SPOT_FLOOR and measured < DEADLINE_UTC, "code_commit": commit}
     with spots_path.open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(record, allow_nan=False) + "\n")
         stream.flush()
         os.fsync(stream.fileno())
-    if free < SPOT_FLOOR:
+    if not record["passed"]:
         print(json.dumps({"spot_withheld": record, "window_consumed": False}, indent=2), flush=True)
         return 79
     spots_sha256 = sha(spots_path)
+    # A second reserved record of the passing spot: re-opening the instance would
+    # require deleting both this file and the passing log line.
+    save(reservation_path, {"spot": record, "spots_sha256": spots_sha256}, initial=True)
     started = time.monotonic()
     native_status = check_headroom.check(window_path)
     window = json.loads(window_path.read_bytes())

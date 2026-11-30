@@ -117,3 +117,60 @@ The investigator reran the reviewer's `corrupt_wrap.py` and `corrupt_adj.py` aga
 - The original 33 mapped launch, adjudication, readiness and guard checks are unchanged and pass.
 
 A focused second round is required before freezing, because V1 and V2 changed source.
+
+## Round 2 (focused)
+
+30 November 2026. Reviewer: a fresh read-only Claude general-purpose subagent, used again as the fallback because Codex was out of credit until 22:30 IST. Reviewed snapshot `578dcfd0fc001866abb3327a8f93ba91c09f610f`, clean tree. The prompt asked whether the round-1 repairs resolve V1-V3, M1-M3, the freeze check and `KeyError`, and whether they add new validity-critical defects. It asked for corruptions covering crash points, hand-edited logs, path spellings, adjudicator acceptance, the real freeze line, byte identity at `89aea65` and wording. Hard limits were as in round 1.
+
+### Response record (condensed, not verbatim)
+
+No validity-critical defect is reachable by an ordinary run, crash or operator abort. Crashes at six points (after the spot fsync, mid-window, after the window file, before the initial receipt, before the receipt update, and in the pre-spawn check) each give 0 extra windows and 0 children on re-invocation.
+
+Byte identity holds: the git blobs at `89aea65` and HEAD are equal for all of `pilot/mapped/*`, the original wrapper and adjudicator, the headroom helper, `resources.py`, `launch.py`, and the base protocol and analysis guide. The real draft was refused by the frozen check. A temp copy with the exact status line passes, and the base protocol passes. The mutation claim was verified: exactly six cases fail with the lenient spot check.
+
+Moderate findings:
+
+- **R2-1. A deleted or hand-edited spot log after an interrupted window permits a second window, and the adjudicator accepts it.** Suggested fixes: an exclusive reservation file in the reserved list, disclosure of the dependence, and archiving all console outputs.
+- **R2-2. The original wrapper still runs on a new name.** The resource adjudicator did not look for sibling attempts. Suggested fixes: prohibit the original scripts for any output, refuse sibling `attempt*` records, and record the inventory.
+- **R2-3. Earlier failed lines were judged against their own logged floor, not the fixed 7.0 GiB.** No earliest-date bound applied.
+- **R2-4. The authority basis does not address AGENTS.md's "keep study stopping rules … intact"**, which only the owner can settle. The orchestrator instruction was absent from `decisions.md`, and `plan.md` and `decisions.md` were still stale.
+
+Minor issues:
+
+- No lock, so overlapping invocations spend the instance, though visibly.
+- A deadline straddle, because the wrapper checked `now` taken before the spot.
+- The fixed date in the status line.
+- The disposition bytes are bound, so audit before editing it.
+- The spot gate also conditions the guard pass.
+- The window-check wording was narrower than stated.
+- Orchestrator notices should be preserved verbatim.
+- Case-variant paths resolve equal but would fail the adjudicator's exact command comparison.
+
+Resolved: V1 for ordinary interruption, V3 in substance, M1, M2's digest, timing, deletion, post-window and index checks, M3 for throughput, the exact freeze line, and `KeyError`. Partly unresolved: R2-1 to R2-4 and M3 for the guard.
+
+Reviewer scratch scripts are in `…\scratchpad\r2\` (`frozen_paths.py`, `paths2.py`, `crash_points.py`, `adj_corrupt.py`, `mutation_and_race.py`, `real_frozen_gate.py`), outside git. Reviewed digests: disposition draft `ab283aaa…8b3a`, resource wrapper `b3469e7d…058c`, resource adjudicator `6737da06…0081`.
+
+### Investigator answers
+
+- **R2-1. Fixed and disclosed.** A passing spot now also creates `…-attempt2-reservation.json` exclusively. That file is in the reserved list and equals `{spot, spots_sha256}`. The adjudicator requires it to match. Re-opening now needs both records deleted, and the disposition states that they must never be deleted or edited. Console output of every invocation is preserved.
+  - Controls: `rerun_after_log_deleted`, `rerun_after_reservation_deleted`, `reservation_missing` and `reservation_mismatch`.
+- **R2-2. Fixed.** The original scripts are prohibited for any output in this instance. The resource adjudicator refuses any `mapped-cpu-preflight-v1-attempt*` entry other than attempt1's two files and attempt2's own records, and reports the inventory. The original wrapper cannot itself be blocked, because it is byte-identical bound source.
+  - Controls: `sibling_attempt3_window` and `sibling_attempt3_output`.
+- **R2-3. Fixed.** Every line must carry `spot_floor_bytes == SPOT_FLOOR` and the receipt's commit. Earlier lines must read below the fixed 7.0 GiB. The first line must be measured after 30 November 19:30 IST. `earlier_failed_spot_other_commit` is now rejected.
+  - Controls: `earlier_floor_field_altered` and `earlier_line_too_old`.
+- **R2-4. Addressed in the disposition's new Authority section.**
+  - Resource limits and scientific stopping rules are unchanged; only a nonscientific scheduling count changes.
+  - The owner was told the plan was one more window gated on a 7.0 GiB spot, and then directed resource coordination for it with the orchestrator.
+  - The amendment is void if the owner disagrees. This is reported to the owner, not treated as explicit approval.
+  - `decisions.md` and `plan.md` are updated in the freeze commit.
+- **Deadline straddle. Fixed.** `passed` now requires the reading's own timestamp to precede the deadline.
+- **Case-variant paths. Fixed.** After the equality check, the wrapper uses the canonical `ATTEMPT` path.
+- **Remaining minor items.** Disclosed in the disposition: no lock, so the wrapper is run in the foreground one invocation at a time; audit before any disposition edit; the guard pass is conditional on the spot; precise window-check wording; orchestrator notices preserved verbatim. The fixed date in the status line is accepted, because the freeze happens on 30 November.
+
+**Controls after repair:**
+
+- Launch: 23 cases.
+- Adjudication: 32 cases.
+- The original 33 checks are unchanged and pass.
+
+There will be no third round. No validity-critical disagreement remains, and the repairs are covered by named controls.
