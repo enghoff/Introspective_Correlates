@@ -1,0 +1,108 @@
+{
+  "schema": "mapped-cpu-engineering-round1-corrections-v1",
+  "evidence_kind": "software_only_no_installed_model_forward",
+  "controls": {
+    "tiny_model": 27,
+    "retained_artifact": 23,
+    "mock_launch": 8,
+    "mock_resources": 8,
+    "mock_headroom": 5,
+    "mock_joint_adjudication": 12,
+    "total": 83
+  },
+  "source_files": {
+    "pilot/mapped/check_artifacts.py": {
+      "sha256": "3e6ff2b861aa7823af8737a72e070cce8d7314ec2cb63744469b5d53826bcb6c",
+      "bytes": 8508
+    },
+    "pilot/mapped/check_loader.py": {
+      "sha256": "725b30121b9f9f8d2c05f8aed7107067ab089cf446a7266c6dbcaa9d9d19d82e",
+      "bytes": 8271
+    },
+    "pilot/mapped/loader.py": {
+      "sha256": "2f0cb77573534fa28035b4ca9e17f16e2768b6d322f7ec1fa466de50a4206c46",
+      "bytes": 9000
+    },
+    "pilot/mapped/mapped_resources.py": {
+      "sha256": "ea9659afef3ce97260f3fd355006c2a001813747231c6afcfa9ab77bc9d2a30e",
+      "bytes": 817
+    },
+    "pilot/mapped/run_mapped_preflight_v1.py": {
+      "sha256": "67738549bc3ba5c24ae92ba6b76f837104979f6a886e54e414cec5e7320e568f",
+      "bytes": 16611
+    },
+    "pilot/reference/check_mapped_headroom.py": {
+      "sha256": "2810feac407dca643327cb990524da17c1a4f5e4dd8a1ce8d43c045a322f73d0",
+      "bytes": 2172
+    },
+    "pilot/reference/launch_mapped_cpu_v1.py": {
+      "sha256": "11b56fcb46a976b43dac41ad70a8448471dfae713e2a76cc08c52d5944da71ca",
+      "bytes": 6139
+    },
+    "pilot/reference/adjudicate_mapped_cpu_v1.py": {
+      "sha256": "7363e79d394adc02581849dc3940c6f52a7c1dbc2741595f9a594fd723063cfd",
+      "bytes": 5148
+    },
+    "pilot/tests/check_mapped_adjudication.py": {
+      "sha256": "74abc48b39ec750b3a027f008264179c3906662652c3837893935fdd44e25b37",
+      "bytes": 4548
+    },
+    "pilot/tests/check_mapped_headroom.py": {
+      "sha256": "c220d56d92176591ef73f6b3da634f1456cd3ef80b1229282c88ec19d9e6f8f8",
+      "bytes": 2149
+    },
+    "pilot/tests/check_mapped_launch.py": {
+      "sha256": "536cb70dd703252baf2e8055ab71b3fd3d1abad65d1b94be83b129266924749c",
+      "bytes": 4538
+    },
+    "pilot/tests/check_mapped_resources.py": {
+      "sha256": "f1cc49f83c71c243aabd01d28ac23feb5f54e85bc9b2b5dacb3e1dce0e0852c2",
+      "bytes": 1756
+    },
+    "pilot/reference/launch.py": {
+      "sha256": "2a6cc93522a4b96ead49c4b773617228388a31821599f3a9843434a97a6a4c53",
+      "bytes": 2621
+    },
+    "pilot/resources.py": {
+      "sha256": "94cb7fc5a044ae91ed566120b5749af42dafbda3fccc12b34977375adb18d049",
+      "bytes": 4042
+    },
+    "docs/mapped-cpu-preflight-v1.md": {
+      "sha256": "536a9cc1be4f0d1190ad609002f9008905d5f3bce6362389b64189a2cde2010a",
+      "bytes": 10953
+    }
+  },
+  "external_files": {
+    "D:\\ic-data\\mapped-cpu-v1-preparation\\controls-v3\\controls.json": {
+      "sha256": "ea2abff0d2e93a7298bef1b499ac3ce0f9ec78d8176215186608a849c8b49851",
+      "bytes": 1264
+    },
+    "D:\\ic-data\\mapped-cpu-v1-preparation\\artifact-controls-v5\\controls.json": {
+      "sha256": "4c4db90db6e37a24f7249509aa022b86d0e541d26e437e9a879fb772cdb14e06",
+      "bytes": 1061
+    },
+    "D:\\ic-data\\mapped-cpu-v1-preparation\\artifact-controls-v5\\complete\\manifest.json": {
+      "sha256": "6d84c61a5e317c928e52f5cefa786c042491333e65a0ceda0754e99f7a19653b",
+      "bytes": 4383
+    },
+    "D:\\ic-data\\mapped-cpu-v1-preparation\\mock-adjudication-v1.json": {
+      "sha256": "bee23550481f88a5423ffd3c1218e80f65de4832f119b02beca5e17ec81f8247",
+      "bytes": 384
+    },
+    "D:\\ic-data\\mapped-cpu-v1-preparation\\root-timing-fault-before.json": {
+      "sha256": "8ad292918fe11f53b9a487dfa1f0c76d22ed1422b9af61482d4e0e5924d97f18",
+      "bytes": 936
+    },
+    "D:\\ic-data\\mapped-cpu-v1-preparation\\root-terminal-fault-before.json": {
+      "sha256": "74f455209521dc30eeeeff7d0fc2dd7b63ba5bf2fe9686e8af39f37935e0bda8",
+      "bytes": 1003
+    }
+  },
+  "complete_fixture_manifest_sha256": "6d84c61a5e317c928e52f5cefa786c042491333e65a0ceda0754e99f7a19653b",
+  "reproduced_faults_before_fix": [
+    "impossible nested trim119sec/elapsed.25sec accepted only under deliberately rebound scratch hashes; original digest rejects",
+    "child-only raw audit ignores adverse synthetic external sibling even at original child digest; missing combined disposition, not launcher failure"
+  ],
+  "repair": "nested timing consistency plus mandatory joint artifact/readiness/source/commit/digest/freshness/exit/timeout/reap/console adjudication",
+  "next": "one focused second/final engineering source review"
+}

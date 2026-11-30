@@ -31,6 +31,7 @@ def sha(path):
 
 def sources():
     paths = [Path(__file__), PROTOCOL, ROOT / "pilot/reference/launch.py",
+             ROOT / "pilot/reference/adjudicate_mapped_cpu_v1.py",
              ROOT / "pilot/reference/check_mapped_headroom.py", ROOT / "pilot/resources.py",
              *sorted((ROOT / "pilot/mapped").glob("*.py"))]
     return {p.resolve().relative_to(ROOT).as_posix(): sha(p) for p in paths}

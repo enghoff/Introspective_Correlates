@@ -129,6 +129,21 @@ def decide(raws,records,setup):
             "decision":"consider_separate_execution_amendment" if baseline_exact and repeat_exact and estimate<=1500 else "close_mapped_execution_instance"}
 
 
+def check_times(summary,records):
+    values=[summary[k] for k in ("elapsed_seconds","setup_seconds","trim_seconds")]
+    forwards=[r["forward_seconds"] for r in records]
+    if any(type(v) not in (int,float) or not math.isfinite(v) or not 0<=v<120 for v in values+forwards):
+        raise ValueError("invalid timing")
+    elapsed,setup,trim=values
+    active=math.fsum([setup,*forwards])
+    # Only addition/subtraction roundoff in nested clock intervals is allowed;
+    # one microsecond is not a parity or planning tolerance.
+    slack=1e-6
+    if (setup>elapsed+slack or any(v>elapsed+slack for v in forwards)
+            or active>elapsed+slack or trim>elapsed+slack or trim>active+slack):
+        raise ValueError("inconsistent timing intervals")
+
+
 def run(model_dir,output):
     if "Status: frozen before installed-model inference." not in PROTOCOL.read_text(encoding="utf-8"):
         raise ValueError("engineering preflight is not frozen")
@@ -179,6 +194,7 @@ def run(model_dir,output):
              "storage_before":storage_before,"storage_after":storage_after,"trim_counts":expected,
              "trim_seconds":reader.trimmer.elapsed_seconds,"resources":guard.read(),"result":decide(raws,records,setup),
              "elapsed_seconds":time.monotonic()-started}
+    check_times(summary,records)
     write_json(output/"summary.json",summary)
     if sum(p.stat().st_size for p in output.rglob("*") if p.is_file())>64*1024**2:
         raise ValueError("engineering artifact reserve exceeded")
@@ -239,6 +255,7 @@ def audit(output,digest,*,allow_fixture=False):
                 or not exact(r["trim_counts_before"],previous) or not exact(r["trim_counts_after"],after)
                 or type(r["forward_seconds"]) not in (int,float) or not math.isfinite(r["forward_seconds"]) or not 0<=r["forward_seconds"]<120):raise ValueError("changed call/trim provenance")
         raw=load_bytes((output/path).read_bytes());check_raw(raw,r["trace"],len(LEDGER[i]));raws.append(raw);previous=after
+    check_times(s,records)
     if not exact(decide(raws,records,s["setup_seconds"]),s["result"]):raise ValueError("changed raw parity/planning decision")
     return {"status":"completed","calls":3,"decision":s["result"]["decision"],"manifest_sha256":digest,
             "evidence_kind":kind,"scope":"nonscientific memory engineering only"}

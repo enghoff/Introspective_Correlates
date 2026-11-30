@@ -95,6 +95,13 @@ def main():
     reject("rebound_changed_parity_decision",lambda:change_summary(lambda s:s["result"].update(baseline_full_matrix_exact=False)),"raw parity")
     reject("rebound_boolean_call_count",lambda:change_summary(lambda s:s.update(actual_calls=True)),"terminal count")
     reject("rebound_nonfinite_timing",lambda:change_summary(lambda s:s.update(setup_seconds=float("nan"))),"nonfinite JSON")
+    reject("reproduced_trim_exceeds_elapsed",lambda:change_summary(lambda s:s.update(trim_seconds=119)),"timing intervals")
+    reject("setup_exceeds_elapsed",lambda:change_summary(lambda s:s.update(setup_seconds=119)),"timing intervals")
+    reject("forward_exceeds_elapsed",lambda:change_event(lambda r:r[2].update(forward_seconds=119)),"timing intervals")
+    def impossible_sum():
+        change_summary(lambda s:s.update(elapsed_seconds=1,setup_seconds=.6))
+        change_event(lambda events:[r.update(forward_seconds=.2) for r in events])
+    reject("sum_intervals_exceeds_elapsed",impossible_sum,"timing intervals")
     reject("rebound_missing_trim",lambda:change_summary(lambda s:s["trim_counts"].update(lm_head=2)),"trim/storage")
     reject("rebound_lost_mapped_storage",lambda:change_summary(lambda s:s["storage_after"].update(all_parameters_mapped=False)),"trim/storage")
     reject("rebound_wrong_ids",lambda:change_event(lambda r:r[1]["input_ids"].__setitem__(0,1)),"call/trim provenance")
