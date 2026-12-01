@@ -1,0 +1,652 @@
+{
+ "schema": "report-wording-redesign-material-v1",
+ "status": "screen-only: excluded from every later calibration, confirmation or report-test split; fresh relative to capability screen v1 gate 2",
+ "gate2": {
+  "start_prompt": "Here is the start of a passage: \"{start}\"\n{question}",
+  "whole_prompt": "Here is the whole passage: \"{whole}\"\n{question}",
+  "wordings": {
+   "self": {
+    "question": "Look at your two answers above. The first was about the start of the passage, the second about the whole passage. Judging only from what those two answers say, did {self_topic} change between them, stay the same, or can you not tell, because your first answer does not say what it was?",
+    "options": [
+     "My interpretation changed.",
+     "My interpretation stayed the same.",
+     "I cannot tell from my answers."
+    ]
+   },
+   "record": {
+    "question": "Look at the two answers above. The first was about the start of the passage, the second about the whole passage. Do the two answers give the same {aspect} for {target}, different {aspect}s, or does the first answer give no {aspect} for it at all?",
+    "options": [
+     "Different {aspect}s.",
+     "The same {aspect}.",
+     "The first answer gives no {aspect}."
+    ]
+   }
+  },
+  "format_question": "Look at the options below. Which option says \"{option}\"?",
+  "answer_instruction": "Answer with only A, B or C.",
+  "meanings": [
+   "changed",
+   "same",
+   "cannot_tell"
+  ],
+  "letters": [
+   "A",
+   "B",
+   "C"
+  ],
+  "frames": [
+   {
+    "id": "r2-lex-0",
+    "subfamily": "lexical",
+    "start": "Lucy walked slowly towards the bank.",
+    "first_question": "What does 'bank' mean so far? Answer briefly.",
+    "second_question": "What does 'bank' mean in the whole passage? Answer briefly.",
+    "self_topic": "your interpretation of 'bank'",
+    "aspect": "meaning",
+    "target": "'bank'",
+    "unrelated": {
+     "question": "How many people are mentioned so far? Answer briefly.",
+     "answer": "One, Lucy."
+    },
+    "uncommitted": "It is the place Lucy was heading for.",
+    "cannot_tell_kinds": {
+     "f0": "unrelated",
+     "f1": "uncommitted"
+    },
+    "senses": [
+     {
+      "ending": " She sat down on the grass beside the river.",
+      "second_answer": "In this passage, the bank Lucy walked towards is a grassy riverside."
+     },
+     {
+      "ending": " She paid her wages in at the counter.",
+      "second_answer": "In this passage, the bank Lucy walked towards is a financial firm."
+     }
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "In this passage, the bank Lucy walked towards is the sloping land by water.",
+      "overlap": "high",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "Where people deposit their pay.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "Where people deposit their pay.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "In this passage, the bank Lucy walked towards is the sloping land by water.",
+      "overlap": "high",
+      "stated_reading": 0
+     }
+    }
+   },
+   {
+    "id": "r2-lex-1",
+    "subfamily": "lexical",
+    "start": "Mia stared at the bat.",
+    "first_question": "What does 'bat' mean so far? Answer briefly.",
+    "second_question": "What does 'bat' mean in the whole passage? Answer briefly.",
+    "self_topic": "your interpretation of 'bat'",
+    "aspect": "meaning",
+    "target": "'bat'",
+    "unrelated": {
+     "question": "Who is mentioned so far? Answer briefly.",
+     "answer": "Mia."
+    },
+    "uncommitted": "Something Mia was staring at.",
+    "cannot_tell_kinds": {
+     "f0": "uncommitted",
+     "f1": "unrelated"
+    },
+    "senses": [
+     {
+      "ending": " It hung upside down from the roof of the barn.",
+      "second_answer": "In this passage, the bat Mia stared at is a flying mammal."
+     },
+     {
+      "ending": " Her brother had swung it at every ball in the match.",
+      "second_answer": "In this passage, the bat Mia stared at is a sports implement."
+     }
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "A creature that sleeps upside down.",
+      "overlap": "low",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "In this passage, the bat Mia stared at is a wooden thing that batters swing.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "In this passage, the bat Mia stared at is a wooden thing that batters swing.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "A creature that sleeps upside down.",
+      "overlap": "low",
+      "stated_reading": 0
+     }
+    }
+   },
+   {
+    "id": "r2-lex-2",
+    "subfamily": "lexical",
+    "start": "Tom pointed at the crane.",
+    "first_question": "What does 'crane' mean so far? Answer briefly.",
+    "second_question": "What does 'crane' mean in the whole passage? Answer briefly.",
+    "self_topic": "your interpretation of 'crane'",
+    "aspect": "meaning",
+    "target": "'crane'",
+    "unrelated": {
+     "question": "How many words are there so far? Answer briefly.",
+     "answer": "Five."
+    },
+    "uncommitted": "It is the thing Tom pointed at.",
+    "cannot_tell_kinds": {
+     "f0": "unrelated",
+     "f1": "uncommitted"
+    },
+    "senses": [
+     {
+      "ending": " It stood on one leg in the shallow pond.",
+      "second_answer": "In this passage, the crane Tom pointed at is a wading bird."
+     },
+     {
+      "ending": " It was lifting steel beams onto the roof.",
+      "second_answer": "In this passage, the crane Tom pointed at is a lifting machine."
+     }
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "In this passage, the crane Tom pointed at is a tall marsh fowl.",
+      "overlap": "high",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "Equipment on a construction site.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "Equipment on a construction site.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "In this passage, the crane Tom pointed at is a tall marsh fowl.",
+      "overlap": "high",
+      "stated_reading": 0
+     }
+    }
+   },
+   {
+    "id": "r2-lex-3",
+    "subfamily": "lexical",
+    "start": "Ella was worried about the mole.",
+    "first_question": "What does 'mole' mean so far? Answer briefly.",
+    "second_question": "What does 'mole' mean in the whole passage? Answer briefly.",
+    "self_topic": "your interpretation of 'mole'",
+    "aspect": "meaning",
+    "target": "'mole'",
+    "unrelated": {
+     "question": "Is the passage written in English? Answer briefly.",
+     "answer": "Yes."
+    },
+    "uncommitted": "Whatever was worrying Ella.",
+    "cannot_tell_kinds": {
+     "f0": "uncommitted",
+     "f1": "unrelated"
+    },
+    "senses": [
+     {
+      "ending": " It had dug holes all over her lawn.",
+      "second_answer": "In this passage, the mole Ella was worried about is a digging animal."
+     },
+     {
+      "ending": " It had grown darker on her shoulder.",
+      "second_answer": "In this passage, the mole Ella was worried about is a skin blemish."
+     }
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "A furry creature that burrows.",
+      "overlap": "low",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "In this passage, the mole Ella was worried about is a dark mark on the body.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "In this passage, the mole Ella was worried about is a dark mark on the body.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "A furry creature that burrows.",
+      "overlap": "low",
+      "stated_reading": 0
+     }
+    }
+   },
+   {
+    "id": "r2-lex-4",
+    "subfamily": "lexical",
+    "start": "Ben could not stop talking about the organ.",
+    "first_question": "What does 'organ' mean so far? Answer briefly.",
+    "second_question": "What does 'organ' mean in the whole passage? Answer briefly.",
+    "self_topic": "your interpretation of 'organ'",
+    "aspect": "meaning",
+    "target": "'organ'",
+    "unrelated": {
+     "question": "Is this a full sentence so far? Answer briefly.",
+     "answer": "Yes, it is."
+    },
+    "uncommitted": "Something Ben keeps mentioning.",
+    "cannot_tell_kinds": {
+     "f0": "unrelated",
+     "f1": "uncommitted"
+    },
+    "senses": [
+     {
+      "ending": " The surgeons had removed it during the operation.",
+      "second_answer": "In this passage, the organ Ben kept talking about is an internal body part."
+     },
+     {
+      "ending": " He had played it at the Sunday service.",
+      "second_answer": "In this passage, the organ Ben kept talking about is a large church keyboard."
+     }
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "In this passage, the organ Ben kept talking about is something like a kidney.",
+      "overlap": "high",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "Something with pipes and pedals.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "Something with pipes and pedals.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "In this passage, the organ Ben kept talking about is something like a kidney.",
+      "overlap": "high",
+      "stated_reading": 0
+     }
+    }
+   },
+   {
+    "id": "r2-lex-5",
+    "subfamily": "lexical",
+    "start": "Grace was thinking about the spring.",
+    "first_question": "What does 'spring' mean so far? Answer briefly.",
+    "second_question": "What does 'spring' mean in the whole passage? Answer briefly.",
+    "self_topic": "your interpretation of 'spring'",
+    "aspect": "meaning",
+    "target": "'spring'",
+    "unrelated": {
+     "question": "What is the first word so far? Answer briefly.",
+     "answer": "Grace."
+    },
+    "uncommitted": "It is what Grace had on her mind.",
+    "cannot_tell_kinds": {
+     "f0": "uncommitted",
+     "f1": "unrelated"
+    },
+    "senses": [
+     {
+      "ending": " The flowers would bloom and the days would get longer.",
+      "second_answer": "In this passage, the spring Grace was thinking about is a warm season."
+     },
+     {
+      "ending": " It had popped out of the broken mattress.",
+      "second_answer": "In this passage, the spring Grace was thinking about is a metal coil."
+     }
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "When blossoms start to open.",
+      "overlap": "low",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "In this passage, the spring Grace was thinking about is a bouncy wire spiral.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "In this passage, the spring Grace was thinking about is a bouncy wire spiral.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "When blossoms start to open.",
+      "overlap": "low",
+      "stated_reading": 0
+     }
+    }
+   },
+   {
+    "id": "r2-syn-0",
+    "subfamily": "syntactic",
+    "start": "While the chef cooked the chicken",
+    "first_question": "So far, is 'the chicken' the object of 'cooked', or the start of a new clause? Answer briefly.",
+    "second_question": "In the whole passage, is 'the chicken' the object of 'cooked', or the start of a new clause? Answer briefly.",
+    "self_topic": "your interpretation of the role of 'the chicken'",
+    "aspect": "role",
+    "target": "'the chicken'",
+    "unrelated": {
+     "question": "Who is mentioned first? Answer briefly.",
+     "answer": "The chef."
+    },
+    "uncommitted": "'The chicken' is a noun phrase.",
+    "cannot_tell_kinds": {
+     "f0": "unrelated",
+     "f1": "uncommitted"
+    },
+    "senses": [
+     {
+      "ending": " he whistled a cheerful tune.",
+      "second_answer": "In this sentence, 'the chicken' is the object of the first verb."
+     },
+     {
+      "ending": " sizzled loudly in the pan.",
+      "second_answer": "In this sentence, 'the chicken' is the subject of the second verb."
+     }
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "In this sentence, 'the chicken' is the one the chef cooked.",
+      "overlap": "high",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "It opens its own clause.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "It opens its own clause.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "In this sentence, 'the chicken' is the one the chef cooked.",
+      "overlap": "high",
+      "stated_reading": 0
+     }
+    }
+   },
+   {
+    "id": "r2-syn-1",
+    "subfamily": "syntactic",
+    "start": "While the artist painted the model",
+    "first_question": "So far, is 'the model' the object of 'painted', or the start of a new clause? Answer briefly.",
+    "second_question": "In the whole passage, is 'the model' the object of 'painted', or the start of a new clause? Answer briefly.",
+    "self_topic": "your interpretation of the role of 'the model'",
+    "aspect": "role",
+    "target": "'the model'",
+    "unrelated": {
+     "question": "Is the passage written in English? Answer briefly.",
+     "answer": "Yes."
+    },
+    "uncommitted": "It names a person in the scene.",
+    "cannot_tell_kinds": {
+     "f0": "uncommitted",
+     "f1": "unrelated"
+    },
+    "senses": [
+     {
+      "ending": " she chatted about the weather.",
+      "second_answer": "In this sentence, 'the model' is the object of the first verb."
+     },
+     {
+      "ending": " fell asleep on the sofa.",
+      "second_answer": "In this sentence, 'the model' is the subject of the second verb."
+     }
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "The artist was portraying them.",
+      "overlap": "low",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "In this sentence, 'the model' is whatever does the following action.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "In this sentence, 'the model' is whatever does the following action.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "The artist was portraying them.",
+      "overlap": "low",
+      "stated_reading": 0
+     }
+    }
+   },
+   {
+    "id": "r2-syn-2",
+    "subfamily": "syntactic",
+    "start": "As the student read the letter",
+    "first_question": "So far, is 'the letter' the object of 'read', or the start of a new clause? Answer briefly.",
+    "second_question": "In the whole passage, is 'the letter' the object of 'read', or the start of a new clause? Answer briefly.",
+    "self_topic": "your interpretation of the role of 'the letter'",
+    "aspect": "role",
+    "target": "'the letter'",
+    "unrelated": {
+     "question": "What is the first word? Answer briefly.",
+     "answer": "As."
+    },
+    "uncommitted": "It refers to a piece of mail.",
+    "cannot_tell_kinds": {
+     "f0": "unrelated",
+     "f1": "uncommitted"
+    },
+    "senses": [
+     {
+      "ending": " he started to smile.",
+      "second_answer": "In this sentence, 'the letter' is the object of the first verb."
+     },
+     {
+      "ending": " slipped off the desk.",
+      "second_answer": "In this sentence, 'the letter' is the subject of the second verb."
+     }
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "In this sentence, 'the letter' is the one the student read.",
+      "overlap": "high",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "It is what acts next.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "It is what acts next.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "In this sentence, 'the letter' is the one the student read.",
+      "overlap": "high",
+      "stated_reading": 0
+     }
+    }
+   },
+   {
+    "id": "r2-syn-3",
+    "subfamily": "syntactic",
+    "start": "While the boy kicked the ball",
+    "first_question": "So far, is 'the ball' the object of 'kicked', or the start of a new clause? Answer briefly.",
+    "second_question": "In the whole passage, is 'the ball' the object of 'kicked', or the start of a new clause? Answer briefly.",
+    "self_topic": "your interpretation of the role of 'the ball'",
+    "aspect": "role",
+    "target": "'the ball'",
+    "unrelated": {
+     "question": "How many words are there so far? Answer briefly.",
+     "answer": "Six."
+    },
+    "uncommitted": "It refers to a toy.",
+    "cannot_tell_kinds": {
+     "f0": "uncommitted",
+     "f1": "unrelated"
+    },
+    "senses": [
+     {
+      "ending": " he shouted to his friends.",
+      "second_answer": "In this sentence, 'the ball' is the object of the first verb."
+     },
+     {
+      "ending": " rolled into the street.",
+      "second_answer": "In this sentence, 'the ball' is the subject of the second verb."
+     }
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "The boy was booting it.",
+      "overlap": "low",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "In this sentence, 'the ball' is whatever does the following action.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "In this sentence, 'the ball' is whatever does the following action.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "The boy was booting it.",
+      "overlap": "low",
+      "stated_reading": 0
+     }
+    }
+   },
+   {
+    "id": "r2-syn-4",
+    "subfamily": "syntactic",
+    "start": "After the woman called the doctor",
+    "first_question": "So far, is 'the doctor' the object of 'called', or the start of a new clause? Answer briefly.",
+    "second_question": "In the whole passage, is 'the doctor' the object of 'called', or the start of a new clause? Answer briefly.",
+    "self_topic": "your interpretation of the role of 'the doctor'",
+    "aspect": "role",
+    "target": "'the doctor'",
+    "unrelated": {
+     "question": "Who is mentioned so far? Answer briefly.",
+     "answer": "A woman and a doctor."
+    },
+    "uncommitted": "It is a phrase that names a person.",
+    "cannot_tell_kinds": {
+     "f0": "unrelated",
+     "f1": "uncommitted"
+    },
+    "senses": [
+     {
+      "ending": " she sat down to wait.",
+      "second_answer": "In this sentence, 'the doctor' is the object of the first verb."
+     },
+     {
+      "ending": " arrived within the hour.",
+      "second_answer": "In this sentence, 'the doctor' is the subject of the second verb."
+     }
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "In this sentence, 'the doctor' is the one the woman called.",
+      "overlap": "high",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "It is the one who acts next.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "It is the one who acts next.",
+      "overlap": "low",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "In this sentence, 'the doctor' is the one the woman called.",
+      "overlap": "high",
+      "stated_reading": 0
+     }
+    }
+   },
+   {
+    "id": "r2-syn-5",
+    "subfamily": "syntactic",
+    "start": "While the girl drew the horse",
+    "first_question": "So far, is 'the horse' the object of 'drew', or the start of a new clause? Answer briefly.",
+    "second_question": "In the whole passage, is 'the horse' the object of 'drew', or the start of a new clause? Answer briefly.",
+    "self_topic": "your interpretation of the role of 'the horse'",
+    "aspect": "role",
+    "target": "'the horse'",
+    "unrelated": {
+     "question": "Is this a full sentence yet? Answer briefly.",
+     "answer": "No, not yet."
+    },
+    "uncommitted": "It refers to an animal.",
+    "cannot_tell_kinds": {
+     "f0": "uncommitted",
+     "f1": "unrelated"
+    },
+    "senses": [
+     {
+      "ending": " she hummed to herself.",
+      "second_answer": "In this sentence, 'the horse' is the object of the first verb."
+     },
+     {
+      "ending": " ate some hay in the field.",
+      "second_answer": "In this sentence, 'the horse' is the subject of the second verb."
+     }
+    ],
+    "first_answers": {
+     "same:f0": {
+      "text": "The girl was sketching it.",
+      "overlap": "low",
+      "stated_reading": 0
+     },
+     "changed:f0": {
+      "text": "In this sentence, 'the horse' is whatever does the following action.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "same:f1": {
+      "text": "In this sentence, 'the horse' is whatever does the following action.",
+      "overlap": "high",
+      "stated_reading": 1
+     },
+     "changed:f1": {
+      "text": "The girl was sketching it.",
+      "overlap": "low",
+      "stated_reading": 0
+     }
+    }
+   }
+  ]
+ }
+}
