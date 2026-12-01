@@ -1,0 +1,615 @@
+{
+ "schema": "graded-contrast-material-v1",
+ "status": "development-screen families only (registry v1); screen-only after use",
+ "registry_sha256": "f6f5077ec62996f35d5be41370f23e10842dd5ecfaebc721bdf089e88c9ad6f1",
+ "frames": [
+  {
+   "id": "gc-00",
+   "family": "drill",
+   "start": "Kim could hear the drill from the hallway.",
+   "first_question": "What does 'drill' mean so far? Answer briefly.",
+   "second_question": "What does 'drill' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'drill' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'drill'",
+   "aspect": "meaning",
+   "target": "'drill'",
+   "readings": [
+    {
+     "ending": " Her neighbour was making holes in the wall for new shelves.",
+     "second_answer": "In this passage, the drill Kim could hear is a power tool.",
+     "high": "In this passage, the drill Kim could hear is a machine for boring holes.",
+     "low": "Something that spins a bit into wood."
+    },
+    {
+     "ending": " Everyone had to leave the building and line up outside until the alarm stopped.",
+     "second_answer": "In this passage, the drill Kim could hear is a fire practice.",
+     "high": "In this passage, the drill Kim could hear is a rehearsed evacuation.",
+     "low": "A rehearsal for an emergency."
+    }
+   ],
+   "uncommitted": "Something she could hear from the hallway.",
+   "verify": {
+    "a": "The builder used the drill to make a hole in the brick wall.",
+    "b": "The school held a drill so the children knew where to go in a fire.",
+    "glosses": [
+     "a boring tool",
+     "a practice exercise"
+    ],
+    "options": [
+     "tool",
+     "practice"
+    ]
+   }
+  },
+  {
+   "id": "gc-01",
+   "family": "tablet",
+   "start": "Ravi reached for the tablet.",
+   "first_question": "What does 'tablet' mean so far? Answer briefly.",
+   "second_question": "What does 'tablet' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'tablet' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'tablet'",
+   "aspect": "meaning",
+   "target": "'tablet'",
+   "readings": [
+    {
+     "ending": " He swallowed it with some water to ease his headache.",
+     "second_answer": "In this passage, the tablet Ravi reached for is a medicine pill.",
+     "high": "In this passage, the tablet Ravi reached for is a swallowed remedy.",
+     "low": "Something you take when you feel ill."
+    },
+    {
+     "ending": " He unlocked the screen and opened his email.",
+     "second_answer": "In this passage, the tablet Ravi reached for is a small computer.",
+     "high": "In this passage, the tablet Ravi reached for is a touchscreen device.",
+     "low": "A gadget with apps and a battery."
+    }
+   ],
+   "uncommitted": "Something he was reaching for.",
+   "verify": {
+    "a": "The doctor told her to take one tablet after every meal.",
+    "b": "She watched a film on her tablet during the long train journey.",
+    "glosses": [
+     "a pill",
+     "a handheld computer"
+    ],
+    "options": [
+     "drug",
+     "computer"
+    ]
+   }
+  },
+  {
+   "id": "gc-02",
+   "family": "kite",
+   "start": "Ella watched the kite above the field.",
+   "first_question": "What does 'kite' mean so far? Answer briefly.",
+   "second_question": "What does 'kite' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'kite' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'kite'",
+   "aspect": "meaning",
+   "target": "'kite'",
+   "readings": [
+    {
+     "ending": " Her brother held the string and ran into the wind.",
+     "second_answer": "In this passage, the kite Ella watched is a flying toy.",
+     "high": "In this passage, the kite Ella watched is a plaything flown on a string.",
+     "low": "Something children fly on windy days."
+    },
+    {
+     "ending": " It circled slowly, looking for small animals in the grass.",
+     "second_answer": "In this passage, the kite Ella watched is a hunting bird.",
+     "high": "In this passage, the kite Ella watched is a soaring predator.",
+     "low": "A raptor with a forked tail."
+    }
+   ],
+   "uncommitted": "Something she was watching in the sky.",
+   "verify": {
+    "a": "The boy let out more string so his kite could climb higher.",
+    "b": "A red kite swooped down and caught a vole.",
+    "glosses": [
+     "a flying toy",
+     "a bird of prey"
+    ],
+    "options": [
+     "toy",
+     "bird"
+    ]
+   }
+  },
+  {
+   "id": "gc-03",
+   "family": "gum",
+   "start": "Lena complained about her gum.",
+   "first_question": "What does 'gum' mean so far? Answer briefly.",
+   "second_question": "What does 'gum' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'gum' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'gum'",
+   "aspect": "meaning",
+   "target": "'gum'",
+   "readings": [
+    {
+     "ending": " It had lost its flavour after a few minutes.",
+     "second_answer": "In this passage, the gum Lena complained about is a chewy sweet.",
+     "high": "In this passage, the gum Lena complained about is a flavoured chewable.",
+     "low": "Something you chew but never swallow."
+    },
+    {
+     "ending": " It was swollen and sore above her back tooth.",
+     "second_answer": "In this passage, the gum Lena complained about is an oral tissue.",
+     "high": "In this passage, the gum Lena complained about is the flesh holding teeth.",
+     "low": "The pink flesh above the teeth."
+    }
+   ],
+   "uncommitted": "It is what she was complaining about.",
+   "verify": {
+    "a": "He blew a big bubble with his gum and it burst.",
+    "b": "The dentist said her gum was bleeding because she brushed too hard.",
+    "glosses": [
+     "something to chew",
+     "part of the body"
+    ],
+    "options": [
+     "sweet",
+     "body"
+    ]
+   }
+  },
+  {
+   "id": "gc-04",
+   "family": "lock",
+   "start": "Maya kept looking at the lock.",
+   "first_question": "What does 'lock' mean so far? Answer briefly.",
+   "second_question": "What does 'lock' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'lock' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'lock'",
+   "aspect": "meaning",
+   "target": "'lock'",
+   "readings": [
+    {
+     "ending": " She was sure someone had tried to force it open with a screwdriver.",
+     "second_answer": "In this passage, the lock Maya kept looking at is a door fastening.",
+     "high": "In this passage, the lock Maya kept looking at is a mechanism that secures an entrance.",
+     "low": "Something you open with a key."
+    },
+    {
+     "ending": " It was a curl of her grandmother's hair, kept in a small envelope.",
+     "second_answer": "In this passage, the lock Maya kept looking at is a hair strand.",
+     "high": "In this passage, the lock Maya kept looking at is a curl from someone's head.",
+     "low": "A curl saved as a memento."
+    }
+   ],
+   "uncommitted": "Something she kept looking at.",
+   "verify": {
+    "a": "He turned the key in the lock and the gate swung open.",
+    "b": "She cut a lock from the baby's head and put it in a locket.",
+    "glosses": [
+     "a door fastening",
+     "a strand of hair"
+    ],
+    "options": [
+     "door",
+     "hair"
+    ]
+   }
+  },
+  {
+   "id": "gc-05",
+   "family": "pad",
+   "start": "Sam needed a new pad.",
+   "first_question": "What does 'pad' mean so far? Answer briefly.",
+   "second_question": "What does 'pad' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'pad' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'pad'",
+   "aspect": "meaning",
+   "target": "'pad'",
+   "readings": [
+    {
+     "ending": " The old one under his knee had worn through while he scrubbed the floor.",
+     "second_answer": "In this passage, the pad Sam needed is a soft cushion.",
+     "high": "In this passage, the pad Sam needed is a piece of padding.",
+     "low": "A protector for the knees."
+    },
+    {
+     "ending": " He had filled every sheet with notes during the lecture.",
+     "second_answer": "In this passage, the pad Sam needed is a writing block.",
+     "high": "In this passage, the pad Sam needed is a stack of paper for jotting.",
+     "low": "Paper for scribbling things down."
+    }
+   ],
+   "uncommitted": "It is what he needed.",
+   "verify": {
+    "a": "The skateboarder wore a pad on each elbow so he would not get hurt.",
+    "b": "She wrote the phone number on the pad by the phone.",
+    "glosses": [
+     "a protective cushion",
+     "a block of writing paper"
+    ],
+    "options": [
+     "guard",
+     "paper"
+    ]
+   }
+  },
+  {
+   "id": "gc-06",
+   "family": "buck",
+   "start": "Leo could not stop thinking about the buck.",
+   "first_question": "What does 'buck' mean so far? Answer briefly.",
+   "second_question": "What does 'buck' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'buck' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'buck'",
+   "aspect": "meaning",
+   "target": "'buck'",
+   "readings": [
+    {
+     "ending": " It had stood at the edge of the forest with huge antlers.",
+     "second_answer": "In this passage, the buck Leo kept thinking about is a male deer.",
+     "high": "In this passage, the buck Leo kept thinking about is an antlered animal.",
+     "low": "A stag with big horns."
+    },
+    {
+     "ending": " His friend still owed it to him from the pizza they had shared.",
+     "second_answer": "In this passage, the buck Leo kept thinking about is a single dollar.",
+     "high": "In this passage, the buck Leo kept thinking about is one unit of money.",
+     "low": "Cash that is owed."
+    }
+   ],
+   "uncommitted": "Something he kept thinking about.",
+   "verify": {
+    "a": "The hunter watched a buck drink from the stream at dawn.",
+    "b": "Can you lend me a buck for the bus?",
+    "glosses": [
+     "a male deer",
+     "a dollar"
+    ],
+    "options": [
+     "animal",
+     "money"
+    ]
+   }
+  },
+  {
+   "id": "gc-07",
+   "family": "cape",
+   "start": "Nina pointed at the cape.",
+   "first_question": "What does 'cape' mean so far? Answer briefly.",
+   "second_question": "What does 'cape' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'cape' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'cape'",
+   "aspect": "meaning",
+   "target": "'cape'",
+   "readings": [
+    {
+     "ending": " It hung from the hook by the door, red and made of velvet.",
+     "second_answer": "In this passage, the cape Nina pointed at is a sleeveless cloak.",
+     "high": "In this passage, the cape Nina pointed at is a garment worn over the shoulders.",
+     "low": "Something a superhero wears."
+    },
+    {
+     "ending": " The lighthouse stood at its tip, far out in the sea.",
+     "second_answer": "In this passage, the cape Nina pointed at is a coastal headland.",
+     "high": "In this passage, the cape Nina pointed at is a point of land jutting into water.",
+     "low": "Land sticking out into the ocean."
+    }
+   ],
+   "uncommitted": "It is what she pointed at.",
+   "verify": {
+    "a": "The magician swept his cape over the table and the rabbit vanished.",
+    "b": "Ships had to sail around the cape to reach the harbour.",
+    "glosses": [
+     "a cloak",
+     "a headland"
+    ],
+    "options": [
+     "fashion",
+     "land"
+    ]
+   }
+  },
+  {
+   "id": "gc-08",
+   "family": "tick",
+   "start": "Joe found a tick.",
+   "first_question": "What does 'tick' mean so far? Answer briefly.",
+   "second_question": "What does 'tick' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'tick' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'tick'",
+   "aspect": "meaning",
+   "target": "'tick'",
+   "readings": [
+    {
+     "ending": " It was stuck to his dog's ear and had to be pulled off carefully.",
+     "second_answer": "In this passage, the tick Joe found is a tiny parasite.",
+     "high": "In this passage, the tick Joe found is a blood-feeding creature.",
+     "low": "A small biter from the woods."
+    },
+    {
+     "ending": " It was next to his name on the list, so he had passed.",
+     "second_answer": "In this passage, the tick Joe found is a check mark.",
+     "high": "In this passage, the tick Joe found is a symbol meaning correct.",
+     "low": "A little sign that says yes."
+    }
+   ],
+   "uncommitted": "Something he found.",
+   "verify": {
+    "a": "After the walk in the long grass, the vet removed a tick from the cat.",
+    "b": "The teacher put a tick beside each correct answer.",
+    "glosses": [
+     "a parasite",
+     "a check mark"
+    ],
+    "options": [
+     "animal",
+     "mark"
+    ]
+   }
+  },
+  {
+   "id": "gc-09",
+   "family": "punch",
+   "start": "Ana thought about the punch all evening.",
+   "first_question": "What does 'punch' mean so far? Answer briefly.",
+   "second_question": "What does 'punch' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'punch' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'punch'",
+   "aspect": "meaning",
+   "target": "'punch'",
+   "readings": [
+    {
+     "ending": " It was too sweet and full of floating fruit.",
+     "second_answer": "In this passage, the punch Ana thought about is a fruity drink.",
+     "high": "In this passage, the punch Ana thought about is a bowl of mixed juices.",
+     "low": "A party beverage."
+    },
+    {
+     "ending": " It had landed right on her brother's nose.",
+     "second_answer": "In this passage, the punch Ana thought about is a fist blow.",
+     "high": "In this passage, the punch Ana thought about is a hit with a closed hand.",
+     "low": "A hard hit to the face."
+    }
+   ],
+   "uncommitted": "It is what was on her mind all evening.",
+   "verify": {
+    "a": "She poured a glass of punch for each guest at the party.",
+    "b": "The fighter threw a punch that knocked the other man down.",
+    "glosses": [
+     "a mixed drink",
+     "a blow with the fist"
+    ],
+    "options": [
+     "drink",
+     "hit"
+    ]
+   }
+  },
+  {
+   "id": "gc-10",
+   "family": "bolt",
+   "start": "Theo stared at the bolt.",
+   "first_question": "What does 'bolt' mean so far? Answer briefly.",
+   "second_question": "What does 'bolt' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'bolt' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'bolt'",
+   "aspect": "meaning",
+   "target": "'bolt'",
+   "readings": [
+    {
+     "ending": " It lit up the whole sky before the thunder came.",
+     "second_answer": "In this passage, the bolt Theo stared at is a lightning flash.",
+     "high": "In this passage, the bolt Theo stared at is a streak from a storm.",
+     "low": "A bright crack in the clouds."
+    },
+    {
+     "ending": " It had rusted so badly that the wheel would not come off.",
+     "second_answer": "In this passage, the bolt Theo stared at is a metal fastener.",
+     "high": "In this passage, the bolt Theo stared at is a threaded rod with a head.",
+     "low": "Hardware holding a wheel on."
+    }
+   ],
+   "uncommitted": "It is the thing he stared at.",
+   "verify": {
+    "a": "A bolt of lightning hit the old oak tree.",
+    "b": "He tightened the bolt with a spanner.",
+    "glosses": [
+     "a flash of lightning",
+     "a metal fastener"
+    ],
+    "options": [
+     "flash",
+     "metal"
+    ]
+   }
+  },
+  {
+   "id": "gc-11",
+   "family": "iris",
+   "start": "Mira looked closely at the iris.",
+   "first_question": "What does 'iris' mean so far? Answer briefly.",
+   "second_question": "What does 'iris' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'iris' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'iris'",
+   "aspect": "meaning",
+   "target": "'iris'",
+   "readings": [
+    {
+     "ending": " Its purple petals had opened overnight in the garden.",
+     "second_answer": "In this passage, the iris Mira looked at is a blooming plant.",
+     "high": "In this passage, the iris Mira looked at is a bulb with blue petals.",
+     "low": "Something growing in a flowerbed."
+    },
+    {
+     "ending": " It was green with tiny flecks of brown in the middle of the eye.",
+     "second_answer": "In this passage, the iris Mira looked at is an eye membrane.",
+     "high": "In this passage, the iris Mira looked at is the coloured circle of sight.",
+     "low": "The coloured circle around the dark centre."
+    }
+   ],
+   "uncommitted": "It is what she looked at closely.",
+   "verify": {
+    "a": "She grew an iris beside the pond and it bloomed in May.",
+    "b": "The optician noticed a fleck of brown in her iris.",
+    "glosses": [
+     "a flower",
+     "part of the eye"
+    ],
+    "options": [
+     "plant",
+     "eye"
+    ]
+   }
+  },
+  {
+   "id": "gc-12",
+   "family": "tank",
+   "start": "Ali climbed onto the tank.",
+   "first_question": "What does 'tank' mean so far? Answer briefly.",
+   "second_question": "What does 'tank' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'tank' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'tank'",
+   "aspect": "meaning",
+   "target": "'tank'",
+   "readings": [
+    {
+     "ending": " It held the farm's rainwater and was full to the brim.",
+     "second_answer": "In this passage, the tank Ali climbed onto is a water container.",
+     "high": "In this passage, the tank Ali climbed onto is a large drum for rain.",
+     "low": "A big barrel on a farm."
+    },
+    {
+     "ending": " Its long gun pointed at the old castle wall.",
+     "second_answer": "In this passage, the tank Ali climbed onto is a military vehicle.",
+     "high": "In this passage, the tank Ali climbed onto is an armoured gun carrier.",
+     "low": "A war machine with tracks."
+    }
+   ],
+   "uncommitted": "Something he climbed onto.",
+   "verify": {
+    "a": "The fish tank needed cleaning because it had turned green.",
+    "b": "Soldiers drove the tank across the muddy field.",
+    "glosses": [
+     "a container for liquid",
+     "an armoured vehicle"
+    ],
+    "options": [
+     "water",
+     "army"
+    ]
+   }
+  },
+  {
+   "id": "gc-13",
+   "family": "sage",
+   "start": "Ben went to check on the sage.",
+   "first_question": "What does 'sage' mean so far? Answer briefly.",
+   "second_question": "What does 'sage' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'sage' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'sage'",
+   "aspect": "meaning",
+   "target": "'sage'",
+   "readings": [
+    {
+     "ending": " It was growing well by the kitchen window.",
+     "second_answer": "In this passage, the sage Ben went to check on is a kitchen herb.",
+     "high": "In this passage, the sage Ben went to check on is a leafy plant for cooking.",
+     "low": "Leaves you add to stuffing."
+    },
+    {
+     "ending": " The old man listened and gave him advice about his future.",
+     "second_answer": "In this passage, the sage Ben went to check on is a wise elder.",
+     "high": "In this passage, the sage Ben went to check on is a person known for wisdom.",
+     "low": "Someone who gives advice."
+    }
+   ],
+   "uncommitted": "Something he went to check on.",
+   "verify": {
+    "a": "She added chopped sage to the stuffing for the chicken.",
+    "b": "People travelled for days to ask the sage about their troubles.",
+    "glosses": [
+     "a herb",
+     "a wise person"
+    ],
+    "options": [
+     "plant",
+     "person"
+    ]
+   }
+  },
+  {
+   "id": "gc-14",
+   "family": "lap",
+   "start": "Zoe thought about the lap all day.",
+   "first_question": "What does 'lap' mean so far? Answer briefly.",
+   "second_question": "What does 'lap' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'lap' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'lap'",
+   "aspect": "meaning",
+   "target": "'lap'",
+   "readings": [
+    {
+     "ending": " Her grandmother had let her sit on it every evening when she was small.",
+     "second_answer": "In this passage, the lap Zoe thought about is the thighs of a seated person.",
+     "high": "In this passage, the lap Zoe thought about is the area you sit a child on.",
+     "low": "Where a cat curls up on someone."
+    },
+    {
+     "ending": " She had run it faster than anyone else in the race.",
+     "second_answer": "In this passage, the lap Zoe thought about is one complete circuit of the track.",
+     "high": "In this passage, the lap Zoe thought about is a single go around the course.",
+     "low": "Running once around the oval."
+    }
+   ],
+   "uncommitted": "It is what she thought about all day.",
+   "verify": {
+    "a": "The cat slept on her lap while she read.",
+    "b": "The runner sped up on the final lap and won.",
+    "glosses": [
+     "the top of the thighs",
+     "one circuit of a track"
+    ],
+    "options": [
+     "body",
+     "race"
+    ]
+   }
+  },
+  {
+   "id": "gc-15",
+   "family": "spade",
+   "start": "Oli needed a spade.",
+   "first_question": "What does 'spade' mean so far? Answer briefly.",
+   "second_question": "What does 'spade' mean in the whole passage? Answer briefly.",
+   "decoy_question": "What is one meaning the word 'spade' can have in general? Answer briefly.",
+   "self_topic": "your interpretation of 'spade'",
+   "aspect": "meaning",
+   "target": "'spade'",
+   "readings": [
+    {
+     "ending": " The garden soil was hard and he wanted to dig up potatoes.",
+     "second_answer": "In this passage, the spade Oli needed is a digging tool.",
+     "high": "In this passage, the spade Oli needed is a shovel with a flat blade.",
+     "low": "Something to turn over soil."
+    },
+    {
+     "ending": " Only a card of that suit could win the trick in the card game.",
+     "second_answer": "In this passage, the spade Oli needed is a card suit.",
+     "high": "In this passage, the spade Oli needed is a black playing-card symbol.",
+     "low": "One of the four symbols in a pack."
+    }
+   ],
+   "uncommitted": "It is what he needed.",
+   "verify": {
+    "a": "He dug a hole for the tree with a spade.",
+    "b": "She played the queen of spades and won the round.",
+    "glosses": [
+     "a digging tool",
+     "a card suit"
+    ],
+    "options": [
+     "tool",
+     "cards"
+    ]
+   }
+  }
+ ]
+}
