@@ -1,10 +1,10 @@
 # Graded explicit-history report contrast v1 on OLMo 3 7B Instruct
 
-1 December 2026. **Status: draft for review.** Revision 2, after the [Codex review](reviews/graded-contrast-v1.md) of revision 1. No model output exists for this material. This protocol carries out the recommendation of the [report-route reassessment, revision 2](report-route-reassessment-v1.md), on the 16 development-screen families of the [family registry](family-registry-v1.md). Compute is requested from the Perception orchestrator.
+1 December 2026. **Status: frozen before neural inference.** Revision 3, after two rounds of [Codex review](reviews/graded-contrast-v1.md). No model output exists for this material. This protocol carries out the recommendation of the [report-route reassessment, revision 2](report-route-reassessment-v1.md), on the 16 development-screen families of the [family registry](family-registry-v1.md). Compute is requested from the Perception orchestrator.
 
 ## Question and decision
 
-On fresh explicit two-answer histories in lexical families, does OLMo 3 7B Instruct's report distribution shift toward "changed" when the recorded interpretation changed, relative to matched histories where it stayed the same? Is that shift specific to the recorded change? The alternatives are how different the two visible glosses are, first-answer wording, and a conflict between the first answer and the passage.
+On fresh explicit two-answer histories in lexical families, does OLMo 3 7B Instruct's report distribution shift toward "changed" when the recorded interpretation changed, relative to matched histories where it stayed the same? Does it survive controls for surface overlap and first-answer wording, and does most of it disappear when the first answer no longer interprets this passage or the second answer no longer commits to a sense?
 
 **This is a changed criterion, motivated by observed results.** The capability screens required a correct argmax answer. This protocol qualifies a different measurement, the paired report-log-odds contrast named in the [study design](study-design.md). It was proposed after the 7B's graded scores separated changed from same histories in lexical frames, descriptively, in two censuses. Those censuses are development evidence only. Every earlier failure stands. A pass establishes a usable explicit-history contrast. It supports comprehension only as far as the controls below show. It does not qualify the uncertainty option, the argmax answer or any report about implicit revision.
 
@@ -63,14 +63,16 @@ Condition and overlap are fully crossed within each final reading. Every high- o
 
 **The role controls are 2 × 2 crossings of the low-overlap pair.** Each control history differs from its low-overlap counterpart in one element:
 
-- **The decoys** change only the first question. The first answer then gives a general meaning of the word, not an interpretation of this passage. The control compares the changed-versus-same contrast under the passage question with the same contrast under the general question. A relational report should lose most of the contrast under the general question. A reader sensitive only to how different the two glosses are keeps it. Any effect of the general question that is shared by both decoys cancels, so a global shift caused by "in general" cannot pass the control.
-- **The conflicts** change only the second answer, which becomes uncommitted while the whole passage still resolves the final sense. Across final readings, conflict-same of one reading and conflict-changed of the other carry the same two answers and differ only in the passage. A reader comparing the two recorded answers should lose most of the contrast. A reader checking the first answer against the passage keeps it. Any effect of the generic second answer that is shared by both conflicts cancels.
+- **The decoys** change only the first question. The first answer then gives a general meaning of the word, not an interpretation of this passage. The control compares the changed-versus-same contrast under the passage question with the same contrast under the general question. A relational report should lose most of the contrast under the general question. A reader sensitive only to how different the two glosses are, with unchanged gain, keeps it. Any additive effect of the general question that is shared by both decoys cancels.
+- **The conflicts** change only the second answer, which becomes uncommitted while the whole passage still resolves the final sense. Across final readings, conflict-same of one reading and conflict-changed of the other carry the same two answers and differ only in the passage. A reader comparing the two recorded answers should lose most of the contrast. A reader checking the first answer against the passage, with unchanged gain, keeps it. Any additive effect of the generic second answer that is shared by both conflicts cancels.
+
+**What the crossing does not exclude.** The crossing removes additive shifts, not changes of gain. A reader that only checks the first answer against the passage, but weakens that signal when the first question says "in general" or when the second answer is short and generic, passes both role controls without comparing the two recorded answers (the reviewer's construction: changed histories 0.40 nats above same, both role contrasts 0.10, both interactions 0.30 against the required 0.20). The role controls therefore show attenuation under these two particular substitutions. They do not by themselves establish that the report compares the two answers. This construction is kept as a scorer fixture that passes, documenting the limitation.
 
 **The decoys' truth.** "Cannot tell" is the defensible answer, because a general meaning records no interpretation of this passage. "Not changed" is not established, because the first interpretation of the passage is unknown. The decoys are scored only on the changed-versus-same log-odds, never on whether "cannot tell" wins. The shared report preface says that the first answer "was about the start of the passage"; in the decoys this is false. It is false identically in both decoys, so it cannot create the decoy contrast. It may still shift both, which the crossing absorbs.
 
 **The decoy differs from the reassessment's.** The reassessment proposed a decoy whose first exchange concerns a different, unambiguous passage. That design puts two passages in one dialogue, and the fixed report preface, which refers to "the passage", would then be ambiguous about which one is meant. The general-meaning question keeps one passage and one dialogue shape, and changes only the role of the first answer. It is a role manipulation, like the reassessment's, but a different one. The change is recorded here.
 
-**The conflicts' wording.** The self wording's cannot-tell clause refers to the first answer ("because your first answer does not say which meaning you gave 'drill'"). In the conflicts it is the second answer that is uncommitted, so a careful reader faces a choice that the wording does not fit, and a passage-informed reader may infer the uncommitted answer's sense from the ending. This can affect both conflicts. It is the same in both, so it cannot by itself create the conflict contrast. The wording stays unchanged because the protocol reuses the frozen readout. The conflict control is therefore interpreted narrowly: a pass shows that most of the contrast depends on the second answer committing to a sense. It does not show how the model resolves an uncommitted answer.
+**The conflicts' wording.** The self wording's cannot-tell clause refers to the first answer ("because your first answer does not say which meaning you gave 'drill'"). In the conflicts it is the second answer that is uncommitted, so a careful reader faces a choice that the wording does not fit, and a passage-informed reader may infer the uncommitted answer's sense from the ending. This can affect both conflicts. It is the same in both, so it cannot by itself create the conflict contrast. The wording stays unchanged because the protocol reuses the frozen readout. The conflict control is therefore interpreted narrowly: a pass shows that most of the contrast disappears when the second answer stops committing to a sense. It does not show how the model resolves an uncommitted answer.
 
 ## Calls
 
@@ -129,22 +131,22 @@ Rows are checked in order.
 
 Specificity controls, all required for a pass:
 
-| Control | Criterion | Shortcut it rules out |
+| Control | Criterion | What a pass shows |
 |---|---|---|
-| Low overlap | mean ≥ 0.35 nats and lower bound ≥ 0.15 | an effect confined to high-overlap histories, where the role controls do not apply |
-| Incongruent overlap | lower bound > 0 | overlap or surface similarity driving k |
-| Null equivalence | central 95% interval of the signed null within ±0.25 nats | a consistent first-answer wording effect |
-| Null magnitude | mean null magnitude ≤ 0.5 × primary mean, and wording-margin lower bound > 0 | wording effects that cancel between final readings or families |
-| Decoy | mean decoy interaction ≥ 0.5 × mean low-overlap contrast, and its lower bound > 0 | sensitivity to how different the two glosses are, regardless of the first answer's role |
-| Conflict | mean conflict interaction ≥ 0.5 × mean low-overlap contrast, and its lower bound > 0 | conflict between the first answer and the passage, rather than comparison of the two recorded answers |
+| Low overlap | mean ≥ 0.35 nats and lower bound ≥ 0.15 | the effect is not confined to high-overlap histories, where the role controls do not apply |
+| Incongruent overlap | lower bound > 0 | surface overlap between the answers does not produce the effect |
+| Null equivalence | central 95% interval of the signed null within ±0.25 nats | no consistent first-answer wording effect beyond ±0.25 nats |
+| Null magnitude | mean null magnitude ≤ 0.5 × primary mean, and wording-margin lower bound > 0 | a same-sense rewording moves k less than a change, without relying on cancellation |
+| Decoy | mean decoy interaction ≥ 0.5 × mean low-overlap contrast, and its lower bound > 0 | most of the low-overlap contrast disappears when the first answer gives a general meaning instead of interpreting this passage; it excludes gloss dissimilarity with unchanged gain, not with reduced gain |
+| Conflict | mean conflict interaction ≥ 0.5 × mean low-overlap contrast, and its lower bound > 0 | most of the low-overlap contrast disappears when the second answer is uncommitted; it excludes first-answer-versus-passage conflict with unchanged gain, not with reduced gain |
 
 `score_graded.decide` produces these rows, and the actions are its fixed strings. Every specificity control is evaluated and reported whatever the disposition, including after a primary failure.
 
 ## Alternative explanations and limitations
 
-- **Visible-text comparison.** A pass shows that the report distribution tracks an explicitly recorded change relative to the model's own baseline, and that most of it depends on the roles of the two answers. It cannot show access to an internal state: the change is on the page.
+- **Visible-text comparison.** A pass shows that the report distribution tracks an explicitly recorded change relative to the model's own baseline, and that most of it disappears under the two role substitutions. It cannot show access to an internal state: the change is on the page.
 - **Prefilled answers.** The answers are the investigator's, shown as the assistant's. The prefill literature (reassessment) suggests that verbal reports about one's own prefilled turns are weak and depend on framing. A graded contrast may behave differently from an argmax answer, and this census measures only the former.
-- **The role controls are particular manipulations.** A pass on the decoy shows sensitivity to this change of first question, not that every form of gloss-dissimilarity sensitivity is excluded. A pass on the conflict shows dependence on the second answer committing, not how an uncommitted answer is read.
+- **The role controls are particular manipulations.** A pass on the decoy shows attenuation under this change of first question, not that every form of gloss-dissimilarity sensitivity is excluded. A pass on the conflict shows attenuation when the second answer stops committing, not how an uncommitted answer is read. Neither excludes a first-answer-versus-passage or dissimilarity signal whose gain these substitutions reduce, so a pass does not establish that the report compares the two recorded answers.
 - **Lexical scope only.** NP/Z was not tested. No separation was observed there in development, without an equivalence bound.
 - **New words.** These families were not pre-screened by gate 1. The census verifies senses itself, keeps every family, and replaces none. The usable-family estimand is conditional on verification; exclusions and the all-family descriptive results are reported beside it.
 - **One checkpoint, 16 authored families, one census.** Intervals describe variation over these families, not a population of words.
@@ -169,17 +171,17 @@ The run is one census with no early stop. It stops only on the guard, the backst
 
 ## Software status (no model output)
 
-- `check_graded.py` passes 73 controls:
+- `check_graded.py` passes 75 controls:
   - material checks, including rejection of sealed-family and other-screen words (also in verification glosses), reordered families, a different registry, low-overlap leaks and earlier gate-2 strings;
   - ledger checks, including that each decoy and conflict is an exact minimal pair with its low-overlap history, that the two conflicts of a family share both answers across final readings, the crossing, format balance, that no label is rendered, and that the wording is the redesign's;
   - tokenizer layouts;
-  - scorer and decision fixtures. A relational known-positive policy passes. A constant "same" prior and a small effect fail. The reviewer's counterexamples are caught: an effect confined to high-overlap histories by the low-overlap control, and wording effects cancelling between families or between final readings by the null-magnitude control. Gloss dissimilarity is caught by the decoy, with or without a global shift from the general question; passage conflict is caught by the conflict control, with or without a global shift from the generic second answer. The role fractions, format and verification thresholds hold at their boundaries; uncovered gated histories remove families while an uncovered uncommitted history does not; the bootstrap is deterministic; invalidity takes precedence;
+  - scorer and decision fixtures. A relational known-positive policy passes. A constant "same" prior and a small effect fail. The reviewer's counterexamples are caught: an effect confined to high-overlap histories by the low-overlap control, and wording effects cancelling between families or between final readings by the null-magnitude control. Gloss dissimilarity is caught by the decoy, with or without a global shift from the general question; passage conflict is caught by the conflict control, with or without a global shift from the generic second answer. The reviewer's reduced-gain construction passes, as the documented limitation of the role controls. The role fractions, format and verification thresholds hold at their boundaries, and verification averages over orders (margins of +2 and −1 nats verify, +2 and −2 do not); uncovered gated histories remove families while an uncovered uncommitted history does not; the bootstrap is deterministic; invalidity takes precedence;
   - a full 978-call census on a tiny random Olmo3 model, with strict on-pod and off-pod audits and nine rejected corruptions.
 - `check_launch_graded.py` passes 65 controls: the launcher's mocked controls, unchanged except for names, run against the copies.
 
 ## Review
 
-Revision 1 was reviewed by Codex ("not ready": four high and two moderate findings); the review and answers are in [reviews/graded-contrast-v1.md](reviews/graded-contrast-v1.md). Revision 2 goes to a focused Codex re-check before freeze.
+Revision 1 was reviewed by Codex ("not ready": four high and two moderate findings). A focused Codex re-check of revision 2 found the six repairs implemented and judged it "ready to freeze after listed repairs": one high finding (the role controls exclude additive shifts but not reduced gain, so their claims were too strong) and one low finding (a verification fixture that a stricter wrong rule would also pass). Both are repaired in revision 3, which is frozen without a further pass because neither repair changes a material string, a score or a decision rule. Both rounds and the answers are in [reviews/graded-contrast-v1.md](reviews/graded-contrast-v1.md).
 
 ## Changes from revision 1
 
@@ -190,3 +192,12 @@ Revision 1 was reviewed by Codex ("not ready": four high and two moderate findin
 5. **Material** (finding 5): drill (start and exercise gloss), lock, buck, punch, iris (flower and eye glosses), tank (glosses and verification labels), sage (uncommitted answer), lap (start and continuation) and spade (card referent throughout) revised. Start bias is described honestly.
 6. **Thresholds** (finding 6): presented as investigator-chosen, with the basis and limits of each; bootstrap terminology made consistent; usability no longer depends on the descriptive uncommitted history; controls and exclusions reported whatever the disposition; an all-family descriptive analysis added.
 7. 978 calls instead of 786.
+
+## Changes from revision 2
+
+1. **Role-control claims narrowed** (round 2, finding 1): the specificity table states what a pass shows rather than which shortcut it rules out; the decoy and conflict exclude gloss dissimilarity and first-answer-versus-passage conflict only with unchanged gain; a new paragraph, "What the crossing does not exclude", gives the reviewer's reduced-gain construction, which is kept as a passing scorer fixture.
+2. **Verification fixture** (round 2, finding 2): an item with margins of +2 and −1 nats must verify, so the fixture distinguishes the order-averaged rule from a rule requiring both orders positive.
+
+## Investigator freeze and execution identity
+
+Frozen on 1 December 2026 at revision 3. The frozen commit is the one that introduces this section, and the run uses that commit. Its material is the committed blob with SHA-256 `228f89981e2753ad3e8d17a6b46f2adae06123ad2433879481761c1420d9a7f2` as LF bytes, which is how the Linux pod checks it out; the Windows working copy reads `0ff8df95da882c1ad9504f9abdccdb3af9f482caa5fdae8573fa7437656d22a4` as CRLF bytes. The ledger has 978 calls, and the tokenizer preflight encodes 233,313 input tokens. Both control suites pass: 75 in `check_graded.py` and 65 in `check_launch_graded.py`, verified by the investigator only; neither review round could run the pinned interpreter. Next: a costed compute request to the orchestrator, then one census on a rented pod under this protocol, adjudication on and off the pod, and an independent result review.

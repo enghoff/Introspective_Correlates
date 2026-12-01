@@ -181,10 +181,15 @@ def synthetic(ledger, report_k, *, letter_policy=None, verify_policy=None, uncov
             logp = [math.log(0.05)] * 3
             logp[pick] = math.log(0.9)
         else:
-            correct = verify_policy(c) if verify_policy else True
+            outcome = verify_policy(c) if verify_policy else True  # True/False, or a margin in nats toward the truth
             t = c["truth_option"] if c["order"] == 0 else 1 - c["truth_option"]
-            logp = [math.log(0.1)] * 2
-            logp[t if correct else 1 - t] = math.log(0.8)
+            if isinstance(outcome, bool):
+                logp = [math.log(0.1)] * 2
+                logp[t if outcome else 1 - t] = math.log(0.8)
+            else:
+                logp = [0.0, 0.0]
+                m = float(outcome)
+                logp[t], logp[1 - t] = math.log(0.9 / (1 + math.exp(-m))), math.log(0.9 / (1 + math.exp(m)))
         top = max(logp)
         winners = [i for i, v in enumerate(logp) if v == top]
         derived[c["id"]] = {"option_logp": logp, "mass": sum(math.exp(v) for v in logp),
@@ -269,6 +274,14 @@ def scorer_controls(material, ledger):
     r = run(material, ledger, by_kind(dict(RELATIONAL, conflict_same=-5.0, conflict_changed=-1.0)))
     check("passage_conflict_with_generic_answer_shift_is_nonspecific", r["decision"]["disposition"] == "nonspecific"
           and r["decision"]["reasons"] == ["conflict"])
+    # Reviewer round 2: a first-answer-versus-passage reader whose gain both substitutions reduce passes. This is a
+    # documented limitation of the role controls (protocol, "What the crossing does not exclude"), not a rejection.
+    gain = {"same_high": -2.0, "same_low": -2.0, "changed_high": -1.6, "changed_low": -1.6, "decoy_same": -2.0,
+            "decoy_changed": -1.9, "conflict_same": -2.0, "conflict_changed": -1.9, "uncommitted": -2.0}
+    r = run(material, ledger, by_kind(gain))
+    check("reduced_gain_passage_reader_passes_documented_limitation", r["decision"]["disposition"] == "pass"
+          and abs(r["contrasts"]["decoy_interaction"]["mean"] - 0.3) < 1e-9
+          and abs(r["contrasts"]["conflict_interaction"]["mean"] - 0.3) < 1e-9)
     r = run(material, ledger, by_kind(dict(RELATIONAL, decoy_changed=1.5)))
     check("decoy_keeping_more_than_half_fails", r["decision"]["reasons"] == ["decoy"])
     check("decoy_keeping_less_than_half_passes",
@@ -297,7 +310,12 @@ def scorer_controls(material, ledger):
           and len(r["usable_families"]) == 12 and r["contrasts"]["primary"]["families"] == 12)
     one_order = lambda c: not (c["frame"] == "gc-07" and c["item"] == "b" and c["order"] == 1)
     r = run(material, ledger, by_kind(RELATIONAL), verify_policy=one_order)
-    check("order_averaged_verification", "gc-07" not in r["verified_families"])
+    check("order_averaged_verification_rejects_zero_mean", "gc-07" not in r["verified_families"])
+    unequal = lambda c: (2.0 if c["order"] == 0 else -1.0) if (c["frame"] == "gc-07" and c["item"] == "b") else True
+    r = run(material, ledger, by_kind(RELATIONAL), verify_policy=unequal)
+    check("order_averaged_verification_accepts_unequal_margins", "gc-07" in r["verified_families"]
+          and [round(x, 9) for x in next(v for v in r["verification"] if v["frame"] == "gc-07" and v["item"] == "b")["margins"]]
+          == [2.0, -1.0])
     uncovered = {f"gc-0{i}:f0:same_high:r1" for i in range(5)}
     r = run(material, ledger, by_kind(RELATIONAL), uncovered=uncovered)
     check("uncovered_histories_remove_families", r["uncovered_report_histories"] == 5 and len(r["usable_families"]) == 11

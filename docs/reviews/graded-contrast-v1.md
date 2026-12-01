@@ -168,3 +168,90 @@ All six findings are accepted and repaired in protocol revision 2. Counts are re
 6. **Threshold rationale.** Accepted. The thresholds are presented as investigator-chosen, each with its basis and limits, including that the variance estimate comes from six frames of another construction (a wider spread makes the test stricter) and that the low-overlap requirement has no development estimate. Bootstrap terminology is consistent ("lower" and "upper" are the 2.5th and 97.5th percentiles of a central 95% interval). Usability no longer depends on the descriptive uncommitted history; every control is evaluated and reported whatever the disposition; excluded families are listed with reasons; and every contrast is also reported over all covered families as a descriptive sensitivity analysis.
 
 The census grows from 786 to 978 calls (864 report calls), 233,313 input tokens. Revision 2 goes to a focused re-check.
+
+## Round 2 (focused re-check)
+
+1 December 2026. Reviewer: Codex CLI, fresh session, read-only instructions. It reviewed commit `a4a2d57` (clean) and the diff from `96c9960`. The pinned interpreter again would not start in its sandbox, so the review was static, with read-only PowerShell checks of the material. No file was changed by the reviewer (`git status` checked afterwards).
+
+### Prompt
+
+```
+You are an independent reviewer. Do not edit, create or delete any file in the repository or in D:/ic-data. Read only, and write your whole answer as your final message.
+
+Repository: d:\introspective-correlates at commit a4a2d57 (clean). Read AGENTS.md first for the project's research-conduct rules.
+
+Context. You reviewed revision 1 of docs/graded-contrast-v1.md at commit 96c9960 and judged it not ready. Your review and the investigator's answers are archived in docs/reviews/graded-contrast-v1.md (round 1). Revision 2 is commit a4a2d57; see git diff 96c9960 a4a2d57. This is a focused re-check of the repairs, not a new full review.
+
+Check:
+1. Whether each of your six findings is actually repaired, as the answers claim. In particular:
+   - the low-overlap requirement;
+   - the null equivalence interval and the null-magnitude bound with its wording margin;
+   - the crossed decoy and conflict histories and their interaction contrasts (pilot/graded_contrast/plan_graded.py history(); score_graded.py CONTRASTS, family_contrasts, controls, decide);
+   - the revised material for drill, lock, buck, punch, iris, tank, sage, lap and spade (author_material.py, material.json);
+   - the threshold text.
+2. Whether the repairs introduced a new defect. For example:
+   - a control that can now pass on an artefact;
+   - a control that a genuinely relational reader would fail for reasons unrelated to relational reading;
+   - a wrong sign or weight in CONTRASTS;
+   - the bootstrap upper index;
+   - the usability rule;
+   - a fixture in check_graded.py that tests the wrong thing;
+   - a material string that breaks the low-overlap rule or the sense it should carry.
+3. Whether the recorded departure from the reassessment's different-passage decoy is acceptably justified.
+
+The pinned interpreter (D:/ic-data/venv-olmo3) may not start in your sandbox. If it does not, review statically and say so. To see rendered calls, read plan_graded.py and material.json.
+
+Report: a verdict line (ready to freeze / ready to freeze after listed repairs / not ready); findings ranked by severity, each with file and line and a concrete failure scenario; and anything you could not check, with the reason.
+```
+
+### Review (verbatim, links made repository-relative)
+
+**Verdict: ready to freeze after listed repairs.** The numerical repairs are implemented correctly. One specificity claim remains stronger than the controls support, and one verification fixture does not distinguish the intended rule from a stricter, incorrect implementation.
+
+Reviewed `a4a2d57cd6cef7c48764cbb6fe7fda7f44e1a05b`, including the diff from `96c9960`. No files were changed.
+
+1. **High — crossing removes additive shifts, but can still pass a passage-conflict shortcut through reduced gain.**  
+   [score_graded.py:157](../../pilot/graded_contrast/score_graded.py#L157), [protocol:73](../../docs/graded-contrast-v1.md#L73), [protocol:139](../../docs/graded-contrast-v1.md#L139), [check_graded.py:268](../../pilot/graded_contrast/check_graded.py#L268).
+
+   Consider these scores in every family, final reading and rotation:
+
+   | History | k, nats |
+   |---|---:|
+   | same-high, same-low | −2.00 |
+   | changed-high, changed-low | −1.60 |
+   | decoy-same, conflict-same | −2.00 |
+   | decoy-changed, conflict-changed | −1.90 |
+
+   With covered calls and passing format/verification controls, **all scientific gates pass**. Primary and low-overlap contrasts are 0.40 nats; null and null magnitude are zero; both role interactions are 0.30 nats, exceeding the required 0.20. Across 16 identical families, bootstrap endpoints equal those values.
+
+   A policy producing this table need only compare the **first answer against the whole passage**, then reduce that signal’s gain when the first question contains “in general” or the second answer is short and generic. It never compares the meanings of the two recorded answers. The current fixtures reject an additive generic-answer shift; they do not reject this construction.
+
+   Consequently, findings 3 and 4 are repaired for **additive** artefacts, but the conflict table still overclaims that it rules out passage conflict in favour of answer comparison. Identical wording across crossed cells does not establish an identical effect on their log-odds.
+
+   **Repair:** either add a control that distinguishes commitment from generic-answer gain changes, or consistently narrow the claim to attenuation under these particular question/answer substitutions. The latter is compatible with proceeding to candidate-readout development, but requires removing the stronger “shortcut it rules out” and relational-specificity claims. Preserve this counterexample as a fixture documenting the remaining limitation.
+
+2. **Low — the order-averaging fixture would also pass under the wrong verification rule.**  
+   [check_graded.py:298](../../pilot/graded_contrast/check_graded.py#L298), [score_graded.py:83](../../pilot/graded_contrast/score_graded.py#L83).
+
+   `one_order` generates equal and opposite margins, giving an order-averaged margin of zero. Rejection is correct, but an erroneous implementation requiring **both individual margins positive** would reject it too. Thus `order_averaged_verification` does not establish what its name claims.
+
+   **Repair:** add unequal margins—for example +2 and −1 nats. With both orders covered, that item must verify because its average is +0.5 nats. Keep the existing zero-average rejection fixture.
+
+The other focused checks pass:
+
+- **Finding 1:** repaired. Low overlap independently requires mean ≥0.35 nats and lower endpoint ≥0.15; the high-overlap-only counterexample is rejected.
+- **Finding 2:** repaired. Signed-null equivalence uses both interval endpoints. Null magnitude takes absolute values per final reading before averaging, and the wording margin is computed per family. Both cancellation constructions are covered.
+- **Finding 5:** the nine requested material revisions are present in the authoring source and JSON. I found no remaining sense contradiction requiring repair. An independent mechanical check found no prohibited low/second-answer content-word overlap or second-answer length mismatch across all 16 families.
+- **Finding 6:** repaired. Thresholds are explicitly investigator-chosen; their development basis and transfer uncertainty are stated.
+- `history()` renders the intended crossings. `CONTRASTS` has the correct signs and weights. The bootstrap upper index, `draws - 1 - k`, is consistent with the symmetric discrete percentile convention. The revised usability rule correctly keeps an uncovered descriptive uncommitted history from excluding the family from gated contrasts.
+
+The departure from the **different-passage decoy is acceptably justified**: preserving the fixed report wording while introducing another passage creates a referential ambiguity, and the replacement is explicitly disclosed. It remains a particular question-role manipulation, with the specificity limitation above.
+
+I could not execute the Python suites or tokenizer preflight. The pinned interpreter failed with `No Python at ...PythonSoftwareFoundation.Python.3.12...python.exe`. This was a static review supplemented by read-only PowerShell checks; the counterexample above is algebraic, not an executed scorer result. The reported **73 + 65** passing controls therefore remain unverified by this review.
+
+### Answers
+
+Both findings are accepted and repaired in revision 3, which is frozen without a further pass: neither repair changes a material string, a score or a decision rule.
+
+1. **Reduced gain.** Accepted; the claim is narrowed, as the reviewer offered. No control separating commitment from a gain change is added, because any such control would need a further manipulation whose own gain could change. The specificity table now says what a pass shows, not which shortcut it rules out; the decoy and conflict rows say they exclude gloss dissimilarity and first-answer-versus-passage conflict only with unchanged gain. A new paragraph, "What the crossing does not exclude", gives the reviewer's construction. The limitations and the visible-text paragraph now say that a pass does not establish that the report compares the two recorded answers. The construction is kept as a fixture that must pass (`reduced_gain_passage_reader_passes_documented_limitation`: both interactions 0.30 nats against the required 0.20). The pass branch is unchanged: candidate-readout development only.
+2. **Verification fixture.** Accepted. The fixture generator now accepts a margin in nats, and a new fixture gives one item margins of +2 and −1 nats, which must verify (mean +0.5); the zero-mean rejection is kept and renamed.
