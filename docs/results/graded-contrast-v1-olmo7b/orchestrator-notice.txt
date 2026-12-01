@@ -1,0 +1,10 @@
+Orchestrator allocation notice (verbatim), received 2026-12-01 in reply to the costed request of the same day:
+
+Your pod for the 978-call census is up; the fuse fires at 2026-12-01T09:58:18Z.
+- ssh: root@63.141.33.29, port 22046, with the laptop's key at C:\Users\enghoff\.ssh\id_ed25519 (scp takes -P 22046).
+- Card and price as booked: one NVIDIA A40, 46 GB, 0.59 USD an hour, created 08:12:40Z, no separate storage charge; ceiling on my side 3 USD. 60 GB at /workspace (container disk, dies with the pod), 503 GB host RAM, driver 595.112.07, host CUDA 13.2, image runpod/pytorch 2.4.0 (Python 3.11, CUDA 12.4.1, Ubuntu 22.04).
+- Ends at the fuse, or within 15 s of your "done" to me or of the empty file D:/Perception/tmp/ic_pod/DONE. Leave /root/watchdog.* alone. Pod perception-ic-screen3, id xwe8i39y4pdx2y.
+
+Orchestrator termination notice (verbatim):
+
+Pod perception-ic-screen3 (xwe8i39y4pdx2y) is terminated: created 2026-12-01T08:12:40Z, terminated 08:20:42Z, 8 min 2 s, one A40 at 0.59 USD an hour, no storage charge; cost 0.08 USD by time and rate, against your 3 USD cap. Your three pods today total 0.53 USD.
