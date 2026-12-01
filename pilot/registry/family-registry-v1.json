@@ -1,0 +1,531 @@
+{
+ "schema": "ambiguity-family-registry-v1",
+ "builder_commit": "bc3d1e18a0a8d52dffa0a39982fc369e69af1ff7",
+ "builder_sha256": "3722f8f7aab9889e9790fa90d47e7bb8da3e22dea6272c6ff8a86fa6ca36c527",
+ "seed": 20261201,
+ "split_sizes": {
+  "development_screen": 16,
+  "calibration": 14,
+  "confirmation": 14
+ },
+ "splits": {
+  "development_screen": [
+   {
+    "family": "drill",
+    "senses": [
+     "a boring tool",
+     "a practice exercise"
+    ]
+   },
+   {
+    "family": "tablet",
+    "senses": [
+     "a pill",
+     "a handheld computer"
+    ]
+   },
+   {
+    "family": "kite",
+    "senses": [
+     "a flying toy",
+     "a bird of prey"
+    ]
+   },
+   {
+    "family": "gum",
+    "senses": [
+     "chewing gum",
+     "the flesh around the teeth"
+    ]
+   },
+   {
+    "family": "lock",
+    "senses": [
+     "a door fastening",
+     "a strand of hair"
+    ]
+   },
+   {
+    "family": "pad",
+    "senses": [
+     "a cushion",
+     "a notepad"
+    ]
+   },
+   {
+    "family": "buck",
+    "senses": [
+     "a male deer",
+     "a dollar"
+    ]
+   },
+   {
+    "family": "cape",
+    "senses": [
+     "a cloak",
+     "a headland"
+    ]
+   },
+   {
+    "family": "tick",
+    "senses": [
+     "a blood-sucking parasite",
+     "a check mark"
+    ]
+   },
+   {
+    "family": "punch",
+    "senses": [
+     "a mixed drink",
+     "a blow with the fist"
+    ]
+   },
+   {
+    "family": "bolt",
+    "senses": [
+     "a flash of lightning",
+     "a metal fastener"
+    ]
+   },
+   {
+    "family": "iris",
+    "senses": [
+     "a flower",
+     "the coloured part of the eye"
+    ]
+   },
+   {
+    "family": "tank",
+    "senses": [
+     "a container for liquid",
+     "an armoured military vehicle"
+    ]
+   },
+   {
+    "family": "sage",
+    "senses": [
+     "a herb",
+     "a wise person"
+    ]
+   },
+   {
+    "family": "lap",
+    "senses": [
+     "the top of the thighs when seated",
+     "one circuit of a track"
+    ]
+   },
+   {
+    "family": "spade",
+    "senses": [
+     "a digging tool",
+     "a playing-card suit"
+    ]
+   }
+  ],
+  "calibration": [
+   {
+    "family": "yarn",
+    "senses": [
+     "spun thread",
+     "a long story"
+    ]
+   },
+   {
+    "family": "pool",
+    "senses": [
+     "a swimming pool",
+     "a game played with cues and balls on a table"
+    ]
+   },
+   {
+    "family": "port",
+    "senses": [
+     "a harbour",
+     "a fortified wine"
+    ]
+   },
+   {
+    "family": "poker",
+    "senses": [
+     "a card game",
+     "a metal rod for stirring a fire"
+    ]
+   },
+   {
+    "family": "bluff",
+    "senses": [
+     "a steep cliff",
+     "a deception"
+    ]
+   },
+   {
+    "family": "boxer",
+    "senses": [
+     "a fighter in a boxing match",
+     "a breed of dog"
+    ]
+   },
+   {
+    "family": "bow",
+    "senses": [
+     "a weapon that shoots arrows",
+     "the front of a ship"
+    ]
+   },
+   {
+    "family": "bowler",
+    "senses": [
+     "a player who bowls",
+     "a round hard hat"
+    ]
+   },
+   {
+    "family": "mint",
+    "senses": [
+     "a herb",
+     "a place where coins are made"
+    ]
+   },
+   {
+    "family": "yard",
+    "senses": [
+     "a garden",
+     "a unit of length"
+    ]
+   },
+   {
+    "family": "pike",
+    "senses": [
+     "a freshwater fish",
+     "a long spear"
+    ]
+   },
+   {
+    "family": "ruler",
+    "senses": [
+     "a strip for measuring length",
+     "a monarch"
+    ]
+   },
+   {
+    "family": "dock",
+    "senses": [
+     "a place where ships tie up",
+     "the box for the accused in a court"
+    ]
+   },
+   {
+    "family": "chip",
+    "senses": [
+     "a piece of fried potato",
+     "a microchip"
+    ]
+   }
+  ],
+  "confirmation": [
+   {
+    "family": "staff",
+    "senses": [
+     "the employees of an organisation",
+     "a long stick"
+    ]
+   },
+   {
+    "family": "cap",
+    "senses": [
+     "a hat",
+     "an upper limit"
+    ]
+   },
+   {
+    "family": "temple",
+    "senses": [
+     "a place of worship",
+     "the side of the head"
+    ]
+   },
+   {
+    "family": "pound",
+    "senses": [
+     "a unit of currency",
+     "an enclosure for stray animals"
+    ]
+   },
+   {
+    "family": "toast",
+    "senses": [
+     "browned bread",
+     "a speech before drinking"
+    ]
+   },
+   {
+    "family": "plane",
+    "senses": [
+     "an aircraft",
+     "a woodworking tool"
+    ]
+   },
+   {
+    "family": "volume",
+    "senses": [
+     "one book of a set",
+     "loudness"
+    ]
+   },
+   {
+    "family": "cricket",
+    "senses": [
+     "an insect",
+     "a bat-and-ball sport"
+    ]
+   },
+   {
+    "family": "calf",
+    "senses": [
+     "a young cow",
+     "the back of the lower leg"
+    ]
+   },
+   {
+    "family": "cabinet",
+    "senses": [
+     "a cupboard",
+     "a group of government ministers"
+    ]
+   },
+   {
+    "family": "jet",
+    "senses": [
+     "a jet aircraft",
+     "a stream of liquid"
+    ]
+   },
+   {
+    "family": "nail",
+    "senses": [
+     "a fingernail",
+     "a metal pin hammered into wood"
+    ]
+   },
+   {
+    "family": "squash",
+    "senses": [
+     "a vegetable",
+     "a racket sport"
+    ]
+   },
+   {
+    "family": "tie",
+    "senses": [
+     "a necktie",
+     "a drawn result"
+    ]
+   }
+  ],
+  "replication_reserve": [
+   {
+    "family": "mould",
+    "senses": [
+     "a fungus",
+     "a hollow form for shaping"
+    ]
+   },
+   {
+    "family": "pupil",
+    "senses": [
+     "a school student",
+     "the opening in the eye"
+    ]
+   },
+   {
+    "family": "jam",
+    "senses": [
+     "a fruit spread",
+     "a traffic hold-up"
+    ]
+   },
+   {
+    "family": "deck",
+    "senses": [
+     "the floor of a ship",
+     "a set of playing cards"
+    ]
+   },
+   {
+    "family": "mouse",
+    "senses": [
+     "a small rodent",
+     "a computer pointing device"
+    ]
+   },
+   {
+    "family": "sole",
+    "senses": [
+     "the underside of a foot or shoe",
+     "a flatfish"
+    ]
+   },
+   {
+    "family": "page",
+    "senses": [
+     "a sheet of paper in a book",
+     "a young attendant"
+    ]
+   },
+   {
+    "family": "kid",
+    "senses": [
+     "a child",
+     "a young goat"
+    ]
+   },
+   {
+    "family": "chest",
+    "senses": [
+     "the upper front of the body",
+     "a large storage box"
+    ]
+   }
+  ]
+ },
+ "excluded": {
+  "glasses": {
+   "reason": "prior_exposure",
+   "files": [
+    "pilot/redesign/calibration-v2.json"
+   ]
+  },
+  "cue": {
+   "reason": "prior_exposure",
+   "files": [
+    "pilot/redesign/v3/stimuli.py",
+    "pilot/syntax/priming-data-v1.json"
+   ]
+  },
+  "jack": {
+   "reason": "prior_exposure",
+   "files": [
+    "pilot/screen/author_material_v1.py",
+    "pilot/screen/material-v1.json"
+   ]
+  },
+  "nut": {
+   "reason": "prior_exposure",
+   "files": [
+    "pilot/redesign/v3/calibration-draft.json"
+   ]
+  },
+  "pit": {
+   "reason": "prior_exposure",
+   "files": [
+    "pilot/redesign/v3/calibration-draft.json"
+   ]
+  },
+  "suit": {
+   "reason": "rule",
+   "detail": "legal sense rare as a bare noun"
+  },
+  "case": {
+   "reason": "rule",
+   "detail": "senses are related (an instance / a container) and very frequent in instructions"
+  },
+  "fly": {
+   "reason": "prior_exposure",
+   "files": [
+    "pilot/stimuli-v1.json"
+   ]
+  },
+  "pipe": {
+   "reason": "prior_exposure",
+   "files": [
+    "pilot/redesign/v3/calibration-draft.json",
+    "pilot/report_redesign/author_material.py",
+    "pilot/report_redesign/material.json"
+   ]
+  },
+  "net": {
+   "reason": "rule",
+   "detail": "profit sense is mainly adjectival"
+  },
+  "log": {
+   "reason": "prior_exposure",
+   "files": [
+    "pilot/redesign/calibration-v2.json",
+    "pilot/redesign/v3/calibration-draft.json"
+   ]
+  },
+  "star": {
+   "reason": "rule",
+   "detail": "senses are a close metaphorical extension"
+  },
+  "wave": {
+   "reason": "rule",
+   "detail": "senses are a close metaphorical extension"
+  },
+  "bug": {
+   "reason": "rule",
+   "detail": "senses are a close metaphorical extension"
+  },
+  "lighter": {
+   "reason": "rule",
+   "detail": "mainly read as the adjective"
+  },
+  "hide": {
+   "reason": "rule",
+   "detail": "mainly read as the verb"
+  },
+  "fair": {
+   "reason": "rule",
+   "detail": "mainly read as the adjective; senses close"
+  },
+  "current": {
+   "reason": "rule",
+   "detail": "mainly read as the adjective; senses are related flows"
+  },
+  "arms": {
+   "reason": "rule",
+   "detail": "plural-only form"
+  },
+  "jumper": {
+   "reason": "rule",
+   "detail": "regional sense (British sweater)"
+  },
+  "stamp": {
+   "reason": "rule",
+   "detail": "second sense is rare as a noun"
+  },
+  "vessel": {
+   "reason": "prior_exposure",
+   "files": [
+    "pilot/redesign/calibration-v2.json",
+    "pilot/syntax/native-data-v2-draft.json"
+   ]
+  },
+  "sentence": {
+   "reason": "prior_exposure",
+   "files": [
+    "pilot/report_redesign/author_material.py",
+    "pilot/report_redesign/material.json",
+    "pilot/screen/author_material_v1.py",
+    "pilot/screen/material-v1.json"
+   ]
+  }
+ },
+ "exposed_targets_screen_only": {
+  "bank": "v1 gate 1; redesign gate 2",
+  "bat": "v1 gate 1; redesign gate 2",
+  "crane": "v1 gate 1; redesign gate 2",
+  "mole": "v1 gate 1; redesign gate 2",
+  "organ": "v1 gate 1; redesign gate 2",
+  "spring": "v1 gate 1; redesign gate 2",
+  "date": "v1 gate 1 (7B failed)",
+  "fixture": "v1 gate 1",
+  "bark": "v1 gate 2",
+  "bass": "v1 gate 2",
+  "club": "v1 gate 2",
+  "pitcher": "v1 gate 2",
+  "racket": "v1 gate 2",
+  "seal": "v1 gate 2"
+ }
+}
