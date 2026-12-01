@@ -1,0 +1,41 @@
+{
+ "checks": {
+  "repeat_exact": true,
+  "sham_L0_exact": true,
+  "inject_L0_changes": true,
+  "sham_L2_exact": true,
+  "inject_L2_changes": true
+ },
+ "passes": true,
+ "tokens": 148,
+ "seconds_per_forward": [
+  0.07644519908353686,
+  0.07324600499123335,
+  0.07725675101391971,
+  0.07642042101360857,
+  0.07670323085039854,
+  0.07270250609144568,
+  0.07545374892652035,
+  0.07656889595091343,
+  0.07660906692035496,
+  0.07332316506654024,
+  0.0761277531273663,
+  0.07734382292255759,
+  0.07756116893142462,
+  0.07429552194662392,
+  0.07463475503027439,
+  0.07704379386268556,
+  0.07841235212981701,
+  0.07663910905830562,
+  0.07345040119253099,
+  0.07382313185371459
+ ],
+ "median_seconds": 0.07644519908353686,
+ "projected_census_seconds_at_median": 77.66832226887345,
+ "device": "NVIDIA A40",
+ "torch": "2.6.0+cu124",
+ "cuda": "12.4",
+ "sentence": "The weather report for the coastal town said that the morning would be calm and the afternoon windy.",
+ "engineering_only": true,
+ "model_dir": "/workspace/olmo-3-7b-instruct"
+}
