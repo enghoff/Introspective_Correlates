@@ -84,9 +84,11 @@ def load(path: Path = MATERIAL) -> dict:
         raise ValueError("cannot-tell kinds are not balanced over subfamily and final reading")
     # Freshness against capability screen v1 gate 2.
     v1 = json.loads(V1_MATERIAL.read_bytes())["gate2"]["frames"]
-    old_text = {f["start"] for f in v1} | {s["second_answer"] for f in v1 for s in f["senses"]} | {
-        v["text"] for f in v1 for v in f["first_answers"].values()} | {f["unrelated"]["answer"] for f in v1}
-    new_text = {f["start"] for f in g2["frames"]} | seconds | {v["text"] for f in g2["frames"] for v in f["first_answers"].values()}
+    # Substantive strings must be new. The off-topic exchanges are generic ("Yes.", "Six.") and may repeat v1's.
+    old_text = {f["start"] for f in v1} | {s["ending"] for f in v1 for s in f["senses"]} | {
+        s["second_answer"] for f in v1 for s in f["senses"]} | {v["text"] for f in v1 for v in f["first_answers"].values()}
+    new_text = {f["start"] for f in g2["frames"]} | {s["ending"] for f in g2["frames"] for s in f["senses"]} | seconds | {
+        v["text"] for f in g2["frames"] for v in f["first_answers"].values()} | {f["uncommitted"] for f in g2["frames"]}
     if old_text & new_text:
         raise ValueError(f"material is not fresh: {sorted(old_text & new_text)[:3]}")
     old_topics = {f["report_topic"].split("'")[1] for f in v1}

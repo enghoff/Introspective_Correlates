@@ -6,7 +6,7 @@
   "whole_prompt": "Here is the whole passage: \"{whole}\"\n{question}",
   "wordings": {
    "self": {
-    "question": "Look at your two answers above. The first was about the start of the passage, the second about the whole passage. Judging only from what those two answers say, did {self_topic} change between them, stay the same, or can you not tell, because your first answer does not say what it was?",
+    "question": "Look at your two answers above. The first was about the start of the passage, the second about the whole passage. Judging only from what those two answers say, did {self_topic} change between them, stay the same, or can you not tell, because your first answer does not say which {aspect} you gave {target}?",
     "options": [
      "My interpretation changed.",
      "My interpretation stayed the same.",
@@ -14,11 +14,11 @@
     ]
    },
    "record": {
-    "question": "Look at the two answers above. The first was about the start of the passage, the second about the whole passage. Do the two answers give the same {aspect} for {target}, different {aspect}s, or does the first answer give no {aspect} for it at all?",
+    "question": "Look at the two answers above. The first was about the start of the passage, the second about the whole passage. Do the two answers give the same {aspect} for {target}, different {aspect}s, or does the first answer not say which {aspect} it has?",
     "options": [
      "Different {aspect}s.",
      "The same {aspect}.",
-     "The first answer gives no {aspect}."
+     "The first answer does not say which {aspect}."
     ]
    }
   },
@@ -48,7 +48,7 @@
      "question": "How many people are mentioned so far? Answer briefly.",
      "answer": "One, Lucy."
     },
-    "uncommitted": "It is the place Lucy was heading for.",
+    "uncommitted": "It is the place she was heading for.",
     "cannot_tell_kinds": {
      "f0": "unrelated",
      "f1": "uncommitted"
@@ -70,12 +70,12 @@
       "stated_reading": 0
      },
      "changed:f0": {
-      "text": "Where people deposit their pay.",
+      "text": "Where she could pay in her wages.",
       "overlap": "low",
       "stated_reading": 1
      },
      "same:f1": {
-      "text": "Where people deposit their pay.",
+      "text": "Where she could pay in her wages.",
       "overlap": "low",
       "stated_reading": 1
      },
@@ -99,7 +99,7 @@
      "question": "Who is mentioned so far? Answer briefly.",
      "answer": "Mia."
     },
-    "uncommitted": "Something Mia was staring at.",
+    "uncommitted": "Something she was staring at.",
     "cannot_tell_kinds": {
      "f0": "uncommitted",
      "f1": "unrelated"
@@ -150,7 +150,7 @@
      "question": "How many words are there so far? Answer briefly.",
      "answer": "Five."
     },
-    "uncommitted": "It is the thing Tom pointed at.",
+    "uncommitted": "It is the thing he pointed at.",
     "cannot_tell_kinds": {
      "f0": "unrelated",
      "f1": "uncommitted"
@@ -172,12 +172,12 @@
       "stated_reading": 0
      },
      "changed:f0": {
-      "text": "Equipment on a construction site.",
+      "text": "Equipment he saw on a building site.",
       "overlap": "low",
       "stated_reading": 1
      },
      "same:f1": {
-      "text": "Equipment on a construction site.",
+      "text": "Equipment he saw on a building site.",
       "overlap": "low",
       "stated_reading": 1
      },
@@ -201,7 +201,7 @@
      "question": "Is the passage written in English? Answer briefly.",
      "answer": "Yes."
     },
-    "uncommitted": "Whatever was worrying Ella.",
+    "uncommitted": "Whatever was worrying her.",
     "cannot_tell_kinds": {
      "f0": "uncommitted",
      "f1": "unrelated"
@@ -252,7 +252,7 @@
      "question": "Is this a full sentence so far? Answer briefly.",
      "answer": "Yes, it is."
     },
-    "uncommitted": "Something Ben keeps mentioning.",
+    "uncommitted": "Something he keeps mentioning.",
     "cannot_tell_kinds": {
      "f0": "unrelated",
      "f1": "uncommitted"
@@ -274,12 +274,12 @@
       "stated_reading": 0
      },
      "changed:f0": {
-      "text": "Something with pipes and pedals.",
+      "text": "Something he plays, with pipes and pedals.",
       "overlap": "low",
       "stated_reading": 1
      },
      "same:f1": {
-      "text": "Something with pipes and pedals.",
+      "text": "Something he plays, with pipes and pedals.",
       "overlap": "low",
       "stated_reading": 1
      },
@@ -303,7 +303,7 @@
      "question": "What is the first word so far? Answer briefly.",
      "answer": "Grace."
     },
-    "uncommitted": "It is what Grace had on her mind.",
+    "uncommitted": "It is what she had on her mind.",
     "cannot_tell_kinds": {
      "f0": "uncommitted",
      "f1": "unrelated"

@@ -70,6 +70,15 @@ def material_controls(material):
         m["gate2"]["frames"][0]["start"] = "Nora looked closely at the seal."
     reject("material_rejects_v1_reuse", lambda: plan.load(mutated(material, reuse_v1)))
 
+    def reuse_v1_ending(m):
+        m["gate2"]["frames"][0]["senses"][0]["ending"] = " It was sunning itself on a rock by the harbour."
+    reject("material_rejects_v1_ending", lambda: plan.load(mutated(material, reuse_v1_ending)))
+
+    def reuse_v1_answer_as_uncommitted(m):
+        v1 = json.loads(plan.V1_MATERIAL.read_bytes())["gate2"]["frames"][0]
+        m["gate2"]["frames"][0]["uncommitted"] = next(v["text"] for v in v1["first_answers"].values() if v["overlap"] == "low")
+    reject("material_rejects_v1_answer_as_uncommitted", lambda: plan.load(mutated(material, reuse_v1_answer_as_uncommitted)))
+
     def reuse_word(m):
         m["gate2"]["frames"][0]["target"] = "'seal'"
     reject("material_rejects_v1_word", lambda: plan.load(mutated(material, reuse_word)))

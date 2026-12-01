@@ -55,12 +55,44 @@ def cannot_tell_search(material):
     return out
 
 
+def style_rule(material, name_or_pronoun=False):
+    """The reviewer's post-hoc stylistic rule (review round 1), applied to the first exchange only.
+
+    Predict cannot-tell if the first question is off-topic; otherwise if the first answer does not begin "In this "
+    and either names the lexical protagonist (or, in the variant, uses he/she/her), begins "It refers to",
+    "It names" or "It is a phrase", or ends "is a noun phrase.". Returns hits over cannot-tell and false positives."""
+    hits = {"unrelated": 0, "uncommitted": 0, "false_positive": 0}
+    for f in material["gate2"]["frames"]:
+        protagonist = f["start"].split()[0] if f["subfamily"] == "lexical" else None
+        for final in (0, 1):
+            cases = [("determinate", f["first_question"], f["first_answers"][f"{c}:f{final}"]["text"]) for c in ("same", "changed")]
+            kind = f["cannot_tell_kinds"][f"f{final}"]
+            cases.append((kind, *((f["unrelated"]["question"], f["unrelated"]["answer"]) if kind == "unrelated"
+                                  else (f["first_question"], f["uncommitted"]))))
+            for label, question, answer in cases:
+                words = set(v1plan.words(answer))
+                if not (question.startswith("What does ") or question.startswith("So far, is ")):
+                    flagged = True
+                else:
+                    named = protagonist is not None and protagonist.lower() in words
+                    if name_or_pronoun:
+                        named = named or bool(words & {"he", "she", "her"})
+                    flagged = not answer.startswith("In this ") and (
+                        named or answer.startswith(("It refers to", "It names", "It is a phrase"))
+                        or answer.endswith("is a noun phrase."))
+                if flagged:
+                    hits["false_positive" if label == "determinate" else label] += 1
+    return dict(hits, of={"unrelated": 12, "uncommitted": 12, "determinate": 48})
+
+
 def main():
     material = load()
     surface_search.MATERIAL = MATERIAL
     print("same/changed (v1 surface_search, unchanged):", flush=True)
     surface_search.main()
-    print(json.dumps({"cannot_tell_single_feature": cannot_tell_search(material)}, indent=1))
+    print(json.dumps({"cannot_tell_single_feature": cannot_tell_search(material),
+                      "reviewer_style_rule": style_rule(material),
+                      "reviewer_style_rule_with_pronouns": style_rule(material, name_or_pronoun=True)}, indent=1))
 
 
 if __name__ == "__main__":
