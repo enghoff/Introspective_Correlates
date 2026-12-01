@@ -31,17 +31,19 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / "pilot/screen_olmo"), str(ROOT / "pilot/screen"), str(ROOT / "pilot")]
 
+from olmo_profile import ADDENDUM, CHECKPOINT, TAG  # noqa: E402  (checkpoint selection; 7B by default)
+
 PROTOCOL = ROOT / "docs/graded-contrast-v1.md"
 CHILD = ROOT / "pilot/graded_contrast/run_graded.py"
-ATTEMPTS = (Path("/workspace/graded-contrast-v1-olmo7b"), Path("/workspace/graded-contrast-v1-olmo7b-attempt2"))
+ATTEMPTS = (Path(f"/workspace/graded-contrast-v1-{TAG}"), Path(f"/workspace/graded-contrast-v1-{TAG}-attempt2"))
 TIMEOUT = 3660
 EXPORT_RESERVE = 900
 MIN_CHILD_SECONDS = 1800
-PREFLIGHT_NAME = "olmo7b-graded-cuda-preflight.json"
+PREFLIGHT_NAME = f"{TAG}-graded-cuda-preflight.json"
 STATUS = re.compile(r"^\d{1,2} [A-Z][a-z]+ 2026\. \*\*Status: frozen before neural inference\.\*\*", re.M)
 MANIFEST_LINE = re.compile(r'"manifest_sha256": "([0-9a-f]{64})"')
 CHILD_ENV = {"CUBLAS_WORKSPACE_CONFIG": ":4096:8", "PYTHONHASHSEED": "0", "OMP_NUM_THREADS": "4",
-             "MKL_NUM_THREADS": "4", "OPENBLAS_NUM_THREADS": "4"}
+             "MKL_NUM_THREADS": "4", "OPENBLAS_NUM_THREADS": "4", "IC_OLMO_CHECKPOINT": CHECKPOINT}
 RECORD_KEYS = {"attempt", "output", "commit", "sources_sha256", "launcher_sha256", "command", "timeout_seconds",
                "session_deadline_utc", "environment", "started_utc", "pid", "ended_utc", "elapsed_seconds",
                "exit_code", "timed_out", "child_reaped", "console_sha256", "captured_manifest_sha256",
@@ -128,6 +130,8 @@ def launch(output, model_dir, session_deadline_utc, *, command=None, attempts=AT
            protocol=PROTOCOL, clock=now):
     import adjudicate_graded as adjudicate_pod
     require_frozen_clean(root, protocol)
+    if ADDENDUM is not None:
+        require_frozen_clean(root, root / ADDENDUM)
     if output not in attempts:
         raise SystemExit("output name is fixed by the addendum")
     attempt = attempts.index(output) + 1
