@@ -1,0 +1,8 @@
+Orchestrator allocation notice (verbatim), received 2026-12-01 in reply to the costed request of the same day:
+
+Your second pod is up; the fuse fires at 2026-12-01T08:16:30Z (1 h 45 min after it came up, so the 90-minute and 45-minute conditions hold).
+- ssh: root@194.68.245.20, port 22142, with the laptop's key at C:\Users\enghoff\.ssh\id_ed25519 (scp takes -P 22142).
+- Card and price as booked: one NVIDIA A40, 46 GB, RunPod Secure Cloud (it was in stock, so no Community fallback), 0.59 USD an hour, created 06:30:40Z, no separate storage charge. Ceiling on my side 3 USD.
+- Machine: 60 GB free at /workspace (container disk, dies with the pod), 503 GB host RAM, driver 595.112.07, host CUDA 13.2, image runpod/pytorch 2.4.0 with Python 3.11 and CUDA 12.4.1 on Ubuntu 22.04.
+- Ends at the fuse whatever the state, or within 15 seconds of your "done" to me or of the empty file D:/Perception/tmp/ic_pod/DONE. Leave /root/watchdog.* alone. Pod name perception-ic-screen2, id ridvxqv1mrgsqi.
+For later requests: the owner told me directly that these need not go to them; I judge them by the project's spending rules, so send the spec and cap as you did and I answer myself when it is a small isolated rental.
