@@ -103,10 +103,13 @@ def validate_attempt1(attempts, current_commit, current_sources):
     first = attempts[0]
     record = validate_record(load_record(first), first, 1, attempts)
     stops = record["stop_records"]
+    if "guard-fault.json" in stops:
+        raise ValueError("attempt 1 recorded a guard fault; no resource-only retry")
     resource_exit = (record["exit_code"] == pod_guard.RESOURCE_EXIT and record["timed_out"] is False
-                     and "guard-fault.json" not in stops and "resource-stop.json" in stops
-                     and resource_breach(stops["resource-stop.json"]))
-    if not (resource_exit or record["timed_out"] is True):
+                     and "resource-stop.json" in stops and resource_breach(stops["resource-stop.json"]))
+    backstop = (record["timed_out"] is True and record["exit_code"] != 0
+                and record["elapsed_seconds"] >= record["timeout_seconds"] - CLOCK_SLACK)
+    if not (resource_exit or backstop):
         raise ValueError("attempt 1 was not a resource-only stop")
     if record["commit"] != current_commit or record["sources_sha256"] != current_sources:
         raise ValueError("commit or sources changed since attempt 1")

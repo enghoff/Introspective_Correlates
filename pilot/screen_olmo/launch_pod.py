@@ -150,6 +150,16 @@ def launch(output, model_dir, session_deadline_utc, *, command=None, attempts=AT
     if remaining < MIN_CHILD_SECONDS:
         raise SystemExit(f"only {remaining:.0f} s remain before the export reserve; attempt {attempt} not started")
     timeout = int(min(TIMEOUT, remaining))
+    if attempt == 2:
+        # Prevent, not only detect: the retry must keep attempt 1's identity before any paid execution.
+        first = json.loads(exit_path(attempts[0]).read_text(encoding="utf-8"))
+        proposed = {"commit": current_commit, "sources_sha256": current_sources, "launcher_sha256": sha(Path(__file__)),
+                    "session_deadline_utc": deadline.isoformat(), "cuda_preflight_sha256": preflight_sha,
+                    "command": command, "environment": env_record, "started_utc": spawn_time.isoformat()}
+        try:
+            adjudicate_pod.continuity(first, proposed)
+        except ValueError as error:
+            raise SystemExit(f"attempt 2 refused: {error}")
     record = {"attempt": attempt, "output": str(output), "commit": current_commit, "sources_sha256": current_sources,
               "launcher_sha256": sha(Path(__file__)), "command": command, "timeout_seconds": timeout,
               "session_deadline_utc": deadline.isoformat(), "environment": env_record,

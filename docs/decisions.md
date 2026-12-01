@@ -206,3 +206,6 @@ Append dated decisions and their provenance. Distinguish owner decisions from in
 
 
 2026-12-01 owner decision: the owner accepted the budget in [the costed proposal](larger-checkpoint-screen-proposal-v1.md) ("I accept the budget"), stated directly in the investigator's session. That approves the OLMo 3 7B Instruct capability screen with a $10 cap covering setup and one resource-only retry, and notes the whole-route envelope of about $50-150. Each later stage still comes back as its own costed request. Under the orchestrator's rule, rental spending must also be stated to it by the owner directly. The run still waits for the addendum's focused review, repairs and freeze.
+
+
+2026-12-01 investigator freeze: the OLMo 3 7B execution addendum (capability-screen-v1-olmo.md) is frozen at revision 4 after three Codex passes: a review, a focused repair check and a last focused check, all archived with answers. The last check's three findings (a guard fault combined with a timeout, continuity before the paid retry, recording preflight initialisation failures) were repaired with controls and not re-read; this is recorded as a limitation. Material and scoring are unchanged from v1. Execution waits for the owner's word to the orchestrator under the approved $10 cap.

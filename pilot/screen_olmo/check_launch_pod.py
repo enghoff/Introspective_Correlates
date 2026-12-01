@@ -38,6 +38,8 @@ manifest = {"git_commit": commit, "signature": {"executable_sources_sha256": jso
 (out / "manifest.json").write_text(json.dumps(manifest))
 if mode == "sleep":
     time.sleep(30)
+if mode == "faultsleep":
+    (out / "guard-fault.json").write_text(json.dumps({"error": "x"})); time.sleep(30)
 def stop(name, body, code):
     (out / name).write_text(json.dumps(body)); sys.exit(code)
 if mode == "guard":
@@ -110,10 +112,10 @@ def main():
                                                                   "checks": {}}), encoding="utf-8")
             return (base / "screen", base / "screen-attempt2")
 
-        def run(attempts, index, mode, deadline=future, **extra):
+        def run(attempts, index, mode, deadline=future, model="model", interpreter=sys.executable, **extra):
             os.environ["STUB_MODE"] = mode
             out = attempts[index]
-            cmd = [sys.executable, "-B", str(child), "--model-dir", str(tmp / "model"), "--output", str(out)]
+            cmd = [interpreter, "-B", str(child), "--model-dir", str(tmp / model), "--output", str(out)]
             return lp.launch(out, tmp / "model", deadline, command=cmd, attempts=attempts, root=root,
                              protocol=protocol, **extra)
 
@@ -176,6 +178,13 @@ def main():
         check("adjudicate_attempt2", ad.adjudicate(c, tmp / "model")["external"]["attempt1_stop"]["resource-stop.json"]["reason"]
               == "gpu_memory_floor")
         reject("attempt2_reuse_refused", lambda: run(c, 1, "ok"))
+        for name, kwargs in (("model_dir", {"model": "model-elsewhere"}),
+                             ("interpreter", {"interpreter": str(Path(sys.executable).with_name("other") / "python")}),
+                             ("deadline", {"deadline": (datetime.fromisoformat(future) + timedelta(minutes=5)).isoformat()})):
+            cc = setup(f"continuity-{name}")
+            run(cc, 0, "guard")
+            reject(f"attempt2_changed_{name}_prevented_before_spawn", lambda cc=cc, kwargs=kwargs: run(cc, 1, "ok", **kwargs))
+            check(f"attempt2_changed_{name}_launched_nothing", not lp.log_path(cc[1]).exists() and not cc[1].exists())
         edit_record(c[1], lambda r: r["environment"].update(nvidia_smi="other GPU"))
         reject("adjudicate_rejects_environment_change_between_attempts", lambda: ad.adjudicate(c, tmp / "model"))
         c2 = setup("guard-deleted")
@@ -236,9 +245,29 @@ def main():
         lp.EXPORT_RESERVE, lp.MIN_CHILD_SECONDS = 0, 1
         k = setup("timeout")
         rec = run(k, 0, "sleep", deadline=(datetime.now(timezone.utc) + timedelta(seconds=3)).isoformat())
+        check("backstop_timeout_is_resource_only", ad.validate_attempt1(k, rec["commit"], rec["sources_sha256"])["timed_out"] is True)
+        kf = setup("timeout-with-fault")
+        recf = run(kf, 0, "faultsleep", deadline=(datetime.now(timezone.utc) + timedelta(seconds=3)).isoformat())
+        reject("timeout_with_guard_fault_not_resource_only",
+               lambda: ad.validate_attempt1(kf, recf["commit"], recf["sources_sha256"]))
         lp.EXPORT_RESERVE, lp.MIN_CHILD_SECONDS = saved
         check("timeout_recorded_and_reaped", rec["timed_out"] is True and rec["child_reaped"] is True
               and rec["captured_manifest_sha256"] is None and rec["elapsed_seconds"] < 20)
+        kc = setup("crash-marked-timeout")
+        run(kc, 0, "crash")
+        edit_record(kc[0], lambda r: r.update(timed_out=True))
+        reject("crash_relabelled_as_timeout_refused", lambda: run(kc, 1, "ok"))
+
+        # CUDA preflight records every failure, including initialisation
+        import cuda_preflight
+        record_path = tmp / "preflight-fail.json"
+        codes = []
+        def broken(_model_dir):
+            raise ImportError("transformers is broken")
+        cuda_preflight.main([str(tmp / "model"), str(record_path)], run=broken, exit=codes.append)
+        written = json.loads(record_path.read_text(encoding="utf-8"))
+        check("preflight_initialisation_failure_recorded", codes == [3] and written["passes"] is False
+              and "ImportError" in written["error"] and written["engineering_only"] is True)
 
         # refusals before spawning
         m = setup("names")

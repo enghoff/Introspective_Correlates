@@ -72,8 +72,7 @@ def preflight(reader, tokenizer):
             "projected_census_seconds_at_median": sorted(times)[len(times) // 2] * 1016}
 
 
-def main():
-    model_dir, record_path = Path(sys.argv[1]), Path(sys.argv[2])
+def initialize_and_run(model_dir):
     from pod_guard import limit_threads
     limit_threads()
     import torch
@@ -82,22 +81,28 @@ def main():
     torch.backends.cudnn.benchmark = False
     from transformers import AutoTokenizer
     import run_screen_olmo
+    run_screen_olmo.model_files(model_dir, require_weights=True)
+    reader = run_screen_olmo.make_reader(model_dir)
+    tokenizer = AutoTokenizer.from_pretrained(str(model_dir), local_files_only=True)
+    result = preflight(reader, tokenizer)
+    result.update({"device": torch.cuda.get_device_name(0), "torch": torch.__version__, "cuda": torch.version.cuda})
+    return result
+
+
+def main(argv=None, run=initialize_and_run, exit=sys.exit):
+    argv = sys.argv[1:] if argv is None else argv
+    model_dir, record_path = Path(argv[0]), Path(argv[1])
     try:
-        run_screen_olmo.model_files(model_dir, require_weights=True)
-        reader = run_screen_olmo.make_reader(model_dir)
-        tokenizer = AutoTokenizer.from_pretrained(str(model_dir), local_files_only=True)
-        result = preflight(reader, tokenizer)
-        result["device"] = torch.cuda.get_device_name(0)
-    except Exception as error:  # an engineering failure still leaves its record
+        result = run(model_dir)
+    except BaseException as error:  # imports, setup, loading or checks: every failure leaves its record
         result = {"checks": {}, "passes": False, "error": f"{type(error).__name__}: {error}",
                   "median_seconds": None, "projected_census_seconds_at_median": None, "device": None}
-    result.update({"torch": torch.__version__, "cuda": torch.version.cuda, "sentence": SENTENCE,
-                   "engineering_only": True, "model_dir": str(model_dir)})
+    result.update({"sentence": SENTENCE, "engineering_only": True, "model_dir": str(model_dir)})
     with record_path.open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=1)
     print(json.dumps({k: result[k] for k in ("checks", "passes", "median_seconds", "projected_census_seconds_at_median")},
                      indent=1), flush=True)
-    sys.exit(0 if result["passes"] else 3)
+    exit(0 if result["passes"] else 3)
 
 
 if __name__ == "__main__":

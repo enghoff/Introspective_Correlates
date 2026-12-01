@@ -307,3 +307,86 @@ All points are accepted.
 - **9. Cost.** Operational verification (booking price, charges, fuse) is recorded from the orchestrator's notices at execution.
 
 Controls now pass 96 (port) and 55 (launcher and adjudicator), run by the investigator.
+
+## Round 3: last focused check
+
+1 December 2026. Same reviewer. Diff `717a151..fb71647`, at clean `fb71647`. Static: the pinned interpreter was unavailable. No files written.
+
+### Prompt
+
+```
+You are the same independent reviewer, doing a last focused check before a freeze. Do not edit, create or delete any file in the repository or in D:/ic-data. Read only, and write your whole answer as your final message.
+
+Repository: d:\introspective-correlates at commit fb71647 (clean). The record of your two earlier rounds and the investigator's answers is docs/reviews/capability-screen-v1-olmo.md. Revision 3 is fb71647; diff it against 717a151 (git diff 717a151 fb71647).
+
+Check only:
+(a) whether each partially repaired item from your round 2 (findings 3, 4, 6 and 7, and the CUDA-preflight binding) is now repaired;
+(b) whether the revision-3 changes introduce any defect that would invalidate a paid run, or make it unauditable or misclassified.
+
+The relevant files are pilot/screen_olmo/adjudicate_pod.py, launch_pod.py, run_screen_olmo.py (guarded, close, adopt_retained, audit), pod_guard.py, cuda_preflight.py, the two check_* files and the addendum docs/capability-screen-v1-olmo.md.
+
+Rank anything you find as blocker, major or minor, with file, line and a concrete scenario. Do not re-raise items you already accepted as repaired unless revision 3 broke them. The pinned interpreter may be unavailable; review statically if so, and say so. End with a verdict line: freeze, or do not freeze.
+```
+
+### Response (verbatim)
+
+Revision 3 repairs the deadline, numerical-scope and initial-guard defects. Finding 3 remains partially repaired: two retry paths can still consume paid execution without satisfying the stated policy.
+
+I reviewed clean `fb7164760d347c608cadb318b2a379f1e51ea67a` against `717a151`, including the earlier review and answers. I changed no files. The pinned interpreter still fails with `No Python at ...PythonSoftwareFoundation.Python.3.12...`; this check was static.
+
+1. **Major — the timeout alternative bypasses the guard-fault exclusion.**  
+   [adjudicate_pod.py:109](D:/introspective-correlates/pilot/screen_olmo/adjudicate_pod.py:109)
+
+   `validate_attempt1` accepts `timed_out is True` independently of the retained stop records. Consequently, a record containing a digest-bound `guard-fault.json` still authorizes attempt 2 if marked timed out. The new guard-fault exclusion applies only to the exit-75 alternative.
+
+   **Concrete scenario:** a measurement fault is recorded near the external deadline, but the backstop kills the child before termination completes. The launcher records both the fault and `timed_out=true`; retry is accepted despite evidence of a measurement fault. Separately, changing a crash record’s timeout flag is not rejected by a check that elapsed time reached the backstop.
+
+   Reject retained guard faults before either retry alternative, and require timeout evidence consistent with the recorded backstop. The controls cover fault exits and timeouts separately, but miss their conjunction.
+
+2. **Major — continuity is checked after the paid retry, rather than before launch.**  
+   [launch_pod.py:135](D:/introspective-correlates/pilot/screen_olmo/launch_pod.py:135), [adjudicate_pod.py:136](D:/introspective-correlates/pilot/screen_olmo/adjudicate_pod.py:136)
+
+   Before attempt 2, the launcher checks attempt-1 evidence and current commit/source identities. It then collects the proposed environment and spawns without comparing the interpreter, model directory, packages, GPU or session deadline with attempt 1. `continuity` performs those comparisons only during final adjudication.
+
+   **Concrete scenario:** after a genuine resource stop, attempt 2 is invoked with the same pinned weights at a different directory—or from another Python environment. It consumes the remaining paid attempt and can complete successfully, but mandatory adjudication rejects it for changed model directory or interpreter.
+
+   Compare the proposed second-attempt identity with the retained first record before creating the console or spawning. Keep the final comparison too. The added environment-change control establishes retrospective rejection, not prevention.
+
+3. **Minor — preflight exception recording remains incomplete.**  
+   [cuda_preflight.py:79](D:/introspective-correlates/pilot/screen_olmo/cuda_preflight.py:79)
+
+   Torch/Transformers imports, deterministic setup and runner import remain outside the new `try`.
+
+   **Concrete scenario:** a broken pod installation raises while importing Transformers. No preflight JSON is written, contrary to the investigator’s statement that raised preflight failures leave a record. Census launch correctly remains blocked, so this is an engineering-evidence gap rather than scientific misclassification. Extend failure recording to initialization.
+
+Repair status:
+
+| Round-2 item | Status |
+|---|---|
+| **3 — external evidence/retry** | **Partial.** Stop-file reconciliation, threshold checks and final-manifest identity joins are repaired; findings above remain. |
+| **4 — deadline** | **Repaired.** Remaining time is recomputed after environment collection; chronology is checked against the deadline. Actual fuse enforcement remains an execution prerequisite. |
+| **6 — reconstruction** | **Repaired statically.** Tolerance is field-confined; permutation statistics, bootstrap bounds and decisions remain exact. Retained vector/scale adoption is bounded before replay. Cross-platform behavior remains unverified and explicitly disclosed. |
+| **7 — guard integration** | **Repaired.** Output destination and common handler precede the first measurement and watcher startup. |
+| **CUDA-preflight binding** | **Repaired**, with the minor recording limitation above. Launch requires a passing engineering record and adjudication verifies its captured digest. |
+
+I found no additional validity-critical defect in `close`, `adopt_retained`, or their audit integration. I did not execute the reported 96/55 controls, CUDA checks or cross-platform reconstruction.
+
+**Verdict: do not freeze.**
+
+### Investigator answers (revision 4)
+
+All points are accepted.
+
+1. **Timeout and guard fault together.** `validate_attempt1` now rejects any retained `guard-fault.json` before considering either retry route. The backstop route additionally requires a non-zero exit and an elapsed time within 5 s of the recorded backstop. New controls:
+   - a guard fault that is then killed by the backstop is refused;
+   - a crash record relabelled as timed out is refused;
+   - a genuine backstop stop is accepted.
+2. **Continuity before the paid retry.** Before creating the console or spawning, the launcher now compares the proposed attempt 2 with attempt 1's retained record on commit, sources, launcher, deadline, preflight, interpreter, model directory, GPU, package digest and Python. New controls show that a changed model directory, interpreter or deadline is prevented with nothing launched. The final adjudication keeps its own comparison.
+3. **Preflight initialisation.** All imports, the deterministic setup, the hashing, the loading and the checks now run inside the recorded section. A control with an import failure confirms that a record is written (`passes: false`, the error, `engineering_only: true`) and that the exit code is 3.
+
+Controls: 96 (port) and 65 (launcher and adjudicator), run by the investigator.
+
+**Freeze decision.** These repairs are narrow and each has a control. Following the bounded-review practice used for v1, the addendum freezes on them without a fourth reading.
+
+**Unresolved limitation at freeze.** Revision 4 is verified only by the investigator's software controls. CUDA behaviour, real weight loading, provider fuse enforcement and Linux-to-Windows reconstruction remain untested until execution, and each has a fixed disposition in the addendum.
+

@@ -1,6 +1,6 @@
 # Capability screen v1 on OLMo 3 7B Instruct (execution addendum)
 
-1 December 2026. **Status: draft revision 3, after the [focused review and repair check](reviews/capability-screen-v1-olmo.md); not frozen.** No OLMo weights have been downloaded and no OLMo model has been loaded. The owner has approved the [costed proposal](larger-checkpoint-screen-proposal-v1.md) ($10 cap); the rental itself waits for this addendum's freeze and for the owner's word to the orchestrator.
+1 December 2026. **Status: frozen before neural inference.** Revision 4, after [three review passes](reviews/capability-screen-v1-olmo.md). No OLMo weights have been downloaded and no OLMo model has been loaded. The owner has approved the [costed proposal](larger-checkpoint-screen-proposal-v1.md) ($10 cap); the rental itself waits for this addendum's freeze and for the owner's word to the orchestrator.
 
 This addendum executes the frozen [capability screen v1](capability-screen-v1.md) unchanged on a larger checkpoint. That is the next action fixed by v1's decision table after the [1.5B result](results/capability-screen-v1-qwen15/README.md): gate 1 failed and was not format-limited.
 
@@ -91,9 +91,9 @@ No row grants further paid execution: every follow-up is a request to the owner.
    - It refuses an unfrozen addendum, a dirty tree, a non-fixed output name, a used attempt, or too little session time.
    - It sets the child's environment (4 threads, the cuBLAS workspace, hash seed).
    - Its exit record binds the commit, source digests, console, environment, the manifest present at exit, the full output inventory, any stop records, and the captured manifest digest.
-   - Attempt 2 (`…-attempt2`) runs only after the adjudicator accepts attempt 1 as a resource-only stop with an unchanged commit, sources, console and retained partial output.
+   - Attempt 2 (`…-attempt2`) runs only after the adjudicator accepts attempt 1 as a resource-only stop with an unchanged commit, sources, console and retained partial output. A retained guard fault excludes a retry, and a backstop stop must show an elapsed time that reached its backstop. Before spawning, the launcher also checks the proposed retry's interpreter, model directory, GPU, packages, Python, launcher, deadline and preflight against attempt 1, so a non-continuous retry is prevented, not merely rejected afterwards.
    - The launcher refuses to start without a passing CUDA preflight record, and binds that record's digest.
-   - `check_launch_pod.py` runs 55 mocked controls, all passing.
+   - `check_launch_pod.py` runs 65 mocked controls, all passing.
 4. Adjudicate on the pod: `adjudicate_pod.py /workspace/capability-screen-v1-olmo7b /workspace/olmo-3-7b-instruct`. It validates every exit record:
    - stop records equal the retained stop files, and a claimed resource stop must show measurements that cross its threshold;
    - the command is the fixed child command;
@@ -113,7 +113,12 @@ No row grants further paid execution: every follow-up is a request to the owner.
    - Linux-to-Windows reconstruction is untested until the first off-pod audit. A failure there is an audit-portability fault, and the pod's exact audit stands.
    - The pod's exact audit remains the primary record.
 
-## Pending before freeze
+## Investigator freeze and execution identity
 
-1. A focused check of these repairs by the same reviewer.
-2. The owner's word to the orchestrator, and "ready to rent" from the investigator after the freeze commit.
+The freeze follows three review passes by the same independent reviewer: a review, a focused repair check, and a last focused check. All are archived with the investigator's answers. The final repairs were checked by software controls (96 and 65) but not re-reviewed; this is recorded as an unresolved limitation. The freeze changes status only.
+
+- **Execution.** Execution uses the freeze commit, delivered as a git bundle; its hash is recorded in docs/decisions.md and in every manifest.
+- **Material.** The committed blob is unchanged since v1 (LF SHA-256 `5987f400…`).
+- **Remaining preconditions.** The owner's word to the orchestrator, then "ready to rent" from the investigator.
+
+The run follows the pod procedure above in order: setup, CUDA preflight, launch, on-pod adjudication, copy-back, "done", then off-pod adjudication from a canonical clone. An independent result review that reconstructs results from the raw logits follows before any claim.
