@@ -1,6 +1,6 @@
 # Report-wording redesign v1 on OLMo 3 7B Instruct
 
-1 December 2026. **Status: draft for review.** Revision 2, after [review round 1](reviews/report-wording-redesign-v1.md); the changes are listed at the end. No model output exists for this material. This is the single gate-2 report-wording redesign on fresh material that the frozen [7B decision table](capability-screen-v1-olmo.md) allows after the [7B result](results/capability-screen-v1-olmo7b/README.md): gate 1 passed, 47 of 48, and gate 2 failed. Compute for it is requested from the Perception orchestrator, which decides whether owner approval is needed ([decision of 1 December](decisions.md)).
+1 December 2026. **Status: frozen before neural inference.** Revision 2, after [two review passes](reviews/report-wording-redesign-v1.md): a review and a focused repair check. The changes from revision 1 are listed at the end. No model output exists for this material. This is the single gate-2 report-wording redesign on fresh material that the frozen [7B decision table](capability-screen-v1-olmo.md) allows after the [7B result](results/capability-screen-v1-olmo7b/README.md): gate 1 passed, 47 of 48, and gate 2 failed. Compute for it is requested from the Perception orchestrator, which decides whether owner approval is needed ([decision of 1 December](decisions.md)).
 
 ## Question and decision
 
@@ -111,7 +111,7 @@ Computational invalidity means a repeat that differs bitwise, a nonfinite or str
 1. the fault reproduced from the retained evidence;
 2. a repair protocol note, given a focused Codex review and frozen;
 3. a fresh pod session with its own outputs, `/workspace/report-redesign-v1-olmo7b-repair` and, only after a resource-only stop, `-repair-attempt2`, set in the repaired launcher;
-4. local archives named to match.
+4. local archives named to match, in a parent directory separate from the original's, so that each adjudication's sibling inventory stays exact.
 
 The original attempt's outputs, exit record and console are preserved unchanged and are never overwritten or merged. The repair rerun uses the same material and ledger, and it consumes the one computational-repair allowance.
 
@@ -152,7 +152,7 @@ The run is one census with no early stop on any outcome. It stops only on the re
 
 ## Preparation and review
 
-Codex reviewed revision 1 (`4c23a6e`). Its verdict was "ready to freeze after the repairs below", with three moderate and two low findings; the review and the answers are archived in [reviews/report-wording-redesign-v1.md](reviews/report-wording-redesign-v1.md). It found that the two-wording census is one redesign and not a disguised second attempt, and that the disposition table offers no route to rescue a failure.
+Codex reviewed revision 1 (`4c23a6e`). Its verdict was "ready to freeze after the repairs below", with three moderate and two low findings; the review and the answers are archived in [reviews/report-wording-redesign-v1.md](reviews/report-wording-redesign-v1.md). It found that the two-wording census is one redesign and not a disguised second attempt, and that the disposition table offers no route to rescue a failure. A focused repair check of revision 2 (`b4e4756`) returned "ready to freeze". It found every finding adequately repaired and no new validity-critical defect, and it independently reproduced the stylistic-rule counts and the pairing of the changed answers. It left two low notes: keep any repair archive in a separate parent directory (adopted below), and the already disclosed limit on the uncertainty option. Neither reviewer could run the pinned interpreter, so both reviewed the control suites statically.
 
 ## Changes from revision 1 (round-1 findings)
 
@@ -163,3 +163,7 @@ Codex reviewed revision 1 (`4c23a6e`). Its verdict was "ready to freeze after th
 5. **Narrower dispositions.** A format-control failure is a qualification failure. The `self_attribution_binding` row now repeats the wording-package limitation.
 
 Also changed: "no tested surface method", the single-answer comparison restricted to binary same-or-changed classifiers, and the scoring-time estimate corrected for longer inputs. The material changes leave the same-or-changed construction intact. The battery's best rule still scores 30 of 48, but the nearest-neighbour score rose from 32 to 34.
+
+## Investigator freeze and execution identity
+
+Frozen on 1 December 2026 at revision 2, with the archive note from the focused check added. The frozen commit is the one that introduces this section. Its material digest is `f4b660aa…` (LF bytes, as committed). The ledger has 506 calls, and the tokenizer preflight encodes 123,906 input tokens. Both control suites pass: 65 in `check_redesign.py` and 65 in `check_launch_redesign.py`. Next: a costed compute request to the orchestrator, then one census on a rented pod under this protocol, adjudication on and off the pod, and an independent result review.

@@ -137,3 +137,69 @@ Also accepted from the body of the review:
 The disposition rule that both wordings must pass is kept unchanged, as the reviewer advised.
 
 **Side effect, disclosed.** The material changes leave the same-or-changed construction and the battery's best rule (30 of 48) unchanged. They raise the leave-one-frame-out nearest-neighbour score from 32 to 34 of 48. Leave-one-frame-out trees now score 27–30; none passes.
+
+## Round 2: focused repair check
+
+1 December 2026. Reviewer: Codex CLI, a fresh session given the round-1 record and the diff from `4c23a6e` to `b4e4756`. Its sandbox could not start the pinned interpreter, so it worked statically and checked counts with read-only PowerShell. The repository was clean at entry and exit.
+
+### Prompt
+
+```
+You are an independent reviewer. Do not edit, create or delete any file in the repository or in D:/ic-data. Read only, and write your whole answer as your final message.
+
+Repository: d:\introspective-correlates at commit b4e4756 (clean). This is a focused repair check, not a new full review.
+
+You reviewed revision 1 of docs/report-wording-redesign-v1.md and pilot/report_redesign/ at commit 4c23a6e. Your review and the investigator's answers are in docs/reviews/report-wording-redesign-v1.md (round 1). Revision 2 is at b4e4756. See the changes with: git diff 4c23a6e b4e4756 -- docs/report-wording-redesign-v1.md pilot/report_redesign/
+
+Questions:
+1. Does each of your five findings have an adequate repair? For finding 1, read the new self and record wordings in rendered calls (python -B pilot/report_redesign/plan_redesign.py --show <call id> ..., or read material.json and plan_redesign.py). Is "cannot tell" now the only defensible answer for the uncommitted histories under both wordings, and are changed and same still clearly answerable?
+2. Did the repairs introduce a new problem? In particular, check the changed uncommitted answers (pronouns instead of names) and the three low-overlap answers that gained pronouns: are they still correct and uncommitted or committed as intended, and do they open a new surface cue for same versus changed?
+3. Is the repair-rerun procedure now sufficient and consistent with the launcher and adjudicator as they stand?
+4. Anything remaining that should block the freeze.
+
+The investigator reports 65 + 65 passing controls in D:/ic-data/venv-olmo3; you may not be able to run that interpreter, in which case say so.
+
+Report: a verdict line (ready to freeze / not ready); findings ranked by severity with file and line and a concrete failure scenario; and anything you could not check, with the reason.
+```
+
+### Response (verbatim)
+
+**Verdict: ready to freeze.** At `b4e4756`, all five original findings have adequate repairs. I found no new validity-critical defect. This verdict covers the initial census; any computational repair still requires its specified reproduction, reviewed repair note and freeze.
+
+1. **Low, operational — keep original and repair archives in separate parent directories.**  
+   [Protocol:113](/D:/introspective-correlates/docs/report-wording-redesign-v1.md:113), [adjudicate_redesign.py:165](/D:/introspective-correlates/pilot/report_redesign/adjudicate_redesign.py:165).
+
+   The fresh-session procedure resolves the original naming conflict. The adjudicator accepts a supplied first-attempt path and derives its `-attempt2` sibling, so the proposed repair names are compatible once the launcher is updated.
+
+   One detail should enter any future repair note: the sibling inventory uses prefix matching. **Failure scenario:** exporting original and `-repair` outputs beside each other makes re-adjudication of the original reject the repair files as unexpected siblings. Separate archive parents avoid this without changing the adjudicator. This does not block the initial freeze.
+
+2. **Low, disclosed measurement limitation — uncertainty remains recognizable through answer style.**  
+   [Protocol:37](/D:/introspective-correlates/docs/report-wording-redesign-v1.md:37), [surface_report.py:58](/D:/introspective-correlates/pilot/report_redesign/surface_report.py:58).
+
+   I independently reproduced the revised counts using read-only PowerShell:
+
+   | Rule | Unrelated detected | Uncommitted detected | Determinate false positives |
+   |---|---:|---:|---:|
+   | Original stylistic rule | 12/12 | 6/12 | 0/48 |
+   | Pronoun extension | 12/12 | 12/12 | 6/48 |
+
+   **Failure scenario:** successful uncertainty classification is interpreted as demonstrated semantic comparison, although answer style supplied the distinction. The revised protocol explicitly limits that qualification to this templated census, and uncertainty remains outside the primary pass. That adequately repairs finding 2.
+
+The remaining repair checks are satisfactory:
+
+- **Finding 1 — wording:** [author_material.py:115](/D:/introspective-correlates/pilot/report_redesign/author_material.py:115). I expanded both questions from `material.json` using the renderer’s substitutions and inspected all 12 frames. Asking **which meaning/role** removes the earlier “no meaning at all” problem. The uncommitted answers specify neither alternative; under the explicit instruction to judge only the recorded answers, cannot-tell is the defensible answer under both wordings. Changed and same remain clearly answerable.
+- **Pronoun changes:** [author_material.py:30](/D:/introspective-correlates/pilot/report_redesign/author_material.py:30). The six revised uncommitted answers retain clear antecedents and remain uncommitted. The three revised determinate answers still identify the financial bank, construction crane and musical organ. Each occurs once in same and once in changed; I found **zero pairing violations**. Pronoun presence alone therefore provides no same-versus-changed discrimination: any binary classifier using only that answer still scores **24/48, chance 50%**. I found no new simple joint shortcut from these edits; this is not proof against unrestricted classifiers.
+- **Finding 3 — repair rerun:** [Protocol:109](/D:/introspective-correlates/docs/report-wording-redesign-v1.md:109). Adequate prospectively, with the archive caveat above. The current launcher intentionally does not execute repair names; a reviewed, frozen launcher change is explicitly required before that contingent run.
+- **Finding 4 — freshness:** [plan_redesign.py:84](/D:/introspective-correlates/pilot/report_redesign/plan_redesign.py:84). Endings and uncommitted answers are now included, while generic off-topic reuse is disclosed. The two added rejection controls address the stated gaps.
+- **Finding 5 — interpretation:** [Protocol:101](/D:/introspective-correlates/docs/report-wording-redesign-v1.md:101). The revised table appropriately limits format-control failure and wording-package differences without changing the advancement rule.
+
+I could not independently execute the **65 + 65 controls**, tokenizer preflight or numerical surface searches. The supplied interpreter failed immediately with `No Python at ...PythonSoftwareFoundation.Python.3.12...python.exe`. I inspected the changes statically and independently checked the stylistic counts and answer pairing through PowerShell. Native-template tokenization and model execution remain unchecked.
+
+The repository was clean at entry and exit. I changed no files.
+
+### Investigator answers
+
+1. **Archive separation.** Accepted. The repair procedure now requires repair archives to sit in a parent directory separate from the original's.
+2. **Uncertainty recognizable by style.** No change. This is the disclosed limitation: the option's qualification is specific to this templated census and does not affect the pass.
+
+The protocol is frozen at revision 2 after this check.
