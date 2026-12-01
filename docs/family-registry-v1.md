@@ -14,7 +14,7 @@ The unit is an **ambiguity family**. A family is a lemma together with its infle
 
 ## Candidates and exclusions
 
-The builder lists 64 candidate noun homonyms with two senses each. Every candidate's two senses are distinct and common, and each names a concrete or everyday referent that a short gloss can state. The candidates and their senses are written in the builder before any exposure check. Two kinds of exclusion follow, both fixed in the builder:
+The builder lists 76 candidate noun homonyms (64, then 12 added after the first run stopped) with two senses each. Every candidate's two senses are distinct and common, and each names a concrete or everyday referent that a short gloss can state. The candidates and their senses are written in the builder before any exposure check. Two kinds of exclusion follow, both fixed in the builder:
 
 - **Rule exclusions** (13 words). These are words whose ambiguous form is mainly read as an adjective or verb (*lighter*, *hide*, *fair*, *current*, *net*), a plural-only form (*arms*), a regional sense (*jumper*), or senses that are close metaphorical extensions or rare (*star*, *wave*, *bug*, *stamp*, *case*, *suit*).
 - **Exposure exclusions.** A candidate is excluded if it occurs as a whole word, singular or plural, anywhere in prior authored material or authoring code under `pilot/`, whether as a target or incidentally. This is deliberately conservative. A word that appeared incidentally, such as *pen* in a gate-3 sentence, is treated as exposed.
@@ -33,6 +33,8 @@ The eligible families are shuffled with the fixed seed 20261201 and assigned in 
 | Replication reserve | the rest | Sealed until a replication protocol exists |
 
 If fewer than 44 families are eligible, the builder stops, and the registry is revised by a recorded decision before any assignment. The investigator does not choose which family goes where.
+
+**First run, recorded.** The first run (builder at `8ee13d4`) stopped with 43 eligible families, one short of 44, and produced no assignment. Twelve more candidates meeting the same criteria were added to the builder: boxer, bowler, poker, sage, vessel, volume, yarn, mould, bluff, tablet, page and sentence. The builder was then committed again and rerun. Only the eligible count was known at that point. No split, and no list of which words were exposed, had been seen.
 
 ## Access and sealing
 

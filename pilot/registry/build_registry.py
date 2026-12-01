@@ -93,6 +93,19 @@ CANDIDATES = {
     "arms": ("upper limbs", "weapons"),
     "jumper": ("a sweater", "someone who jumps"),
     "stamp": ("a postage stamp", "a stamping of the foot"),
+    # Added after the first run stopped with 43 eligible families (fewer than 44); no assignment had been made.
+    "boxer": ("a fighter in a boxing match", "a breed of dog"),
+    "bowler": ("a player who bowls", "a round hard hat"),
+    "poker": ("a card game", "a metal rod for stirring a fire"),
+    "sage": ("a herb", "a wise person"),
+    "vessel": ("a ship", "a tube carrying blood"),
+    "volume": ("one book of a set", "loudness"),
+    "yarn": ("spun thread", "a long story"),
+    "mould": ("a fungus", "a hollow form for shaping"),
+    "bluff": ("a steep cliff", "a deception"),
+    "tablet": ("a pill", "a handheld computer"),
+    "page": ("a sheet of paper in a book", "a young attendant"),
+    "sentence": ("a grammatical unit", "a punishment given by a court"),
 }
 RULE_EXCLUSIONS = {
     "lighter": "mainly read as the adjective",
