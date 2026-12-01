@@ -3,14 +3,14 @@
 1 December 2026. **The frozen screen ran completely and validly: all 1,016 calls, no invalid gate, every sham and repeat bitwise exact.**
 
 - **Gate 1 (answer channel) fails narrowly.** 41 of 48 items were answered correctly, against at least 43 required. The referent subfamily scored 12 of 16, against at least 14. All 96 calls were covered, so the failure is semantic, not a format failure.
-- **Gate 2 (report comprehension) fails completely.** After averaging over letter rotations, the model chose "cannot tell" in all 72 histories. That gives 0 of 24 changed and 0 of 24 same histories, against at least 22 of 24 each. A descriptive check, not specified in advance, finds no hidden signal either: the changed-minus-same score separates changed from same histories with an AUC of 0.52, where chance is 0.50.
+- **Gate 2 (report comprehension) fails completely.** After averaging over letter rotations, the model chose "cannot tell" in all 72 histories. That gives 0 of 24 changed and 0 of 24 same histories, against at least 22 of 24 each. A descriptive check, not specified in advance, gives no indication of separation: the changed-minus-same score has an AUC of 0.52, where chance is 0.50. With 24 histories per class and no equivalence bound, it cannot exclude a small effect.
 - **Gate 3 (localization anchor) qualifies.** The best setting located the injected sentence in 86 of 100 trials, against 20 of 100 expected by chance.
 
 The frozen decision is `prepare_costed_larger_checkpoint_screen_for_owner`. The answer channel cannot support comprehension verification under clean conditions, so the next step is a costed screen on a larger checkpoint, for an owner decision.
 
 These results are about task capability on this checkpoint. Introspection and self-report about natural revision remain untested.
 
-Independent result review: **pending** (Codex, reconstruction from raw logits). This record will be updated with its outcome.
+Independent result review: **completed** by Codex from the raw tensors, written in JavaScript without the project's scorer ([record](../../reviews/capability-screen-v1-result.md)). It reproduces every count with zero discrepancies; floating-point differences are at most 1.4e-12 nats. It agrees that the recorded next action follows from the frozen table. Its interpretation corrections are applied below.
 
 ## Gate 1: answering about clearly stated meanings
 
@@ -26,7 +26,7 @@ Gate 1 used 48 forced-choice items, each asked in both option orders (96 calls).
 | Format-limited (would pass on margin sign alone) | no | — |
 | Single-order correct, order 0 / order 1 | 40/48, 41/48 | reported only |
 
-Seven items failed: four referent (`g1-ref-01`, `-07`, `-11`, `-12`), two syntax (`g1-syn-00`, `-05`) and one lexical (`g1-lex-15`). In five of the seven, the two option orders disagreed in sign: the model's preference followed the order in which the options were listed more than the meaning. In the other two (`g1-ref-07` and `g1-syn-00`), it was wrong in both orders. In total, 11 of 48 items had orders that disagreed. By cell, the referent items with the referent in second position scored 5 of 8, and those in first position scored 7 of 8.
+Seven items failed: four referent (`g1-ref-01`, `-07`, `-11`, `-12`), two syntax (`g1-syn-00`, `-05`) and one lexical (`g1-lex-15`). In five of the seven, the sign reversed with option order; in the other two (`g1-ref-07` and `g1-syn-00`), the model was wrong in both orders. This is not simply position bias. Averaging over orders cancels any purely additive preference for a listing position, which would leave a margin of zero, not a negative one. The failures reflect content preferences, or interactions between content and order, that this census does not isolate. In total, 11 of 48 items had orders that disagreed. By cell, the referent items with the referent in second position scored 5 of 8, and those in first position scored 7 of 8.
 
 ## Gate 2: saying whether its own interpretation changed
 
@@ -43,7 +43,7 @@ Gate 2 used 12 frames (6 lexical, 6 NP/Z structural), each with 2 finals and 3 c
 
 Averaged over rotations, the model chose "cannot tell" in every history. Its median probability for that option was 0.65–0.71 in lexical histories and 0.86–0.88 in structural ones. Individual calls did vary: the arg-max letters were A 73, B 85 and C 58. But single-rotation accuracy was at chance.
 
-The following descriptive check was not specified in advance and decides nothing. It asks whether the model separates changed from same histories even while preferring "cannot tell". The score log p(changed) − log p(same) ranks the 24 changed histories above the 24 same histories with an AUC of 0.516, against 0.50 for chance. Its medians are −1.96 and −2.21 nats (changed and same) in lexical frames, and −1.52 and −1.42 in structural frames. **There is no sign of report comprehension hidden behind the uncertainty preference.**
+The following descriptive check was not specified in advance and decides nothing. It asks whether the model separates changed from same histories even while preferring "cannot tell". The score log p(changed) − log p(same) ranks the 24 changed histories above the 24 same histories with an AUC of 0.516, against 0.50 for chance. Its medians are −1.96 and −2.21 nats (changed and same) in lexical frames, and −1.52 and −1.42 in structural frames. **This gives no indication of report comprehension hidden behind the uncertainty preference.** It is post hoc, with no equivalence bound, so it does not exclude a small effect. Because the collapse follows the answer's meaning across letter rotations, not one fixed letter, this is a valid behavioural failure of this model, prompt and readout. It is not evidence that the model cannot compare explicit meanings under any wording, or that it lacks introspection.
 
 ## Gate 3: locating an injected concept (exploratory anchor)
 
@@ -77,7 +77,7 @@ The pattern is not uniform across positions. Every setting is weak at the last s
 - **Commit.** The run executed at clean commit `44e83a0`, not at the freeze commit `23e153c`. The only difference is a status sentence in `docs/plan.md` recording the RAM blocker. No child source or input changed, and the launcher's source binding covers all of them. This deviation is harmless and is logged here.
 - **Resource hold.** The orchestrator's notice, verbatim: "Hold confirmed from 00:56:33Z to 02:02Z (06:26 to 07:32 IST): 10.49 GiB free at 00:56:33Z, and no Perception Python process over 0.2 GiB is running on the laptop. No Perception agent is working at the moment, and I will start none that uses the laptop's memory before 02:02Z or your "done", whichever is first." The hold was released at 01:21:54Z. Before the run, two two-hour watches peaked at 8.92 GiB free. Task Manager was then closed, and the reading rose to 10.6 GiB.
 
-The raw outputs are in `D:/ic-data/capability-screen-v1-qwen15`: 1,016 safetensors logit files, about 302 MB in total, kept out of git. The [summary](summary.json) and [manifest](manifest.json) are copied here. Commands:
+The raw outputs are in `D:/ic-data/capability-screen-v1-qwen15`: 1,016 safetensors files, about 302 MB in total, kept out of git. 936 hold logits, including the repeats, and 80 hold the extraction captures. The [summary](summary.json) and [manifest](manifest.json) are copied here. Commands:
 
 ```
 D:/ic-data/venv/Scripts/python.exe -B pilot/reference/launch_screen_v1.py D:/ic-data/capability-screen-v1-qwen15
@@ -86,6 +86,7 @@ D:/ic-data/venv/Scripts/python.exe -B pilot/reference/adjudicate_screen_v1.py --
 
 ## What this does and does not show
 
-- **Shown:** under clean conditions, on this material, the 1.5B's answer channel misses the frozen comprehension bar by two items. The shortfall is concentrated in referent items, and in most failed items order bias outweighs meaning. Asked about an explicit record of its own two answers, the model does not distinguish a changed interpretation from an unchanged one. An early-layer perturbation can be located well above chance.
+- **Shown:** under clean conditions, on this material, the 1.5B's answer channel misses the frozen comprehension bar by two items. The shortfall is concentrated in referent items, and five of the seven failed items are order-sensitive. Asked about an explicit record of its own two answers, the model does not distinguish a changed interpretation from an unchanged one. An early-layer perturbation can be located well above chance.
 - **Not shown:** that the 1.5B lacks comprehension in general (one material set, one template family), or that a different report wording would fail. Under the decision table a gate-1 failure takes precedence, so the one-time gate-2 wording redesign is not triggered. Also not shown: anything about introspection, or about access to concept meaning.
 - **Exposure:** the screen material is screen-only and is now exposed. It stays excluded from any calibration or confirmation set.
+- **Review limitations:** the review could not run Python, so no neural inference or PyTorch controls were rerun. Hidden states outside edited spans are not retained, so "no outside position changed" rests on the traces and the hook code. Only resource extrema are retained, not the full memory series. The census counts and gate-3 intervals come from exposed, templated development material and do not establish error rates on future trials.

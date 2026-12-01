@@ -7,7 +7,7 @@
 The frozen [capability screen v1](capability-screen-v1.md) [ran on Qwen2.5-1.5B-Instruct](results/capability-screen-v1-qwen15/README.md):
 
 - **Gate 1 (answering about clearly stated meanings)** failed semantically: 41 of 48 items correct against at least 43 required, and 12 of 16 referent items against at least 14.
-- **Gate 2 (saying whether its own interpretation changed)** failed completely: 0 of 24 changed and 0 of 24 same histories correct. The model answered "cannot tell" every time, and showed no hidden separation (AUC 0.52).
+- **Gate 2 (saying whether its own interpretation changed)** failed completely: 0 of 24 changed and 0 of 24 same histories correct. The model answered "cannot tell" every time, with no indication of hidden separation (post-hoc AUC 0.52).
 - **Gate 3 (localization anchor)** qualified.
 
 The frozen decision table says that for a gate-1 failure that is not format-limited, the next step is to "prepare a costed screen on a larger checkpoint (OLMo 3 7B first) with a whole-route envelope, for an owner decision". This document is that preparation.
