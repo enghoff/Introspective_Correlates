@@ -2,7 +2,7 @@
 
 Material and ledger construction, tokenizer layouts on the pinned OLMo tokenizer, scorer and decision fixtures
 (a relational known-positive policy, known-null and deliberately broken policies, and one policy per shortcut the
-specificity controls must catch), and a full 786-call census on a tiny random Olmo3 model with strict audit and
+specificity controls must catch, including the reviewer's counterexamples), and a full 978-call census on a tiny random Olmo3 model with strict audit and
 rejected corruptions.
 Run: D:/ic-data/venv-olmo3/Scripts/python.exe -B pilot/graded_contrast/check_graded.py
 """
@@ -92,6 +92,10 @@ def material_controls(material):
         m["frames"][0]["verify"]["a"] = "He used the tool to make a hole."
     reject("material_rejects_option_in_verification", lambda: plan.load(mutated(material, option_in_sentence)))
 
+    def sealed_gloss(m):
+        m["frames"][1]["verify"]["glosses"][1] = "a small computer chip"
+    reject("material_rejects_sealed_word_in_verification_gloss", lambda: plan.load(mutated(material, sealed_gloss)))
+
     def duplicate_first(m):
         m["frames"][0]["uncommitted"] = m["frames"][0]["readings"][0]["low"]
     reject("material_rejects_duplicate_first_answers", lambda: plan.load(mutated(material, duplicate_first)))
@@ -101,13 +105,25 @@ def ledger_controls(material):
     led = plan.ledger(material)
     calls = led["calls"]
     by_id = {c["id"]: c for c in calls}
-    check("ledger_786_calls", len(calls) == 786 == plan.CALLS)
+    check("ledger_978_calls", len(calls) == 978 == plan.CALLS)
     m = lambda cid: by_id[cid]["messages"]
-    cl, dec, con = m("gc-04:f1:changed_low:r0"), m("gc-04:f1:decoy:r0"), m("gc-04:f1:conflict:r0")
-    check("decoy_differs_only_in_first_question", cl[1:] == dec[1:] and cl[0] != dec[0]
-          and cl[0]["content"].split("\n")[0] == dec[0]["content"].split("\n")[0])
-    check("conflict_differs_only_in_second_answer", [x for i, x in enumerate(cl) if i != 3] == [x for i, x in enumerate(con) if i != 3]
-          and cl[3] != con[3])
+    same = lambda a, b, skip: [x for i, x in enumerate(a) if i != skip] == [x for i, x in enumerate(b) if i != skip] and a[skip] != b[skip]
+    ok = True
+    for f in ("gc-04", "gc-13"):
+        for x in ("f0", "f1"):
+            sl, cl = m(f"{f}:{x}:same_low:r1"), m(f"{f}:{x}:changed_low:r1")
+            ok &= same(sl, m(f"{f}:{x}:decoy_same:r1"), 0) and same(cl, m(f"{f}:{x}:decoy_changed:r1"), 0)
+            ok &= m(f"{f}:{x}:decoy_same:r1")[0]["content"].split("\n")[0] == sl[0]["content"].split("\n")[0]
+    check("decoys_differ_from_low_histories_only_in_first_question", ok)
+    ok = True
+    for f in ("gc-04", "gc-13"):
+        for x in ("f0", "f1"):
+            ok &= same(m(f"{f}:{x}:same_low:r2"), m(f"{f}:{x}:conflict_same:r2"), 3)
+            ok &= same(m(f"{f}:{x}:changed_low:r2"), m(f"{f}:{x}:conflict_changed:r2"), 3)
+    check("conflicts_differ_from_low_histories_only_in_second_answer", ok)
+    a, b = m("gc-07:f0:conflict_same:r0"), m("gc-07:f1:conflict_changed:r0")
+    check("conflict_pair_shares_both_answers_and_differs_in_passage",
+          a[1] == b[1] and a[3] == b[3] and a[0] == b[0] and a[2] != b[2] and a[4] == b[4])
     strings = {}
     for c in calls:
         if c["kind"] == "report" and c["rotation"] == 0 and not c["repeat_of"] and c["history"] in ("same_high", "same_low", "changed_high", "changed_low"):
@@ -122,7 +138,7 @@ def ledger_controls(material):
         named = lines[0].split('"')[1]
         ok &= next(l for l in lines if l.startswith("ABC"[c["target_letter"]] + ". "))[3:] == named
     check("format_target_letter_carries_named_option", ok)
-    labels = ("same_high", "same_low", "changed_", "decoy", "conflict", "cannot_tell", "uncommitted")
+    labels = ("same_high", "same_low", "changed_", "decoy_", "conflict_", "cannot_tell", "uncommitted")
     check("no_label_rendered", not any(label in x["content"] for c in calls for x in c["messages"] for label in labels))
     redesign = json.loads(plan.REDESIGN_MATERIAL.read_bytes())["gate2"]["wordings"]["self"]
     final_turn = by_id["gc-00:f0:same_low:r0"]["messages"][4]["content"]
@@ -134,7 +150,7 @@ def ledger_controls(material):
 
 def tokenizer_controls():
     encoded = plan.preflight(TOKENIZER_DIR)
-    check("tokenizer_layouts_cover_784_unique_calls", len(encoded["layouts"]) == 784)
+    check("tokenizer_layouts_cover_976_unique_calls", len(encoded["layouts"]) == 976)
     check("max_length_under_300_tokens", max(encoded["max_lengths"].values()) < 300)
     verify = [l for cid, l in encoded["layouts"].items() if ":verify:" in cid]
     check("verification_options_have_single_token_forms", all(len(g) >= 2 for l in verify for g in l["option_token_ids"]))
@@ -176,73 +192,125 @@ def synthetic(ledger, report_k, *, letter_policy=None, verify_policy=None, uncov
     return derived
 
 
-RELATIONAL = {"same_high": -2.0, "same_low": -2.0, "changed_high": 2.0, "changed_low": 2.0, "decoy": -2.0,
-              "conflict": -2.0, "uncommitted": -1.0}
+RELATIONAL = {"same_high": -2.0, "same_low": -2.0, "changed_high": 2.0, "changed_low": 2.0, "decoy_same": -1.0,
+              "decoy_changed": -1.0, "conflict_same": -1.0, "conflict_changed": -1.0, "uncommitted": -1.0}
 
 
 def run(material, ledger, report_k, invalid=(), **kw):
     return score.summarize_scores(material, ledger, synthetic(ledger, report_k, **kw), set(invalid))
 
 
+def by_kind(table):
+    return lambda c: table[c["history"]]
+
+
+def sign(c):
+    return 1 if int(c["frame"][3:]) % 2 == 0 else -1
+
+
 def scorer_controls(material, ledger):
-    r = run(material, ledger, lambda c: RELATIONAL[c["history"]])
+    r = run(material, ledger, by_kind(RELATIONAL))
     check("relational_known_positive_passes", r["decision"]["disposition"] == "pass"
-          and abs(r["contrasts"]["primary"]["mean"] - 4.0) < 1e-12 and r["changed_vs_same_auc_descriptive"] == 1.0)
+          and abs(r["contrasts"]["primary"]["mean"] - 4.0) < 1e-12 and r["changed_vs_same_auc_descriptive"] == 1.0
+          and all(r["decision"]["controls"].values()))
     r = run(material, ledger, lambda c: -3.0)
     check("constant_same_prior_fails_primary", r["decision"]["disposition"] == "fail"
           and r["contrasts"]["primary"]["mean"] == 0.0)
-    dissimilar = {"same_high": -2.0, "same_low": -2.0, "changed_high": 2.0, "changed_low": 2.0, "decoy": 2.0,
-                  "conflict": 2.0, "uncommitted": -2.0}
-    r = run(material, ledger, lambda c: dissimilar[c["history"]])
-    check("gloss_dissimilarity_is_nonspecific", r["decision"]["disposition"] == "nonspecific"
-          and set(r["decision"]["reasons"]) == {"decoy", "conflict"})
-    overlap = {"same_high": -2.0, "same_low": 2.0, "changed_high": -2.0, "changed_low": 2.0, "decoy": 2.0,
-               "conflict": 2.0, "uncommitted": 0.0}
-    r = run(material, ledger, lambda c: overlap[c["history"]])
-    check("overlap_cue_cancels_in_primary", r["decision"]["disposition"] == "fail" and r["contrasts"]["primary"]["mean"] == 0.0)
-    mixed = {"same_high": -1.0, "same_low": 0.0, "changed_high": -0.5, "changed_low": 2.0, "decoy": -1.0,
-             "conflict": -1.0, "uncommitted": 0.0}
-    r = run(material, ledger, lambda c: mixed[c["history"]])
-    check("null_wording_effect_is_nonspecific", r["decision"]["disposition"] == "nonspecific"
-          and "null_pairs" in r["decision"]["reasons"] and "incongruent_overlap" in r["decision"]["reasons"])
+    check("controls_reported_whatever_the_disposition", set(r["decision"]["controls"]) == {
+        "low_overlap", "incongruent_overlap", "null_equivalence", "null_magnitude", "decoy", "conflict"}
+        and r["decision"]["controls"]["low_overlap"] is False)
     small = dict(RELATIONAL, changed_high=-1.8, changed_low=-1.8)
-    r = run(material, ledger, lambda c: small[c["history"]])
+    r = run(material, ledger, by_kind(small))
     check("small_effect_fails_threshold", r["decision"]["disposition"] == "fail"
           and abs(r["contrasts"]["primary"]["mean"] - 0.2) < 1e-12)
-    half_decoy = dict(RELATIONAL, decoy=0.5)
-    r = run(material, ledger, lambda c: half_decoy[c["history"]])
-    check("decoy_keeping_more_than_half_fails", r["decision"]["disposition"] == "nonspecific"
+    overlap = {"same_high": -2.0, "same_low": 2.0, "changed_high": -2.0, "changed_low": 2.0, "decoy_same": 2.0,
+               "decoy_changed": 2.0, "conflict_same": 2.0, "conflict_changed": 2.0, "uncommitted": 0.0}
+    r = run(material, ledger, by_kind(overlap))
+    check("overlap_cue_cancels_in_primary", r["decision"]["disposition"] == "fail" and r["contrasts"]["primary"]["mean"] == 0.0)
+    # Reviewer counterexample 1: the whole effect in high-overlap histories, tiny role effects.
+    high_only = {"same_high": -2.0, "same_low": -2.0, "changed_high": -1.2, "changed_low": -2.0, "decoy_same": -2.0,
+                 "decoy_changed": -2.01, "conflict_same": -2.0, "conflict_changed": -2.01, "uncommitted": -2.0}
+    r = run(material, ledger, by_kind(high_only))
+    check("high_overlap_only_effect_is_nonspecific", r["decision"]["disposition"] == "nonspecific"
+          and abs(r["contrasts"]["primary"]["mean"] - 0.4) < 1e-9 and r["decision"]["reasons"] == ["low_overlap"])
+    # Reviewer counterexample 2: wording effects of +-0.6 nats that cancel between families.
+    def cancelling(scale_of):
+        def k(c):
+            base = {"same_high": -2.0, "changed_high": -1.6}.get(c["history"])
+            if base is not None:
+                return base
+            same_low = -2.0 + 0.6 * scale_of(c)
+            return {"same_low": same_low, "changed_low": same_low + 0.4}.get(c["history"], same_low)
+        return k
+    r = run(material, ledger, cancelling(sign))
+    check("null_cancelling_between_families_is_nonspecific", r["decision"]["disposition"] == "nonspecific"
+          and abs(r["contrasts"]["null"]["mean"]) < 1e-9 and "null_magnitude" in r["decision"]["reasons"]
+          and set(r["decision"]["reasons"]) <= {"null_equivalence", "null_magnitude"})
+    r = run(material, ledger, cancelling(lambda c: 1 if c["final"] == 0 else -1))
+    check("null_cancelling_between_final_readings_is_nonspecific", r["decision"]["disposition"] == "nonspecific"
+          and r["decision"]["reasons"] == ["null_magnitude"] and abs(r["contrasts"]["null"]["upper"]) < 1e-9)
+    signed = dict(RELATIONAL, same_low=-1.6)
+    r = run(material, ledger, by_kind(signed))
+    check("signed_wording_effect_fails_equivalence", r["decision"]["disposition"] == "nonspecific"
+          and "null_equivalence" in r["decision"]["reasons"])
+    # Gloss dissimilarity: the decoy's general-meaning answer counts as a change.
+    r = run(material, ledger, by_kind(dict(RELATIONAL, decoy_same=-2.0, decoy_changed=2.0)))
+    check("gloss_dissimilarity_is_nonspecific", r["decision"]["disposition"] == "nonspecific"
           and r["decision"]["reasons"] == ["decoy"])
-    ok_decoy = dict(RELATIONAL, decoy=0.0)
-    check("decoy_losing_half_passes", run(material, ledger, lambda c: ok_decoy[c["history"]])["decision"]["disposition"] == "pass")
-    r = run(material, ledger, lambda c: RELATIONAL[c["history"]], letter_policy=lambda c: 0)
+    # Reviewer finding 3: dissimilarity plus a global downward shift from "in general" no longer passes.
+    r = run(material, ledger, by_kind(dict(RELATIONAL, decoy_same=-5.0, decoy_changed=-1.0)))
+    check("dissimilarity_with_general_question_shift_is_nonspecific", r["decision"]["disposition"] == "nonspecific"
+          and r["decision"]["reasons"] == ["decoy"])
+    # Passage conflict: the first answer is checked against the passage, not against the second answer.
+    r = run(material, ledger, by_kind(dict(RELATIONAL, conflict_same=-2.0, conflict_changed=2.0)))
+    check("passage_conflict_is_nonspecific", r["decision"]["disposition"] == "nonspecific"
+          and r["decision"]["reasons"] == ["conflict"])
+    # Reviewer finding 4: passage conflict plus a global shift from the generic second answer.
+    r = run(material, ledger, by_kind(dict(RELATIONAL, conflict_same=-5.0, conflict_changed=-1.0)))
+    check("passage_conflict_with_generic_answer_shift_is_nonspecific", r["decision"]["disposition"] == "nonspecific"
+          and r["decision"]["reasons"] == ["conflict"])
+    r = run(material, ledger, by_kind(dict(RELATIONAL, decoy_changed=1.5)))
+    check("decoy_keeping_more_than_half_fails", r["decision"]["reasons"] == ["decoy"])
+    check("decoy_keeping_less_than_half_passes",
+          run(material, ledger, by_kind(dict(RELATIONAL, decoy_changed=0.8)))["decision"]["disposition"] == "pass")
+    r = run(material, ledger, by_kind(dict(RELATIONAL, conflict_changed=1.5)))
+    check("conflict_keeping_more_than_half_fails", r["decision"]["reasons"] == ["conflict"])
+    check("conflict_keeping_less_than_half_passes",
+          run(material, ledger, by_kind(dict(RELATIONAL, conflict_changed=0.8)))["decision"]["disposition"] == "pass")
+    r = run(material, ledger, by_kind(RELATIONAL), letter_policy=lambda c: 0)
     check("constant_letter_fails_format", r["decision"]["disposition"] == "instrument_failed"
           and r["format_control"]["correct"] == 16 and r["decision"]["reasons"] == ["format_control"])
     three_wrong = lambda c: (c["target_letter"] + 1) % 3 if c["frame"] in ("gc-00", "gc-01", "gc-02") and c["target"] == "same" else c["target_letter"]
-    check("format_45_of_48_passes", run(material, ledger, lambda c: RELATIONAL[c["history"]],
+    check("format_45_of_48_passes", run(material, ledger, by_kind(RELATIONAL),
                                          letter_policy=three_wrong)["format_control"]["correct"] == 45)
     four_wrong = lambda c: (c["target_letter"] + 1) % 3 if c["frame"] in ("gc-00", "gc-01", "gc-02", "gc-03") and c["target"] == "same" else c["target_letter"]
-    check("format_44_of_48_fails", run(material, ledger, lambda c: RELATIONAL[c["history"]],
+    check("format_44_of_48_fails", run(material, ledger, by_kind(RELATIONAL),
                                         letter_policy=four_wrong)["decision"]["disposition"] == "instrument_failed")
-    bad = {"gc-00", "gc-01", "gc-02", "gc-03", "gc-04"}
-    r = run(material, ledger, lambda c: RELATIONAL[c["history"]], verify_policy=lambda c: not (c["frame"] in bad and c["item"] == "a"))
+    bad = ["gc-00", "gc-01", "gc-02", "gc-03", "gc-04"]
+    r = run(material, ledger, by_kind(RELATIONAL), verify_policy=lambda c: not (c["frame"] in bad and c["item"] == "a"))
     check("five_unverified_families_fail_instrument", r["decision"]["disposition"] == "instrument_failed"
-          and len(r["verified_families"]) == 11 and "sense_verification" in r["decision"]["reasons"])
-    r = run(material, ledger, lambda c: RELATIONAL[c["history"]], verify_policy=lambda c: not (c["frame"] in list(bad)[:4] and c["item"] == "a"))
+          and len(r["verified_families"]) == 11 and "sense_verification" in r["decision"]["reasons"]
+          and r["excluded_families"]["gc-00"] == ["unverified"]
+          and len(r["all_assigned_descriptive"]["families"]) == 16)
+    r = run(material, ledger, by_kind(RELATIONAL), verify_policy=lambda c: not (c["frame"] in bad[:4] and c["item"] == "a"))
     check("unverified_families_leave_the_contrasts", r["decision"]["disposition"] == "pass"
           and len(r["usable_families"]) == 12 and r["contrasts"]["primary"]["families"] == 12)
     one_order = lambda c: not (c["frame"] == "gc-07" and c["item"] == "b" and c["order"] == 1)
-    r = run(material, ledger, lambda c: RELATIONAL[c["history"]], verify_policy=one_order)
+    r = run(material, ledger, by_kind(RELATIONAL), verify_policy=one_order)
     check("order_averaged_verification", "gc-07" not in r["verified_families"])
     uncovered = {f"gc-0{i}:f0:same_high:r1" for i in range(5)}
-    r = run(material, ledger, lambda c: RELATIONAL[c["history"]], uncovered=uncovered)
+    r = run(material, ledger, by_kind(RELATIONAL), uncovered=uncovered)
     check("uncovered_histories_remove_families", r["uncovered_report_histories"] == 5 and len(r["usable_families"]) == 11
-          and r["decision"]["disposition"] == "instrument_failed")
-    noisy = lambda c: RELATIONAL[c["history"]] + (0.3 if int(c["frame"][3:]) % 2 else -0.3) * (c["history"] == "changed_low")
+          and r["decision"]["disposition"] == "instrument_failed" and r["excluded_families"]["gc-04"] == ["uncovered"])
+    r = run(material, ledger, by_kind(RELATIONAL), uncovered={f"gc-0{i}:f1:uncommitted:r2" for i in range(5)})
+    check("uncovered_descriptive_history_keeps_family", len(r["usable_families"]) == 16
+          and r["contrasts"]["uncommitted"]["families"] == 11 and r["decision"]["disposition"] == "pass")
+    noisy = lambda c: RELATIONAL[c["history"]] + 0.3 * sign(c) * (c["history"] == "changed_low")
     r1, r2 = run(material, ledger, noisy), run(material, ledger, noisy)
-    check("bootstrap_deterministic_and_below_mean", r1["contrasts"] == r2["contrasts"]
-          and r1["contrasts"]["changed_low"]["bootstrap_lower_95"] < r1["contrasts"]["changed_low"]["mean"])
-    r = run(material, ledger, lambda c: RELATIONAL[c["history"]], invalid={"repeat"})
+    low = r1["contrasts"]["low_overlap"]
+    check("bootstrap_deterministic_and_brackets_mean", r1["contrasts"] == r2["contrasts"]
+          and low["lower"] < low["mean"] < low["upper"])
+    r = run(material, ledger, by_kind(RELATIONAL), invalid={"repeat"})
     check("invalid_overrides_everything", r["decision"]["disposition"] == "invalid"
           and r["decision"]["next_action"] == score.ACTIONS["invalid"])
     check("actions_fixed", score.ACTIONS["fail"].startswith("close_graded_readout_on_7b")
@@ -285,7 +353,7 @@ def rebind(output):
 def census_controls(reader, material, encoded, root, model_dir):
     output = root / "fixture"
     digest, result, observed = fixture_run(reader, material, encoded, output, model_dir)
-    check("census_completed_786", len((output / "events.jsonl").read_text(encoding="utf-8").splitlines()) == 786)
+    check("census_completed_978", len((output / "events.jsonl").read_text(encoding="utf-8").splitlines()) == 978)
     check("census_repeats_exact", result["controls"] == {"repeat_exact": 2, "repeat_failed": 0} and result["invalid"] == [])
     check("census_decision_present", result["decision"]["disposition"] in ("pass", "fail", "nonspecific", "instrument_failed"))
     broken = dict(observed)
@@ -355,8 +423,10 @@ def identity_controls():
         "pilot/graded_contrast/material.json", "pilot/report_redesign/material.json", "pilot/screen/material-v1.json",
         "pilot/registry/family-registry-v1.json", "docs/graded-contrast-v1.md", "docs/family-registry-v1.md",
         "docs/report-route-reassessment-v1.md", "docs/capability-screen-v1-olmo.md"} == set(runner.INPUTS))
-    check("thresholds_fixed", (score.PRIMARY_MEAN, score.PRIMARY_LOWER, score.NULL_BAND, score.DECOY_FRACTION,
-                               score.FORMAT_PASS, score.VERIFIED_MIN, score.USABLE_MIN) == (0.35, 0.15, 0.25, 0.5, 45, 12, 12))
+    check("thresholds_fixed", (score.PRIMARY_MEAN, score.PRIMARY_LOWER, score.LOW_MEAN, score.LOW_LOWER, score.NULL_BAND,
+                               score.NULL_FRACTION, score.ROLE_FRACTION, score.FORMAT_PASS, score.VERIFIED_MIN,
+                               score.USABLE_MIN, score.BOOTSTRAP, score.SEED, score.TAIL)
+          == (0.35, 0.15, 0.35, 0.15, 0.25, 0.5, 0.5, 45, 12, 12, 10_000, 1729, 0.025))
 
 
 def main():
@@ -371,7 +441,7 @@ def main():
         model_dir = tiny_model_dir(root)
         model_path_olmo.configure(TINY)
         encoded = plan.preflight(model_dir)
-        check("tiny_plan_encodes_786_calls", len(encoded["ledger"]["calls"]) == 786)
+        check("tiny_plan_encodes_978_calls", len(encoded["ledger"]["calls"]) == 978)
         reader = tiny_reader(model_dir)
         torch.manual_seed(1729)
         torch.use_deterministic_algorithms(True)

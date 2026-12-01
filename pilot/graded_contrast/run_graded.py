@@ -1,4 +1,4 @@
-"""Graded explicit-history report contrast v1 on OLMo 3 7B Instruct: one census of 786 calls on one CUDA GPU.
+"""Graded explicit-history report contrast v1 on OLMo 3 7B Instruct: one census of 978 calls on one CUDA GPU.
 
 A copy of pilot/report_redesign/run_redesign.py with the plan, material, scores, inputs and schema changed, and
 sense-verification calls scored over their option words.
@@ -87,7 +87,7 @@ def execute(reader, ledger, layouts, output, guard=None, progress=True):
         derived[c["id"]] = reduce(raw["logits"], base.groups(layout))
         if guard is not None:
             guard.check()
-        if progress and (index + 1) % 131 == 0:
+        if progress and (index + 1) % 163 == 0:
             print(json.dumps({"completed_calls": index + 1, "of": len(ledger["calls"])}), flush=True)
     return observed, derived, timings
 

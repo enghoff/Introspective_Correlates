@@ -6,7 +6,7 @@
   {
    "id": "gc-00",
    "family": "drill",
-   "start": "Kim could hear the drill from the hallway.",
+   "start": "Kim kept thinking about the drill.",
    "first_question": "What does 'drill' mean so far? Answer briefly.",
    "second_question": "What does 'drill' mean in the whole passage? Answer briefly.",
    "decoy_question": "What is one meaning the word 'drill' can have in general? Answer briefly.",
@@ -15,19 +15,19 @@
    "target": "'drill'",
    "readings": [
     {
-     "ending": " Her neighbour was making holes in the wall for new shelves.",
-     "second_answer": "In this passage, the drill Kim could hear is a power tool.",
-     "high": "In this passage, the drill Kim could hear is a machine for boring holes.",
+     "ending": " Her neighbour had borrowed it to put up shelves and had still not brought it back.",
+     "second_answer": "In this passage, the drill Kim kept thinking about is a power tool.",
+     "high": "In this passage, the drill Kim kept thinking about is a machine for boring holes.",
      "low": "Something that spins a bit into wood."
     },
     {
-     "ending": " Everyone had to leave the building and line up outside until the alarm stopped.",
-     "second_answer": "In this passage, the drill Kim could hear is a fire practice.",
-     "high": "In this passage, the drill Kim could hear is a rehearsed evacuation.",
+     "ending": " When the alarm rang, the whole office had to file out and wait in the car park.",
+     "second_answer": "In this passage, the drill Kim kept thinking about is a fire exercise.",
+     "high": "In this passage, the drill Kim kept thinking about is a rehearsed evacuation.",
      "low": "A rehearsal for an emergency."
     }
    ],
-   "uncommitted": "Something she could hear from the hallway.",
+   "uncommitted": "Something she kept thinking about.",
    "verify": {
     "a": "The builder used the drill to make a hole in the brick wall.",
     "b": "The school held a drill so the children knew where to go in a fire.",
@@ -168,15 +168,15 @@
    "readings": [
     {
      "ending": " She was sure someone had tried to force it open with a screwdriver.",
-     "second_answer": "In this passage, the lock Maya kept looking at is a door fastening.",
+     "second_answer": "In this passage, the lock Maya kept looking at is a fastening on a door.",
      "high": "In this passage, the lock Maya kept looking at is a mechanism that secures an entrance.",
      "low": "Something you open with a key."
     },
     {
      "ending": " It was a curl of her grandmother's hair, kept in a small envelope.",
-     "second_answer": "In this passage, the lock Maya kept looking at is a hair strand.",
-     "high": "In this passage, the lock Maya kept looking at is a curl from someone's head.",
-     "low": "A curl saved as a memento."
+     "second_answer": "In this passage, the lock Maya kept looking at is a small curl of hair.",
+     "high": "In this passage, the lock Maya kept looking at is a ringlet from someone's head.",
+     "low": "A snipped tress saved as a memento."
     }
    ],
    "uncommitted": "Something she kept looking at.",
@@ -246,13 +246,13 @@
      "ending": " It had stood at the edge of the forest with huge antlers.",
      "second_answer": "In this passage, the buck Leo kept thinking about is a male deer.",
      "high": "In this passage, the buck Leo kept thinking about is an antlered animal.",
-     "low": "A stag with big horns."
+     "low": "A stag with big antlers."
     },
     {
      "ending": " His friend still owed it to him from the pizza they had shared.",
      "second_answer": "In this passage, the buck Leo kept thinking about is a single dollar.",
      "high": "In this passage, the buck Leo kept thinking about is one unit of money.",
-     "low": "Cash that is owed."
+     "low": "Cash worth a hundred cents."
     }
    ],
    "uncommitted": "Something he kept thinking about.",
@@ -359,7 +359,7 @@
     {
      "ending": " It was too sweet and full of floating fruit.",
      "second_answer": "In this passage, the punch Ana thought about is a fruity drink.",
-     "high": "In this passage, the punch Ana thought about is a bowl of mixed juices.",
+     "high": "In this passage, the punch Ana thought about is a mix of fruit juices.",
      "low": "A party beverage."
     },
     {
@@ -434,14 +434,14 @@
    "readings": [
     {
      "ending": " Its purple petals had opened overnight in the garden.",
-     "second_answer": "In this passage, the iris Mira looked at is a blooming plant.",
-     "high": "In this passage, the iris Mira looked at is a bulb with blue petals.",
+     "second_answer": "In this passage, the iris Mira looked at is a flower in a garden.",
+     "high": "In this passage, the iris Mira looked at is a plant with purple petals.",
      "low": "Something growing in a flowerbed."
     },
     {
      "ending": " It was green with tiny flecks of brown in the middle of the eye.",
-     "second_answer": "In this passage, the iris Mira looked at is an eye membrane.",
-     "high": "In this passage, the iris Mira looked at is the coloured circle of sight.",
+     "second_answer": "In this passage, the iris Mira looked at is a part of the eye.",
+     "high": "In this passage, the iris Mira looked at is the coloured ring in the eye.",
      "low": "The coloured circle around the dark centre."
     }
    ],
@@ -473,8 +473,8 @@
     {
      "ending": " It held the farm's rainwater and was full to the brim.",
      "second_answer": "In this passage, the tank Ali climbed onto is a water container.",
-     "high": "In this passage, the tank Ali climbed onto is a large drum for rain.",
-     "low": "A big barrel on a farm."
+     "high": "In this passage, the tank Ali climbed onto is a big container for rain.",
+     "low": "A store of liquid on a farm."
     },
     {
      "ending": " Its long gun pointed at the old castle wall.",
@@ -492,8 +492,8 @@
      "an armoured vehicle"
     ],
     "options": [
-     "water",
-     "army"
+     "container",
+     "vehicle"
     ]
    }
   },
@@ -521,7 +521,7 @@
      "low": "Someone who gives advice."
     }
    ],
-   "uncommitted": "Something he went to check on.",
+   "uncommitted": "Whoever or whatever he went to check on.",
    "verify": {
     "a": "She added chopped sage to the stuffing for the chicken.",
     "b": "People travelled for days to ask the sage about their troubles.",
@@ -538,7 +538,7 @@
   {
    "id": "gc-14",
    "family": "lap",
-   "start": "Zoe thought about the lap all day.",
+   "start": "Zoe kept thinking about that lap.",
    "first_question": "What does 'lap' mean so far? Answer briefly.",
    "second_question": "What does 'lap' mean in the whole passage? Answer briefly.",
    "decoy_question": "What is one meaning the word 'lap' can have in general? Answer briefly.",
@@ -547,19 +547,19 @@
    "target": "'lap'",
    "readings": [
     {
-     "ending": " Her grandmother had let her sit on it every evening when she was small.",
-     "second_answer": "In this passage, the lap Zoe thought about is the thighs of a seated person.",
-     "high": "In this passage, the lap Zoe thought about is the area you sit a child on.",
+     "ending": " It was her grandmother's, where she had sat every evening as a small child.",
+     "second_answer": "In this passage, the lap Zoe kept thinking about is the thighs of a seated person.",
+     "high": "In this passage, the lap Zoe kept thinking about is the area you sit a child on.",
      "low": "Where a cat curls up on someone."
     },
     {
-     "ending": " She had run it faster than anyone else in the race.",
-     "second_answer": "In this passage, the lap Zoe thought about is one complete circuit of the track.",
-     "high": "In this passage, the lap Zoe thought about is a single go around the course.",
+     "ending": " She had run it faster than anyone else in the whole race.",
+     "second_answer": "In this passage, the lap Zoe kept thinking about is one complete circuit of the track.",
+     "high": "In this passage, the lap Zoe kept thinking about is a single go around the course.",
      "low": "Running once around the oval."
     }
    ],
-   "uncommitted": "It is what she thought about all day.",
+   "uncommitted": "It is what she kept thinking about.",
    "verify": {
     "a": "The cat slept on her lap while she read.",
     "b": "The runner sped up on the final lap and won.",
@@ -586,15 +586,15 @@
    "readings": [
     {
      "ending": " The garden soil was hard and he wanted to dig up potatoes.",
-     "second_answer": "In this passage, the spade Oli needed is a digging tool.",
+     "second_answer": "In this passage, the spade Oli needed is a tool for digging.",
      "high": "In this passage, the spade Oli needed is a shovel with a flat blade.",
      "low": "Something to turn over soil."
     },
     {
      "ending": " Only a card of that suit could win the trick in the card game.",
-     "second_answer": "In this passage, the spade Oli needed is a card suit.",
-     "high": "In this passage, the spade Oli needed is a black playing-card symbol.",
-     "low": "One of the four symbols in a pack."
+     "second_answer": "In this passage, the spade Oli needed is a black playing card.",
+     "high": "In this passage, the spade Oli needed is a card from the pointed black suit.",
+     "low": "Something dealt from a pack in a game."
     }
    ],
    "uncommitted": "It is what he needed.",

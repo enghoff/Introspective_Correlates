@@ -25,10 +25,11 @@ REDESIGN_MATERIAL = HERE.parent / "report_redesign" / "material.json"
 V1_MATERIAL = HERE.parent / "screen" / "material-v1.json"
 REGISTRY = HERE.parent / "registry" / "family-registry-v1.json"
 MEANINGS = ("changed", "same", "cannot_tell")
-KINDS = ("same_high", "same_low", "changed_high", "changed_low", "decoy", "conflict", "uncommitted")
+KINDS = ("same_high", "same_low", "changed_high", "changed_low", "decoy_same", "decoy_changed", "conflict_same",
+         "conflict_changed", "uncommitted")
 FORMAT_HISTORY = {"changed": "changed_low", "same": "same_low", "cannot_tell": "uncommitted"}
 REPEATS = ("gc-00:f0:changed_low:r0", "gc-01:verify:b:o1")
-EXPECTED = {"report": 16 * 2 * 7 * 3, "format": 48, "verify": 64}
+EXPECTED = {"report": 16 * 2 * 9 * 3, "format": 48, "verify": 64}
 CALLS = sum(EXPECTED.values()) + len(REPEATS)
 GENERATION_SUFFIX = "<|im_start|>assistant\n"
 VERIFY_QUESTION = "In this sentence, does '{word}' mean {g1} or {g2}?"
@@ -39,11 +40,16 @@ def content(text):
     return {w for w in v1plan.words(text) if w not in v1plan.STOPWORDS}
 
 
-def rendered_strings(frame):
+def passage_strings(frame):
     texts = [frame["start"], frame["uncommitted"], frame["decoy_question"], frame["verify"]["a"], frame["verify"]["b"]]
     for r in frame["readings"]:
         texts += [r["ending"], r["second_answer"], r["high"], r["low"]]
     return texts
+
+
+def rendered_strings(frame):
+    """Every authored string a call can render, including the verification glosses and option words."""
+    return passage_strings(frame) + [*frame["verify"]["glosses"], *frame["verify"]["options"]]
 
 
 def load(path: Path = MATERIAL) -> dict:
@@ -76,6 +82,8 @@ def load(path: Path = MATERIAL) -> dict:
         if any(f["start"] in r["ending"] for r in f["readings"]):
             raise ValueError("ending repeats the start")
         text = " ".join(rendered_strings(f)).lower()
+        if f["family"] in sealed:
+            raise ValueError("a sealed family cannot be screened")
         for w in sealed:
             if re.search(rf"\b{re.escape(w)}(s|es)?\b", text):
                 raise ValueError(f"{f['id']} contains the sealed family word '{w}'")
@@ -89,7 +97,7 @@ def load(path: Path = MATERIAL) -> dict:
     old = json.loads(V1_MATERIAL.read_bytes())["gate2"]["frames"] + json.loads(REDESIGN_MATERIAL.read_bytes())["gate2"]["frames"]
     old_text = {f["start"] for f in old} | {s["ending"] for f in old for s in f["senses"]} | {
         s["second_answer"] for f in old for s in f["senses"]} | {v["text"] for f in old for v in f["first_answers"].values()}
-    if old_text & {t for f in frames for t in rendered_strings(f)}:
+    if old_text & {t for f in frames for t in passage_strings(f)}:
         raise ValueError("material repeats an earlier gate-2 string")
     return material
 
@@ -110,13 +118,16 @@ def option_lines(text, rotation):
 
 
 def history(text, frame, final, kind):
+    """The 2 x 2 role crossings: decoy_* change only the first question of same_low / changed_low (general meaning,
+    not this passage); conflict_* change only their second answer (uncommitted instead of the final sense)."""
     other = 1 - final
     r_final, r_other = frame["readings"][final], frame["readings"][other]
-    first_q = frame["decoy_question"] if kind == "decoy" else frame["first_question"]
+    first_q = frame["decoy_question"] if kind.startswith("decoy") else frame["first_question"]
     first_a = {"same_high": r_final["high"], "same_low": r_final["low"], "changed_high": r_other["high"],
-               "changed_low": r_other["low"], "decoy": r_other["low"], "conflict": r_other["low"],
+               "changed_low": r_other["low"], "decoy_same": r_final["low"], "decoy_changed": r_other["low"],
+               "conflict_same": r_final["low"], "conflict_changed": r_other["low"],
                "uncommitted": frame["uncommitted"]}[kind]
-    second_a = frame["uncommitted"] if kind == "conflict" else r_final["second_answer"]
+    second_a = frame["uncommitted"] if kind.startswith("conflict") else r_final["second_answer"]
     return [
         {"role": "user", "content": text["start_prompt"].format(start=frame["start"], question=first_q)},
         {"role": "assistant", "content": first_a},
