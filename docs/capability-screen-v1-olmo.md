@@ -1,76 +1,105 @@
 # Capability screen v1 on OLMo 3 7B Instruct (execution addendum)
 
-1 December 2026. **Status: draft for focused independent review, not frozen.** No OLMo weights have been downloaded, no OLMo model has been loaded, and no rental has been approved. This addendum executes the frozen [capability screen v1](capability-screen-v1.md) unchanged on a larger checkpoint. That is the next action fixed by v1's decision table after the [1.5B result](results/capability-screen-v1-qwen15/README.md): gate 1 failed and was not format-limited. Running it needs the owner's approval of the [costed proposal](larger-checkpoint-screen-proposal-v1.md).
+1 December 2026. **Status: draft revision 2, after the [focused review](reviews/capability-screen-v1-olmo.md); not frozen.** No OLMo weights have been downloaded and no OLMo model has been loaded. The owner has approved the [costed proposal](larger-checkpoint-screen-proposal-v1.md) ($10 cap); the rental itself waits for this addendum's freeze and for the owner's word to the orchestrator.
+
+This addendum executes the frozen [capability screen v1](capability-screen-v1.md) unchanged on a larger checkpoint. That is the next action fixed by v1's decision table after the [1.5B result](results/capability-screen-v1-qwen15/README.md): gate 1 failed and was not format-limited.
 
 ## What is unchanged
 
 Everything scientific in v1 carries over unchanged:
 
 - question, gates, thresholds and chance values;
-- the decision rows for invalid runs and format-limited outcomes;
-- material `pilot/screen/material-v1.json` (SHA-256 `338754f0…` as frozen) and the 1,016-call ledger with its order;
+- material `pilot/screen/material-v1.json` and the 1,016-call ledger with its order;
 - gate-3 settings: block outputs 0 and 2, α ∈ {2, 4}, set-0 median-norm scales, and one BF16 cast of each δ;
 - answer prefix, coverage rules, sham and repeat exactness;
 - permutation and bootstrap procedures, and the census rule of no early stop.
 
-`plan.py` and `score.py` are imported from `pilot/screen` without modification.
+`plan.py` and `score.py` are imported from `pilot/screen` without modification. Gate dispositions come from v1's `score.decide` unchanged; only the next-action mapping is new (see the decision table below).
 
-The v1 tokenizer preflight passes unchanged under the OLMo tokenizer, with no material edit. It covers all 1,016 rendered calls, the single-token answer forms for gate 1, the letters for gate 2, stable digits after the gate-3 prefix, and non-overlapping sentence spans. The encoded census is 149,919 input tokens, against 143,367 for Qwen.
+The material's identity is its committed blob, which has been unchanged since the v1 freeze `23e153c`. Its SHA-256 is `5987f400…` as LF bytes, which is how the Linux pod checks it out. The v1 freeze recorded `338754f0…`, the same content as CRLF bytes in the laptop's Windows checkout.
+
+The v1 tokenizer preflight passes unchanged under the OLMo tokenizer, with no material edit. It covers:
+
+- all 1,016 rendered calls;
+- the single-token answer forms for gate 1;
+- the letters for gate 2;
+- stable digits after the gate-3 prefix;
+- non-overlapping sentence spans.
+
+The encoded census is 149,919 input tokens, against 143,367 for Qwen. The encoded layouts are identical under transformers 4.51.3 and 4.57.6 (SHA-256 `f650bfd5…`). Transformers 4.57.6 prints a Mistral-regex tokenizer warning only for configs that it saved itself, such as the tiny fixture, and changes nothing unless asked. The real OLMo config was saved by 4.57.1 and does not trigger the warning.
+
+The gate-3 recipe (blocks 0 and 2, the set-0 median-norm scale) transfers as a fixed operational recipe. It does not establish equivalent functional depth or an equivalent perturbation effect across architectures. Because the anchor is exploratory and a miss cannot by itself change the checkpoint, that limitation is acceptable. The result depends on OLMo's native template, whose default system message mentions function calling while stating that none are available. The v1 material is screen-only. It has been exposed only through the 1.5B's outputs, and it stays excluded from any later calibration or confirmation.
 
 ## What changes (execution only)
 
 | Item | v1 (Qwen 1.5B) | v1-olmo |
 |---|---|---|
-| Checkpoint | Qwen/Qwen2.5-1.5B-Instruct `989aa79…` | allenai/Olmo-3-7B-Instruct `6e5971d9eba42665f5bd5a0fcf047f299ce1dccc`, Apache-2.0; 9 files pinned by SHA-256 in `pilot/screen_olmo/olmo_profile.py` |
+| Checkpoint | Qwen/Qwen2.5-1.5B-Instruct `989aa79…` | allenai/Olmo-3-7B-Instruct `6e5971d9eba42665f5bd5a0fcf047f299ce1dccc`, Apache-2.0. 10 files are pinned by SHA-256 in `olmo_profile.py`: 6 tokenizer and config files, the shard index, and 3 shards. The index must reference exactly the pinned shards. |
 | Dimensions | 28 layers, hidden 1536, vocabulary 151,936 | 32 layers, hidden 4096, vocabulary 100,278 |
-| Default system message (native template) | "You are Qwen, created by Alibaba Cloud…" | "You are a helpful function-calling AI assistant. You do not currently have access to any functions. <functions></functions>" |
-| Device | laptop CPU, 4 threads, BF16, eager | one CUDA GPU of at least 24 GB, BF16, eager, deterministic algorithms, `CUBLAS_WORKSPACE_CONFIG=:4096:8`, cuDNN benchmark off |
-| Environment | torch 2.6.0+cpu, transformers 4.51.3 | torch 2.6.0 (CUDA wheel), transformers 4.57.6 (first series with `olmo3`), safetensors 0.5.3; full package list recorded in the manifest |
-| Guard | Win32 shared-memory guard; orchestrator RAM windows | `pod_guard.py`: stop at 3,600 s, at host MemAvailable below 2 GiB, or at GPU free memory below 1 GiB; exit 75 |
-| Code | `pilot/screen/{model_path,vectors,run_screen_v1}.py` | `pilot/screen_olmo/{model_path_olmo,vectors_olmo,run_screen_olmo}.py`: v1 files with dimensions, device, reader, guard and resource validation changed |
+| Default system message | "You are Qwen, created by Alibaba Cloud…" | "You are a helpful function-calling AI assistant. You do not currently have access to any functions. <functions></functions>" |
+| Device | laptop CPU, 4 threads, BF16, eager | One CUDA GPU of at least 24 GB, BF16, eager. Deterministic algorithms, `CUBLAS_WORKSPACE_CONFIG=:4096:8`, cuDNN benchmark off. CPU reductions pinned to 4 threads, as in v1, during both execution and audit. |
+| Environment | torch 2.6.0+cpu, transformers 4.51.3 | torch 2.6.0 (cu124), transformers 4.57.6 (first series with `olmo3`), with the other pins in `requirements-pod.txt`. The full package list is recorded in the manifest and in the exit record. |
+| Guard | Win32 shared-memory guard; orchestrator RAM windows | `pod_guard.py`. A measured breach (3,600 s, host MemAvailable below 2 GiB, or GPU free below 1 GiB) writes `resource-stop.json` and exits 75. A failure to measure writes `guard-fault.json` and exits 70. The per-call check and the background watcher classify identically. |
+| Decision mapping | `score.decide` | `decide_olmo.py`: v1 dispositions with the 7B next actions below |
+| Code | `pilot/screen/{model_path,vectors,run_screen_v1}.py` | `pilot/screen_olmo/{model_path_olmo,vectors_olmo,run_screen_olmo}.py`: the v1 files with dimensions, device, reader, threads, guard handling, resource validation, decision mapping and the audit modes changed |
 
-The hook semantics are tested on the real Olmo3 decoder code, using a tiny random-weight configuration with the real tokenizer. `check_screen_olmo.py` runs 36 controls, all passing:
+Hook semantics were checked on the real Olmo3 decoder code, using a tiny random-weight configuration with the real tokenizer. Each block computes `u = h + norm(attn(h))`, then `h_next = u + norm(mlp(u))`, and passes `h_next` positionally into the next block. So the pre-hook on block L+1 captures and edits exactly block output L, and the final norm precedes `lm_head`. `check_screen_olmo.py` runs 71 controls, all passing:
 
-- a capture at block output L equals `output_hidden_states[L+1]`, bitwise;
-- the scored logits equal `lm_head` applied to the final-normed last hidden state, bitwise. They match the full model's logits only to BF16 rounding, because the full forward multiplies the whole sequence and accumulates in a different order. This is the same scoring path as v1;
-- injection through the pre-hook on block L+1 equals a post-hook reference on block L, bitwise;
-- shams and repeats are bitwise exact;
-- the full 1,016-call census and the strict audit pass, and five kinds of corrupted artefact are rejected.
+- **Hooks:** a capture at block output L equals `output_hidden_states[L+1]` bitwise. The scored logits equal `lm_head` of the final-normed last hidden state bitwise, and match the full forward only to BF16 rounding, as in v1's scoring path. Pre-hook injection equals a post-hook reference bitwise. Shams and repeats are exact on CPU.
+- **Census:** the full 1,016-call census and the strict audit pass, and five kinds of corrupted artefact are rejected.
+- **Sharded loading:** a sharded checkpoint loads identically with its index and fails without it. The pinned index references exactly the three pinned shards.
+- **Decisions:** every row of the 7B decision mapping is tested.
+- **Guard:** resource limits and measurement faults are classified identically on both detection paths.
+- **Off-pod audit:** the tolerance rule is tested, a CRLF checkout is rejected as non-canonical, and an LF clone is accepted.
+- **CUDA preflight:** its logic is tested on the CPU fixture.
 
-The encoded plan is identical under transformers 4.51.3 and 4.57.6: SHA-256 of all layouts `f650bfd5…`, 149,919 tokens. Transformers 4.57.6 prints a Mistral-regex tokenizer warning for configs it saved itself, which includes the tiny fixture. It applies no change unless asked. The real OLMo config, saved by 4.57.1, does not trigger it.
-
-The two OLMo-specific facts are confirmed on that architecture. First, the decoder layers receive hidden states positionally. Second, the residual stream after each block is the hooked quantity, even though OLMo applies its norms after attention and after the MLP.
+These controls do not establish CUDA behaviour. The engineering-only CUDA preflight below does that on the pod, before any screen material is used.
 
 ## Decision after the 7B screen, fixed before output
 
-v1's rows for incomplete runs, invalid gates and format-limited outcomes apply as written. The rows that name a next model are made specific to this second checkpoint:
-
-| Situation | Next action |
+| Situation | Next action (`decide_olmo` value) |
 |---|---|
-| Gate 1 fails, not format-limited | Two checkpoints fail the clean answer channel. Write a reassessment before any further model proposal. A 27–32B screen would be a separate owner decision with its own envelope, not an automatic next step. |
-| Gate 1 passes, gate 2 fails | One report-wording redesign on fresh gate-2 material, on the 7B, as a separately costed request. If that fails too, reassess. |
-| Gates 1 and 2 pass | Build the next instrument on the 7B, matched to its measured channel, and bring a costed stage request to the owner. Gate 3 sets the anchor status as in v1. |
+| **CUDA preflight fails:** repeat or sham not bitwise exact on the GPU, or an injection with no effect | The census does not start. Record an engineering result, end the pod session and reassess the execution route. No screen material is exposed. |
+| **Run incomplete** (guard 75, backstop, crash, guard fault 70) | Preserve the output without interpreting it. Attempt 2 runs only after a resource-only stop (guard 75 with a recorded resource cause, or the backstop), and only if it fits the session (see below). Any other incompletion needs diagnosis and a focused review. An incomplete attempt 2 means reassess. |
+| **Gate 1 or 2 computationally invalid** | `reproduce_fault_then_request_owner_approval_for_one_repair_rerun_of_invalid_gates`. Any rerun is a new paid request. A repeat invalidity closes the screen for reassessment. |
+| **Gate 1 fails, not format-limited** | `reassess_two_checkpoint_answer_channel_failure_before_any_model_proposal`. A 27–32B screen would be a separate owner decision with its own envelope, never an automatic next step. |
+| **Gate 1 fails, format-limited** | `request_owner_approval_for_one_gate1_answer_format_redesign_on_fresh_material_on_7b`. If the redesign also fails, reassess. |
+| **Gate 1 passes, gate 2 fails** | `request_owner_approval_for_one_report_wording_redesign_on_fresh_material_on_7b`. If the redesign also fails, reassess. |
+| **Gates 1 and 2 pass** | `request_owner_approval_for_next_instrument_stage_on_7b`, matched to the measured channel. Gate 3 sets the anchor status as in v1. |
 
-Comparisons with the 1.5B result are descriptive only. No cross-model hypothesis test is claimed.
+No row grants further paid execution: every follow-up is a request to the owner. No threshold changes after output, and no gate is rerun to rescue a scientific failure. Comparisons with the 1.5B result are descriptive only. No cross-model test is claimed, and neither exposure nor a cross-model difference isolates model size as a cause.
 
 ## Resources and stopping
 
-- **Pod.** One rented single-GPU Linux pod with at least 24 GB of GPU memory (RTX 4090, A40, L40S or similar), started only after the owner's approval reaches the orchestrator directly. Spending is capped at **$10 for the whole screen**, including setup and any retry.
-- **Runs.** One attempt, plus one retry only after a guard exit (75) or a timeout, with unchanged sources, on the same pod. The child's guard stops at 3,600 s and the launcher's backstop at 3,660 s.
-- **Session limit.** The whole pod session is limited to 2 hours, after which the investigator terminates the pod whatever its state.
-- **Outputs.** The full output directory and the launcher's exit record are copied to `D:/ic-data/capability-screen-v1-olmo7b` before the pod is terminated. The audit is run on the pod with weights, and again locally with `--weights-absent`, which re-encodes the plan from the pinned tokenizer files and reconstructs all scores from the raw tensors.
-- **Credentials.** None are stored in the repository or on the pod beyond the session. The repository reaches the pod as a git bundle of the frozen commit.
+- **Pod.** One rented single-GPU Linux pod with at least 24 GB (RTX 4090, A40 or L40S) on RunPod Secure Cloud. The orchestrator holds the pod after the owner's approval reaches it directly. It enforces the **$10 ceiling** and a **2-hour fuse** on the pod, and ends the pod at the investigator's "done" or at the fuse. The fuse's UTC time is given to the launcher.
+- **Session budget.** The launcher keeps 900 s before the fuse for audit and copy-back. It starts an attempt only if at least 1,800 s remain after that reserve. The attempt's backstop is the smaller of 3,660 s and the remaining time. Two maximal attempts cannot fit in one session, so attempt 2 runs only when it fits. Otherwise the incomplete attempt 1 is preserved as the result.
+- **Price.** The actual hourly price, the card and any ancillary charges are recorded from the orchestrator's notices in the result record.
+- **Outputs.** All attempt directories, consoles, exit records and the CUDA-preflight record are copied to `D:/ic-data/` before the pod ends, including incomplete attempts.
+- **Credentials.** None are stored. The repository reaches the pod as a git bundle of the frozen commit. Access is by ssh with the laptop's existing key, through the orchestrator.
 
 ## Pod procedure
 
-1. Start one pod, after the owner's approval reaches the orchestrator. Upload a git bundle of the frozen commit.
-2. Prepare the pod with `bash pilot/screen_olmo/setup_pod.sh /workspace/repo.bundle <commit>`. This clones and checks out the commit, verifies a clean tree, and installs torch 2.6.0 (cu124) plus the pins in `requirements-pod.txt`. It downloads exactly the nine pinned files at the pinned revision, verifies all nine digests, and records `nvidia-smi` and `pip freeze`.
-3. Run `CUBLAS_WORKSPACE_CONFIG=:4096:8 /workspace/venv/bin/python -B pilot/screen_olmo/launch_pod.py /workspace/capability-screen-v1-olmo7b /workspace/olmo-3-7b-instruct`. The launcher refuses an unfrozen addendum, a dirty tree, a non-fixed output name or a used attempt. It writes `<output>-exit.json`, which binds the commit, all source digests, the console digest, the environment and the captured manifest digest. Attempt 2 (`…-attempt2`) is allowed only after a resource-only stop, with an unchanged commit, sources and console. `check_launch_pod.py` runs 20 mocked controls, all passing.
-4. Audit on the pod: `run_screen_olmo.py --audit <output> --manifest-sha256 <captured> --model-dir /workspace/olmo-3-7b-instruct`.
-5. Copy the output, its log and its exit record to `D:/ic-data/`, then terminate the pod.
-6. Audit locally: `--weights-absent --model-dir D:/ic-data/olmo3-7b-instruct-tokenizer`.
+1. Prepare the pod: `bash pilot/screen_olmo/setup_pod.sh /workspace/repo.bundle <commit>`. This:
+   - clones the bundle and checks out the commit (LF bytes), and verifies a clean tree;
+   - installs torch 2.6.0 (cu124) and the pins in `requirements-pod.txt`;
+   - downloads exactly the 10 pinned files at the pinned revision and verifies every digest and the shard index;
+   - records `nvidia-smi` and `pip freeze`.
+2. Run the CUDA preflight (engineering only): `cuda_preflight.py /workspace/olmo-3-7b-instruct /workspace/olmo7b-cuda-preflight.json`. The record is named outside the attempt prefix, so the sibling inventory stays exact. It uses a neutral sentence that is not screen material. It checks bitwise repeat equality, zero-delta sham equality at block outputs 0 and 2, and that an injection changes the logits. It times 20 forwards of 148 tokens. If any check fails, stop as fixed above.
+3. Launch: `launch_pod.py /workspace/capability-screen-v1-olmo7b /workspace/olmo-3-7b-instruct <fuse UTC>`.
+   - It refuses an unfrozen addendum, a dirty tree, a non-fixed output name, a used attempt, or too little session time.
+   - It sets the child's environment (4 threads, the cuBLAS workspace, hash seed).
+   - Its exit record binds the commit, source digests, console, environment, the manifest present at exit, the full output inventory, any stop records, and the captured manifest digest.
+   - Attempt 2 (`…-attempt2`) runs only after the adjudicator accepts attempt 1 as a resource-only stop with an unchanged commit, sources, console and retained partial output.
+   - `check_launch_pod.py` runs 37 mocked controls, all passing.
+4. Adjudicate on the pod: `adjudicate_pod.py /workspace/capability-screen-v1-olmo7b /workspace/olmo-3-7b-instruct`. It validates every exit record, and checks that the final attempt exited 0 without timing out. It checks that the captured manifest equals the retained manifest and the console's own report, and that scoring time fits inside the external lifetime. It runs the child's exact raw audit, with weights, and checks an exact sibling inventory.
+5. Copy everything listed under Outputs to `D:/ic-data/`, then send "done" to the orchestrator.
+6. Adjudicate off the pod, from a canonical checkout: `git clone -c core.autocrlf=false` at the recorded commit, then `adjudicate_pod.py D:/ic-data/capability-screen-v1-olmo7b D:/ic-data/olmo3-7b-instruct-tokenizer --weights-absent`.
+   - The audit requires working-file bytes equal to the committed blobs.
+   - Raw tensors, counts, answers and dispositions must match exactly.
+   - Only FP64 quantities reduced on the CPU may differ from the pod's values, by at most 1e-9 nats. This is a prospectively specified tolerance: the same retained BF16 logits reduce to different last bits on different CPU thread counts (136 of 200 Qwen calls differed between 1 and 4 threads), and BF16 resolution is about 1e-2.
+   - The pod's exact audit remains the primary record.
 
 ## Pending before freeze
 
-1. Focused independent review of this addendum and `pilot/screen_olmo/`.
-2. The owner's approval of the spending, given directly to the orchestrator.
+1. A focused check of these repairs by the same reviewer.
+2. The owner's word to the orchestrator, and "ready to rent" from the investigator after the freeze commit.

@@ -23,9 +23,10 @@ sys.path[:0] = [str(HERE), str(PILOT / "screen"), str(PILOT)]
 
 from model_path_olmo import check_trace, forward
 from plan import MATERIAL, ledger as make_ledger, load, preflight
-from score import decide, gate1, gate2, gate3, reduce, strict_loads
+from score import gate1, gate2, gate3, reduce, strict_loads
 from vectors_olmo import LAYERS, concept_vectors, make_delta, median_norm, zero_delta
-from olmo_profile import PROFILE, SPEC, WEIGHT_FILES
+from olmo_profile import OFFPOD_FP64_TOLERANCE_NATS, PROFILE, SHARDS, SPEC, WEIGHT_FILES
+from decide_olmo import decide_olmo
 
 PROTOCOL = ROOT / "docs/capability-screen-v1-olmo.md"
 V1_PROTOCOL = ROOT / "docs/capability-screen-v1.md"
@@ -137,7 +138,7 @@ def summarize(material, ledger, derived, observed, state):
     invalid, counts = controls(ledger, observed)
     g1, g2, g3 = gate1(material, ledger, derived), gate2(material, ledger, derived), gate3(material, ledger, derived)
     return {"gate1": g1, "gate2": g2, "gate3": g3, "controls": counts, "invalid_gates": sorted(invalid),
-            "derived_state": state.record(), "decision": decide(g1, g2, g3, invalid)}
+            "derived_state": state.record(), "decision": decide_olmo(g1, g2, g3, invalid)}
 
 
 def finish(output, manifest, summary, derived=None):
@@ -185,6 +186,10 @@ def model_files(model_dir, require_weights=True):
     found = {name: sha(Path(model_dir) / name) for name in names}
     if any(found[name] != SPEC["files"][name] for name in names):
         raise ValueError("changed pinned model asset")
+    if require_weights:
+        index = json.loads((Path(model_dir) / "model.safetensors.index.json").read_text(encoding="utf-8"))
+        if sorted(set(index["weight_map"].values())) != sorted(SHARDS):
+            raise ValueError("shard index does not reference exactly the pinned shards")
     return found
 
 
@@ -224,9 +229,10 @@ def run(model_dir, output):
         raise ValueError("preserve existing output")
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip():
         raise ValueError("clean prospective freeze required")
-    from pod_guard import limit_threads, start_guard
+    from pod_guard import GuardFault, ResourceLimit, limit_threads, start_guard
     limit_threads()
     import torch
+    torch.set_num_threads(PROFILE["cpu_threads"])
     if os.environ.get("CUBLAS_WORKSPACE_CONFIG") != PROFILE["cublas_workspace_config"] or not torch.cuda.is_available():
         raise ValueError("deterministic CUDA environment required")
     guard = start_guard()
@@ -250,20 +256,56 @@ def run(model_dir, output):
                 "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 "working_tree_dirty": False, "evidence_kind": kind}
     output.mkdir(parents=True)
+    guard.record_dir = output
     for relative in (*SOURCES, *INPUTS):
         path = output / "source-snapshot" / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((ROOT / relative).read_bytes())
     write_json(output / "manifest.json", manifest)
     write_json(output / "encoded-plan.json", encoded)
-    reader = make_reader(model_dir)
-    started = time.monotonic()
-    state, observed, derived, timings = execute(reader, material, ledger, encoded["layouts"], output, guard)
+    try:
+        reader = make_reader(model_dir)
+        guard.check()
+        started = time.monotonic()
+        state, observed, derived, timings = execute(reader, material, ledger, encoded["layouts"], output, guard)
+        guard.check()
+    except (ResourceLimit, GuardFault) as error:
+        print(json.dumps({"guard_stop": type(error).__name__, "detail": str(error)}), flush=True)
+        sys.exit(guard.stop_record(error))
     save_tensors(output / "vectors.safetensors", state.tensors())
     result = summarize(material, ledger, derived, observed, state)
     finish(output, manifest, {"status": "completed", "actual_calls": CALLS, "maximum_calls": CALLS, "result": result,
                               "elapsed_scoring_seconds": time.monotonic() - started,
                               "mean_call_seconds": sum(timings) / len(timings), "resources": guard.read()}, derived)
+
+
+def canonical_checkout(commit):
+    """The live checkout must be the recorded commit with working-file bytes equal to the committed blobs.
+
+    A Windows checkout with core.autocrlf=true rewrites line endings; audit off the pod from a clone made with
+    `git clone -c core.autocrlf=false` at the recorded commit."""
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    if head != commit:
+        raise ValueError(f"audit checkout is at {head}, run was at {commit}")
+    for relative in (*SOURCES, *INPUTS):
+        blob = subprocess.check_output(["git", "cat-file", "blob", f"{commit}:{relative}"], cwd=ROOT)
+        if hashlib.sha256(blob).hexdigest() != sha(ROOT / relative):
+            raise ValueError(f"non-canonical working file {relative}: use a core.autocrlf=false clone")
+
+
+def close(left, right, tolerance):
+    """Exact structural equality, except finite non-integer floats may differ by at most `tolerance`."""
+    if tolerance == 0.0:
+        return exact(left, right)
+    if type(left) is float and type(right) is float:
+        return math.isfinite(left) and math.isfinite(right) and abs(left - right) <= tolerance
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return set(left) == set(right) and all(close(left[k], right[k], tolerance) for k in left)
+    if isinstance(left, list):
+        return len(left) == len(right) and all(close(a, b, tolerance) for a, b in zip(left, right))
+    return left == right
 
 
 def audit(output, trusted_digest, *, allow_fixture=False, require_weights=True, model_dir_override=None):
@@ -286,6 +328,7 @@ def audit(output, trusted_digest, *, allow_fixture=False, require_weights=True, 
                 or not exact(signature["model_files_sha256"], SPEC["files"])):
             raise ValueError("changed pinned model identity")
         model_files(model_dir, require_weights)
+    torch.set_num_threads(PROFILE["cpu_threads"])
     torch.use_deterministic_algorithms(True)
     if type(manifest.get("git_commit")) is not str or re.fullmatch("[0-9a-f]{40}", manifest["git_commit"]) is None:
         raise ValueError("invalid full git commit")
@@ -293,6 +336,8 @@ def audit(output, trusted_digest, *, allow_fixture=False, require_weights=True, 
         raise ValueError("run was not recorded clean")
     if set(signature["executable_sources_sha256"]) != set(SOURCES) or set(signature["input_sources_sha256"]) != set(INPUTS):
         raise ValueError("changed source inventory")
+    if kind == "language_model_run":
+        canonical_checkout(manifest["git_commit"])
     for relative, digest in {**signature["executable_sources_sha256"], **signature["input_sources_sha256"]}.items():
         if sha(ROOT / relative) != digest or sha(output / "source-snapshot" / relative) != digest:
             raise ValueError("changed live or archived source/input")
@@ -348,9 +393,10 @@ def audit(output, trusted_digest, *, allow_fixture=False, require_weights=True, 
         raise ValueError("call durations inconsistent with summary timing")
     if not raw_equal(state.tensors(), load_bytes((output / "vectors.safetensors").read_bytes())):
         raise ValueError("retained concept vectors differ from raw extraction")
-    if not exact(derived, strict_loads((output / "derived.json").read_text(encoding="utf-8"))):
+    tolerance = 0.0 if require_weights else OFFPOD_FP64_TOLERANCE_NATS
+    if not close(derived, strict_loads((output / "derived.json").read_text(encoding="utf-8")), tolerance):
         raise ValueError("derived metrics differ from raw reconstruction")
-    if not exact(summarize(material, ledger, derived, observed, state), summary["result"]):
+    if not close(summarize(material, ledger, derived, observed, state), summary["result"], tolerance):
         raise ValueError("changed scientific summary or decision")
     return {"status": summary["status"], "calls": CALLS, "manifest_sha256": trusted_digest, "evidence_kind": kind,
             "weights_rehashed": bool(require_weights) and kind == "language_model_run",

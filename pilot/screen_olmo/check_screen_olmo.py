@@ -19,6 +19,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "screen"), str(HERE.parent)]
 import torch
 
 import model_path_olmo
+import olmo_profile
 from model_path_olmo import forward
 from olmo_profile import SPEC, TOKENIZER_FILES
 from plan import load, preflight
@@ -55,7 +56,7 @@ def tiny_model_dir(root):
     out = Path(root) / "tiny-olmo3"
     model.save_pretrained(str(out))
     for name in TOKENIZER_FILES:
-        if name != "config.json":
+        if name not in ("config.json", "generation_config.json"):
             shutil.copyfile(TOKENIZER_DIR / name, out / name)
     return out
 
@@ -173,6 +174,7 @@ def census_controls(reader, material, encoded, root, model_dir):
     check("census_controls_exact", result["controls"]["sham_failed"] == 0 and result["controls"]["repeat_failed"] == 0
           and result["controls"]["sham_exact"] == 20 and result["controls"]["repeat_exact"] == 4)
     check("census_no_invalid_gates", result["invalid_gates"] == [])
+    check("census_uses_olmo_table", result["decision"]["table"] == "capability-screen-v1-olmo")
     audited = runner.audit(output, digest, allow_fixture=True, model_dir_override=model_dir)
     check("fixture_audit_reconstructs", audited["status"] == "completed" and audited["weights_rehashed"] is False)
     reject("fixture_is_not_model_evidence", lambda: runner.audit(output, digest, model_dir_override=model_dir))
@@ -217,9 +219,127 @@ def census_controls(reader, material, encoded, root, model_dir):
         corrupt(name, mutate)
 
 
+def sharded_controls(root):
+    """The pinned checkpoint is sharded: loading needs the index (review blocker); prove both directions."""
+    from transformers import AutoModelForCausalLM
+    import olmo_profile
+    tiny = AutoModelForCausalLM.from_pretrained(str(root / "tiny-olmo3"), torch_dtype=torch.bfloat16,
+                                                attn_implementation="eager", local_files_only=True)
+    sharded = root / "tiny-olmo3-sharded"
+    tiny.save_pretrained(str(sharded), max_shard_size="5MB")
+    shards = sorted(x.name for x in sharded.glob("model-*.safetensors"))
+    check("fixture_is_sharded", len(shards) >= 2 and (sharded / "model.safetensors.index.json").exists()
+          and not (sharded / "model.safetensors").exists())
+    loaded = AutoModelForCausalLM.from_pretrained(str(sharded), torch_dtype=torch.bfloat16,
+                                                  attn_implementation="eager", local_files_only=True)
+    check("sharded_load_equals_unsharded", all(torch.equal(a, b) for a, b in
+                                               zip(tiny.state_dict().values(), loaded.state_dict().values())))
+    (sharded / "model.safetensors.index.json").rename(sharded / "index.removed")
+    reject("sharded_load_without_index_fails",
+           lambda: AutoModelForCausalLM.from_pretrained(str(sharded), local_files_only=True),
+           errors=(OSError, ValueError, EnvironmentError))
+    check("index_pinned", "model.safetensors.index.json" in SPEC["files"]
+          and "model.safetensors.index.json" in olmo_profile.WEIGHT_FILES)
+    index = json.loads((TOKENIZER_DIR / "model.safetensors.index.json").read_text(encoding="utf-8"))
+    check("pinned_index_references_exactly_pinned_shards",
+          sorted(set(index["weight_map"].values())) == sorted(olmo_profile.SHARDS) and len(olmo_profile.SHARDS) == 3)
+
+
+def decision_controls():
+    from decide_olmo import ACTIONS, decide_olmo
+    def g(p1=True, fmt=False, p2=True, unc=True, f3=True, a3=True):
+        return ({"passes": p1, "format_limited": fmt}, {"passes": p2, "uncertainty_option_qualifies": unc},
+                {"format_passes": f3, "access_passes": a3})
+    cases = [(g(), set(), "pass"), (g(p1=False), set(), "gate1_fail"), (g(p1=False, fmt=True), set(), "gate1_format_limited"),
+             (g(p2=False), set(), "gate2_fail"), (g(p1=False, p2=False), set(), "gate1_fail"),
+             (g(), {1}, "invalid"), (g(), {2}, "invalid"), (g(a3=False), set(), "pass"), (g(), {3}, "pass")]
+    for (g1, g2, g3), invalid, key in cases:
+        d = decide_olmo(g1, g2, g3, invalid)
+        check(f"decide_olmo_{key}_{sorted(invalid)}_{g3['access_passes']}", d["next_action"] == ACTIONS[key]
+              and d["table"] == "capability-screen-v1-olmo")
+    check("decide_olmo_never_escalates_or_names_1p5b", not any("larger_checkpoint" in a or "1p5b" in a for a in ACTIONS.values()))
+    check("decide_olmo_paid_actions_are_requests", all("request_owner_approval" in a or a.startswith("reassess") for a in ACTIONS.values()))
+
+
+def guard_controls(root):
+    import pod_guard
+    values = {"host_available": 8 * pod_guard.GIB, "process_peak_rss": 1, "gpu_free": 4 * pod_guard.GIB, "gpu_max_allocated": 1}
+    now = [0.0]
+    guard = pod_guard.PodGuard(measure=lambda: dict(values), clock=lambda: now[0])
+    guard.check()
+    check("guard_ok_within_limits", guard.read()["minimum_gpu_free_bytes"] == 4 * pod_guard.GIB)
+    for reason, change in (("gpu_memory_floor", {"gpu_free": pod_guard.GIB - 1}),
+                           ("host_memory_floor", {"host_available": 2 * pod_guard.GIB - 1})):
+        g = pod_guard.PodGuard(measure=lambda c=change: dict(values, **c), clock=lambda: 0.0)
+        try:
+            g.check()
+        except pod_guard.ResourceLimit as error:
+            check(f"guard_classifies_{reason}", error.reason == reason)
+    late = pod_guard.PodGuard(measure=lambda: dict(values), clock=lambda: now[0])
+    now[0] = 3600.0
+    try:
+        late.check()
+    except pod_guard.ResourceLimit as error:
+        check("guard_classifies_runtime_cap", error.reason == "runtime_cap")
+    def broken():
+        raise RuntimeError("CUDA error: device lost")
+    faulty = pod_guard.PodGuard(measure=broken, clock=lambda: 0.0)
+    reject("guard_measurement_failure_is_fault", faulty.check, errors=(pod_guard.GuardFault,))
+    for name, g, expected_code, expected_file in (
+            ("resource", pod_guard.PodGuard(measure=lambda: dict(values, gpu_free=0), clock=lambda: 0.0), 75, "resource-stop.json"),
+            ("fault", pod_guard.PodGuard(measure=broken, clock=lambda: 0.0), 70, "guard-fault.json")):
+        record_dir = root / f"guard-{name}"
+        record_dir.mkdir()
+        g.record_dir = record_dir
+        codes = []
+        g.watch(exit=codes.append, interval=0, sleep=lambda _s: None)
+        check(f"watcher_{name}_exit_{expected_code}", codes == [expected_code] and (record_dir / expected_file).exists())
+        sync_dir = root / f"guard-sync-{name}"
+        sync_dir.mkdir()
+        g.record_dir = sync_dir
+        try:
+            g.check()
+        except (pod_guard.ResourceLimit, pod_guard.GuardFault) as error:
+            check(f"synchronous_{name}_same_code", g.stop_record(error) == expected_code and (sync_dir / expected_file).exists())
+
+
+def tolerance_controls():
+    tol = 1e-9
+    check("close_exact_mode_is_exact", runner.close({"a": 1.0}, {"a": 1.0}, 0.0) and not runner.close({"a": 1.0}, {"a": 1.0 + 1e-15}, 0.0))
+    check("close_tolerates_last_bits_offpod", runner.close({"a": [0.5, 2]}, {"a": [0.5 + 1e-12, 2]}, tol))
+    check("close_rejects_beyond_tolerance", not runner.close({"a": 0.5}, {"a": 0.5 + 1e-8}, tol))
+    check("close_counts_exact_offpod", not runner.close({"n": 41}, {"n": 42}, tol) and not runner.close({"b": True}, {"b": False}, tol))
+    check("close_strings_exact_offpod", not runner.close({"s": "fail"}, {"s": "pass"}, tol))
+
+
+def canonical_controls(root):
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=runner.ROOT, text=True).strip()
+    crlf = any(b"\r\n" in (runner.ROOT / r).read_bytes() for r in (*runner.SOURCES, *runner.INPUTS))
+    if crlf:
+        reject("crlf_checkout_is_not_canonical", lambda: runner.canonical_checkout(head))
+    clone = root / "canonical"
+    subprocess.run(["git", "clone", "-q", "-c", "core.autocrlf=false", str(runner.ROOT), str(clone)], check=True)
+    probe = ("import sys; sys.path[:0]=['pilot/screen_olmo','pilot/screen','pilot']; import run_screen_olmo as r; "
+             f"r.canonical_checkout('{head}'); print('canonical')")
+    result = subprocess.run([sys.executable, "-B", "-c", probe], cwd=clone, capture_output=True, text=True)
+    committed_has_check = b"def canonical_checkout" in subprocess.check_output(
+        ["git", "show", "HEAD:pilot/screen_olmo/run_screen_olmo.py"], cwd=runner.ROOT)
+    if committed_has_check:
+        check("lf_clone_is_canonical", result.stdout.strip().endswith("canonical"))
+
+
+def preflight_logic_controls(reader, model_dir):
+    import cuda_preflight
+    from transformers import AutoTokenizer
+    tokenizer = AutoTokenizer.from_pretrained(str(model_dir), local_files_only=True)
+    result = cuda_preflight.preflight(reader, tokenizer)
+    check("cuda_preflight_logic_passes_on_cpu_fixture", result["passes"] and result["tokens"] == cuda_preflight.TARGET_TOKENS)
+    check("cuda_preflight_uses_no_screen_material", cuda_preflight.SENTENCE not in json.dumps(load()))
+
+
 def identity_controls():
     check("tokenizer_files_match_pin", runner.model_files(TOKENIZER_DIR, require_weights=False) ==
-          {n: SPEC["files"][n] for n in SPEC["files"] if not n.endswith(".safetensors")})
+          {n: SPEC["files"][n] for n in SPEC["files"] if n not in olmo_profile.WEIGHT_FILES})
     reject("weights_required_on_pod", lambda: runner.model_files(TOKENIZER_DIR, require_weights=True))
     check("sources_cover_reused_v1_modules", {"pilot/screen/plan.py", "pilot/screen/score.py"} <= set(runner.SOURCES))
     check("inputs_bind_both_protocols", {"docs/capability-screen-v1.md", "docs/capability-screen-v1-olmo.md"} <= set(runner.INPUTS))
@@ -241,6 +361,12 @@ def main():
         torch.use_deterministic_algorithms(True)
         hook_controls(reader, material, encoded)
         census_controls(reader, material, encoded, root, model_dir)
+        sharded_controls(root)
+        decision_controls()
+        guard_controls(root)
+        tolerance_controls()
+        canonical_controls(root)
+        preflight_logic_controls(reader, model_dir)
     print(json.dumps({"passed": len(PASSED), "controls": PASSED}, indent=1))
 
 

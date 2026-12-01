@@ -38,21 +38,22 @@ The laptop cannot host the 7B: the weights alone need about 15 GB of RAM, agains
 
 ## Cost
 
-There is no measured 7B throughput. The only measurement is the v1 run itself: 1.42 s per call for the 1.5B on the laptop CPU, with a mean of 141 input tokens. Scaled by parameter count (7.30 / 1.54 ≈ 4.7), that gives about 6.7 s per call, so even a CPU-only machine would need about 1.9 hours for the census. That is the pessimistic bound.
+There is no measured 7B throughput. The only measurement is the v1 run itself: 1.42 s per call for the 1.5B on the laptop CPU, with a mean of 141 input tokens. Parameter-count scaling (7.30 / 1.54 ≈ 4.7) suggests about 6.7 s per call on that CPU, but it is not a bound, because memory traffic and kernels do not scale exactly with parameters.
 
-On a 24 GB GPU, a batch-1 forward of a 7B model on 141 tokens is bounded by reading the weights once, roughly 15–100 ms, so the census compute is a few minutes. The session time is dominated by starting the pod, installing the environment, downloading 14.6 GB of weights and running the verification.
+On a 24 GB GPU, reading the 14.6 GB of weights once per forward sets a lower bound of roughly 15–30 ms per call. Eager attention, Python overhead and the hooks add an unknown amount. The pod's engineering-only CUDA preflight times 20 forwards before the census starts. The session's fuse, not this estimate, is what bounds the spend. The session time is likely dominated by starting the pod, installing the environment, downloading 14.6 GB of weights and running the verification.
 
-Indicative prices, from aggregators on 1 December 2026, to be checked on the provider's page when booking:
+Indicative prices (1 December 2026), to be checked when booking. The independent reviewer read RunPod's own pricing page: A40 $0.59/h, RTX 4090 $0.89/h and L40S $1.09/h on Secure Cloud, which the orchestrator will use. That is about $1.20–2.20 for two hours of compute, before small storage charges. Aggregator figures for Community Cloud are lower but are not used.
 
 | GPU | Approximate price per hour |
 |---|---|
-| RTX 4090 24 GB, RunPod Community Cloud | $0.34 |
-| A40 48 GB | $0.35 (Community, one source) to $0.59 (Secure Cloud) |
-| A100 80 GB | $1.19–1.39 (Community) to $2.19 (Secure Cloud) |
+| A40 48 GB, RunPod Secure Cloud | $0.59 |
+| RTX 4090 24 GB, RunPod Secure Cloud | $0.89 |
+| L40S 48 GB, RunPod Secure Cloud | $1.09 |
+| A100 80 GB (only for a later 27–32B stage) | about $1.19–2.19 |
 
 | Item | Estimate |
 |---|---|
-| **The screen itself** (one session of up to 2 hours on a 24–48 GB GPU, plus one resource-only retry) | **under $5; requested cap $10** |
+| **The screen itself**: one Secure Cloud session capped at 2 hours by the orchestrator's fuse, with a retry only if it fits inside that session | **about $1.20–2.20; cap $10, approved by the owner** |
 | **Whole route on the 7B, if the screen passes:** instrument development, interventions, histories, reports, confirmation and replication. About 20–40 sessions of about 1 hour, plus a 50 GB persistent volume for 2–3 months, plus a ×3 allowance for failed attempts and review cycles | **about $50–150** |
 | **Escalation to a 27–32B checkpoint** (Gemma 3 27B IT or OLMo 3.1 32B Instruct on 80 GB GPUs), only if the 7B also fails | **about $200–600 more**, as a separate owner decision |
 
