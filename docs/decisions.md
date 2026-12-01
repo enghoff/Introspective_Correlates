@@ -212,3 +212,6 @@ Append dated decisions and their provenance. Distinguish owner decisions from in
 
 
 2026-12-01 OLMo 3 7B screen result (investigator, under the frozen 7B table): gate 1 pass (47/48), gate 2 fail ("same" in 70/72), gate 3 anchor qualified. Next action: request_owner_approval_for_one_report_wording_redesign_on_fresh_material_on_7b. The pod was rented on the owner's direct approval and terminated at "done" after 27 min 3 s, costing $0.27 (A40, Secure Cloud). The owner later said Community pods are acceptable if no keys or secure data go on the pod; this one was kept. Logged deviations: the setup used Python 3.12.10 instead of the image's 3.11, with identical pins. The first on-pod adjudication failed transiently and was not reproduced in eight later exact reconstructions; it is reported with run 1 retained.
+
+
+2026-12-01 owner decision: the investigator does not request budget approvals from the owner. Compute requests, with costed estimates, go to the Perception orchestrator, which determines whether owner approval is required. Protocol next actions worded "request_owner_approval_for_..." a paid stage (for example in decide_olmo) are therefore carried out as costed requests to the orchestrator. Requests, replies and actual costs are still recorded here and in result records. Other owner-authority boundaries are unchanged.
