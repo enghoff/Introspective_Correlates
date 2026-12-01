@@ -200,3 +200,6 @@ Append dated decisions and their provenance. Distinguish owner decisions from in
 
 
 2026-12-01 investigator freeze: capability screen v1 frozen at revision 3 after two substantive Codex rounds and one focused repair check, all archived. The focused check found residual gaps: a label-selected depth-8 tree separates gate-2 histories in-corpus, withheld-console binding, and attempt-1 validation before attempt 2. These were repaired, and the gate-2 claim was narrowed: leave-one-frame-out trees score 26-31/48 against 24 chance. The final repairs are verified by software controls (67 + 50) but not re-reviewed; this is recorded as a limitation. Next: one orchestrator RAM hold of about 65 minutes and one guarded run; no paid resources.
+
+
+2026-12-01 capability screen v1 result (investigator, under the frozen table): gate 1 fail (not format-limited), gate 2 fail, gate 3 anchor qualified, so the next action is prepare_costed_larger_checkpoint_screen_for_owner. The run used clean commit 44e83a0 rather than freeze commit 23e153c; the only difference is a plan.md status sentence, and no bound source changed. This is logged as a harmless deviation. A costed OLMo 3 7B Instruct screen ($10 cap; whole-route envelope about $50-150) is proposed and awaits the owner's decision. Nothing is rented.
