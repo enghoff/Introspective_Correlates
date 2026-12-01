@@ -203,3 +203,6 @@ Append dated decisions and their provenance. Distinguish owner decisions from in
 
 
 2026-12-01 capability screen v1 result (investigator, under the frozen table): gate 1 fail (not format-limited), gate 2 fail, gate 3 anchor qualified, so the next action is prepare_costed_larger_checkpoint_screen_for_owner. The run used clean commit 44e83a0 rather than freeze commit 23e153c; the only difference is a plan.md status sentence, and no bound source changed. This is logged as a harmless deviation. A costed OLMo 3 7B Instruct screen ($10 cap; whole-route envelope about $50-150) is proposed and awaits the owner's decision. Nothing is rented.
+
+
+2026-12-01 owner decision: the owner accepted the budget in [the costed proposal](larger-checkpoint-screen-proposal-v1.md) ("I accept the budget"), stated directly in the investigator's session. That approves the OLMo 3 7B Instruct capability screen with a $10 cap covering setup and one resource-only retry, and notes the whole-route envelope of about $50-150. Each later stage still comes back as its own costed request. Under the orchestrator's rule, rental spending must also be stated to it by the owner directly. The run still waits for the addendum's focused review, repairs and freeze.
