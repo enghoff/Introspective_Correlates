@@ -222,6 +222,25 @@ def make_reader(model_dir, device="cuda"):
     return reader
 
 
+def guarded(guard, output, body, *, watch=True, exit=sys.exit):
+    """Run `body` under the guard with one classification for every stop.
+
+    The record destination exists before the first measurement, so an initial breach, a breach during preflight or
+    hashing, and a breach found by the watcher all leave resource-stop.json (exit 75) or guard-fault.json (exit 70)."""
+    import threading
+    from pod_guard import GuardFault, ResourceLimit
+    output.mkdir(parents=True)
+    guard.record_dir = output
+    try:
+        guard.check()
+        if watch:
+            threading.Thread(target=guard.watch, daemon=True).start()
+        return body()
+    except (ResourceLimit, GuardFault) as error:
+        print(json.dumps({"guard_stop": type(error).__name__, "detail": str(error)}), flush=True)
+        exit(guard.stop_record(error))
+
+
 def run(model_dir, output):
     if FROZEN not in PROTOCOL.read_text(encoding="utf-8"):
         raise ValueError("protocol is not frozen for inference")
@@ -229,53 +248,51 @@ def run(model_dir, output):
         raise ValueError("preserve existing output")
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip():
         raise ValueError("clean prospective freeze required")
-    from pod_guard import GuardFault, ResourceLimit, limit_threads, start_guard
+    from pod_guard import PodGuard, limit_threads
     limit_threads()
     import torch
     torch.set_num_threads(PROFILE["cpu_threads"])
     if os.environ.get("CUBLAS_WORKSPACE_CONFIG") != PROFILE["cublas_workspace_config"] or not torch.cuda.is_available():
         raise ValueError("deterministic CUDA environment required")
-    guard = start_guard()
     torch.manual_seed(1729)
     torch.cuda.manual_seed_all(1729)
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
-    material = load()
-    encoded = preflight(model_dir)
-    ledger = encoded["ledger"]
-    if len(ledger["calls"]) != CALLS:
-        raise ValueError("ledger size changed")
-    signature = build_signature(model_dir)
-    kind = "language_model_run"
-    signature.update(PROFILE)
-    signature["system"] = "tokenizer chat template default"
-    signature["executable_sources_sha256"] = {p: sha(ROOT / p) for p in SOURCES}
-    signature["input_sources_sha256"] = {p: sha(ROOT / p) for p in INPUTS}
-    signature["planned_ledger_sha256"] = hashlib.sha256(json.dumps(ledger, sort_keys=True).encode()).hexdigest()
-    manifest = {"schema": "capability-screen-manifest-v1", "signature": signature, "model_dir": str(model_dir),
-                "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-                "working_tree_dirty": False, "evidence_kind": kind}
-    output.mkdir(parents=True)
-    guard.record_dir = output
-    for relative in (*SOURCES, *INPUTS):
-        path = output / "source-snapshot" / relative
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes((ROOT / relative).read_bytes())
-    write_json(output / "manifest.json", manifest)
-    write_json(output / "encoded-plan.json", encoded)
-    try:
+    guard = PodGuard()
+
+    def body():
+        material = load()
+        encoded = preflight(model_dir)
+        ledger = encoded["ledger"]
+        if len(ledger["calls"]) != CALLS:
+            raise ValueError("ledger size changed")
+        signature = build_signature(model_dir)
+        signature.update(PROFILE)
+        signature["system"] = "tokenizer chat template default"
+        signature["executable_sources_sha256"] = {p: sha(ROOT / p) for p in SOURCES}
+        signature["input_sources_sha256"] = {p: sha(ROOT / p) for p in INPUTS}
+        signature["planned_ledger_sha256"] = hashlib.sha256(json.dumps(ledger, sort_keys=True).encode()).hexdigest()
+        manifest = {"schema": "capability-screen-manifest-v1", "signature": signature, "model_dir": str(model_dir),
+                    "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                    "working_tree_dirty": False, "evidence_kind": "language_model_run"}
+        for relative in (*SOURCES, *INPUTS):
+            path = output / "source-snapshot" / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((ROOT / relative).read_bytes())
+        write_json(output / "manifest.json", manifest)
+        write_json(output / "encoded-plan.json", encoded)
         reader = make_reader(model_dir)
         guard.check()
         started = time.monotonic()
         state, observed, derived, timings = execute(reader, material, ledger, encoded["layouts"], output, guard)
         guard.check()
-    except (ResourceLimit, GuardFault) as error:
-        print(json.dumps({"guard_stop": type(error).__name__, "detail": str(error)}), flush=True)
-        sys.exit(guard.stop_record(error))
+        return manifest, material, ledger, state, observed, derived, timings, time.monotonic() - started
+
+    manifest, material, ledger, state, observed, derived, timings, elapsed = guarded(guard, output, body)
     save_tensors(output / "vectors.safetensors", state.tensors())
     result = summarize(material, ledger, derived, observed, state)
     finish(output, manifest, {"status": "completed", "actual_calls": CALLS, "maximum_calls": CALLS, "result": result,
-                              "elapsed_scoring_seconds": time.monotonic() - started,
+                              "elapsed_scoring_seconds": elapsed,
                               "mean_call_seconds": sum(timings) / len(timings), "resources": guard.read()}, derived)
 
 
@@ -293,19 +310,49 @@ def canonical_checkout(commit):
             raise ValueError(f"non-canonical working file {relative}: use a core.autocrlf=false clone")
 
 
-def close(left, right, tolerance):
-    """Exact structural equality, except finite non-integer floats may differ by at most `tolerance`."""
+# Off-pod only. Fields computed by CPU FP64 log-sum-exp reductions of retained BF16 logits, and quantities made
+# from them by fixed arithmetic. Measured on the retained Qwen v1 logits (936 calls; 1, 2, 3, 8 vs 4 threads): at most
+# 7.2e-15 in these fields, no answer changed. The worst-case summation bound for 100,278 terms is about 1.1e-11.
+# Everything else (counts, answers, flags, permutation p, bootstrap bounds, strings) stays exact.
+TOLERATED_FIELDS = {"option_logp", "mass", "normalization_residual_nats", "margins", "order_averaged_margin",
+                    "scores", "mean_target_logp_shift_nats"}
+VECTOR_TOLERANCE = 1e-12
+SCALE_RELATIVE_TOLERANCE = 1e-12
+
+
+def close(left, right, tolerance, field=None):
+    """Exact structural equality; with tolerance > 0, floats under TOLERATED_FIELDS may differ by <= tolerance."""
     if tolerance == 0.0:
         return exact(left, right)
     if type(left) is float and type(right) is float:
-        return math.isfinite(left) and math.isfinite(right) and abs(left - right) <= tolerance
+        if field in TOLERATED_FIELDS:
+            return math.isfinite(left) and math.isfinite(right) and abs(left - right) <= tolerance
+        return exact(left, right)
     if type(left) is not type(right):
         return False
     if isinstance(left, dict):
-        return set(left) == set(right) and all(close(left[k], right[k], tolerance) for k in left)
+        return set(left) == set(right) and all(close(left[k], right[k], tolerance, k) for k in left)
     if isinstance(left, list):
-        return len(left) == len(right) and all(close(a, b, tolerance) for a, b in zip(left, right))
+        return len(left) == len(right) and all(close(a, b, tolerance, field) for a, b in zip(left, right))
     return left == right
+
+
+def adopt_retained(state, retained_vectors, recorded_scales):
+    """Off-pod: accept recomputed vectors/scales only within tight bounds, then replay with the pod's exact values."""
+    if state.vectors is not None and not getattr(state, "adopted_vectors", False):
+        for (concept, layer), vector in state.vectors.items():
+            kept = retained_vectors[f"{concept}:L{layer}"]
+            if kept.dtype != vector.dtype or kept.shape != vector.shape or float((kept - vector).abs().max()) > VECTOR_TOLERANCE:
+                raise ValueError("recomputed concept vector differs from retained beyond tolerance")
+        state.vectors = {(c, l): retained_vectors[f"{c}:L{l}"] for (c, l) in state.vectors}
+        state.adopted_vectors = True
+    if state.scales is not None and not getattr(state, "adopted_scales", False):
+        recorded = {int(k): v for k, v in recorded_scales.items()}
+        if set(recorded) != set(state.scales) or any(
+                abs(state.scales[k] - recorded[k]) > SCALE_RELATIVE_TOLERANCE * abs(recorded[k]) for k in recorded):
+            raise ValueError("recomputed scale differs from recorded beyond tolerance")
+        state.scales = recorded
+        state.adopted_scales = True
 
 
 def audit(output, trusted_digest, *, allow_fixture=False, require_weights=True, model_dir_override=None):
@@ -372,6 +419,8 @@ def audit(output, trusted_digest, *, allow_fixture=False, require_weights=True, 
     records = [strict_loads(line) for line in (output / "events.jsonl").read_text(encoding="utf-8").splitlines()]
     if len(records) != CALLS:
         raise ValueError("incorrect event count")
+    tolerance = 0.0 if require_weights else OFFPOD_FP64_TOLERANCE_NATS
+    retained_vectors = load_bytes((output / "vectors.safetensors").read_bytes())
     state, observed, derived, timings = State(material), {}, {}, []
     for index, (record, c) in enumerate(zip(records, ledger["calls"])):
         relative = f"raw/{index:04d}.safetensors"
@@ -387,13 +436,14 @@ def audit(output, trusted_digest, *, allow_fixture=False, require_weights=True, 
         check_trace(raw, record["trace"], layout, c, delta)
         observed[c["id"]] = raw
         state.after(c, raw)
+        if tolerance:
+            adopt_retained(state, retained_vectors, summary["result"]["derived_state"]["scales_by_layer"])
         if c["kind"] in SCORED:
             derived[c["id"]] = reduce(raw["logits"], groups(layout))
     if summary.get("mean_call_seconds") != sum(timings) / len(timings) or not sum(timings) <= elapsed:
         raise ValueError("call durations inconsistent with summary timing")
     if not raw_equal(state.tensors(), load_bytes((output / "vectors.safetensors").read_bytes())):
         raise ValueError("retained concept vectors differ from raw extraction")
-    tolerance = 0.0 if require_weights else OFFPOD_FP64_TOLERANCE_NATS
     if not close(derived, strict_loads((output / "derived.json").read_text(encoding="utf-8")), tolerance):
         raise ValueError("derived metrics differ from raw reconstruction")
     if not close(summarize(material, ledger, derived, observed, state), summary["result"], tolerance):

@@ -178,6 +178,8 @@ def census_controls(reader, material, encoded, root, model_dir):
     audited = runner.audit(output, digest, allow_fixture=True, model_dir_override=model_dir)
     check("fixture_audit_reconstructs", audited["status"] == "completed" and audited["weights_rehashed"] is False)
     reject("fixture_is_not_model_evidence", lambda: runner.audit(output, digest, model_dir_override=model_dir))
+    offpod = runner.audit(output, digest, allow_fixture=True, require_weights=False, model_dir_override=model_dir)
+    check("fixture_offpod_audit_reconstructs", offpod["status"] == "completed")
     reject("audit_requires_trusted_digest", lambda: runner.audit(output, "0" * 64, allow_fixture=True, model_dir_override=model_dir))
 
     def corrupt(name, mutate):
@@ -305,11 +307,59 @@ def guard_controls(root):
 
 def tolerance_controls():
     tol = 1e-9
-    check("close_exact_mode_is_exact", runner.close({"a": 1.0}, {"a": 1.0}, 0.0) and not runner.close({"a": 1.0}, {"a": 1.0 + 1e-15}, 0.0))
-    check("close_tolerates_last_bits_offpod", runner.close({"a": [0.5, 2]}, {"a": [0.5 + 1e-12, 2]}, tol))
-    check("close_rejects_beyond_tolerance", not runner.close({"a": 0.5}, {"a": 0.5 + 1e-8}, tol))
+    check("close_exact_mode_is_exact", runner.close({"margins": [1.0]}, {"margins": [1.0]}, 0.0)
+          and not runner.close({"margins": [1.0]}, {"margins": [1.0 + 1e-15]}, 0.0))
+    for field in sorted(runner.TOLERATED_FIELDS):
+        check(f"close_tolerates_{field}", runner.close({field: [0.5, 0.25]}, {field: [0.5 + 5e-10, 0.25]}, tol)
+              and runner.close({"x": {field: 0.5}}, {"x": {field: 0.5 - 5e-10}}, tol))
+        check(f"close_bounds_{field}", not runner.close({field: 0.5}, {field: 0.5 + 2e-9}, tol))
+    for field in ("permutation_p", "set_bootstrap_95", "scales_by_layer", "elapsed_scoring_seconds", "other"):
+        check(f"close_exact_for_{field}", not runner.close({field: [0.5]}, {field: [0.5 + 5e-10]}, tol))
     check("close_counts_exact_offpod", not runner.close({"n": 41}, {"n": 42}, tol) and not runner.close({"b": True}, {"b": False}, tol))
     check("close_strings_exact_offpod", not runner.close({"s": "fail"}, {"s": "pass"}, tol))
+
+    class S:
+        pass
+    state = S()
+    state.vectors = {("c", 0): torch.tensor([1.0, 0.0], dtype=torch.float64)}
+    state.scales = {0: 10.0}
+    kept = {"c:L0": torch.tensor([1.0, 1e-13], dtype=torch.float64)}
+    runner.adopt_retained(state, kept, {"0": 10.0 * (1 + 1e-13)})
+    check("adopt_retained_replays_pod_values", torch.equal(state.vectors[("c", 0)], kept["c:L0"])
+          and state.scales == {0: 10.0 * (1 + 1e-13)})
+    bad = S()
+    bad.vectors = {("c", 0): torch.tensor([1.0, 0.0], dtype=torch.float64)}
+    bad.scales = None
+    reject("adopt_retained_bounds_vectors", lambda: runner.adopt_retained(bad, {"c:L0": torch.tensor([1.0, 1e-9], dtype=torch.float64)}, {}))
+    worse = S()
+    worse.vectors, worse.scales = None, {0: 10.0}
+    reject("adopt_retained_bounds_scales", lambda: runner.adopt_retained(worse, {}, {"0": 10.0 * (1 + 1e-9)}))
+
+
+def guarded_controls(root):
+    """run()'s guard section: record destination and one classification before the first measurement."""
+    import pod_guard
+    values = {"host_available": 8 * pod_guard.GIB, "process_peak_rss": 1, "gpu_free": 4 * pod_guard.GIB, "gpu_max_allocated": 1}
+    cases = (("initial_breach", lambda: dict(values, host_available=1), 75, "resource-stop.json"),
+             ("initial_fault", lambda: (_ for _ in ()).throw(OSError("no /proc")), 70, "guard-fault.json"))
+    for name, measure, code, record in cases:
+        out = root / f"guarded-{name}"
+        guard = pod_guard.PodGuard(measure=measure, clock=lambda: 0.0)
+        ran, codes = [], []
+        runner.guarded(guard, out, lambda: ran.append(1), watch=False, exit=codes.append)
+        check(f"guarded_{name}_classified", codes == [code] and (out / record).exists() and not ran)
+    state = {"v": dict(values)}
+    out = root / "guarded-body-breach"
+    guard = pod_guard.PodGuard(measure=lambda: dict(state["v"]), clock=lambda: 0.0)
+    codes = []
+    def body():
+        state["v"]["gpu_free"] = 0
+        guard.check()
+    runner.guarded(guard, out, body, watch=False, exit=codes.append)
+    check("guarded_breach_during_body_classified", codes == [75] and json.loads((out / "resource-stop.json").read_text(
+        encoding="utf-8"))["reason"] == "gpu_memory_floor")
+    reject("guarded_refuses_existing_output", lambda: runner.guarded(guard, out, lambda: None, watch=False),
+           errors=(FileExistsError,))
 
 
 def canonical_controls(root):
@@ -365,6 +415,7 @@ def main():
         decision_controls()
         guard_controls(root)
         tolerance_controls()
+        guarded_controls(root)
         canonical_controls(root)
         preflight_logic_controls(reader, model_dir)
     print(json.dumps({"passed": len(PASSED), "controls": PASSED}, indent=1))

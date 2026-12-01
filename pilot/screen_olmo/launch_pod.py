@@ -8,6 +8,8 @@ Policy (docs/capability-screen-v1-olmo.md):
 - attempt 2 exists only after adjudicate_pod.validate_attempt1 accepts attempt 1 as a resource-only stop
   (guard exit 75 with a recorded resource-stop cause, or the backstop) with unchanged commit, sources,
   console and retained partial output;
+- a passing engineering-only CUDA preflight record (PREFLIGHT_NAME beside the attempts) is required and bound;
+- remaining time is recomputed immediately before the child is spawned;
 - every spawned attempt leaves an exit record binding the console, the commit, all source digests, the
   environment, the manifest present at exit and a digest of the whole output inventory.
 """
@@ -33,6 +35,7 @@ ATTEMPTS = (Path("/workspace/capability-screen-v1-olmo7b"), Path("/workspace/cap
 TIMEOUT = 3660
 EXPORT_RESERVE = 900
 MIN_CHILD_SECONDS = 1800
+PREFLIGHT_NAME = "olmo7b-cuda-preflight.json"
 STATUS = re.compile(r"^\d{1,2} [A-Z][a-z]+ 2026\. \*\*Status: frozen before neural inference\.\*\*", re.M)
 MANIFEST_LINE = re.compile(r'"manifest_sha256": "([0-9a-f]{64})"')
 CHILD_ENV = {"CUBLAS_WORKSPACE_CONFIG": ":4096:8", "PYTHONHASHSEED": "0", "OMP_NUM_THREADS": "4",
@@ -40,7 +43,8 @@ CHILD_ENV = {"CUBLAS_WORKSPACE_CONFIG": ":4096:8", "PYTHONHASHSEED": "0", "OMP_N
 RECORD_KEYS = {"attempt", "output", "commit", "sources_sha256", "launcher_sha256", "command", "timeout_seconds",
                "session_deadline_utc", "environment", "started_utc", "pid", "ended_utc", "elapsed_seconds",
                "exit_code", "timed_out", "child_reaped", "console_sha256", "captured_manifest_sha256",
-               "manifest_sha256_at_exit", "output_inventory", "stop_records"}
+               "manifest_sha256_at_exit", "output_inventory", "stop_records", "cuda_preflight_sha256",
+               "remaining_seconds_at_spawn"}
 
 
 def sha(path):
@@ -104,6 +108,20 @@ def environment():
             "python": sys.version}
 
 
+def preflight_path(attempts):
+    return attempts[0].parent / PREFLIGHT_NAME
+
+
+def require_preflight(attempts):
+    path = preflight_path(attempts)
+    if not path.exists():
+        raise SystemExit("a passing CUDA preflight record is required before any attempt")
+    record = json.loads(path.read_text(encoding="utf-8"))
+    if record.get("passes") is not True or record.get("engineering_only") is not True:
+        raise SystemExit("CUDA preflight did not pass; the census must not start")
+    return sha(path)
+
+
 def launch(output, model_dir, session_deadline_utc, *, command=None, attempts=ATTEMPTS, root=ROOT,
            protocol=PROTOCOL, clock=now):
     import adjudicate_pod
@@ -119,20 +137,24 @@ def launch(output, model_dir, session_deadline_utc, *, command=None, attempts=AT
             adjudicate_pod.validate_attempt1(attempts, current_commit, current_sources)
         except ValueError as error:
             raise SystemExit(f"attempt 2 refused: {error}")
+    preflight_sha = require_preflight(attempts)
     deadline = datetime.fromisoformat(session_deadline_utc)
     if deadline.tzinfo is None:
         raise SystemExit("session deadline must carry a UTC offset")
-    remaining = (deadline - clock()).total_seconds() - EXPORT_RESERVE
+    command = command or child_command(output, model_dir)
+    env = dict(os.environ, **CHILD_ENV)
+    env_record = dict(environment(), child_env={k: env[k] for k in CHILD_ENV})
+    # Recompute immediately before spawning: environment collection can take minutes.
+    spawn_time = clock()
+    remaining = (deadline - spawn_time).total_seconds() - EXPORT_RESERVE
     if remaining < MIN_CHILD_SECONDS:
         raise SystemExit(f"only {remaining:.0f} s remain before the export reserve; attempt {attempt} not started")
     timeout = int(min(TIMEOUT, remaining))
-    command = command or child_command(output, model_dir)
-    env = dict(os.environ, **CHILD_ENV)
     record = {"attempt": attempt, "output": str(output), "commit": current_commit, "sources_sha256": current_sources,
               "launcher_sha256": sha(Path(__file__)), "command": command, "timeout_seconds": timeout,
-              "session_deadline_utc": deadline.isoformat(),
-              "environment": dict(environment(), child_env={k: env[k] for k in CHILD_ENV}),
-              "started_utc": clock().isoformat()}
+              "session_deadline_utc": deadline.isoformat(), "environment": env_record,
+              "cuda_preflight_sha256": preflight_sha, "remaining_seconds_at_spawn": remaining,
+              "started_utc": spawn_time.isoformat()}
     started = time.monotonic()
     with log_path(output).open("xb") as console:
         child = subprocess.Popen(command, stdout=console, stderr=subprocess.STDOUT, cwd=root, env=env,

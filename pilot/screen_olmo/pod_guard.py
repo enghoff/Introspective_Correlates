@@ -131,9 +131,3 @@ class PodGuard:
                 exit(self.stop_record(error))
                 return
 
-
-def start_guard():
-    guard = PodGuard()
-    guard.check()
-    threading.Thread(target=guard.watch, daemon=True).start()
-    return guard

@@ -171,3 +171,139 @@ All findings are accepted.
 **Cost text.** Accepted. The proposal no longer calls parameter scaling or weight bandwidth an upper bound. It uses RunPod's Secure Cloud prices (A40 $0.59, RTX 4090 $0.89, L40S $1.09 per hour; about $1.20–2.20 for two hours) and names the fuse as the spending bound.
 
 **Not checkable by the reviewer.** The control counts are investigator-run (now 71 and 37). CUDA behaviour, real weight loading and throughput remain untested until the pod's preflight.
+
+
+## Round 2: focused repair check
+
+1 December 2026. Same reviewer (Codex CLI). Diff `e80bb7b..5d13fe3`, at clean `717a151`. Static review: the pinned interpreter was unavailable. No files written.
+
+### Prompt
+
+```
+You are the same independent reviewer, doing a focused repair check. Do not edit, create or delete any file in the repository or in D:/ic-data. Read only, and write your whole answer as your final message.
+
+Repository: d:\introspective-correlates at commit 717a151 (clean). Your round-1 review of the OLMo execution addendum and port, and the investigator's answers, are in docs/reviews/capability-screen-v1-olmo.md. Revision 2 is commit 5d13fe3. Diff it against e80bb7b to see the repairs (git diff e80bb7b 5d13fe3).
+
+Check each of your seven findings, plus the CUDA-numerics and cost points:
+- is it repaired, partially repaired or not repaired?
+- did any repair introduce a new defect?
+
+Look especially at:
+- pilot/screen_olmo/adjudicate_pod.py and launch_pod.py: attempt policy, record fields, inventory binding, session deadline, sibling inventory, and the interaction with the CUDA-preflight record's name;
+- run_screen_olmo.py: canonical_checkout, the off-pod tolerance function `close` and where it applies, threads, and guard handling in run();
+- pod_guard.py: classification and exit codes;
+- decide_olmo.py and the addendum's decision table;
+- cuda_preflight.py: does it use no screen material, and is its disposition fixed?
+- whether the 1e-9 nat off-pod tolerance is justified and correctly confined.
+
+The pinned interpreter may be unavailable in your sandbox; review statically if so, and say so. Report: a verdict line (freeze / do not freeze), each finding's repair status with file and line, any new defect with a concrete failure scenario, and anything you could not check.
+```
+
+### Response (verbatim)
+
+**Verdict: do not freeze.** Findings 1, 2 and 5 are repaired. Findings 3, 4, 6 and 7 are partially repaired; the remaining gaps concern evidence validation, deadline handling and numerical scope.
+
+I reviewed `git diff e80bb7b 5d13fe3` at clean checkout `717a151`. The reviewed implementation matches revision 2; the subsequent difference adds the review record. I changed no files.
+
+1. **Finding 1 — checkpoint loading: repaired.**  
+   [olmo_profile.py:21](/D:/introspective-correlates/pilot/screen_olmo/olmo_profile.py:21), [run_screen_olmo.py:183](/D:/introspective-correlates/pilot/screen_olmo/run_screen_olmo.py:183), [check_screen_olmo.py:222](/D:/introspective-correlates/pilot/screen_olmo/check_screen_olmo.py:222).
+
+   The index is pinned and downloaded, its references must equal the three pinned shards, and weights are correctly separated from tokenizer-only audit requirements. The added controls exercise loading a genuinely sharded checkpoint with and without its index. I independently hashed the available index: it matches `47a8266860f2a5f95c021fb4d7d3a469a95ee8b445742becbb6b19632cfc6e95`. No new defect found in this repair.
+
+2. **Finding 2 — Windows source bytes: repaired.**  
+   [run_screen_olmo.py:282](/D:/introspective-correlates/pilot/screen_olmo/run_screen_olmo.py:282), [run_screen_olmo.py:339](/D:/introspective-correlates/pilot/screen_olmo/run_screen_olmo.py:339), [addendum:96](/D:/introspective-correlates/docs/capability-screen-v1-olmo.md:96).
+
+   Real-run audits require the recorded commit and working-file bytes equal to its blobs, followed by equality with the archived sources. The prescribed `core.autocrlf=false` checkout addresses the original failure without modifying retained evidence. No new defect found.
+
+3. **Finding 3 — external adjudication and retry evidence: partially repaired.**  
+   [adjudicate_pod.py:33](/D:/introspective-correlates/pilot/screen_olmo/adjudicate_pod.py:33), [adjudicate_pod.py:58](/D:/introspective-correlates/pilot/screen_olmo/adjudicate_pod.py:58), [adjudicate_pod.py:71](/D:/introspective-correlates/pilot/screen_olmo/adjudicate_pod.py:71).
+
+   The repair now binds partial output inventories and consoles, checks reaping, validates attempt 1 before retry, and combines terminal evidence with the raw audit. These are substantial improvements.
+
+   **Remaining defects:** field presence is stronger than field validation. In particular:
+
+   - `stop_records` is never compared with the retained stop files, and the alleged resource measurements are not validated against the named threshold.
+   - The final external commit/source identities are not joined to the final manifest’s corresponding identities.
+   - Environment continuity, launcher identity and session chronology are recorded but not validated. The command check also leaves the interpreter and `-B` unchecked.
+
+   **Concrete failure test:** alter only an exit record’s `stop_records` to claim `gpu_memory_floor`, retaining a digest-bound `guard-fault.json` in the output inventory. With exit 75 and `timed_out=false`, `validate_attempt1` accepts the claimed resource classification because it examines the duplicated record dictionary rather than reconciling it with the retained files. That permits a retry without coherent evidence of a resource-only stop.
+
+   **Sibling inventory is repaired correctly.** [adjudicate_pod.py:95](/D:/introspective-correlates/pilot/screen_olmo/adjudicate_pod.py:95) checks the attempt prefix, while the prescribed [preflight filename at addendum:87](/D:/introspective-correlates/docs/capability-screen-v1-olmo.md:87), `olmo7b-cuda-preflight.json`, lies outside that prefix. The documented procedure does **not** introduce a sibling-name collision.
+
+4. **Finding 4 — paid-session bound: partially repaired.**  
+   [launch_pod.py:122](/D:/introspective-correlates/pilot/screen_olmo/launch_pod.py:122), [launch_pod.py:131](/D:/introspective-correlates/pilot/screen_olmo/launch_pod.py:131), [addendum:74](/D:/introspective-correlates/docs/capability-screen-v1-olmo.md:74).
+
+   A shared fuse, 900-second export reserve, minimum remaining time and shortened backstop replace the two-independent-hours policy. The addendum assigns actual pod termination to the orchestrator.
+
+   **New defect:** the launcher calculates remaining time **before** collecting the environment. That collection can make two sequential subprocess calls, each with a 60-second timeout.
+
+   **Failure scenario:** with 2,701 seconds until the fuse, the launcher grants an approximately 1,801-second child timeout. Environment collection then consumes 120 seconds. The child can consequently finish with only about 780 seconds reserved for export. Recalculate immediately before spawning. The adjudicator also needs to validate the recorded timestamps and deadline relationship; currently it merely returns the deadline string.
+
+   Actual enforcement of the provider/orchestrator fuse remains an operational prerequisite I could not verify.
+
+5. **Finding 5 — executable decision table: repaired for this screen.**  
+   [decide_olmo.py:19](/D:/introspective-correlates/pilot/screen_olmo/decide_olmo.py:19), [run_screen_olmo.py:137](/D:/introspective-correlates/pilot/screen_olmo/run_screen_olmo.py:137), [addendum:62](/D:/introspective-correlates/docs/capability-screen-v1-olmo.md:62).
+
+   The adapter preserves v1 dispositions and precedence while emitting the specified 7B actions. The written table closes repeated invalidity/redesign failures and makes further paid execution owner-gated.
+
+   The investigator’s statement that every table row is executable and tested is too broad: the adapter has no prior-redesign state, and CUDA failure/incompletion are handled outside it. That does not invalidate the mapping for this initial screen; any later separately authorized protocol must enforce its remaining allowance.
+
+6. **Finding 6 — cross-machine reconstruction: partially repaired.**  
+   [run_screen_olmo.py:235](/D:/introspective-correlates/pilot/screen_olmo/run_screen_olmo.py:235), [run_screen_olmo.py:331](/D:/introspective-correlates/pilot/screen_olmo/run_screen_olmo.py:331), [run_screen_olmo.py:296](/D:/introspective-correlates/pilot/screen_olmo/run_screen_olmo.py:296), [run_screen_olmo.py:396](/D:/introspective-correlates/pilot/screen_olmo/run_screen_olmo.py:396).
+
+   Four threads are restored. The default on-pod audit remains exact, and raw sham/repeat equality is unchanged.
+
+   **New defect: tolerance is not correctly confined.** `close` tolerates every floating-point leaf in both derived metrics and the entire scientific summary. That includes probability mass, permutation probabilities, bootstrap percentages and hidden-state norm scales—not solely quantities measured in nats.
+
+   **Concrete failure test:** a gate-3 permutation probability changed by `5e-10` passes this comparison, although it comes from deterministic integer counts and has no CPU log-normalization justification.
+
+   The reported **136/200 differing reductions** establishes a portability concern, but supplies neither their maximum difference nor a Linux-to-Windows result. BF16 resolution is not an error bound for FP64 reconstruction. Thus **1e-9 nats is plausible but insufficiently justified quantitatively**. Record the observed deviations, restrict tolerance by field and units, and retain exact comparison for deterministic statistics. Concept-vector reconstruction also remains bitwise exact; cross-platform success there is still unverified.
+
+7. **Finding 7 — guard classification: partially repaired.**  
+   [pod_guard.py:111](/D:/introspective-correlates/pilot/screen_olmo/pod_guard.py:111), [pod_guard.py:135](/D:/introspective-correlates/pilot/screen_olmo/pod_guard.py:135), [run_screen_olmo.py:238](/D:/introspective-correlates/pilot/screen_olmo/run_screen_olmo.py:238).
+
+   Once the output directory exists and execution enters the `try`, measured breaches correctly produce 75 and measurement faults 70, with distinct records.
+
+   **Remaining integration defect:** `start_guard()` performs its initial check outside that handler. Its watcher also starts before `record_dir` is assigned.
+
+   **Failure scenarios:** an initial host-memory breach raises uncaught `ResourceLimit` and exits 1; the same breach detected during tokenizer preflight or checkpoint hashing can exit 75 without a stop record. Both lose the promised classification/evidence, and the latter is rejected as a bare 75 when requesting attempt 2. Establish the record destination and common exception handling before the first check.
+
+8. **CUDA-numerics point: repaired prospectively; behavior unverified.**  
+   [cuda_preflight.py:47](/D:/introspective-correlates/pilot/screen_olmo/cuda_preflight.py:47), [cuda_preflight.py:75](/D:/introspective-correlates/pilot/screen_olmo/cuda_preflight.py:75), [addendum:62](/D:/introspective-correlates/docs/capability-screen-v1-olmo.md:62).
+
+   Its forwards use only the fixed neutral sentence, not screen material. Importing the runner does not itself load the material. Repeat, both shams and injection effects are checked; failure disposition is fixed before output.
+
+   Execution remains procedural: the launcher neither requires nor binds a passing preflight record. Exceptions before result writing also leave no preflight JSON. These limitations should be addressed or explicitly assigned to the supervising procedure.
+
+9. **Cost point: text repaired; operational verification pending.**  
+   [proposal:41](/D:/introspective-correlates/docs/larger-checkpoint-screen-proposal-v1.md:41), [addendum:74](/D:/introspective-correlates/docs/capability-screen-v1-olmo.md:74).
+
+   Parameter scaling is no longer called an upper bound, and weight bandwidth is correctly described as a lower bound. Retry must fit the same session. Booking price, ancillary charges and actual termination remain to be verified at execution.
+
+The pinned interpreter failed with `No Python at ...PythonSoftwareFoundation.Python.3.12...`; this was a **static repair check**. I did not rerun the reported 71 or 37 controls, test CUDA or full checkpoint loading, reproduce the reduction measurements, perform a cross-platform transfer, or verify the rental fuse. The concrete failure scenarios above follow from the inspected control flow; they are not claimed as executed reproductions.
+
+### Investigator answers (revision 3)
+
+All points are accepted.
+
+- **3. Evidence validation.**
+  - Stop records must now equal the retained stop files.
+  - A claimed resource stop must show measurements that cross its named threshold, and any guard fault excludes a retry.
+  - The final manifest's commit and sources must equal the launcher's record.
+  - The launcher identity must be the bound source.
+  - The command must be the fixed child command, including the interpreter name and `-B`.
+  - The child environment must be the fixed one, and the chronology must fit the session deadline.
+  - Between attempts, the commit, sources, launcher, deadline, interpreter, model directory, GPU, package digest and Python are checked for continuity.
+  - Your concrete scenario, a record claiming `gpu_memory_floor` beside a retained `guard-fault.json`, is now a control and is refused. So are a resource claim whose measurements don't cross the threshold, a bare 75, and a guard fault exiting 75.
+- **4. Deadline.** Remaining time is recomputed immediately before spawning, after the environment has been recorded. A control advances the clock by 120 s during environment collection and confirms that the launch is refused. The adjudicator validates the start time plus the backstop against the deadline minus the reserve, the end time against the deadline, and the wall time against the elapsed time.
+- **5. Scope of the decision mapping.** Wording corrected. `decide_olmo` produces the post-run rows. The launcher and adjudicator enforce the CUDA-preflight and incompletion rows. Failure after a redesign belongs to a later protocol, which must enforce its own allowance.
+- **6. Tolerance.**
+  - Now confined by field to the CPU log-sum-exp quantities and those derived from them. Permutation p-values, bootstrap bounds, scales and everything else are exact. Your 5e-10 permutation-p scenario is a control and is rejected.
+  - The justification is now quantitative. On all 936 retained Qwen logit calls, 1, 2, 3 and 8 threads against 4 differ by at most 7.2e-15, with no answer changed. The worst-case summation bound for 100,278 terms is about 1.1e-11.
+  - Concept vectors and scales showed no thread variation. Off the pod they must lie within 1e-12, absolute and relative respectively, and the audit then replays with the pod's retained values, so hook and delta checks stay bitwise exact.
+  - The fixture passes the off-pod audit. Linux-to-Windows reconstruction stays untested until first use, and a failure there is an audit-portability fault that leaves the pod's exact audit standing.
+- **7. Guard integration.** `run_screen_olmo.guarded` creates the output directory, sets the record destination and installs the single handler before the first measurement. The watcher starts only after that. Controls cover a breach on the first check, a measurement fault on the first check, and a breach during the body.
+- **8. CUDA preflight.** The launcher now refuses to start without a passing preflight record and binds its digest; the adjudicator checks it again. The preflight writes its record even when it raises.
+- **9. Cost.** Operational verification (booking price, charges, fuse) is recorded from the orchestrator's notices at execution.
+
+Controls now pass 96 (port) and 55 (launcher and adjudicator), run by the investigator.
