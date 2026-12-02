@@ -25,7 +25,7 @@ from model_path_olmo import check_trace, forward
 from plan import MATERIAL, ledger as make_ledger, load, preflight
 from score import gate1, gate2, gate3, reduce, strict_loads
 from vectors_olmo import LAYERS, concept_vectors, make_delta, median_norm, zero_delta
-from olmo_profile import OFFPOD_FP64_TOLERANCE_NATS, PROFILE, SHARDS, SPEC, WEIGHT_FILES
+from olmo_profile import ADDENDUM, OFFPOD_FP64_TOLERANCE_NATS, PROFILE, SHARDS, SPEC, WEIGHT_FILES
 from decide_olmo import decide_olmo
 
 PROTOCOL = ROOT / "docs/capability-screen-v1-olmo.md"
@@ -244,6 +244,8 @@ def guarded(guard, output, body, *, watch=True, exit=sys.exit):
 def run(model_dir, output):
     if FROZEN not in PROTOCOL.read_text(encoding="utf-8"):
         raise ValueError("protocol is not frozen for inference")
+    if ADDENDUM is not None and FROZEN not in (ROOT / ADDENDUM).read_text(encoding="utf-8"):
+        raise ValueError("the selected checkpoint's execution addendum is not frozen for inference")
     if output.exists():
         raise ValueError("preserve existing output")
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip():

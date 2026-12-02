@@ -26,7 +26,7 @@ ROOT = PILOT.parent
 sys.path[:0] = [str(HERE), str(PILOT / "screen_olmo"), str(PILOT / "screen"), str(PILOT)]
 
 from model_path_olmo import check_trace, forward  # noqa: E402
-from olmo_profile import OFFPOD_FP64_TOLERANCE_NATS, PROFILE, SPEC  # noqa: E402
+from olmo_profile import ADDENDUM, OFFPOD_FP64_TOLERANCE_NATS, PROFILE, SPEC  # noqa: E402
 from plan_graded import CALLS, MATERIAL, REDESIGN_MATERIAL, REGISTRY, V1_MATERIAL, load, preflight  # noqa: E402
 import run_screen_olmo as base  # noqa: E402
 from score import reduce, strict_loads  # noqa: E402
@@ -95,6 +95,8 @@ def execute(reader, ledger, layouts, output, guard=None, progress=True):
 def run(model_dir, output):
     if FROZEN not in PROTOCOL.read_text(encoding="utf-8"):
         raise ValueError("protocol is not frozen for inference")
+    if ADDENDUM is not None and FROZEN not in (ROOT / ADDENDUM).read_text(encoding="utf-8"):
+        raise ValueError("the selected checkpoint's execution addendum is not frozen for inference")
     if output.exists():
         raise ValueError("preserve existing output")
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip():

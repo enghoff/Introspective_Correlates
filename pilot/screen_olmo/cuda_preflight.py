@@ -81,11 +81,12 @@ def initialize_and_run(model_dir):
     torch.backends.cudnn.benchmark = False
     from transformers import AutoTokenizer
     import run_screen_olmo
-    run_screen_olmo.model_files(model_dir, require_weights=True)
+    found = run_screen_olmo.model_files(model_dir, require_weights=True)
     reader = run_screen_olmo.make_reader(model_dir)
     tokenizer = AutoTokenizer.from_pretrained(str(model_dir), local_files_only=True)
     result = preflight(reader, tokenizer)
-    result.update({"device": torch.cuda.get_device_name(0), "torch": torch.__version__, "cuda": torch.version.cuda})
+    result.update({"device": torch.cuda.get_device_name(0), "torch": torch.__version__, "cuda": torch.version.cuda,
+                   "model_files_sha256": found})
     return result
 
 
@@ -97,7 +98,9 @@ def main(argv=None, run=initialize_and_run, exit=sys.exit):
     except BaseException as error:  # imports, setup, loading or checks: every failure leaves its record
         result = {"checks": {}, "passes": False, "error": f"{type(error).__name__}: {error}",
                   "median_seconds": None, "projected_census_seconds_at_median": None, "device": None}
-    result.update({"sentence": SENTENCE, "engineering_only": True, "model_dir": str(model_dir)})
+    from olmo_profile import CHECKPOINT, PROFILE, SPEC
+    result.update({"sentence": SENTENCE, "engineering_only": True, "model_dir": str(model_dir),
+                   "checkpoint": CHECKPOINT, "model": SPEC["model"], "revision": SPEC["revision"], "profile": PROFILE})
     with record_path.open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=1)
     print(json.dumps({k: result[k] for k in ("checks", "passes", "median_seconds", "projected_census_seconds_at_median")},

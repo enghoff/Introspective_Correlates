@@ -96,6 +96,8 @@ def validate_record(record, output, attempt, attempts):
         raise ValueError("CUDA preflight record missing or changed since launch")
     if json.loads(preflight.read_text(encoding="utf-8")).get("passes") is not True:
         raise ValueError("bound CUDA preflight did not pass")
+    if not lp.preflight_identity_ok(json.loads(preflight.read_text(encoding="utf-8"))):
+        raise ValueError("bound CUDA preflight was not run on the selected checkpoint and pinned files")
     return record
 
 

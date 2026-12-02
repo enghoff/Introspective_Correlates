@@ -111,7 +111,7 @@ def main():
             base = tmp / name
             base.mkdir()
             if preflight is not None:
-                (base / lp.PREFLIGHT_NAME).write_text(json.dumps({"passes": preflight, "engineering_only": True,
+                (base / lp.PREFLIGHT_NAME).write_text(json.dumps({"passes": preflight, "engineering_only": True, **lp.preflight_identity(),
                                                                   "checks": {}}), encoding="utf-8")
             return (base / "screen", base / "screen-attempt2")
 

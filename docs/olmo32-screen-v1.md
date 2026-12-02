@@ -1,6 +1,6 @@
 # OLMo 3.1 32B Instruct development screen v1: proposal and execution addendum
 
-1 December 2026. **Status: draft for review.** Revision 1. No 32B output exists. This document carries out recommendation 2 of the [report-route reassessment v2](report-route-reassessment-v2.md) (revision 2, after [criticism](reviews/report-route-reassessment-v2.md)). It reuses three frozen censuses unchanged on a different checkpoint, so no criterion, wording or material is tuned here. Compute is requested from the Perception orchestrator.
+1 December 2026. **Status: draft for review.** Revision 2, after the [Codex review](reviews/olmo32-screen-v1.md) of revision 1. No 32B output exists. This document carries out recommendation 2 of the [report-route reassessment v2](report-route-reassessment-v2.md) (revision 2, after [criticism](reviews/report-route-reassessment-v2.md)). It reuses three frozen censuses unchanged on a different checkpoint, so no criterion, wording or material is tuned here. Compute is requested from the Perception orchestrator.
 
 ## Question and decision
 
@@ -21,70 +21,118 @@ The tokenizer preflights of all three frozen censuses pass on the pinned 32B fil
 
 ## Instruments, run unchanged
 
-Three censuses run in one session, each with its own frozen code, material, scores and launcher:
+Three censuses run in one session, each with its own frozen code, material, scores and launcher, in this fixed order so that the primary runs first:
 
-| Census | Code and protocol | Calls | Role here |
-|---|---|---|---|
-| v1 capability screen | `pilot/screen_olmo/`, [capability-screen-v1-olmo.md](capability-screen-v1-olmo.md) | 1,016 | **Gate 1 (answer channel) gates.** Gates 2 and 3 are descriptive |
-| Report-wording redesign | `pilot/report_redesign/`, [report-wording-redesign-v1.md](report-wording-redesign-v1.md) | 506 | **Secondary:** the self wording's categorical criteria, its format control and the uncertainty option. The record wording is descriptive |
-| Graded explicit-history contrast | `pilot/graded_contrast/`, [graded-contrast-v1.md](graded-contrast-v1.md) | 978 | **Primary gate**, with its frozen thresholds and disposition order |
+| Order | Census | Code and protocol | Calls | Role here |
+|---|---|---|---|---|
+| 1 | Graded explicit-history contrast | `pilot/graded_contrast/`, [graded-contrast-v1.md](graded-contrast-v1.md) | 978 | **Primary gate**, with its frozen thresholds and disposition order |
+| 2 | v1 capability screen | `pilot/screen_olmo/`, [capability-screen-v1-olmo.md](capability-screen-v1-olmo.md) | 1,016 | **Gate 1 (answer channel) gates.** Gates 2 and 3 are descriptive |
+| 3 | Report-wording redesign | `pilot/report_redesign/`, [report-wording-redesign-v1.md](report-wording-redesign-v1.md) | 506 | **Secondary:** the self wording's categorical criteria, its format control and the uncertainty option. The record wording is descriptive |
 
-Each child still computes and records its own 7B-era disposition and next action. Those strings are kept as data only; the table below governs the 32B. Running the v1 screen whole includes gate 3 (perturbation localization), which the reassessment did not require. It is kept because separating gate 1 would mean changing a frozen runner, it adds about two minutes, and its anchor would be needed by any later intervention development on the 32B. Its result has no decision role here.
+Each child still computes and records its own 7B-era disposition and next action. Those strings are kept as data only; the table below governs the 32B.
 
-The only code changes are in the shared execution layer, and none alters a score, a criterion or the 7B's behaviour:
+**An amendment to the reassessment.** The reassessment said "Gate 3 is not included". This screen runs the v1 census whole, gate 3 included, because separating gate 1 would mean changing a frozen runner. Gate 3 adds about two minutes, and its anchor would be needed by any later intervention development on the 32B. Gate 3 has no decision role: a valid anchor miss is descriptive, and computational invalidity confined to gate 2 or gate 3 is also descriptive (row 2 below counts only gate 1's invalidity). So gate 3 cannot veto the screen or start a paid repair.
 
-- `olmo_profile.py` selects the checkpoint through the environment variable `IC_OLMO_CHECKPOINT`. Unset, the profile is exactly the frozen 7B profile (a control compares it with the run commit of the graded census). `olmo3.1-32b-instruct` selects the 32B; any other value is refused.
-- The three launchers name their outputs and preflight records by checkpoint tag (`olmo7b` names are unchanged), pass the selection to the child in the recorded child environment, and refuse a 32B launch unless this addendum is frozen.
+The code changes are in the shared execution layer and the new 32B tools. None alters a score or a criterion:
+
+- `olmo_profile.py` selects the checkpoint through the environment variable `IC_OLMO_CHECKPOINT`. Unset, the model specification, numerical profile, dimensions and output names are exactly the frozen 7B ones (a control compares them with the graded census's run commit). Execution records do change in one respect: the recorded child environment now names the selection. `olmo3.1-32b-instruct` selects the 32B; any other value is refused.
+- The three launchers name their outputs and preflight records by checkpoint tag (`olmo7b` names are unchanged) and pass the selection to the child in the recorded child environment. They refuse a 32B launch unless this addendum is frozen, and so do the three children at their own entry.
+- The CUDA preflight now records the selection, model, revision, every pinned file digest and the execution profile. Each launcher refuses a preflight record that does not match the selected checkpoint, and each combined adjudicator rejects such a bound record.
 - The runners already record and audit the model id, revision and every pinned file digest, so a census run or audited under the wrong selection fails its audit.
-- New: `pilot/olmo32_screen/setup_pod.sh` (the 7B setup with the 32B selected), `decide_olmo32.py` (the table below) and `check_olmo32.py` (controls).
+- New in `pilot/olmo32_screen/`:
+  - `setup_pod.sh`: the 7B setup with the 32B selected;
+  - `run_session.sh`: the single session entry point;
+  - `decide_olmo32.py`: authentication and the table below;
+  - `check_olmo32.py`: the controls.
 
 **Material.** All three materials are development material, used unchanged. The v1 material has been exposed through the Qwen 1.5B and 7B screens, and the redesign and graded material through the 7B. None was tuned on those outputs. The registry's calibration, confirmation and reserve families stay sealed. Cape keeps its indirect verification labels and the frozen exclusion rule.
 
 ## Decision table, fixed before output
 
-`decide_olmo32.decide` reads the three census summaries. Rows are checked in order.
+**Authentication first.** `decide_olmo32.py` reads no result until it has authenticated the census. A census is **valid** only when all of the following hold:
+- its combined adjudication passed on language-model evidence;
+- the audited manifest digest matches the retained manifest;
+- the manifest has the census's schema and names the pinned 32B model, revision and files;
+- all three censuses share one clean run commit;
+- the summary is the one the manifest binds;
+- every bound exit record is unchanged and carries the 32B selection.
+
+A census is **invalid** if its adjudication failed (`adjudication-<census>.failed`) or it ended with any exit other than a resource stop and was not adjudicated. It is **missing** if it was skipped for time or for a failed CUDA preflight (`skipped-<census>.json`), ended in a resource stop, or was not run. Any authentication mismatch is an error, not a result. The decision record binds the addendum, the decision code, and each census's adjudication, manifest and summary by digest.
+
+Rows are checked in order:
 
 | Order | Outcome | Disposition | Next action |
 |---|---|---|---|
-| 1 | A census has no scientific output (engineering or resource stop) | `incomplete` | No scientific result. At most one further resource-only session, through the orchestrator |
-| 2 | Any census computationally invalid (its own frozen invalidity rules) | `invalid` | Reproduce the fault, then at most one reviewed repair rerun of the affected census, through the orchestrator |
-| 3 | v1 gate 1 fails, semantically or format-limited (its frozen rule distinguishes them) | `answer_channel_failed` | Close this screen; model-free reassessment. The graded result is reported, not interpreted as qualification |
-| 4 | Graded `instrument_failed` (format below 45/48, or fewer than 12 verified or usable families) | `graded_instrument_failed` | Close this screen without a negative claim about reporting; model-free reassessment |
-| 5 | Graded `fail` (primary below 0.35 nats or its lower bound below 0.15) | `graded_fail` | Close; model-free reassessment |
-| 6 | Graded `nonspecific` (any specificity control fails) | `graded_nonspecific` | Close; model-free reassessment |
-| 7 | Gate 1 and every graded gate pass | `pass` | Staged candidate-readout development on the 32B toward verified histories, each stage a costed request. No automatic qualification for implicit revision or confirmation |
+| 1a | v1 valid and gate 1 fails, semantically or format-limited (its frozen rule distinguishes them) | `answer_channel_failed` | Close this screen; model-free reassessment. Any graded result is reported, not interpreted as qualification |
+| 1b | Graded valid and `instrument_failed` (format below 45/48, or fewer than 12 verified or usable families) | `graded_instrument_failed` | Close without a negative claim about reporting; model-free reassessment |
+| 1c | Graded valid and `fail` (primary below 0.35 nats or its lower bound below 0.15) | `graded_fail` | Close; model-free reassessment |
+| 1d | Graded valid and `nonspecific` (a specificity control fails) | `graded_nonspecific` | Close; model-free reassessment |
+| 2 | The graded census, or v1 gate 1, computationally invalid | `invalid` | Reproduce the fault, then the screen's single reviewed repair rerun of the affected census. Once it is used: `closed_allowance_exhausted` |
+| 3 | The graded census or v1 missing | `incomplete` | The screen's single further session, for unfinished censuses only. Once it is used: `closed_allowance_exhausted` |
+| 4 | Both valid, gate 1 passes, the graded census passes | `pass` | Staged candidate-readout development on the 32B toward verified histories, each stage a costed request. No automatic qualification for implicit revision or confirmation |
 
-**Secondary readout.** The redesign's self wording qualifies categorical reporting if it meets its frozen criteria (at least 22/24 changed and 22/24 same, at least 10/12 per subfamily) and its own format control passes (at least 34/36). It qualifies the uncertainty option only under its frozen cannot-tell criteria as well. It never changes the disposition. If it disagrees with the primary, the disagreement is reported and no channel is chosen afterwards.
+Row 1 means that a valid decisive failure closes the screen whatever the other censuses show. Repairing or completing another census could not change the next action. The redesign's validity never changes the disposition.
 
-**Reported whatever the disposition:** every graded control; v1 gates 2 and 3; the redesign's record wording and both format controls; argmax choices from the graded census's distributions; and a **descriptive comparison with the 7B** on the families usable in both graded censuses (`decide_olmo32.compare`). That comparison gives the 32B and 7B means and the paired family difference, with a family-bootstrap interval, for the primary, low-overlap, decoy-interaction and conflict-interaction contrasts.
+**Secondary readout.** The redesign's self wording qualifies categorical reporting if it meets its frozen criteria (at least 22/24 changed and 22/24 same, at least 10/12 per subfamily) and its own format control passes (at least 34/36). For the uncertainty option, this screen requires the redesign's frozen cannot-tell criteria and categorical qualification together. That conjunction is stricter than the redesign, which evaluated the cannot-tell criteria separately, so the separate result is also reported. The secondary never changes the disposition. Its concordance with the primary is reported as "agree" or "disagree" only where both are qualified results: a valid graded census with disposition pass, fail or nonspecific, and a valid redesign whose self format control passed. Otherwise it is "not comparable". No channel is chosen afterwards.
 
-**Limits.** One session and one census of each instrument. One resource-only retry per census inside the session (the launchers' frozen rule). At most one further resource-only session (row 1) and at most one reviewed repair rerun (row 2). No outcome authorizes another model, wording, prompt or family set; each would need a new reassessment. A pass leads only to staged development, which must still meet the verified-history requirement: another explicit-history pass alone cannot answer the project's causal question.
+**Reported whatever the disposition:** every graded control; v1 gates 2 and 3, including any invalidity confined to them; the redesign's record wording and both format controls; argmax choices from the graded census's distributions; and a **descriptive comparison with the 7B** on the families usable in both graded censuses (`decide_olmo32.compare`). That comparison gives the 32B and 7B means and the paired family difference, with a family-bootstrap interval, for the primary, low-overlap, decoy-interaction and conflict-interaction contrasts.
+
+**Cumulative limits for the whole screen:**
+- **Censuses.** One census of each instrument. A census that completed validly is kept and never rerun.
+- **Retries.** Each census allows the launchers' one resource-only retry (attempt 2) over the whole screen, not per session.
+- **Further session.** At most one, which runs only the censuses that are missing.
+- **Repair rerun.** At most one, global, of one census, after review.
+- **Sessions.** At most two paid sessions in all.
+- **Budget.** A cumulative cap of **$10**, all sessions and storage included.
+
+No outcome authorizes another model, wording, prompt or family set; each would need a new reassessment. A pass leads only to staged development, which must still meet the verified-history requirement: another explicit-history pass alone cannot answer the project's causal question.
 
 ## Execution
 
-Inherited from the [7B addendum](capability-screen-v1-olmo.md) and the [redesign](report-wording-redesign-v1.md): CUDA BF16, eager attention, deterministic algorithms with `CUBLAS_WORKSPACE_CONFIG=:4096:8`, four CPU threads, raw logits retained before any check, the pod guard, the launchers' deadline rules, the combined adjudication, and an off-pod audit from a canonical LF clone with the weights absent (the 32B selection set).
+Inherited from the [7B addendum](capability-screen-v1-olmo.md) and the [redesign](report-wording-redesign-v1.md): CUDA BF16, eager attention, deterministic algorithms with `CUBLAS_WORKSPACE_CONFIG=:4096:8`, four CPU threads, raw logits retained before any check, the pod guard, the launchers' deadline rules (900 s export reserve, at least 1,800 s for a child, a backstop of min(3,660 s, remaining)), the combined adjudication, and an off-pod audit from a canonical LF clone with the weights absent and the 32B selection set.
 
-**Pod.** One NVIDIA A100 80 GB (A100 SXM or PCIe; an H100 80 GB only if no A100 is available), at least 150 GB of container disk, Community Cloud acceptable. Nothing private goes on the pod: the repository goes over as a git bundle, the checkpoint is public, and no key or credential is placed on it.
+**Pod.** One NVIDIA A100 80 GB (SXM or PCIe; an H100 80 GB only if no A100 is available), at least 150 GB of container disk, and at least 128 GB of host RAM, because the loader builds the BF16 model in host memory before moving it to the GPU. Community Cloud is acceptable. Nothing private goes on the pod: the repository goes over as a git bundle, the checkpoint is public, and no key or credential is placed on it.
 
-**Session sequence**, with `IC_OLMO_CHECKPOINT=olmo3.1-32b-instruct` exported:
+**Session.** `setup_pod.sh /workspace/repo.bundle <full commit>` installs the environment and downloads and verifies the pinned 32B files. Then `run_session.sh <fuse>` is the single entry point. For each census in the order graded, v1, redesign, it does the following:
+1. A scheduling check: a census starts only if at least 3,600 s remain before the fuse (checkpoint load, preflight, and the launcher's own 2,700 s rule); otherwise it is skipped and recorded.
+2. Its CUDA preflight to its tagged record.
+3. Its launcher, then attempt 2 only after a resource stop, which the launcher admits or refuses.
+4. Its combined adjudication, written to `adjudication-<census>.json`, or `.failed` if the adjudication fails.
 
-1. `setup_pod.sh /workspace/repo.bundle <full commit>`: venv, pinned dependencies, the 32B files downloaded at the revision and verified against every pin.
-2. For each census in the order v1, redesign, graded: its CUDA preflight to its tagged record, then its launcher into its fixed `-olmo32b` output with the session fuse, then its on-pod adjudication.
-3. One archive of everything, copied back and digest-checked on both sides, then "done" to the orchestrator.
+Finally `decide_olmo32.py` writes the on-pod decision. Everything is archived, copied back and digest-checked on both sides, and then the orchestrator is told "done". Off the pod, each census is re-audited from a canonical clone, and the decision is recomputed from those adjudications.
 
-**80 GB fit.** The 64.5 GB of weights plus one forward of at most 314 tokens with eager attention fits comfortably in principle; that is not measured. Each CUDA preflight loads the checkpoint and times 20 forwards, and a census whose preflight fails does not start (row 1).
+**Termination.** The orchestrator's pod fuse is the external termination mechanism. It ends setup, preflights, adjudication and the archive step as well as the children. The launchers' deadlines bound only the children.
+
+**Fit and timing are estimates, not measurements.** The 60.1 GiB of BF16 weights plus one forward of at most 314 tokens with eager attention should fit in 80 GB. Each CUDA preflight loads the checkpoint and times 20 forwards of a 148-token prompt; a census whose preflight fails does not start. That prompt does not establish worst-case memory for the longest input; the census's own guard does. Scoring at 7B-like rates would take minutes, but this is unmeasured on the 32B. The session's length is dominated by the download, setup, six checkpoint loads and three on-pod weight rehashes. The scheduling check, not the estimate, decides whether a census starts.
 
 ## Cost and authority
 
-RunPod's pricing page (1 December 2026) lists Secure Cloud A100 80 GB at about $2.09–2.19 an hour (Community lower), H100 PCIe at $2.89 and H100 SXM at $4.39. The 2,500 calls take a few minutes of scoring. The 60 GiB download, setup and six checkpoint loads dominate, so the session is expected to take 1–1.5 hours: about $2–3.5 on an A100. The request states a **$10 cap**, including storage, and a fuse of 3 hours.
+RunPod's pricing page (1 December 2026) lists Secure Cloud A100 80 GB at about $2.09–2.19 an hour (Community lower), H100 PCIe at $2.89 and H100 SXM at $4.39. The session is estimated, not measured, at 1–2 hours: about $2–4.50 on an A100. The cap is **$10 cumulative** for the whole screen, storage included. Each session's fuse is set from the booked GPU's actual rate and the remaining budget: at most 3 hours, and never more than (remaining budget − $0.50 for storage) ÷ hourly rate. At $2.19 an hour, a first session's fuse is therefore 3 hours ($6.57), leaving about $3 for any further session. An H100 SXM booking would have a fuse of about 2 hours.
 
 The earlier envelope of about $200–600 for a whole route on a 27–32B checkpoint is an order of magnitude only. It is not an allowance, and it would be recalculated from this screen's measured throughput. Under the owner's direction (decisions, 1 December), the request goes to the orchestrator, which decides whether owner approval is needed; the earlier proposal's "separate owner decision" wording is flagged to it. Aim changes, held-out material, submission and external communication remain the owner's.
 
 ## Software status (no model output)
 
-- `check_olmo32.py` passes 29 controls. They show that the default profile equals the frozen 7B profile and the 32B selection carries its pins. An unknown selection is refused. The local 32B files match their pins. The 7B launch names are unchanged, the 32B names are tagged, and the child environment carries the selection. A 32B launch requires this addendum to be frozen. All three censuses encode on the 32B template. The decision-table fixtures cover every row and its order, the secondary readout and the 7B comparison.
-- The inherited suites rerun after the execution-layer change with the default selection, with unchanged counts: `check_screen_olmo.py` 96, `check_launch_pod.py` 65, `check_redesign.py` 65, `check_launch_redesign.py` 65, `check_graded.py` 75 and `check_launch_graded.py` 65.
+- `check_olmo32.py` passes 60 controls:
+  - the default profile equals the frozen 7B profile, the 32B selection carries its pins, an unknown selection is refused, and the local 32B files match their pins;
+  - the 7B launch names are unchanged, the 32B names are tagged, the child environment carries the selection, and a 32B launch requires this addendum to be frozen;
+  - every launcher under the 32B selection refuses a 7B preflight record and accepts its own; every adjudicator binds the preflight identity;
+  - while the addendum is a draft, all three children refuse a 32B run at entry;
+  - all three censuses encode on the 32B template;
+  - authentication accepts an authentic 32B census, rejects ten kinds of mismatch, and classifies failed, skipped, resource-stopped, otherwise-ended and unrun censuses;
+  - the decision fixtures cover every row and its precedence, the exhausted allowances, descriptive gate-3 invalidity, the secondary readout and its concordance cases, and the 7B comparison on heterogeneous, reordered families.
+- The inherited suites rerun with the default selection and all pass: 96 port, 65 v1 launcher and adjudicator, 65 redesign, 65 redesign launcher, 75 graded and 65 graded launcher controls.
 
 ## Review
 
-To be reviewed by Codex before freeze; the review will be archived in `reviews/olmo32-screen-v1.md`.
+Codex reviewed revision 1 as ready to freeze after listed repairs: three high and four moderate findings, all adopted in revision 2. They and the answers are in [reviews/olmo32-screen-v1.md](reviews/olmo32-screen-v1.md). A focused re-check comes before freeze.
+
+## Changes from revision 1
+
+1. **Authenticated decision.** `decide_olmo32.py` authenticates each census before reading it: adjudication, manifest, checkpoint, common commit, bound summary and exit records. It binds every input and itself by digest.
+2. **Preflight identity.** The CUDA preflight records the checkpoint, revision, file digests and profile. Launchers and adjudicators reject a record for another checkpoint.
+3. **Cumulative limits.** Valid censuses are kept. One retry per census, one further session for missing censuses only, one global repair rerun, at most two sessions, and $10 cumulative, with each fuse set from the booked rate and the remaining budget. A valid decisive failure closes the screen whatever else is missing or invalid, and exhausted allowances close it.
+4. **Gate 3.** The amendment to the reassessment is explicit, and gate 2 or 3 invalidity is descriptive.
+5. **Concordance.** The secondary is compared with the graded qualification only where both are qualified results. The uncertainty conjunction is stated, and the separate cannot-tell criterion is reported.
+6. **Scheduling.** The census order is now primary first. There is a scheduling check before each census, the external termination mechanism is named, host RAM is specified, and all timing and fit figures are labelled as estimates.
+7. **Entry gate.** The children refuse a 32B run at entry while the addendum is a draft, and `run_session.sh` is the single session entry point. The "unchanged 7B behaviour" claim is restricted to everything except the recorded child environment.

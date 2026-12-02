@@ -31,7 +31,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / "pilot/screen_olmo"), str(ROOT / "pilot/screen"), str(ROOT / "pilot")]
 
-from olmo_profile import ADDENDUM, CHECKPOINT, TAG  # noqa: E402  (checkpoint selection; 7B by default)
+from olmo_profile import ADDENDUM, CHECKPOINT, SPEC, TAG  # noqa: E402  (checkpoint selection; 7B by default)
 
 PROTOCOL = ROOT / "docs/graded-contrast-v1.md"
 CHILD = ROOT / "pilot/graded_contrast/run_graded.py"
@@ -116,6 +116,16 @@ def preflight_path(attempts):
     return attempts[0].parent / PREFLIGHT_NAME
 
 
+def preflight_identity():
+    """What a CUDA preflight record must carry: the selected checkpoint, its revision and every pinned file digest."""
+    return {"checkpoint": CHECKPOINT, "model": SPEC["model"], "revision": SPEC["revision"],
+            "model_files_sha256": SPEC["files"]}
+
+
+def preflight_identity_ok(record):
+    return all(record.get(key) == value for key, value in preflight_identity().items())
+
+
 def require_preflight(attempts):
     path = preflight_path(attempts)
     if not path.exists():
@@ -123,6 +133,8 @@ def require_preflight(attempts):
     record = json.loads(path.read_text(encoding="utf-8"))
     if record.get("passes") is not True or record.get("engineering_only") is not True:
         raise SystemExit("CUDA preflight did not pass; the census must not start")
+    if not preflight_identity_ok(record):
+        raise SystemExit("CUDA preflight was not run on the selected checkpoint and pinned files; the census must not start")
     return sha(path)
 
 
