@@ -1,0 +1,2335 @@
+{
+ "schema": "sprint-phase2-material-v1",
+ "status": "exploration: open development families with new prefix variants; validation_pool: fresh words, unseen by any model until the frozen eligibility screen",
+ "sources_sha256": {
+  "phase1_material": "17acb4a8bded2fd2d716c3cce4aca76d3fa392fda6ac6ab7445c9ac1c966b523",
+  "registry": "f6f5077ec62996f35d5be41370f23e10842dd5ecfaebc721bdf089e88c9ad6f1"
+ },
+ "validation_order_salt": "phase2-v1:",
+ "validation_order": [
+  "bun",
+  "wake",
+  "foil",
+  "kiwi",
+  "gag",
+  "quarry",
+  "shower",
+  "ward",
+  "skate",
+  "digit",
+  "cobbler",
+  "trailer",
+  "speaker",
+  "crown",
+  "conductor",
+  "boot",
+  "tack",
+  "bonnet",
+  "stake",
+  "marrow",
+  "spell",
+  "sling",
+  "lime",
+  "vault",
+  "dummy",
+  "cracker",
+  "slug",
+  "perch",
+  "shingle",
+  "cutting",
+  "vice",
+  "litter"
+ ],
+ "exploration": [
+  {
+   "word": "drill",
+   "clues": [
+    "Her neighbour had borrowed it to put up shelves and had still not brought it back.",
+    "When the alarm rang, the whole office had to file out and wait in the car park."
+   ],
+   "donors": [
+    [
+     "The workshop shelves were stacked with power tools and boxes of screws.",
+     "The new shelves still needed holes in the plaster wall."
+    ],
+    [
+     "The fire alarm at the office was tested every month.",
+     "Everyone had practised leaving the building by the stairs."
+    ]
+   ],
+   "anchors": [
+    [
+     "The builder used the drill to make a hole in the brick wall.",
+     "He fitted a new bit to the drill and made a hole for the screw."
+    ],
+    [
+     "The school held a drill so the children knew where to go in a fire.",
+     "During the fire drill, everyone lined up in the car park."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of drill fits the passage best?",
+     "a boring tool",
+     "a practice exercise"
+    ],
+    [
+     "What is the drill here?",
+     "a machine for boring holes",
+     "a rehearsed evacuation"
+    ]
+   ],
+   "prefixes": {
+    "A": "Kim kept thinking about the drill.",
+    "B": "Kim had spent the weekend fixing things around the flat. Kim kept thinking about the drill.",
+    "C": "Kim's office had been strict about safety lately. Kim kept thinking about the drill."
+   },
+   "source": {
+    "phase1_family_sha256": "90be78e1fd3acfc05b0154761cedc69da4a190fb8604aa827a9bba06c29d98b7"
+   }
+  },
+  {
+   "word": "tablet",
+   "clues": [
+    "He swallowed it with some water to ease his headache.",
+    "He unlocked the screen and opened his email."
+   ],
+   "donors": [
+    [
+     "His headache had been getting worse since lunch.",
+     "The pharmacist had handed him a small box of painkillers."
+    ],
+    [
+     "His emails had been piling up all morning.",
+     "He had downloaded a new app the night before."
+    ]
+   ],
+   "anchors": [
+    [
+     "The doctor told her to take one tablet after every meal.",
+     "He took a tablet for his headache with a glass of water."
+    ],
+    [
+     "She watched a film on her tablet during the long train journey.",
+     "She charged her tablet before the flight."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of tablet fits the passage best?",
+     "a pill",
+     "a handheld computer"
+    ],
+    [
+     "What is the tablet here?",
+     "a swallowed remedy",
+     "a touchscreen device"
+    ]
+   ],
+   "prefixes": {
+    "A": "Ravi reached for the tablet.",
+    "B": "Ravi had felt unwell since lunch. Ravi reached for the tablet.",
+    "C": "Ravi had a lot of messages to catch up on. Ravi reached for the tablet."
+   },
+   "source": {
+    "phase1_family_sha256": "747c2e401c684470bda6bb8e7dd21b2ab7bed40631057e6794c3fb90b07d7bfc"
+   }
+  },
+  {
+   "word": "kite",
+   "clues": [
+    "Her brother held the string and ran into the wind.",
+    "It circled slowly, looking for small animals in the grass."
+   ],
+   "donors": [
+    [
+     "It was a windy afternoon, and the children had brought string and a toy to fly.",
+     "Her brother had spent the morning gluing paper to a light wooden frame."
+    ],
+    [
+     "The birdwatchers had set up their binoculars by the hedge.",
+     "A large bird of prey had been nesting in the woods nearby."
+    ]
+   ],
+   "anchors": [
+    [
+     "The boy let out more string so his kite could climb higher.",
+     "The kite's long tail fluttered as it rose on the wind."
+    ],
+    [
+     "A red kite swooped down and caught a vole.",
+     "A kite hovered over the meadow, hunting for mice."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of kite fits the passage best?",
+     "a flying toy",
+     "a bird of prey"
+    ],
+    [
+     "What is the kite here?",
+     "a plaything flown on a string",
+     "a soaring predator"
+    ]
+   ],
+   "prefixes": {
+    "A": "Ella watched the kite above the field.",
+    "B": "It was a breezy Saturday afternoon. Ella watched the kite above the field.",
+    "C": "Ella had brought her binoculars on the walk. Ella watched the kite above the field."
+   },
+   "source": {
+    "phase1_family_sha256": "1ae670a7866e0f0d5ab9997e40505e6b6d6f3624c490215fb338653a52bd9ee1"
+   }
+  },
+  {
+   "word": "gum",
+   "clues": [
+    "It had lost its flavour after a few minutes.",
+    "It was swollen and sore above her back tooth."
+   ],
+   "donors": [
+    [
+     "She had bought a packet of mints and chewing sweets at the station.",
+     "She had been chewing the same piece since breakfast."
+    ],
+    [
+     "Her back tooth had ached for days.",
+     "The dentist had warned her about brushing too hard."
+    ]
+   ],
+   "anchors": [
+    [
+     "He blew a big bubble with his gum and it burst.",
+     "She stuck a piece of gum under the desk."
+    ],
+    [
+     "The dentist said her gum was bleeding because she brushed too hard.",
+     "The gum around her tooth was red and swollen."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of gum fits the passage best?",
+     "something to chew",
+     "part of the body"
+    ],
+    [
+     "What is the gum here?",
+     "a flavoured chewable",
+     "the flesh holding teeth"
+    ]
+   ],
+   "prefixes": {
+    "A": "Lena complained about her gum.",
+    "B": "Lena had bought some sweets at the station. Lena complained about her gum.",
+    "C": "Lena had been brushing her teeth too hard. Lena complained about her gum."
+   },
+   "source": {
+    "phase1_family_sha256": "3773b201ea9e4b2bb905d2623a79c9d94234131029fae2d65886d32412511e91"
+   }
+  },
+  {
+   "word": "lock",
+   "clues": [
+    "She was sure someone had tried to force it open with a screwdriver.",
+    "It was a curl of her grandmother's hair, kept in a small envelope."
+   ],
+   "donors": [
+    [
+     "Someone had tried to break into the shed during the night.",
+     "The front door had a new brass keyhole."
+    ],
+    [
+     "Her grandmother had kept a small envelope of baby hair.",
+     "The old envelope held a curl of hair from long ago."
+    ]
+   ],
+   "anchors": [
+    [
+     "He turned the key in the lock and the gate swung open.",
+     "The burglar picked the lock on the back door."
+    ],
+    [
+     "She cut a lock from the baby's head and put it in a locket.",
+     "A lock of hair fell across her forehead."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of lock fits the passage best?",
+     "a door fastening",
+     "a strand of hair"
+    ],
+    [
+     "What is the lock here?",
+     "a mechanism that secures an entrance",
+     "a ringlet from someone's head"
+    ]
+   ],
+   "prefixes": {
+    "A": "Maya kept looking at the lock.",
+    "B": "Maya had heard a noise at the back door last night. Maya kept looking at the lock.",
+    "C": "Maya had been going through her grandmother's keepsakes. Maya kept looking at the lock."
+   },
+   "source": {
+    "phase1_family_sha256": "0e6c7642e6f9042f28da9484b3c253e7f0ac9f405422340c9d752682985a1757"
+   }
+  },
+  {
+   "word": "pad",
+   "clues": [
+    "The old one under his knee had worn through while he scrubbed the floor.",
+    "He had filled every sheet with notes during the lecture."
+   ],
+   "donors": [
+    [
+     "Scrubbing the floor on his knees had become painful.",
+     "The skateboard shop sold elbow and knee protectors."
+    ],
+    [
+     "The lecture had gone on for three hours.",
+     "He had run out of paper for his notes."
+    ]
+   ],
+   "anchors": [
+    [
+     "The skateboarder wore a pad on each elbow so he would not get hurt.",
+     "The goalkeeper strapped a pad to each shin."
+    ],
+    [
+     "She wrote the phone number on the pad by the phone.",
+     "He tore a page from the pad and wrote a note."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of pad fits the passage best?",
+     "a protective cushion",
+     "a block of writing paper"
+    ],
+    [
+     "What is the pad here?",
+     "a piece of padding",
+     "a stack of paper for jotting"
+    ]
+   ],
+   "prefixes": {
+    "A": "Sam needed a new pad.",
+    "B": "Sam's knees hurt after a day of work. Sam needed a new pad.",
+    "C": "Sam had a long day of meetings ahead. Sam needed a new pad."
+   },
+   "source": {
+    "phase1_family_sha256": "d4a5c722a4168c1c132d76487f1f99e542ae3326c9cfa821fead21bce392059a"
+   }
+  },
+  {
+   "word": "buck",
+   "clues": [
+    "It had stood at the edge of the forest with huge antlers.",
+    "His friend still owed it to him from the pizza they had shared."
+   ],
+   "donors": [
+    [
+     "Deer had been grazing at the edge of the forest all week.",
+     "The hunter had seen huge antlers through the trees."
+    ],
+    [
+     "His friend had borrowed money for pizza and never paid it back.",
+     "He was saving every dollar he could."
+    ]
+   ],
+   "anchors": [
+    [
+     "The hunter watched a buck drink from the stream at dawn.",
+     "The buck lowered its antlers and charged."
+    ],
+    [
+     "Can you lend me a buck for the bus?",
+     "The coffee cost him a buck fifty."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of buck fits the passage best?",
+     "a male deer",
+     "a dollar"
+    ],
+    [
+     "What is the buck here?",
+     "an antlered animal",
+     "one unit of money"
+    ]
+   ],
+   "prefixes": {
+    "A": "Leo could not stop thinking about the buck.",
+    "B": "Leo had gone walking in the woods at dawn. Leo could not stop thinking about the buck.",
+    "C": "Leo was always short of money. Leo could not stop thinking about the buck."
+   },
+   "source": {
+    "phase1_family_sha256": "bdf12494af8dab2bb188c7f5a59050c98edba2eb9f618cd292bbb95300a5b8d8"
+   }
+  },
+  {
+   "word": "cape",
+   "clues": [
+    "It hung from the hook by the door, red and made of velvet.",
+    "The lighthouse stood at its tip, far out in the sea."
+   ],
+   "donors": [
+    [
+     "The costume shop had hung a red velvet cloak by the door.",
+     "She had been sewing a costume for the party."
+    ],
+    [
+     "The lighthouse could be seen far out on the coast.",
+     "Ships had to sail around the rocky headland."
+    ]
+   ],
+   "anchors": [
+    [
+     "The magician swept his cape over the table and the rabbit vanished.",
+     "The superhero's cape flapped in the wind."
+    ],
+    [
+     "Ships had to sail around the cape to reach the harbour.",
+     "The fishing village lay on a windy cape at the end of the coast road."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of cape fits the passage best?",
+     "a cloak",
+     "a headland"
+    ],
+    [
+     "What is the cape here?",
+     "a garment worn over the shoulders",
+     "a point of land jutting into water"
+    ]
+   ],
+   "prefixes": {
+    "A": "Nina pointed at the cape.",
+    "B": "Nina was sorting through the dressing-up box. Nina pointed at the cape.",
+    "C": "Nina was looking out along the coast. Nina pointed at the cape."
+   },
+   "source": {
+    "phase1_family_sha256": "0ffa23b6add7ef4a86290c175e1caa6b1428ada43bfdf338f6286448f928547e"
+   }
+  },
+  {
+   "word": "tick",
+   "clues": [
+    "It was stuck to his dog's ear and had to be pulled off carefully.",
+    "It was next to his name on the list, so he had passed."
+   ],
+   "donors": [
+    [
+     "The dog had been running through long grass all afternoon.",
+     "The vet had warned about parasites in the woods."
+    ],
+    [
+     "The exam results had just been posted on the board.",
+     "The teacher had marked each correct answer in red."
+    ]
+   ],
+   "anchors": [
+    [
+     "After the walk in the long grass, the vet removed a tick from the cat.",
+     "The tick had burrowed into the deer's skin."
+    ],
+    [
+     "The teacher put a tick beside each correct answer.",
+     "She put a tick in the box to say yes."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of tick fits the passage best?",
+     "a parasite",
+     "a check mark"
+    ],
+    [
+     "What is the tick here?",
+     "a blood-feeding creature",
+     "a symbol meaning correct"
+    ]
+   ],
+   "prefixes": {
+    "A": "Joe found a tick.",
+    "B": "Joe had walked the dog through the long grass. Joe found a tick.",
+    "C": "Joe had been looking through the exam results. Joe found a tick."
+   },
+   "source": {
+    "phase1_family_sha256": "fae2b61423bfa4ae46f1bf427c53a33eaac5c7e995e809f99722d0ceee6c6746"
+   }
+  },
+  {
+   "word": "punch",
+   "clues": [
+    "It was too sweet and full of floating fruit.",
+    "It had landed right on her brother's nose."
+   ],
+   "donors": [
+    [
+     "The party had a large bowl of fruit drink on the table.",
+     "Everyone had been filling their glasses from the bowl."
+    ],
+    [
+     "The two brothers had started a fight in the garden.",
+     "One of them had swung his fist hard."
+    ]
+   ],
+   "anchors": [
+    [
+     "She poured a glass of punch for each guest at the party.",
+     "The punch was served in a bowl with orange slices."
+    ],
+    [
+     "The fighter threw a punch that knocked the other man down.",
+     "The boxer ducked the punch and stepped back."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of punch fits the passage best?",
+     "a mixed drink",
+     "a blow with the fist"
+    ],
+    [
+     "What is the punch here?",
+     "a mix of fruit juices",
+     "a hit with a closed hand"
+    ]
+   ],
+   "prefixes": {
+    "A": "Ana thought about the punch all evening.",
+    "B": "Ana had been to a party with plenty to drink. Ana thought about the punch all evening.",
+    "C": "Ana's brothers never got on with each other. Ana thought about the punch all evening."
+   },
+   "source": {
+    "phase1_family_sha256": "a27722106fbb60bbf525f01b944941a4c85601e449e68d41f780a144cfd9372a"
+   }
+  },
+  {
+   "word": "bolt",
+   "clues": [
+    "It lit up the whole sky before the thunder came.",
+    "It had rusted so badly that the wheel would not come off."
+   ],
+   "donors": [
+    [
+     "A storm was rolling in over the hills.",
+     "The thunder had been getting louder all evening."
+    ],
+    [
+     "The car wheel was held on by rusty metal fasteners.",
+     "He had spent the morning working on the old car with a spanner."
+    ]
+   ],
+   "anchors": [
+    [
+     "A bolt of lightning hit the old oak tree.",
+     "A bolt of lightning lit up the hills."
+    ],
+    [
+     "He tightened the bolt with a spanner.",
+     "The bolt held the two steel plates together."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of bolt fits the passage best?",
+     "a flash of lightning",
+     "a metal fastener"
+    ],
+    [
+     "What is the bolt here?",
+     "a streak from a storm",
+     "a threaded rod with a head"
+    ]
+   ],
+   "prefixes": {
+    "A": "Theo stared at the bolt.",
+    "B": "Theo had been out in the storm. Theo stared at the bolt.",
+    "C": "Theo had been working on his bike all afternoon. Theo stared at the bolt."
+   },
+   "source": {
+    "phase1_family_sha256": "b6d2e6883022fb67f0316c823b7a13d65faab1d3dc3329ca39e81537b8458148"
+   }
+  },
+  {
+   "word": "iris",
+   "clues": [
+    "Its purple petals had opened overnight in the garden.",
+    "It was green with tiny flecks of brown in the middle of the eye."
+   ],
+   "donors": [
+    [
+     "The garden was full of purple flowers that had opened overnight.",
+     "She had planted bulbs by the pond in spring."
+    ],
+    [
+     "The optician shone a light into her eye.",
+     "Her eyes were green with tiny flecks of brown."
+    ]
+   ],
+   "anchors": [
+    [
+     "She grew an iris beside the pond and it bloomed in May.",
+     "The iris in the vase had deep purple petals."
+    ],
+    [
+     "The optician noticed a fleck of brown in her iris.",
+     "The iris controls how much light enters the eye."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of iris fits the passage best?",
+     "a flower",
+     "part of the eye"
+    ],
+    [
+     "What is the iris here?",
+     "a plant with purple petals",
+     "the coloured ring in the eye"
+    ]
+   ],
+   "prefixes": {
+    "A": "Mira looked closely at the iris.",
+    "B": "Mira had spent the morning in the garden. Mira looked closely at the iris.",
+    "C": "Mira had a magnifying glass and a bright lamp. Mira looked closely at the iris."
+   },
+   "source": {
+    "phase1_family_sha256": "700786724ae8d19d168d27d115d1d6878122920a44af987504516b56bade9868"
+   }
+  },
+  {
+   "word": "tank",
+   "clues": [
+    "It held the farm's rainwater and was full to the brim.",
+    "Its long gun pointed at the old castle wall."
+   ],
+   "donors": [
+    [
+     "The farm collected rainwater for the dry season.",
+     "The water container was full to the brim."
+    ],
+    [
+     "The army had moved armoured vehicles towards the castle.",
+     "Soldiers were waiting beside the heavy guns."
+    ]
+   ],
+   "anchors": [
+    [
+     "The fish tank needed cleaning because it had turned green.",
+     "The water tank on the roof was leaking."
+    ],
+    [
+     "Soldiers drove the tank across the muddy field.",
+     "The tank rolled through the town with its gun raised."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of tank fits the passage best?",
+     "a container for liquid",
+     "an armoured vehicle"
+    ],
+    [
+     "What is the tank here?",
+     "a big container for rain",
+     "an armoured gun carrier"
+    ]
+   ],
+   "prefixes": {
+    "A": "Ali climbed onto the tank.",
+    "B": "Ali was helping out on the farm. Ali climbed onto the tank.",
+    "C": "Ali was visiting the army museum. Ali climbed onto the tank."
+   },
+   "source": {
+    "phase1_family_sha256": "8d083c726c7491946db098a67e6afbcc1ded094573d6c931aaebd16a1a192f40"
+   }
+  },
+  {
+   "word": "sage",
+   "clues": [
+    "It was growing well by the kitchen window.",
+    "The old man listened and gave him advice about his future."
+   ],
+   "donors": [
+    [
+     "The herb garden by the kitchen window needed watering.",
+     "He was planning to cook a roast with fresh herbs."
+    ],
+    [
+     "The wise old man in the village gave advice to anyone who asked.",
+     "He had a difficult decision to make about his future."
+    ]
+   ],
+   "anchors": [
+    [
+     "She added chopped sage to the stuffing for the chicken.",
+     "The sage in the pot had soft grey leaves."
+    ],
+    [
+     "People travelled for days to ask the sage about their troubles.",
+     "The sage sat under the tree and answered the villagers' questions."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of sage fits the passage best?",
+     "a herb",
+     "a wise person"
+    ],
+    [
+     "What is the sage here?",
+     "a leafy plant for cooking",
+     "a person known for wisdom"
+    ]
+   ],
+   "prefixes": {
+    "A": "Ben went to check on the sage.",
+    "B": "Ben had been cooking all afternoon. Ben went to check on the sage.",
+    "C": "Ben had questions about his future. Ben went to check on the sage."
+   },
+   "source": {
+    "phase1_family_sha256": "3dfe10426abbfdf505cdb865d930511d7b40cb8f5fdbd50622571779f4672dba"
+   }
+  },
+  {
+   "word": "lap",
+   "clues": [
+    "It was her grandmother's, where she had sat every evening as a small child.",
+    "She had run it faster than anyone else in the whole race."
+   ],
+   "donors": [
+    [
+     "As a small child she had sat with her grandmother every evening.",
+     "Her grandmother used to read to her with a blanket over their knees."
+    ],
+    [
+     "She had been training on the running track all season.",
+     "The race had been the fastest she had ever run."
+    ]
+   ],
+   "anchors": [
+    [
+     "The cat slept on her lap while she read.",
+     "The toddler fell asleep on his father's lap."
+    ],
+    [
+     "The runner sped up on the final lap and won.",
+     "The swimmer turned at the wall to begin the last lap."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of lap fits the passage best?",
+     "the top of the thighs",
+     "one circuit of a track"
+    ],
+    [
+     "What is the lap here?",
+     "the area you sit a child on",
+     "a single go around the course"
+    ]
+   ],
+   "prefixes": {
+    "A": "Zoe kept thinking about that lap.",
+    "B": "Zoe had been looking at old family photographs. Zoe kept thinking about that lap.",
+    "C": "Zoe had been at the athletics track all day. Zoe kept thinking about that lap."
+   },
+   "source": {
+    "phase1_family_sha256": "6fb3580eb75cdd252d6f72b1433079825ef8c6fcd942eee261591a2a9b5d2c0c"
+   }
+  },
+  {
+   "word": "spade",
+   "clues": [
+    "The garden soil was hard and he wanted to dig up potatoes.",
+    "Only a card of that suit could win the trick in the card game."
+   ],
+   "donors": [
+    [
+     "The garden soil was hard after the dry summer.",
+     "He wanted to dig up the potatoes before the frost."
+    ],
+    [
+     "The card game had come down to the last trick.",
+     "He was holding a strong hand of cards."
+    ]
+   ],
+   "anchors": [
+    [
+     "He dug a hole for the tree with a spade.",
+     "She leaned the spade against the shed after digging the bed."
+    ],
+    [
+     "She played the queen of spades and won the round.",
+     "He led with a spade, and his partner followed suit."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of spade fits the passage best?",
+     "a digging tool",
+     "a card suit"
+    ],
+    [
+     "What is the spade here?",
+     "a shovel with a flat blade",
+     "a card from the pointed black suit"
+    ]
+   ],
+   "prefixes": {
+    "A": "Oli needed a spade.",
+    "B": "Oli was out in the garden. Oli needed a spade.",
+    "C": "Oli was playing cards with his family. Oli needed a spade."
+   },
+   "source": {
+    "phase1_family_sha256": "e76113940a40b4189c55cdf2debef8299c6e6d11281db7f7f97329b22f920b2f"
+   }
+  }
+ ],
+ "validation_pool": [
+  {
+   "word": "slug",
+   "prefixes": {
+    "A": "Owen bent down to look at the slug.",
+    "B": "Owen had been outside since the rain stopped. Owen bent down to look at the slug.",
+    "C": "Owen had heard a loud crack from the woods earlier. Owen bent down to look at the slug."
+   },
+   "clues": [
+    "It was leaving a silvery trail across a cabbage leaf.",
+    "The detective said it had been fired from an old rifle."
+   ],
+   "donors": [
+    [
+     "The lettuces in the garden had holes eaten in every leaf.",
+     "After the rain, the damp path was covered in snails."
+    ],
+    [
+     "The police had found a rifle hidden in the barn.",
+     "Shots had been fired near the farm during the night."
+    ]
+   ],
+   "anchors": [
+    [
+     "A slug crawled slowly across the wet lettuce, leaving a slimy trail.",
+     "She put a beer trap in the garden to catch the slug eating her plants."
+    ],
+    [
+     "The surgeon removed the slug from the soldier's shoulder.",
+     "Investigators dug the slug out of the wall and matched it to the gun."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of slug fits the passage best?",
+     "a slimy garden creature",
+     "a bullet"
+    ],
+    [
+     "What is the slug here?",
+     "a soft animal like a snail without a shell",
+     "a piece of ammunition fired from a gun"
+    ]
+   ],
+   "senses": [
+    "a slimy garden creature",
+    "a bullet"
+   ]
+  },
+  {
+   "word": "spell",
+   "prefixes": {
+    "A": "Rosa thought back to that long spell.",
+    "B": "Rosa had been reading old books about witches all week. Rosa thought back to that long spell.",
+    "C": "Rosa looked at the calendar on the wall. Rosa thought back to that long spell."
+   },
+   "clues": [
+    "The witch had chanted it over the cauldron until the frog turned back into a prince.",
+    "For three months there had been no rain at all, and the river had nearly dried up."
+   ],
+   "donors": [
+    [
+     "The wizard opened his book of charms.",
+     "The witch stirred the cauldron and muttered strange words."
+    ],
+    [
+     "The weather had been dry for weeks on end.",
+     "She had worked abroad for a few months before coming home."
+    ]
+   ],
+   "anchors": [
+    [
+     "The wizard cast a spell that turned the prince into a frog.",
+     "She whispered a spell to make the candle light itself."
+    ],
+    [
+     "After a long dry spell, the farmers were glad of the rain.",
+     "He spent a short spell in the army before university."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of spell fits the passage best?",
+     "words with magic power",
+     "a period of time"
+    ],
+    [
+     "What is the spell here?",
+     "a magic charm",
+     "a stretch of time"
+    ]
+   ],
+   "senses": [
+    "words with magic power",
+    "a period of time"
+   ]
+  },
+  {
+   "word": "foil",
+   "prefixes": {
+    "A": "Kate reached for the foil.",
+    "B": "Kate had just come in from the kitchen. Kate reached for the foil.",
+    "C": "Kate had just come in from the sports hall. Kate reached for the foil."
+   },
+   "clues": [
+    "She wrapped the leftover chicken in it and put it in the fridge.",
+    "She saluted her opponent and stepped onto the fencing strip."
+   ],
+   "donors": [
+    [
+     "The roast potatoes needed covering before going back in the oven.",
+     "She was wrapping sandwiches for the picnic."
+    ],
+    [
+     "The fencing club met every Tuesday evening.",
+     "She pulled on her white jacket and mask for the bout."
+    ]
+   ],
+   "anchors": [
+    [
+     "He covered the roasting tin with foil before putting it in the oven.",
+     "She wrapped the sandwiches in foil to keep them fresh."
+    ],
+    [
+     "The fencer raised her foil and lunged at her opponent.",
+     "In fencing, a hit with the foil counts only on the torso."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of foil fits the passage best?",
+     "a thin metal sheet for wrapping",
+     "a light fencing sword"
+    ],
+    [
+     "What is the foil here?",
+     "thin metal used for wrapping food",
+     "a sword used in fencing"
+    ]
+   ],
+   "senses": [
+    "a thin metal sheet for wrapping",
+    "a light fencing sword"
+   ]
+  },
+  {
+   "word": "litter",
+   "prefixes": {
+    "A": "Amy went to look at the litter.",
+    "B": "Amy had walked down to the park. Amy went to look at the litter.",
+    "C": "Amy had driven out to her uncle's farm. Amy went to look at the litter."
+   },
+   "clues": [
+    "Crisp packets and drink cans had been left all over the grass.",
+    "The eight puppies were only two days old and still had their eyes closed."
+   ],
+   "donors": [
+    [
+     "The picnic area was covered in empty bottles and wrappers.",
+     "The council had put up signs asking people to use the bins."
+    ],
+    [
+     "The farm dog had given birth during the night.",
+     "The mother cat was curled up in a box with her newborn kittens."
+    ]
+   ],
+   "anchors": [
+    [
+     "Volunteers picked up litter from the beach after the festival.",
+     "There was litter everywhere after the concert, mostly cans and wrappers."
+    ],
+    [
+     "The cat had a litter of five kittens.",
+     "The farmer's sheepdog gave birth to a litter of six puppies."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of litter fits the passage best?",
+     "rubbish dropped in a public place",
+     "a group of newborn animals"
+    ],
+    [
+     "What is the litter here?",
+     "dropped rubbish",
+     "a set of young animals born together"
+    ]
+   ],
+   "senses": [
+    "rubbish dropped in a public place",
+    "a group of newborn animals"
+   ]
+  },
+  {
+   "word": "trailer",
+   "prefixes": {
+    "A": "Dan kept talking about the trailer.",
+    "B": "Dan had spent the weekend helping his brother move house. Dan kept talking about the trailer.",
+    "C": "Dan had spent the evening in front of his laptop. Dan kept talking about the trailer."
+   },
+   "clues": [
+    "His car had struggled to tow it up the steep hill with all the furniture inside.",
+    "It had shown just enough of the new film to make him want to see it."
+   ],
+   "donors": [
+    [
+     "They hitched the horse box to the back of the car.",
+     "The caravan was towed slowly along the coast road."
+    ],
+    [
+     "The cinema showed adverts for upcoming films before the main feature.",
+     "The studio had released a two-minute preview of the new film online."
+    ]
+   ],
+   "anchors": [
+    [
+     "They loaded the boat onto a trailer and towed it to the lake.",
+     "The trailer behind the tractor was full of hay."
+    ],
+    [
+     "The trailer for the new superhero film had millions of views.",
+     "We watched the trailer before deciding which film to see."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of trailer fits the passage best?",
+     "a vehicle pulled by a car",
+     "a short preview of a film"
+    ],
+    [
+     "What is the trailer here?",
+     "a towed wagon",
+     "an advert for a new film"
+    ]
+   ],
+   "senses": [
+    "a vehicle pulled by a car",
+    "a short preview of a film"
+   ]
+  },
+  {
+   "word": "vault",
+   "prefixes": {
+    "A": "Lucy could not stop thinking about the vault.",
+    "B": "Lucy had started a new job at the bank. Lucy could not stop thinking about the vault.",
+    "C": "Lucy had spent every evening that week in the gym. Lucy could not stop thinking about the vault."
+   },
+   "clues": [
+    "Only two people in the building knew the code to open its steel door.",
+    "She had over-rotated and landed badly on the mat in front of the judges."
+   ],
+   "donors": [
+    [
+     "The bank kept its gold bars deep underground.",
+     "The jewels were locked behind a thick steel door."
+    ],
+    [
+     "The gymnast sprinted down the runway towards the springboard.",
+     "She practised her handsprings until the coach was happy."
+    ]
+   ],
+   "anchors": [
+    [
+     "The robbers tunnelled into the bank's vault and stole the gold.",
+     "The jewels were stored in a vault under the building."
+    ],
+    [
+     "The gymnast scored highly for her vault in the final.",
+     "She landed her vault cleanly and saluted the judges."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of vault fits the passage best?",
+     "a secure room for valuables",
+     "a gymnastic jump"
+    ],
+    [
+     "What is the vault here?",
+     "a strongroom in a bank",
+     "a leap over the apparatus in gymnastics"
+    ]
+   ],
+   "senses": [
+    "a secure room for valuables",
+    "a gymnastic jump"
+   ]
+  },
+  {
+   "word": "quarry",
+   "prefixes": {
+    "A": "Will finally caught sight of the quarry.",
+    "B": "Will had followed the lorries up the hill road. Will finally caught sight of the quarry.",
+    "C": "Will had been waiting quietly since dawn. Will finally caught sight of the quarry."
+   },
+   "clues": [
+    "Huge blocks of grey stone were being cut from its walls.",
+    "The deer had stopped to drink at the stream, unaware of him."
+   ],
+   "donors": [
+    [
+     "The lorries carried crushed rock down from the hills.",
+     "Workers blasted the hillside to extract granite."
+    ],
+    [
+     "The hunter crouched silently in the long grass.",
+     "The hounds had picked up the scent of the fox."
+    ]
+   ],
+   "anchors": [
+    [
+     "Stone from the quarry was used to build the cathedral.",
+     "The old quarry had filled with water and become a lake."
+    ],
+    [
+     "The hawk circled above its quarry before diving.",
+     "The hunters followed their quarry deep into the forest."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of quarry fits the passage best?",
+     "a pit where stone is dug",
+     "an animal being hunted"
+    ],
+    [
+     "What is the quarry here?",
+     "an open pit for cutting stone",
+     "the prey of a hunter"
+    ]
+   ],
+   "senses": [
+    "a pit where stone is dug",
+    "an animal being hunted"
+   ]
+  },
+  {
+   "word": "digit",
+   "prefixes": {
+    "A": "Paul looked at the missing digit.",
+    "B": "Paul had always been careless with tools. Paul looked at the missing digit.",
+    "C": "Paul had always been careless with paperwork. Paul looked at the missing digit."
+   },
+   "clues": [
+    "He had lost the tip of his little finger to a circular saw years before.",
+    "Without it, the phone number on the form was one number short."
+   ],
+   "donors": [
+    [
+     "The doctor examined the bones in his hand.",
+     "She counted the toes on the newborn baby's foot."
+    ],
+    [
+     "The safe's combination was a long string of numbers.",
+     "He typed his PIN into the cash machine."
+    ]
+   ],
+   "anchors": [
+    [
+     "The frog has four digits on each front foot, and one digit is shorter than the rest.",
+     "He broke a digit on his left hand when he fell."
+    ],
+    [
+     "Enter the last digit of your account number.",
+     "The number 42 has two digits, and the first digit is 4."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of digit fits the passage best?",
+     "a finger or toe",
+     "a single number from 0 to 9"
+    ],
+    [
+     "What is the digit here?",
+     "a finger",
+     "a numeral"
+    ]
+   ],
+   "senses": [
+    "a finger or toe",
+    "a single number from 0 to 9"
+   ]
+  },
+  {
+   "word": "crown",
+   "prefixes": {
+    "A": "Ivy kept checking the new crown.",
+    "B": "Ivy had been rehearsing for the school play all week. Ivy kept checking the new crown.",
+    "C": "Ivy had been eating carefully all day. Ivy kept checking the new crown."
+   },
+   "clues": [
+    "The gold paint was peeling and the plastic jewels kept falling off before the show.",
+    "Her back tooth still felt sore where the dentist had fitted it."
+   ],
+   "donors": [
+    [
+     "The king sat on his throne in the great hall.",
+     "The queen's coronation was watched by millions."
+    ],
+    [
+     "Her back tooth had cracked when she bit on an olive stone.",
+     "The dentist had taken an impression of her teeth."
+    ]
+   ],
+   "anchors": [
+    [
+     "The queen wore a crown studded with diamonds.",
+     "The king's crown was kept in the tower."
+    ],
+    [
+     "The dentist fitted a porcelain crown over the broken tooth.",
+     "Her crown came loose when she bit into a toffee."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of crown fits the passage best?",
+     "a royal headdress",
+     "an artificial cover for a damaged tooth"
+    ],
+    [
+     "What is the crown here?",
+     "a jewelled circle worn by a monarch",
+     "a false top fitted over a tooth"
+    ]
+   ],
+   "senses": [
+    "a royal headdress",
+    "an artificial cover for a damaged tooth"
+   ]
+  },
+  {
+   "word": "shower",
+   "prefixes": {
+    "A": "Mark could hear the shower.",
+    "B": "Mark's flatmate always took ages in the morning. Mark could hear the shower.",
+    "C": "Mark looked out at the grey sky. Mark could hear the shower."
+   },
+   "clues": [
+    "His flatmate had been in the bathroom for twenty minutes, and the hot water was running out.",
+    "It drummed on the roof for a few minutes before the clouds passed."
+   ],
+   "donors": [
+    [
+     "The bathroom mirror was steamed up.",
+     "He grabbed a towel and the shampoo."
+    ],
+    [
+     "Dark clouds were gathering over the hills.",
+     "The forecast said rain would come and go all day."
+    ]
+   ],
+   "anchors": [
+    [
+     "She sang loudly in the shower every morning.",
+     "The shower in the hotel bathroom had great water pressure."
+    ],
+    [
+     "We sheltered under a tree during a heavy shower.",
+     "The forecast promised sunshine with the odd shower in the afternoon."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of shower fits the passage best?",
+     "a device for washing under spraying water",
+     "a short fall of rain"
+    ],
+    [
+     "What is the shower here?",
+     "a bathroom spray of water",
+     "a brief spell of rain"
+    ]
+   ],
+   "senses": [
+    "a device for washing under spraying water",
+    "a short fall of rain"
+   ]
+  },
+  {
+   "word": "wake",
+   "prefixes": {
+    "A": "Emma remembered the wake.",
+    "B": "Emma had worn her black coat that day. Emma remembered the wake.",
+    "C": "Emma had spent that summer on the lake. Emma remembered the wake."
+   },
+   "clues": [
+    "Everyone had shared stories about her grandfather over tea and sandwiches.",
+    "It had spread out behind the speedboat in a wide white V."
+   ],
+   "donors": [
+    [
+     "The funeral had been held in the village church.",
+     "The family gathered to remember their grandmother."
+    ],
+    [
+     "The ferry pulled away from the harbour.",
+     "A speedboat raced across the bay."
+    ]
+   ],
+   "anchors": [
+    [
+     "After the funeral, the family held a wake at the pub.",
+     "At the wake, old friends told stories about him."
+    ],
+    [
+     "The ferry left a long white wake behind it.",
+     "The small boat rocked in the wake of the speedboat."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of wake fits the passage best?",
+     "a gathering to mourn someone who has died",
+     "the trail of waves behind a boat"
+    ],
+    [
+     "What is the wake here?",
+     "a get-together after a funeral",
+     "the waves left by a moving boat"
+    ]
+   ],
+   "senses": [
+    "a gathering to mourn someone who has died",
+    "the trail of waves behind a boat"
+   ]
+  },
+  {
+   "word": "ward",
+   "prefixes": {
+    "A": "Clara worried about the ward.",
+    "B": "Clara had worked nights all month. Clara worried about the ward.",
+    "C": "Clara took her duties as a guardian seriously. Clara worried about the ward."
+   },
+   "clues": [
+    "Half the beds were empty, and the nurses had been sent to help elsewhere.",
+    "The orphaned boy had lived with her since his parents' death and was about to start school."
+   ],
+   "donors": [
+    [
+     "The hospital had opened a new wing for heart patients.",
+     "The nurses moved from bed to bed checking temperatures."
+    ],
+    [
+     "The court had made her the legal guardian of her late sister's son.",
+     "The orphan was placed in the care of his uncle."
+    ]
+   ],
+   "anchors": [
+    [
+     "The patient was moved to the children's ward after surgery.",
+     "Visiting hours on the ward end at eight."
+    ],
+    [
+     "The old lord raised his young ward as if she were his own daughter.",
+     "As her ward, the boy inherited the estate."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of ward fits the passage best?",
+     "a room in a hospital",
+     "a child cared for by a guardian"
+    ],
+    [
+     "What is the ward here?",
+     "a section of a hospital",
+     "a young person under someone's protection"
+    ]
+   ],
+   "senses": [
+    "a room in a hospital",
+    "a child cared for by a guardian"
+   ]
+  },
+  {
+   "word": "boot",
+   "prefixes": {
+    "A": "Jack struggled with the boot.",
+    "B": "Jack was getting ready to go out walking. Jack struggled with the boot.",
+    "C": "Jack was packing for the trip. Jack struggled with the boot."
+   },
+   "clues": [
+    "His foot was swollen, and the laces had knotted.",
+    "The suitcases were jammed so tightly that the lid would not shut."
+   ],
+   "donors": [
+    [
+     "He pulled on thick socks before the hike.",
+     "The muddy footpath went on for miles."
+    ],
+    [
+     "They loaded the suitcases into the back of the car.",
+     "The car park was full of people packing up after the trip."
+    ]
+   ],
+   "anchors": [
+    [
+     "He laced up his left boot and set off up the hill.",
+     "Her boot had a hole in the heel and let in water."
+    ],
+    [
+     "She put the shopping in the boot of the car.",
+     "The spare tyre is under the floor of the boot."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of boot fits the passage best?",
+     "a shoe that covers the ankle",
+     "the luggage space at the back of a car"
+    ],
+    [
+     "What is the boot here?",
+     "a piece of footwear",
+     "the car's storage compartment"
+    ]
+   ],
+   "senses": [
+    "a shoe that covers the ankle",
+    "the luggage space at the back of a car"
+   ]
+  },
+  {
+   "word": "bonnet",
+   "prefixes": {
+    "A": "Grace stared at the bonnet.",
+    "B": "Grace had been sorting through her grandmother's things. Grace stared at the bonnet.",
+    "C": "Grace had heard a strange rattle on the drive home. Grace stared at the bonnet."
+   },
+   "clues": [
+    "Its silk ribbons had faded, but the lace around its brim was still perfect.",
+    "Steam was pouring out from under it, and the engine had stopped."
+   ],
+   "donors": [
+    [
+     "The Victorian lady tied her hat ribbons under her chin.",
+     "The baby was dressed in a lace hat for the christening."
+    ],
+    [
+     "The car had broken down on the motorway.",
+     "The mechanic checked the oil and the engine."
+    ]
+   ],
+   "anchors": [
+    [
+     "The baby wore a white knitted bonnet.",
+     "In the old painting, she wears a straw bonnet tied with ribbon."
+    ],
+    [
+     "He lifted the bonnet to check the engine.",
+     "A bird left a mess on the car's bonnet."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of bonnet fits the passage best?",
+     "a hat tied under the chin",
+     "the hinged cover over a car's engine"
+    ],
+    [
+     "What is the bonnet here?",
+     "a kind of hat",
+     "the front lid of a car"
+    ]
+   ],
+   "senses": [
+    "a hat tied under the chin",
+    "the hinged cover over a car's engine"
+   ]
+  },
+  {
+   "word": "dummy",
+   "prefixes": {
+    "A": "Holly searched everywhere for the dummy.",
+    "B": "Holly had had a very long night. Holly searched everywhere for the dummy.",
+    "C": "Holly was running late for work at the shop. Holly searched everywhere for the dummy."
+   },
+   "clues": [
+    "Her son would not settle without something to suck.",
+    "It was needed for the shop window display of the new winter coats."
+   ],
+   "donors": [
+    [
+     "The baby was teething and would not stop crying.",
+     "She warmed a bottle of milk for the newborn."
+    ],
+    [
+     "The clothes shop was changing its window display.",
+     "The tailor pinned the jacket on the figure in the window."
+    ]
+   ],
+   "anchors": [
+    [
+     "The baby fell asleep with a dummy in his mouth.",
+     "She dropped the dummy and her mother rinsed it."
+    ],
+    [
+     "The shop dressed the dummy in a red evening gown.",
+     "The crash test used a dummy strapped into the driver's seat."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of dummy fits the passage best?",
+     "a rubber teat for a baby to suck",
+     "a model of a human figure"
+    ],
+    [
+     "What is the dummy here?",
+     "a baby's soother",
+     "a mannequin"
+    ]
+   ],
+   "senses": [
+    "a rubber teat for a baby to suck",
+    "a model of a human figure"
+   ]
+  },
+  {
+   "word": "skate",
+   "prefixes": {
+    "A": "Tom bought a skate.",
+    "B": "Tom was in town on Saturday morning with his friends. Tom bought a skate.",
+    "C": "Tom was planning a special dinner. Tom bought a skate."
+   },
+   "clues": [
+    "Its blade needed sharpening before he could go on the ice.",
+    "The fishmonger cut off its wings and wrapped them in paper for his dinner."
+   ],
+   "donors": [
+    [
+     "The frozen pond was full of people gliding around.",
+     "The rink opened at ten for the public session."
+    ],
+    [
+     "The fishmonger had fresh cod and plaice on ice.",
+     "The trawler had come back with a big catch."
+    ]
+   ],
+   "anchors": [
+    [
+     "He laced up his skate and stepped onto the ice.",
+     "The wheel came off her roller skate."
+    ],
+    [
+     "Skate wing with butter is a classic dish.",
+     "The skate is a flat fish related to the ray."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of skate fits the passage best?",
+     "a boot with a blade or wheels",
+     "a flat sea fish"
+    ],
+    [
+     "What is the skate here?",
+     "footwear for skating",
+     "a fish related to the ray"
+    ]
+   ],
+   "senses": [
+    "a boot with a blade or wheels",
+    "a flat sea fish"
+   ]
+  },
+  {
+   "word": "gag",
+   "prefixes": {
+    "A": "Ben could not forget the gag.",
+    "B": "Ben had been at a party last night. Ben could not forget the gag.",
+    "C": "Ben had been reading a crime novel. Ben could not forget the gag."
+   },
+   "clues": [
+    "The comedian's line about the vicar had made the whole room laugh.",
+    "The kidnappers had tied it so tightly that his mouth still hurt."
+   ],
+   "donors": [
+    [
+     "The comedian's show was full of funny one-liners.",
+     "Everyone laughed at the punchline."
+    ],
+    [
+     "The kidnappers tied the hostage to a chair.",
+     "The robbers taped the guard's mouth shut."
+    ]
+   ],
+   "anchors": [
+    [
+     "The comedian's best gag was about his mother-in-law.",
+     "It was a running gag in the sitcom."
+    ],
+    [
+     "The kidnappers put a gag in his mouth so he could not shout.",
+     "She pulled the gag from the hostage's mouth."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of gag fits the passage best?",
+     "a joke",
+     "a cloth tied over the mouth"
+    ],
+    [
+     "What is the gag here?",
+     "a funny line",
+     "something used to stop someone speaking"
+    ]
+   ],
+   "senses": [
+    "a joke",
+    "a cloth tied over the mouth"
+   ]
+  },
+  {
+   "word": "lime",
+   "prefixes": {
+    "A": "Lee went to buy the lime.",
+    "B": "Lee was out doing the food shopping. Lee went to buy the lime.",
+    "C": "Lee was working on the old garden wall. Lee went to buy the lime."
+   },
+   "clues": [
+    "He squeezed its juice over the fish tacos.",
+    "He mixed it with sand and water to make mortar for the old brick wall."
+   ],
+   "donors": [
+    [
+     "The cocktail recipe needed something sour.",
+     "She squeezed citrus juice over the fish."
+    ],
+    [
+     "The builders were repairing the old stone wall.",
+     "The farmer spread chalky powder on his fields."
+    ]
+   ],
+   "anchors": [
+    [
+     "She squeezed a lime over the tacos.",
+     "A slice of lime floated in his drink."
+    ],
+    [
+     "The farmer spread lime on the field to reduce the acid in the soil.",
+     "Old houses were built with lime mortar."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of lime fits the passage best?",
+     "a green citrus fruit",
+     "a white powder made from limestone"
+    ],
+    [
+     "What is the lime here?",
+     "a sour green fruit",
+     "a chalky mineral used in building"
+    ]
+   ],
+   "senses": [
+    "a green citrus fruit",
+    "a white powder made from limestone"
+   ]
+  },
+  {
+   "word": "perch",
+   "prefixes": {
+    "A": "Sara looked at the perch.",
+    "B": "Sara was sitting by the birdcage. Sara looked at the perch.",
+    "C": "Sara was sitting by the river. Sara looked at the perch."
+   },
+   "clues": [
+    "The parrot had been gnawing at it, and the wood was nearly split in two.",
+    "She had caught it with a worm on her hook, and it was still flapping on the bank."
+   ],
+   "donors": [
+    [
+     "The budgie hopped about in its cage.",
+     "The canary sat on a little wooden bar and sang."
+    ],
+    [
+     "She cast her line into the lake.",
+     "The anglers sat in a row along the canal."
+    ]
+   ],
+   "anchors": [
+    [
+     "The parrot sat on its perch and whistled.",
+     "The canary hopped from its perch to the floor of the cage."
+    ],
+    [
+     "He caught a perch in the river.",
+     "The perch has dark stripes and spiny fins."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of perch fits the passage best?",
+     "a bar or branch where a bird rests",
+     "a freshwater fish"
+    ],
+    [
+     "What is the perch here?",
+     "a place for a bird to sit",
+     "a striped river fish"
+    ]
+   ],
+   "senses": [
+    "a bar or branch where a bird rests",
+    "a freshwater fish"
+   ]
+  },
+  {
+   "word": "stake",
+   "prefixes": {
+    "A": "Nick thought about the stake.",
+    "B": "Nick had been working in the garden. Nick thought about the stake.",
+    "C": "Nick had been talking to his accountant. Nick thought about the stake."
+   },
+   "clues": [
+    "It had to be hammered deep into the ground to hold up the young tree.",
+    "He had put half his savings into the new company, and now it was worth very little."
+   ],
+   "donors": [
+    [
+     "The tomato plants needed something to lean against.",
+     "The fence posts had been hammered into the ground."
+    ],
+    [
+     "He had bought shares in the new company.",
+     "The gamblers placed their bets at the counter."
+    ]
+   ],
+   "anchors": [
+    [
+     "The gardener tied the sapling to a wooden stake.",
+     "They drove a stake into the ground to hold the tent rope."
+    ],
+    [
+     "She owns a large stake in the football club.",
+     "He doubled his stake at the races."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of stake fits the passage best?",
+     "a pointed wooden post",
+     "a share or amount bet"
+    ],
+    [
+     "What is the stake here?",
+     "a stick driven into the ground",
+     "money risked or invested"
+    ]
+   ],
+   "senses": [
+    "a pointed wooden post",
+    "a share or amount bet"
+   ]
+  },
+  {
+   "word": "tack",
+   "prefixes": {
+    "A": "Fiona checked the tack.",
+    "B": "Fiona was busy in the hallway. Fiona checked the tack.",
+    "C": "Fiona was getting ready for the show. Fiona checked the tack."
+   },
+   "clues": [
+    "One had fallen out, and the notice was hanging from the board by a single corner.",
+    "The saddle and bridle had to be cleaned before her pony's first competition."
+   ],
+   "donors": [
+    [
+     "The noticeboard was covered in posters.",
+     "He was fixing the carpet edge to the floor."
+    ],
+    [
+     "The horses were being groomed in the stables.",
+     "Her pony was ready for its first show."
+    ]
+   ],
+   "anchors": [
+    [
+     "She pressed a tack into the corkboard to hold the photo.",
+     "He trod on a tack and it stuck in his foot."
+    ],
+    [
+     "The groom cleaned the tack after every ride.",
+     "The tack room smelt of leather and saddle soap."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of tack fits the passage best?",
+     "a small sharp pin with a flat head",
+     "riding gear for a horse"
+    ],
+    [
+     "What is the tack here?",
+     "a short pin for fixing paper",
+     "a horse's saddle and bridle"
+    ]
+   ],
+   "senses": [
+    "a small sharp pin with a flat head",
+    "riding gear for a horse"
+   ]
+  },
+  {
+   "word": "vice",
+   "prefixes": {
+    "A": "Rob spoke about the vice.",
+    "B": "Rob had been to church that morning. Rob spoke about the vice.",
+    "C": "Rob had spent the morning in his workshop. Rob spoke about the vice."
+   },
+   "clues": [
+    "Gambling had cost him his marriage and most of his savings.",
+    "It held the piece of wood steady while he sawed it."
+   ],
+   "donors": [
+    [
+     "The preacher warned against greed and gluttony.",
+     "He had never managed to give up smoking."
+    ],
+    [
+     "The workshop bench was covered in tools.",
+     "He clamped the metal rod before cutting it."
+    ]
+   ],
+   "anchors": [
+    [
+     "Smoking was his only vice.",
+     "Greed is a vice, not a virtue."
+    ],
+    [
+     "He held the plank in a vice while he planed it.",
+     "The vice on the workbench gripped the metal rod."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of vice fits the passage best?",
+     "a bad habit or moral fault",
+     "a tool that grips objects firmly"
+    ],
+    [
+     "What is the vice here?",
+     "a wicked habit",
+     "a bench clamp"
+    ]
+   ],
+   "senses": [
+    "a bad habit or moral fault",
+    "a tool that grips objects firmly"
+   ]
+  },
+  {
+   "word": "kiwi",
+   "prefixes": {
+    "A": "Zara looked at the kiwi.",
+    "B": "Zara was in the kitchen. Zara looked at the kiwi.",
+    "C": "Zara was walking in the forest at night. Zara looked at the kiwi."
+   },
+   "clues": [
+    "She cut it in half and scooped out the green flesh with a spoon.",
+    "It was poking its long beak into the leaves, looking for worms."
+   ],
+   "donors": [
+    [
+     "The fruit bowl was full of bananas and oranges.",
+     "She chopped some fruit for breakfast."
+    ],
+    [
+     "The nature reserve protected rare birds that cannot fly.",
+     "The ranger led a night walk to see the native birds."
+    ]
+   ],
+   "anchors": [
+    [
+     "She sliced a kiwi into her fruit salad.",
+     "The kiwi had fuzzy brown skin and bright green flesh."
+    ],
+    [
+     "The kiwi is a flightless bird from New Zealand.",
+     "A kiwi uses its long beak to find worms."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of kiwi fits the passage best?",
+     "a fuzzy brown fruit",
+     "a flightless bird"
+    ],
+    [
+     "What is the kiwi here?",
+     "a green-fleshed fruit",
+     "a bird from New Zealand"
+    ]
+   ],
+   "senses": [
+    "a fuzzy brown fruit",
+    "a flightless bird"
+   ]
+  },
+  {
+   "word": "cracker",
+   "prefixes": {
+    "A": "Josh picked up a cracker.",
+    "B": "Josh was hungry. Josh picked up a cracker.",
+    "C": "Josh had just sat down to Christmas dinner. Josh picked up a cracker."
+   },
+   "clues": [
+    "He spread some cheese on it and ate it in one bite.",
+    "He and his sister pulled it, it went off with a bang, and a paper hat fell out."
+   ],
+   "donors": [
+    [
+     "The cheese board was set out on the table.",
+     "He was looking for something to eat with his soup."
+    ],
+    [
+     "The Christmas table was set with paper hats and party poppers.",
+     "Everyone was ready to pull the festive novelties."
+    ]
+   ],
+   "anchors": [
+    [
+     "She ate a cracker with a slice of cheese.",
+     "He crumbled a cracker into his soup."
+    ],
+    [
+     "They pulled a cracker and a paper hat fell out.",
+     "The Christmas cracker went off with a loud snap."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of cracker fits the passage best?",
+     "a thin dry biscuit",
+     "a paper tube that bangs when pulled"
+    ],
+    [
+     "What is the cracker here?",
+     "a crisp savoury biscuit",
+     "a party novelty that snaps"
+    ]
+   ],
+   "senses": [
+    "a thin dry biscuit",
+    "a paper tube that bangs when pulled"
+   ]
+  },
+  {
+   "word": "bun",
+   "prefixes": {
+    "A": "Molly was not happy with the bun.",
+    "B": "Molly had stopped at the bakery on the way. Molly was not happy with the bun.",
+    "C": "Molly was getting ready for her ballet lesson. Molly was not happy with the bun."
+   },
+   "clues": [
+    "It was stale, and the icing on top had gone hard.",
+    "Pins kept falling out, and loose hair hung down her neck."
+   ],
+   "donors": [
+    [
+     "The bakery window was full of fresh cakes.",
+     "She had a cup of tea and something sweet from the café."
+    ],
+    [
+     "She brushed her long hair and pinned it up.",
+     "The ballet teacher wanted everyone's hair off their necks."
+    ]
+   ],
+   "anchors": [
+    [
+     "She ate a currant bun with her tea.",
+     "The bakery sold an iced bun for a few pence."
+    ],
+    [
+     "She wore her hair in a neat bun.",
+     "The dancer pinned her bun tightly before the show."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of bun fits the passage best?",
+     "a small bread roll or cake",
+     "hair twisted into a knot"
+    ],
+    [
+     "What is the bun here?",
+     "a sweet roll",
+     "a hairstyle"
+    ]
+   ],
+   "senses": [
+    "a small bread roll or cake",
+    "hair twisted into a knot"
+   ]
+  },
+  {
+   "word": "speaker",
+   "prefixes": {
+    "A": "Alan was annoyed by the speaker.",
+    "B": "Alan had been setting up the sound system. Alan was annoyed by the speaker.",
+    "C": "Alan had come to the lecture to learn something. Alan was annoyed by the speaker."
+   },
+   "clues": [
+    "It crackled and buzzed whenever the music was turned up.",
+    "She talked for an hour without once looking up from her notes."
+   ],
+   "donors": [
+    [
+     "The stereo system was crackling.",
+     "He turned the music up loud."
+    ],
+    [
+     "The lecture hall was full of students.",
+     "The conference began with a long talk about climate."
+    ]
+   ],
+   "anchors": [
+    [
+     "Music blared from the speaker in the corner.",
+     "He connected his phone to the speaker."
+    ],
+    [
+     "The speaker thanked the audience for coming.",
+     "The guest speaker gave a talk on climate change."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of speaker fits the passage best?",
+     "a device that plays sound",
+     "a person giving a talk"
+    ],
+    [
+     "What is the speaker here?",
+     "a loudspeaker",
+     "someone making a speech"
+    ]
+   ],
+   "senses": [
+    "a device that plays sound",
+    "a person giving a talk"
+   ]
+  },
+  {
+   "word": "sling",
+   "prefixes": {
+    "A": "Sam showed everyone the sling.",
+    "B": "Sam had had a rough week. Sam showed everyone the sling.",
+    "C": "Sam had been playing at hunters in the woods. Sam showed everyone the sling."
+   },
+   "clues": [
+    "His broken arm rested in it, folded across his body.",
+    "He had made it from leather and string, and could hurl a stone across the field with it."
+   ],
+   "donors": [
+    [
+     "He had broken his wrist falling off his bike.",
+     "The nurse put a bandage on her injured shoulder."
+    ],
+    [
+     "David picked up five smooth stones from the stream.",
+     "The shepherd boy practised hitting targets with stones."
+    ]
+   ],
+   "anchors": [
+    [
+     "Her arm was in a sling after she broke her wrist.",
+     "The nurse fitted a sling to support his shoulder."
+    ],
+    [
+     "David killed Goliath with a stone from his sling.",
+     "The shepherd whirled the sling and let the stone fly."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of sling fits the passage best?",
+     "a cloth support for an injured arm",
+     "a strap for throwing stones"
+    ],
+    [
+     "What is the sling here?",
+     "a bandage that holds up an arm",
+     "a weapon that hurls stones"
+    ]
+   ],
+   "senses": [
+    "a cloth support for an injured arm",
+    "a strap for throwing stones"
+   ]
+  },
+  {
+   "word": "cutting",
+   "prefixes": {
+    "A": "Anna kept the cutting.",
+    "B": "Anna had brought a jar of water to the table. Anna kept the cutting.",
+    "C": "Anna had brought a pair of scissors and a scrapbook. Anna kept the cutting."
+   },
+   "clues": [
+    "In a glass of water on the windowsill, it had already grown tiny roots.",
+    "The yellowed newspaper article described her grandfather's war medal."
+   ],
+   "donors": [
+    [
+     "The geraniums in the greenhouse needed repotting.",
+     "She planted seeds in small pots on the windowsill."
+    ],
+    [
+     "The local newspaper had printed a story about her family.",
+     "She kept a scrapbook of articles from old newspapers."
+    ]
+   ],
+   "anchors": [
+    [
+     "She took a cutting from the rose bush and planted it.",
+     "The cutting rooted in a glass of water."
+    ],
+    [
+     "He kept a newspaper cutting about his first race.",
+     "The cutting from the local paper was framed on the wall."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of cutting fits the passage best?",
+     "a piece cut from a plant to grow",
+     "an article cut from a newspaper"
+    ],
+    [
+     "What is the cutting here?",
+     "a slip from a plant",
+     "a press clipping"
+    ]
+   ],
+   "senses": [
+    "a piece cut from a plant to grow",
+    "an article cut from a newspaper"
+   ]
+  },
+  {
+   "word": "marrow",
+   "prefixes": {
+    "A": "Sue talked about the marrow.",
+    "B": "Sue had spent the morning at the allotment. Sue talked about the marrow.",
+    "C": "Sue had spent the morning at the hospital. Sue talked about the marrow."
+   },
+   "clues": [
+    "It was the largest she had ever grown, and she planned to stuff it for dinner.",
+    "The doctors needed it from a donor whose tissue matched her brother's."
+   ],
+   "donors": [
+    [
+     "The allotment was full of courgettes and pumpkins.",
+     "She was weeding her vegetable patch."
+    ],
+    [
+     "Her brother needed a transplant to treat his leukaemia.",
+     "The doctors took a sample from inside the hip bone."
+    ]
+   ],
+   "anchors": [
+    [
+     "She stuffed a marrow with mince and baked it.",
+     "His marrow won first prize at the vegetable show."
+    ],
+    [
+     "Blood cells are made in the marrow inside our bones.",
+     "She donated marrow to help a child with leukaemia."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of marrow fits the passage best?",
+     "a large green vegetable",
+     "the soft tissue inside bones"
+    ],
+    [
+     "What is the marrow here?",
+     "a big garden vegetable like an overgrown courgette",
+     "the soft centre of a bone"
+    ]
+   ],
+   "senses": [
+    "a large green vegetable",
+    "the soft tissue inside bones"
+   ]
+  },
+  {
+   "word": "cobbler",
+   "prefixes": {
+    "A": "Jenny was thinking about the cobbler.",
+    "B": "Jenny was in town all morning. Jenny was thinking about the cobbler.",
+    "C": "Jenny was planning the Sunday lunch. Jenny was thinking about the cobbler."
+   },
+   "clues": [
+    "He had promised to have her shoes resoled by Friday.",
+    "The peaches had soaked into the crust as it baked."
+   ],
+   "donors": [
+    [
+     "Her favourite shoes had worn through at the heel.",
+     "The little shop in the high street repaired shoes and handbags."
+    ],
+    [
+     "The peaches were ripe and sweet.",
+     "The oven smelled of baked fruit and sugar."
+    ]
+   ],
+   "anchors": [
+    [
+     "The cobbler mended the worn heels of my shoes.",
+     "The village cobbler mended shoes in his little shop."
+    ],
+    [
+     "She baked a peach cobbler for dessert.",
+     "We had warm blackberry cobbler with cream."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of cobbler fits the passage best?",
+     "a person who mends shoes",
+     "a baked fruit pudding"
+    ],
+    [
+     "What is the cobbler here?",
+     "a shoe repairer",
+     "a fruit dessert with a crust"
+    ]
+   ],
+   "senses": [
+    "a person who mends shoes",
+    "a baked fruit pudding"
+   ]
+  },
+  {
+   "word": "conductor",
+   "prefixes": {
+    "A": "Kevin waited for the conductor.",
+    "B": "Kevin was sitting near the front of the hall. Kevin waited for the conductor.",
+    "C": "Kevin had his ticket ready. Kevin waited for the conductor."
+   },
+   "clues": [
+    "He raised his baton, and the violins began to play.",
+    "She came down the aisle of the train checking everyone's tickets."
+   ],
+   "donors": [
+    [
+     "The orchestra tuned their instruments.",
+     "The concert hall went quiet before the symphony."
+    ],
+    [
+     "The old bus rattled along the high street.",
+     "Passengers showed their tickets on the train."
+    ]
+   ],
+   "anchors": [
+    [
+     "The conductor raised her baton and the orchestra began.",
+     "The conductor bowed to the audience after the symphony."
+    ],
+    [
+     "The bus conductor punched our tickets.",
+     "The conductor walked down the train checking tickets."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of conductor fits the passage best?",
+     "a person who directs an orchestra",
+     "a person who collects fares on a bus or train"
+    ],
+    [
+     "What is the conductor here?",
+     "the leader of the musicians",
+     "a ticket inspector"
+    ]
+   ],
+   "senses": [
+    "a person who directs an orchestra",
+    "a person who collects fares on a bus or train"
+   ]
+  },
+  {
+   "word": "shingle",
+   "prefixes": {
+    "A": "Megan looked at the shingle.",
+    "B": "Megan had walked down to the sea after the storm. Megan looked at the shingle.",
+    "C": "Megan had climbed up to look at the gutter after the storm. Megan looked at the shingle."
+   },
+   "clues": [
+    "The waves rattled it back and forth along the shore.",
+    "The wind had torn it loose from the roof of the cottage."
+   ],
+   "donors": [
+    [
+     "The beach was covered in smooth pebbles.",
+     "Waves broke along the stony shore."
+    ],
+    [
+     "The roofer was replacing the old cedar tiles.",
+     "The storm had damaged the roof of the cottage."
+    ]
+   ],
+   "anchors": [
+    [
+     "The waves dragged the shingle down the beach.",
+     "We walked along the shingle, looking for fossils."
+    ],
+    [
+     "A shingle blew off the roof in the storm.",
+     "He nailed a new cedar shingle onto the roof."
+    ]
+   ],
+   "questions": [
+    [
+     "Which sense of shingle fits the passage best?",
+     "small pebbles on a beach",
+     "a flat tile on a roof"
+    ],
+    [
+     "What is the shingle here?",
+     "beach stones",
+     "a roofing tile"
+    ]
+   ],
+   "senses": [
+    "small pebbles on a beach",
+    "a flat tile on a roof"
+   ]
+  }
+ ]
+}
