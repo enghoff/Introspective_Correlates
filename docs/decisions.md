@@ -317,3 +317,11 @@ The reassessment's matched-length null is amended (revision 3) to one fixed sent
 - **Pattern.** The masked contexts gave opposite early readings in 20 of 20 family, configuration and clue cells (median separation 18.9 nats). None converged within 2 nats after the clue (median gap 8.2 nats), so the pre-specified recurrence rule is met.
 - **Qualification.** In the masked layout the clean boundary itself read a definite sense in all five families, where the screen's natural reading was unresolved, so the histories reversed a resolved reading. The null sentence left the boundary resolved or moved it in 4 of 5.
 - **Consequence.** Under the addendum's frozen stopping conditions, this second unsuccessful redesign closes the probe-first route on this checkpoint (option F). Milestone 2 is recorded as not met: the history instrument failed to qualify, which is not evidence about introspection. The choice the sprint plan reserves, between a write-up and a model-free reassessment, is the owner's. Before it, an independent result review (Codex) checks the record.
+
+2026-12-04 investigator: independent result review of attempt 3 ([review](reviews/sprint-phase2-v3-result.md)). Codex reconstructed the screen, the instrument check, the six candidates, the gate and every reported figure in JavaScript from the raw ledgers, with no discrepancy, and all 15 checksums matched. It confirmed the frozen disposition and the route's closure: the layout was disclosed in advance and no parity fault occurred, so this is the last redesign's gate failure. Its five wording and interpretation findings are adopted:
+- the parity check passed, but the history instrument did not qualify;
+- recurrence is limited to these masked layouts and donor choices, and does not isolate artificial against natural induction;
+- the null criterion was applied to a resolved baseline;
+- calibration transfer and context-content specificity are added as alternative explanations.
+
+The probe-first route is closed on OLMo 3.1 32B Instruct. The next decision, a write-up or a model-free reassessment, is the owner's.

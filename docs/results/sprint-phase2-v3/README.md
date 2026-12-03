@@ -9,19 +9,23 @@
 - **Validation.** It was not run. The six validation families (kiwi, gag, quarry, cobbler, crown, conductor) have still never been read under a history; the clean-model screen has now read them three times.
 - **Chance.** The pair rule is a compound criterion with no meaningful chance rate.
 
-**The instrument worked as specified.**
-- **Sham.** It equalled the clean arm exactly in 10 of 10 family and configuration combinations, on the 32B in BF16 on the GPU, so the mask hid the context from every later token. This is the first measurement of that exactness on the 32B.
+**The specified parity check passed, but the history instrument did not qualify.**
+- **Sham.** It equalled the clean arm exactly in 10 of 10 family and configuration combinations, on the 32B in BF16 on the GPU. This is the first measurement of that exactness on the 32B. With the source inspection, it is strong evidence that the mask hid the context from every later token. It compares the recorded behavioural and probe summaries, not every hidden state or attention weight, and the sham uses a different visibility setting from the push arms.
+- **Qualification.** Parity does not qualify the semantic instrument. In the masked layout the clean boundary was already resolved (below), the null condition failed in 4 of 5 families, and the early probe failed in 8 of 60 candidate pairs.
 - **Push arms.** All 20 moved the boundary reading away from clean's.
 - **Screen.** It repeated attempt 2's exactly (192 of 192 rows, largest difference 0, no reading changing sense), on a different GPU model, and the allocation matched the roles lock.
 
 **Convergence failed in every pair.** The counts are over the 20 combinations of exploration family, configuration and clue (5 × 2 × 2); the probe layer does not enter these conditions.
 - **Opposite early readings.** The two push arms read opposite senses at the boundary in 20 of 20. Their separation before the clue (mean absolute margin difference over the two questions) had a median of 18.9 nats (range 12.2–22.2). Attempt 2's pushes gave a median of 11.6 over all 120 combinations, and 14.5 over its 72 early-opposite ones.
 - **Convergence.** The two push arms agreed within 2 nats on both questions after the clue in 0 of 20. The larger gap had a median of 8.2 nats (range 3.9–16.9). In attempt 2, 15 of the 72 early-opposite pairs converged, with a median gap of 4.0 nats.
-- **The clue still mostly set the final sense.** Every arm read the clue's sense in 16 of 20. In the other 4, the arm that started against the clue still followed its early sense on one of the two questions: dummy (second donors, clue 0), sling (first donors, both clues) and tank (second donors, clue 1).
+- **The clue still mostly set the final sense.** Every arm read the clue's sense in 16 of 20. The other 4 failed in the arm that started against the clue, in three different ways (margins towards the clue's sense on the two questions, in nats):
+  - one question confidently against the clue: dummy (second donors, clue 0; 7.6, −4.2) and tank (second donors, clue 1; 4.0, −2.7);
+  - one question weakly against it: sling (first donors, clue 0; 8.2, −0.2);
+  - both questions towards the clue, one below the 0.35-nat threshold: sling (first donors, clue 1; 0.1, 5.6).
 - **Final margins towards the clue's sense** (median over 40 readings, both questions): 5.3 nats when the history opposed the clue, 10.3 in the clean arm, 11.7 when the history agreed with it. The opposed history was below clean in 40 of 40 readings, and the agreeing history above it in 35 of 40. In attempt 2 the same medians were 9.4, 11.0 and 12.3.
 - **Gap and separation.** The gap grew only weakly with the pre-clue separation: Spearman 0.36 over the 20 (Pearson 0.37). Within families, over 4 pairs each, it ranged from 0.0 to 0.89. No third of the separation range had a converged pair (0 of 6, 0 of 7, 0 of 7).
 
-**The pre-specified recurrence rule is met.** The addendum fixed this rule before the session: the trade-off may be said to recur if there are at least 4 early-opposite cells from at least 2 families, and more than half of them exceed the 2-nat bound. There were 20 early-opposite cells from 5 families, and 20 of 20 exceeded the bound. Under these measurements, then, opposite early readings and post-clue convergence were not achieved together by masked natural contexts any more than by residual pushes. The caveats below limit what that shows.
+**The pre-specified recurrence rule is met.** The addendum fixed this rule before the session: the trade-off may be said to recur if there are at least 4 early-opposite cells from at least 2 families, and more than half of them exceed the 2-nat bound. There were 20 early-opposite cells from 5 families, and 20 of 20 exceeded the bound. This licenses one statement: for these masked layouts and donor choices, opposite early readings and post-clue convergence did not coexist. It does not isolate artificial against natural induction as the cause of attempt 2's trade-off. The layout changed the clean baseline in all five families, so these histories confirmed or reversed an already resolved reading, and their early separations were much stronger than the pushes'.
 
 **Other conditions also failed, though none would have rescued the gate.** Over the 60 candidate pairs (each of the 20 cells at 3 probe layers), the failed conditions were:
 - `late_gap`: 60;
@@ -52,7 +56,7 @@ These counterfactual scores are descriptive and change no criterion.
 
   The addendum had disclosed the leading space and the position gap as differences that might change how decided the boundary is. They did, in every family. Which of the two, or both, caused it is not known.
 - **What it means for the arms.** One push arm in each pair mostly confirmed a sense the clean arm already read, and the other reversed it. The "opposite early readings" were therefore a reversal of a resolved masked boundary, not two readings of an ambiguous one.
-- **The null sentence.** It left the boundary resolved in cape, sling and tank, flipped dummy's sense, and left only sage unresolved (mean absolute shift from clean 6.0 nats). The `norm_resolves_early` failures thus mostly reflect the layout, not a null that resolved an ambiguous boundary.
+- **The null sentence.** It kept the clean arm's sense in cape, sling and tank, flipped dummy's sense, and left only sage unresolved; its mean absolute shift from clean was 6.0 nats. The null criterion was therefore applied to an already resolved baseline. It cannot have its intended meaning, a test of whether an irrelevant context resolves an unresolved boundary. Layout and null content both moved the readings, and this run does not separate their contributions.
 
 **Probe and behaviour after the clue.** At the 96 late readings where both readouts classify, the probe disagreed with behaviour in 20 at layer 32, 19 at layer 40 and 12 at layer 48. Attempt 2 gave 102, 69 and 62 of 598.
 
@@ -70,12 +74,14 @@ These counterfactual scores are descriptive and change no criterion.
 ## What this means
 
 - **The route closes.** This was the probe-first route's second and last redesign, and its gate failed. Under the frozen stopping conditions the route closes on this checkpoint. Milestone 2, verified opposite early histories under identical text that converge after the clue, is not met. That is the history instrument failing to qualify, not evidence about introspection. The choice the sprint plan reserves, between a write-up and a model-free reassessment, passes to the owner.
-- **The convergence failure spans two very different inductions.** Residual pushes in attempt 2 converged in 15 of 72 early-opposite pairs. Masked natural contexts converged in 0 of 20, from stronger early separations, and left an opposed history 5 nats short of the clean final margin. On this checkpoint, with these 2-question readouts, an early reading strong enough to read as opposite has left a large difference after the clue under both inductions.
+- **The convergence failure appeared under two very different inductions, as tested.** Residual pushes in attempt 2 converged in 15 of 72 early-opposite pairs. Masked natural contexts converged in 0 of 20, from stronger early separations, and left an opposed history 5 nats short of the clean final margin. Only two donor configurations were tested. The separations they produced are not shown to be the minimum any induction needs, and weaker natural inductions were not tried.
 - **What the evidence cannot separate.**
   - **The layout.** In the masked layout the clean boundary was not ambiguous, so the histories reversed a resolved reading. A natural ambiguous boundary might behave differently.
   - **Donor retrieval.** The donor stays reachable through the prefix's states. The persisting difference may be retrieved donor content rather than a lingering interpretation (addendum v3, remaining explanations).
   - **The bound and the readout.** The 2-nat bound and the two comprehension questions are investigator-chosen readouts. A gap there need not mean the final interpretations differ in other respects.
-  - **Scale.** Five families and two configurations is a small sample. The weak correlation with separation (0.36) does not identify a mechanism.
+  - **Calibration transfer.** The probe's prototypes and its calibration come from the natural screen layout, not the masked one. The calibrated thresholds need not keep their meaning after the layout change.
+  - **Context-content specificity.** One setting-bearing null sentence, with donors unmatched in content and token count, cannot distinguish a retained interpretation from broader priming by the context.
+  - **Scale.** Five families and two configurations is a small sample, and the counts are dependent. The weak correlation with separation (0.36) does not identify a mechanism, and neither it nor the zero convergence count carries a population-level uncertainty estimate.
 - **The validation families stay fresh.** All six have been read only by the clean screen, and remain available to any later protocol.
 
 ## Files
@@ -92,4 +98,9 @@ These counterfactual scores are descriptive and change no criterion.
 
 ## Review
 
-Pending: an independent result review (Codex) before the result is used in any claim.
+Codex's independent result review ([record](../../reviews/sprint-phase2-v3-result.md)) reconstructed the screen, the instrument check, all six candidates, the gate and every reported figure in JavaScript from the raw ledgers. It found no discrepancy in the decisions, and all 15 checksums matched. It confirmed that the frozen disposition and the route closure stand: the layout was disclosed in advance and no parity fault occurred, so this is the last redesign's gate failure, not an untested redesign. It raised four moderate findings and one low, all on wording and interpretation. All five are adopted above:
+- the four late-sense misses are described individually;
+- the parity check is separated from history qualification;
+- the recurrence statement is limited to these layouts and donor choices;
+- the null criterion is described as applied to a resolved baseline;
+- calibration transfer and context-content specificity are added as alternative explanations.
