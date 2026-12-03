@@ -85,6 +85,21 @@ def main():
         check("sweep_writes_every_arm", len(rows) == 10 and len(lines) == 10)
         table = ex.summarise(rows)
         check("summary_has_both_configurations", len(table) == 2 and all(len(t["pairs"]) == 2 for t in table))
+    import side_generated as sg
+    side = sg.Side(h)
+    with tempfile.TemporaryDirectory() as tmp:
+        ledger = Ledger(Path(tmp) / "side.jsonl")
+        sg.CLASS_MARGIN = -1e9  # a random model cannot class answers; force sense 0 to exercise every branch
+        rows = side.family(family, ledger)
+        r = [row["result"] for row in rows]
+        check("side_test_gives_one_same_and_one_changed_history", sorted(x["truth"] for x in r) == ["changed", "same"])
+        check("side_test_replay_is_identical", all(x["replay_identical"] for x in r))
+        check("side_test_scores_every_condition", all(set(x) >= {"self", "authored", "observer"} for x in r)
+              and all(len(x["self"]["by_rotation"]) == 3 for x in r))
+        summary = sg.summarise(rows)
+        check("side_test_summary", summary["used"] == 2 and summary["self"]["n_changed"] == 1)
+    check("auroc_reference_values", sg.auroc([2.0, 1.0], [0.0]) == 1.0 and sg.auroc([0.0], [0.0]) == 0.5
+          and sg.auroc([], [1.0]) is None)
     print(json.dumps({"passed": len(PASSED), "checks": PASSED}, indent=1))
 
 
