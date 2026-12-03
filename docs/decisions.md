@@ -283,3 +283,17 @@ Code and checks are as of 22a5454, with 104 Phase 2 and 27 harness checks, run b
 - **Disposition.** `exploration_gate_failed`. The best of 36 candidates qualified 2 of the 10 exploration pairs, where 8 were needed. Validation was not run, and the six validation families stay fresh.
 - **Cause.** Convergence after the clue was the largest bottleneck, though not the only one. Pushes strong enough to give opposite readings before the clue left a difference after it beyond the 2-nat bound. Of the 72 pairs with opposite early readings (out of 120 family, configuration and clue combinations), 15 converged. The clue set the final sense in 118 of 120. Omitting any single condition would not have passed the gate. The best scores out of 10 would have been 6 without the convergence bound, 5 without the norm control and 3 without the early probe. This is an operational trade-off under these measurements, not an identified mechanism. The wording was narrowed after the independent result review.
 - **Consequence.** Under the 4 December reassessment, this is the ambiguous-prefix selection route's first unsuccessful redesign. The next action is a model-free reassessment that considers a genuinely different route. The sprint's 17 December stop rule is unchanged.
+
+2026-12-04 investigator: route reassessment after Phase 2 attempt 2 ([reassessment](sprint-route-reassessment-v1.md), revision 2; [review](reviews/sprint-route-reassessment-v1.md)). Revision 1 recommended closing the probe-first route now. Codex did not support closing on its stated grounds, though it judged closing permissible as an opportunity-cost decision. It found four high and four moderate findings, and one low one. All nine are adopted:
+- the stop rule concerns history validation only;
+- the "root cause" was only a possible path;
+- the masked-context option was dismissed with a comparison that does not test it;
+- H2 was misread.
+
+Decision: the route's second and last redesign is one bounded feasibility test of masked natural histories, specified in the reassessment. The prefix is read after a donor sentence that sets one sense, and every later token is masked from that sentence. Everything else is unchanged from addendum v2:
+- the material, eligibility and allocation;
+- the pair rule, including the 2-nat bound;
+- the selection, the gate (8 of 10) and the validation bar;
+- the six fresh validation families.
+
+The test is implemented in an addendum v3 with its own Codex review before freeze. It runs in one session, with a $5 ceiling within the approved sprint cap, through the orchestrator. If the gate or validation fails, the route closes, and the choice the sprint plan reserves passes to the owner. A software-only probe on a tiny random model showed that the pinned OLMo 3 code honours a custom additive attention mask, and that masking a context from every later token reproduces a context-free run at shifted positions to within 2 × 10⁻⁶.
