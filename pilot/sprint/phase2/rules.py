@@ -1,4 +1,4 @@
-"""Phase 2 decision rules (docs/sprint-phase2-v1.md, revision 2), as pure functions of ledger rows so that every
+"""Phase 2 decision rules (docs/sprint-phase2-v1.md, revision 3), as pure functions of ledger rows so that every
 decision can be recomputed off the pod from the copied ledgers (adjudicate.py).
 
 Every trajectory carries the neutral sentence before the clue: the pre-clue boundary is prefix + NEUTRAL ("boundary"
@@ -187,7 +187,11 @@ def pair_outcomes(arms, layer, calibration):
         common.append("early_probe")
     if sh != cl:
         common.append("sham_inexact")
-    if sense(nm["preN"]["behaviour"]) is not None:
+    # the clean boundary is unresolved with adequate label mass (E3); the norm arm must be measurable there too and
+    # must not resolve it (review round 2, finding 4)
+    if any(b["label_mass"] < MIN_MASS for b in nm["preN"]["behaviour"]):
+        common.append("norm_early_label_mass")
+    elif sense(nm["preN"]["behaviour"]) is not None:
         common.append("norm_resolves_early")
     out = []
     for c in (0, 1):

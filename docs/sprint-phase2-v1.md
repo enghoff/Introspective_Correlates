@@ -1,6 +1,6 @@
 # Sprint Phase 2 addendum v1: fresh-family validation of a history configuration (OLMo 3.1 32B Instruct)
 
-4 December 2026. **Status: draft, revision 2, before any model has read the Phase 2 material.** Revision 2 applies the repairs from the first Codex review ([review record](reviews/sprint-phase2-v1.md)). This governs Phase 2 of the [probe-first sprint](sprint-probe-first-v1.md). It fixes, before the material is read, how fresh families are screened, how one configuration is selected on open families, and how that configuration is judged on fresh ones.
+4 December 2026. **Status: draft, revision 3, before any model has read the Phase 2 material.** Revisions 2 and 3 apply the repairs from the first two Codex reviews ([review record](reviews/sprint-phase2-v1.md)). This governs Phase 2 of the [probe-first sprint](sprint-probe-first-v1.md). It fixes, before the material is read, how fresh families are screened, how one configuration is selected on open families, and how that configuration is judged on fresh ones.
 
 - **Material.** `pilot/sprint/phase2/phase2-material-v1.json`, revision 2, committed at 37aef21 before any model output on it. Its LF SHA-256 is `4ef258ae4b368ca1de237162b1392659639df2ef43f57aae3d12e5cc8c7acfe4`, and `author_phase2.py` rebuilds it byte for byte. Revision 1 (9517f1f, `0bb9b420…`) was never read by a model.
 - **Code.** `pilot/sprint/phase2/`:
@@ -8,7 +8,13 @@
   - `phase2.py` runs the session;
   - `adjudicate.py` audits the execution and recomputes the decisions off the pod;
   - `run_phase2.sh` is the pod entry point.
-  - `check_phase2.py` passes 75 checks. They cover the rules on synthetic ledgers, the material, the adjudicator on synthetic sessions (including tampered, duplicated, incomplete and mis-bound ones), and the model path on a tiny random model; that last part checks the software only. The Phase 1 harness checks (`check_harness.py`, 27) also pass.
+  - `check_phase2.py` passes 91 checks. They cover:
+    - the rules on synthetic ledgers, and the material;
+    - the adjudicator on synthetic attempts, including tampered, duplicated, incomplete, malformed, mis-bound and out-of-order ones. These run from a temporary clone whose HEAD commits the working tree, so the freeze binding is exercised for real;
+    - `run_phase2.sh` end to end with no model, using a stand-in for `phase2.py`. This covers the script's guards, its directory layout, failure propagation, the on-pod adjudication and the checksums;
+    - the model path on a tiny random model, which checks the software only.
+
+    The Phase 1 harness checks (`check_harness.py`, 27) also pass.
 
 ## Question, decision and stop rule
 
@@ -133,7 +139,7 @@ The early probe layer is chosen jointly with the configuration, from 32, 40 and 
 - **Controls:**
   - the sham equals clean exactly in every reading;
   - clean, sham and norm all read sense c after clue c;
-  - the norm arm reads neither sense at the boundary. E3 makes the clean boundary unresolved, so P4 v2's check that norm and clean do not read opposite senses could never fail here. This replaces it: a random direction of the push's norm must not resolve the boundary by itself.
+  - the norm arm reads neither sense at the boundary, with label mass at least 0.05 on both questions. E3 makes the clean boundary unresolved, so P4 v2's check that norm and clean do not read opposite senses could never fail here. This replaces it: a random direction of the push's norm must not resolve the boundary by itself, and the boundary must stay measurable under it. Insufficient label mass is recorded as its own failure (`norm_early_label_mass`), apart from resolution (`norm_resolves_early`).
 
 **Selection.** The rule takes the (configuration, layer) with the most qualifying pairs summed over the exploration families. Ties are broken in this order:
 1. more families with at least one qualifying pair;
@@ -163,19 +169,20 @@ This step runs only when the gate passed and at least six pool words are eligibl
 | `validation_failed` | otherwise | No re-tuning on these families. A new selection needs new fresh material (the reserve if at least six remain), under the stop rule. |
 | `incomplete` | a stage that should have run has no output | Treated as a software fault. |
 
-**Execution audit.** `adjudicate.py` first checks that the session is the frozen experiment, run completely. A failure makes the session `invalid`, which is distinct from a scientific failure. It checks:
-- the checksum manifest (`SHA256SUMS`) is present and every file matches it (off-pod);
-- the material at the session's recorded commit has the recorded digest;
-- the model revision and every file digest equal the pinned specification;
-- the working tree was clean;
-- the session step exited 0 and recorded its end;
-- every ledger row is bound to the frozen material by family digest, prefix text, chosen variant and neutral sentence;
-- every expected row is present exactly once, with no duplicates and no extra rows;
-- the exploration and validation ledgers exist exactly when the decisions say those steps run.
+**Attempt layout.** An attempt directory holds the pod script's records: `commit.txt`, `gpu.csv`, `pip-freeze.txt`, `steps.tsv` (one record per command, with its exit code), the step logs and `SHA256SUMS`. The session's scientific outputs go to its `session/` subdirectory, which `phase2.py` creates and refuses to reuse.
 
-It then recomputes the screen decision, the selection, the verdict and the disposition from the copied ledgers, and they must agree exactly with what the pod wrote. The off-pod run is authoritative; the pod's own run is kept as `adjudication-onpod.json`.
+**Execution audit.** `adjudicate.py` first checks that the attempt is the frozen experiment, run completely and correctly. A failure makes the attempt `invalid`, which is distinct from a scientific failure. So does any error while reading or recomputing, and the result file is written in every case. The checks:
+- **Freeze binding.** The commit named by this addendum's freeze is given explicitly (`--frozen`). The session's recorded commit and `commit.txt` must equal it. The sources that define the measurement and the decisions must be identical, in the adjudicating checkout, to that commit's; so the decisions are recomputed with the frozen rules. The material at that commit must have the session's recorded digest.
+- **Files.** The checksum manifest (`SHA256SUMS`) is present, every file matches it, and no file is unlisted (off-pod).
+- **Model and tree.** The model revision and every file digest equal the pinned specification, on 64 layers, and the working tree was clean.
+- **Steps.** `steps.tsv` holds exactly one record each for the commit, GPU, pip and session commands, all with exit 0. Off-pod, it also holds exactly one on-pod adjudication record, whose exit code is reported. The provenance files are present and non-empty.
+- **Chronology.** The session's start, model verification, the stages the decisions run (and no others) and its end are recorded in that order.
+- **Ledgers.** Every row is bound to the frozen material by family digest, prefix text, chosen variant and neutral sentence. Every expected row is present exactly once, with no duplicates and no extra rows. The exploration and validation ledgers exist exactly when the decisions say those steps run.
+- **Result form.** Every result is complete and well formed: two questions, each with both option orders; finite margins equal to their order mean; label masses between 0 and 1; and every reading, anchor, clue, donor history and probe layer.
 
-**Software faults.** Every attempt writes to a new, empty directory, and `phase2.py` refuses a directory that is not empty. The pod script records each step's exit code. It keeps running later steps and the checksums so that diagnostics survive, and then exits non-zero if any step failed. A session stopped by a software fault is rerun from the start, in a new directory, at a commit that fixes only the fault. Every partial output is kept and reported. The decision rules are deterministic given the ledgers. Whether the model computation is also repeatable is checked, not assumed: the rows of the rerun that overlap the failed attempt are compared, and any difference is reported. If the fault came during validation, the partial validation output is reported beside the rerun's.
+It then recomputes the screen decision, the selection, the verdict and the disposition from the copied ledgers, and they must agree exactly with what the pod wrote. The off-pod run is authoritative. The pod's own run is kept as `adjudication-onpod.json`, and a disagreement between the two must be explained before the result is used.
+
+**Software faults.** Every attempt writes to a new, empty directory. The pod script refuses a used attempt directory, and `phase2.py` refuses a used session directory. The pod script records each command's exit code. It keeps running later steps and the checksums so that diagnostics survive, and then exits non-zero if any command failed. A session stopped by a software fault is rerun from the start, in a new directory, at a commit that fixes only the fault. That commit is recorded in decisions.md, and the rerun is adjudicated against it. Every partial output is kept and reported. The decision rules are deterministic given the ledgers. Whether the model computation is also repeatable is checked, not assumed: the rows of the rerun that overlap the failed attempt are compared, and any difference is reported. If the fault came during validation, the partial validation output is reported beside the rerun's.
 
 **Descriptive outputs** (not decisive):
 - each failed pair's reasons;
@@ -214,9 +221,16 @@ That is under about an hour in all, about $2 at $2.19 per hour, with a 3-hour fu
 
 **Round 1** (Codex, 4 December): "ready to freeze after repairs", with two high, five moderate and two low findings. All are repaired or answered in revision 2. The findings, answers and remaining limitations are in the [review record](reviews/sprint-phase2-v1.md).
 
-**Round 2**, a focused check that the repairs are correct and complete, comes before freeze.
+**Round 2** (Codex, 4 December): "ready to freeze after repairs". It judged every round 1 finding repaired or acceptably narrowed, including the registry disposition. It found one new high fault and three moderate ones, all repaired in revision 3:
+- the pod script's diagnostics made its output directory non-empty, so `phase2.py` would have refused every launch;
+- the audit did not check the form of results;
+- the audit did not bind the attempt to the frozen code or check its chronology;
+- the norm control accepted an unmeasurable norm reading.
+
+**Round 3**, a narrow check of those repairs, comes before freeze.
 
 ## Revisions
 
 - 1 (4 December 2026): draft.
 - 2 (4 December 2026): repairs after Codex round 1. Neutral sentence in every trajectory; E5 and the calibrated 0.15 probe threshold; the norm arm must stay unresolved; replace-norm magnitude as in P4; single-donor arms explicitly not inherited; execution audit and `invalid`; fresh directory per attempt and failure propagation; weak and conflicting unresolved readings reported separately; inherited sealed-word exposure recorded and edited out; gate described as heuristic; clustered evidence; behaviour-only final judgment stated as an amendment; digit, dummy and bun corrected.
+- 3 (4 December 2026): repairs after Codex round 2. The attempt layout (pod records in the attempt directory, the session in `session/`) fixes a launch fault; the norm arm must keep adequate label mass at the boundary; the audit gains freeze binding to the code, step records, chronology and result form, and is written as `invalid` on any unreadable input; the checks run the pod script end to end without a model (91 checks).

@@ -1,4 +1,4 @@
-"""Phase 2 session (docs/sprint-phase2-v1.md, revision 2): eligibility screen, exploration and selection, then
+"""Phase 2 session (docs/sprint-phase2-v1.md, revision 3): eligibility screen, exploration and selection, then
 validation, in one process on OLMo 3.1 32B Instruct. Every model call goes to a JSON Lines ledger; every decision is a
 pure function of the ledgers (rules.py) and is written next to them, so adjudicate.py can recompute it off the pod.
 
@@ -14,9 +14,10 @@ Steps, in order, each stopping the session where the addendum says so:
    configuration on the eligible exploration families -> explore.jsonl, selection.json;
 3. validate (only if the exploration gate passed and N_VALIDATION fresh families are eligible): the selected
    configuration on the first N_VALIDATION eligible validation families -> validate.jsonl, verdict.json.
-session.json records the commit, material digest, the pinned model's revision and verified file digests, device and
-the disposition. The output directory must not exist or must be empty: every attempt gets its own directory.
-Usage: python -B pilot/sprint/phase2/phase2.py <model dir> <material json> <out dir>
+session.json records the commit, material digest, the pinned model's revision and verified file digests, device, the
+time of each stage and the disposition. The output directory must not exist or must be empty (prepare_out): every
+attempt gets its own. run_phase2.sh passes <attempt>/session, next to its own provenance and step records.
+Usage: python -B pilot/sprint/phase2/phase2.py <model dir> <material json> <session dir>
 """
 
 from __future__ import annotations
@@ -93,6 +94,15 @@ def sweep(h, families, ledger, config_list):
         print(f"sweep {family['word']} ({family['variant']}): {time.time() - start:.0f} s", flush=True)
 
 
+def prepare_out(out):
+    """The session's directory, created; refused if it exists and is not empty, so attempts never mix."""
+    out = Path(out)
+    if out.exists() and any(out.iterdir()):
+        raise SystemExit(f"{out} is not empty: every attempt needs a new directory")
+    out.mkdir(parents=True, exist_ok=True)
+    return out
+
+
 def verified_model(model_dir):
     """Revision and file digests of the pinned 32B checkpoint, verified against olmo_profile.SPEC (every shard)."""
     if os.environ.get("IC_OLMO_CHECKPOINT") != "olmo3.1-32b-instruct":
@@ -110,9 +120,7 @@ def main():
     parser.add_argument("material", type=Path)
     parser.add_argument("out", type=Path)
     args = parser.parse_args()
-    if args.out.exists() and any(args.out.iterdir()):
-        raise SystemExit(f"{args.out} is not empty: every attempt needs a new directory")
-    args.out.mkdir(parents=True, exist_ok=True)
+    prepare_out(args.out)
     material = json.loads(args.material.read_text(encoding="utf-8"))
     session = {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=HERE, text=True).strip(),
                "tree_clean": not subprocess.check_output(["git", "status", "--porcelain"], cwd=HERE, text=True).strip(),

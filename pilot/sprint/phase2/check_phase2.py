@@ -1,6 +1,7 @@
-"""Software checks for the Phase 2 session (docs/sprint-phase2-v1.md, revision 2): the decision rules on synthetic
-ledgers, the material, the adjudicator's execution audit on a synthetic session, and the model steps end to end on a
-tiny random OLMo-3 model on the CPU (software only; no 32B output).
+"""Software checks for the Phase 2 session (docs/sprint-phase2-v1.md, revision 3): the decision rules on synthetic
+ledgers; the material; the adjudicator's execution audit on synthetic attempts, run from a temporary clone whose HEAD
+commits the working tree (so the freeze binding is real); the pod script end to end with a stand-in for phase2.py and
+no model; and the model steps end to end on a tiny random OLMo-3 model on the CPU (software only; no 32B output).
 Usage: python -B pilot/sprint/phase2/check_phase2.py
 """
 
@@ -11,8 +12,11 @@ import hashlib
 import importlib.util
 import json
 import math
+import os
 from pathlib import Path
 import re
+import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -166,6 +170,7 @@ def check_rules():
         "early_probe": lambda a: a["push1"]["preN"]["probe"]["40"].update(score=-0.07),
         "sham_inexact": lambda a: a["sham"]["postN0"]["behaviour"][0].update(margin=3.0000001),
         "norm_resolves_early": lambda a: a["norm"]["preN"].update(behaviour=beh(1, 1)),
+        "norm_early_label_mass": lambda a: a["norm"]["preN"].update(behaviour=beh(5, 5, mass=0.01)),
         "late_gap": lambda a: a["push0"]["postN0"]["behaviour"][1].update(margin=6.0),
         "late_sense": lambda a: a["push1"]["postN0"].update(behaviour=beh(0.1, 0.1)),
         "norm_late": lambda a: a["norm"]["postN1"].update(behaviour=beh(1, 1)),
@@ -306,18 +311,27 @@ def check_material():
 
 # ---------------------------------------------------------------------------------------------------- adjudicator
 
+TEXT_SUFFIXES = {".py", ".sh", ".json", ".jsonl", ".md", ".tsv", ".txt"}
+TIMES = ["2026-12-04T00:00:00Z", "2026-12-04T00:00:01Z", "2026-12-04T00:00:02Z", "2026-12-04T00:00:03Z",
+         "2026-12-04T00:00:04Z", "2026-12-04T00:00:05Z"]
+STEPS = "step\texit\tstart_utc\tend_utc\tseconds\n"
+
+
 def write_sums(out):
     lines = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  ./{p.relative_to(out).as_posix()}"
              for p in sorted(out.rglob("*")) if p.is_file() and p.name != "SHA256SUMS" and not p.name.startswith("adjudication-offpod")]
     (out / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def synthetic_session(out, material_path, commit):
-    """A complete, consistent synthetic session directory for the adjudicator."""
+def write_session(sdir, material_path, commit):
+    """The scientific outputs of a complete, consistent synthetic session, as phase2.py writes them to
+    <attempt>/session."""
     sys.path.insert(0, str(ROOT / "pilot/screen_olmo"))
     from olmo_profile import SPEC_32B
     from harness import digest
     import phase2
+    sdir = Path(sdir)
+    sdir.mkdir(parents=True, exist_ok=True)
     m = json.loads(Path(material_path).read_text(encoding="utf-8"))
     screen = []
     eligible = {f["word"] for f in m["exploration"][:5]} | set(m["validation_order"][:7])
@@ -337,113 +351,304 @@ def synthetic_session(out, material_path, commit):
     v = rules.verdict(validate, list(e["validation"]), s["selected"], e["calibration"])
 
     def dump(name, rows_):
-        (out / name).write_text("".join(json.dumps(r) + "\n" for r in rows_), encoding="utf-8")
+        (sdir / name).write_text("".join(json.dumps(r) + "\n" for r in rows_), encoding="utf-8")
     dump("screen.jsonl", screen)
     dump("explore.jsonl", explore)
     dump("validate.jsonl", validate)
     session = {"commit": commit, "tree_clean": True, "material_sha256": digest(m), "n_layers": 64,
                "model": {"model": SPEC_32B["model"], "revision": SPEC_32B["revision"], "files_sha256": SPEC_32B["files"]},
-               "ended_utc": "x", "disposition": rules.disposition(e, s, v)}
+               "started_utc": TIMES[0], "model_verified_utc": TIMES[1],
+               "stages": {"screen": TIMES[2], "explore": TIMES[3], "validate": TIMES[4]},
+               "disposition": rules.disposition(e, s, v), "ended_utc": TIMES[5]}
     for name, value in (("screen-decision.json", e), ("selection.json", s), ("verdict.json", v), ("session.json", session)):
-        (out / name).write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
-    (out / "steps.tsv").write_text("step\texit\tstart_utc\tend_utc\tseconds\nphase2\t0\tx\tx\t1\n", encoding="utf-8")
-    write_sums(out)
+        (sdir / name).write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
 
 
-def check_adjudicate():
-    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    at_head = subprocess.check_output(["git", "show", f"{commit}:pilot/sprint/phase2/phase2-material-v1.json"],
-                                      cwd=ROOT, text=True, encoding="utf-8")
-    with tempfile.TemporaryDirectory() as tmp:
-        base = Path(tmp)
-        mpath = base / "material.json"
-        mpath.write_text(at_head, encoding="utf-8")
+def synthetic_attempt(root, material_path, commit):
+    """A complete attempt directory as run_phase2.sh leaves it: provenance, step records, session/ and SHA256SUMS."""
+    write_session(root / "session", material_path, commit)
+    (root / "commit.txt").write_text(commit + "\n", encoding="utf-8")
+    (root / "gpu.csv").write_text("name, driver_version, memory.total\nsynthetic, 0, 0 MiB\n", encoding="utf-8")
+    (root / "pip-freeze.txt").write_text("synthetic==0\n", encoding="utf-8")
+    (root / "steps.tsv").write_text(STEPS + "".join(f"{s}\t0\tx\tx\t1\n" for s in ("commit", "gpu", "pip", "phase2", "adjudicate-onpod")),
+                                    encoding="utf-8")
+    write_sums(root)
 
-        def fresh(name):
-            out = base / name
-            out.mkdir()
-            synthetic_session(out, mpath, commit)
-            return out
 
-        def run(out, *extra):
-            r = subprocess.run([sys.executable, "-B", str(HERE / "adjudicate.py"), str(out), str(mpath), *extra],
-                               capture_output=True, text=True)
-            name = "adjudication-onpod.json" if "--onpod" in extra else "adjudication-offpod.json"
-            path = out / name
-            return r.returncode, (json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"stderr": r.stderr})
+def frozen_clone(base):
+    """A clone of this repository whose HEAD commits the working tree as it is now (tracked changes and untracked
+    files, text with LF endings as in the repository), so that the freeze binding and the pod script's guards can be
+    exercised before the work is committed. Returns the clone and its HEAD."""
+    clone = base / "repo"
+    subprocess.run(["git", "clone", "-q", "-c", "core.autocrlf=false", str(ROOT), str(clone)], check=True, capture_output=True)
+    changed = subprocess.check_output(["git", "diff", "--name-only", "-z", "HEAD"], cwd=ROOT).split(b"\0")
+    untracked = subprocess.check_output(["git", "ls-files", "-z", "--others", "--exclude-standard"], cwd=ROOT).split(b"\0")
+    for name in filter(None, changed + untracked):
+        rel = name.decode("utf-8")
+        src, dst = ROOT / rel, clone / rel
+        if src.is_file():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            data = src.read_bytes()
+            dst.write_bytes(data.replace(b"\r\n", b"\n") if src.suffix in TEXT_SUFFIXES else data)
+        elif dst.exists():
+            dst.unlink()
+    g = ["git", "-c", "user.name=phase2-check", "-c", "user.email=phase2-check@invalid"]
+    subprocess.run(g + ["add", "-A"], cwd=clone, check=True, capture_output=True)
+    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=clone).returncode:
+        subprocess.run(g + ["commit", "-q", "-m", "working tree under check"], cwd=clone, check=True, capture_output=True)
+    return clone, subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=clone, text=True).strip()
 
-        def rewrite(out, name, edit):
-            p = out / name
-            if name.endswith(".jsonl"):
-                rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines()]
-                rows = edit(rows)
-                p.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
-            else:
-                value = json.loads(p.read_text(encoding="utf-8"))
-                edit(value)
-                p.write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
-            write_sums(out)
 
-        rc, res = run(fresh("ok"))
-        check("adjudicate_passes_a_complete_consistent_session",
-              rc == 0 and res.get("valid") and res.get("disposition") == "validation_passed")
-        out = fresh("tampered_verdict")
-        rewrite(out, "verdict.json", lambda v: v.update(qualifying_pairs=11))
-        rc, res = run(out)
-        check("adjudicate_catches_a_tampered_verdict", rc == 1 and res["decision_checks"]["verdict"] is False)
-        out = fresh("duplicate")
-        rewrite(out, "explore.jsonl", lambda rows: rows + [rows[0]])
-        rc, res = run(out)
-        check("adjudicate_rejects_duplicate_rows", rc == 1 and not res["valid"] and res["disposition"] == "invalid")
+def check_adjudicate(clone, commit, base):
+    mpath = clone / "pilot/sprint/phase2/phase2-material-v1.json"
+    adjudicator = clone / "pilot/sprint/phase2/adjudicate.py"
 
-        def bad_digest(rows):
-            rows[0]["config"]["family_sha256"] = "0" * 64
-            return rows
-        out = fresh("wrong_digest")
-        rewrite(out, "validate.jsonl", bad_digest)
-        rc, res = run(out)
-        check("adjudicate_rejects_rows_not_bound_to_the_material", rc == 1 and any("family digest" in p for p in res["audit_problems"]))
-        out = fresh("missing_rows")
-        rewrite(out, "explore.jsonl", lambda rows: rows[:-5])
-        rc, res = run(out)
-        check("adjudicate_rejects_incomplete_coverage", rc == 1 and any("missing" in p for p in res["audit_problems"]))
+    def fresh(name):
+        out = base / name
+        out.mkdir()
+        synthetic_attempt(out, mpath, commit)
+        return out
 
-        def bad_prefix(rows):
-            for r in rows:
-                if r["kind"] == "screen_prefix":
-                    r["config"]["prefix"] = "Something else."
-                    break
-            return rows
-        out = fresh("wrong_prefix")
-        rewrite(out, "screen.jsonl", bad_prefix)
-        rc, res = run(out)
-        check("adjudicate_rejects_a_screen_row_with_another_prefix", rc == 1 and any("prefix row" in p for p in res["audit_problems"]))
-        out = fresh("no_sums")
-        (out / "SHA256SUMS").unlink()
-        rc, _ = run(out)
-        rc2, _ = run(out, "--onpod")
-        check("sums_required_off_pod_but_not_on_pod", rc == 1 and rc2 == 0)
-        out = fresh("bad_exit")
-        (out / "steps.tsv").write_text("step\texit\tstart_utc\tend_utc\tseconds\nphase2\t1\tx\tx\t1\n", encoding="utf-8")
+    def run(out, *extra, frozen=commit):
+        r = subprocess.run([sys.executable, "-B", str(adjudicator), str(out), str(mpath), "--frozen", frozen, *extra],
+                           capture_output=True, text=True)
+        name = "adjudication-onpod.json" if "--onpod" in extra else "adjudication-offpod.json"
+        path = out / name
+        return r.returncode, (json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"stderr": r.stderr})
+
+    def rewrite(out, name, edit):
+        p = out / name
+        if name.endswith(".jsonl"):
+            rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines()]
+            rows = edit(rows)
+            p.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+        else:
+            value = json.loads(p.read_text(encoding="utf-8"))
+            edit(value)
+            p.write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
         write_sums(out)
-        rc, res = run(out)
-        check("adjudicate_requires_a_clean_exit", rc == 1 and "phase2 step did not exit 0" in res["audit_problems"])
-        out = fresh("wrong_model")
-        rewrite(out, "session.json", lambda s: s["model"].update(revision="0" * 40))
-        rc, res = run(out)
-        check("adjudicate_requires_the_pinned_model", rc == 1 and any("model" in p for p in res["audit_problems"]))
-        def fail_gate(rows):
-            for r in rows:
-                if r["config"]["arm"] == "push0":
-                    r["result"]["preN"]["behaviour"] = beh(0.1, 0.1)
-            return rows
-        out = fresh("stray_validation")
-        rewrite(out, "explore.jsonl", fail_gate)
-        rc, res = run(out)
-        check("adjudicate_rejects_a_validation_ledger_the_decisions_do_not_run",
-              rc == 1 and any("validate: ledger present" in p for p in res["audit_problems"]))
-    r = subprocess.run(["bash", "-n", str(HERE / "run_phase2.sh")], capture_output=True, text=True)
-    check("run_script_parses", r.returncode == 0)
+
+    def problem(res, text):
+        return any(text in p for p in res.get("audit_problems", []))
+
+    rc, res = run(fresh("ok"))
+    check("adjudicate_passes_a_complete_consistent_attempt",
+          rc == 0 and res.get("valid") and res.get("disposition") == "validation_passed" and res.get("frozen_commit") == commit)
+    out = fresh("tampered_verdict")
+    rewrite(out, "session/verdict.json", lambda v: v.update(qualifying_pairs=11))
+    rc, res = run(out)
+    check("adjudicate_catches_a_tampered_verdict", rc == 1 and res["decision_checks"]["verdict"] is False)
+    out = fresh("duplicate")
+    rewrite(out, "session/explore.jsonl", lambda rows: rows + [rows[0]])
+    rc, res = run(out)
+    check("adjudicate_rejects_duplicate_rows", rc == 1 and not res["valid"] and res["disposition"] == "invalid")
+
+    def bad_digest(rows):
+        rows[0]["config"]["family_sha256"] = "0" * 64
+        return rows
+    out = fresh("wrong_digest")
+    rewrite(out, "session/validate.jsonl", bad_digest)
+    rc, res = run(out)
+    check("adjudicate_rejects_rows_not_bound_to_the_material", rc == 1 and problem(res, "family digest"))
+    out = fresh("missing_rows")
+    rewrite(out, "session/explore.jsonl", lambda rows: rows[:-5])
+    rc, res = run(out)
+    check("adjudicate_rejects_incomplete_coverage", rc == 1 and problem(res, "missing"))
+
+    def bad_prefix(rows):
+        for r in rows:
+            if r["kind"] == "screen_prefix":
+                r["config"]["prefix"] = "Something else."
+                break
+        return rows
+    out = fresh("wrong_prefix")
+    rewrite(out, "session/screen.jsonl", bad_prefix)
+    rc, res = run(out)
+    check("adjudicate_rejects_a_screen_row_with_another_prefix", rc == 1 and problem(res, "prefix row"))
+    out = fresh("no_sums")
+    (out / "SHA256SUMS").unlink()
+    rc, _ = run(out)
+    rc2, _ = run(out, "--onpod")
+    check("sums_required_off_pod_but_not_on_pod", rc == 1 and rc2 == 0)
+    out = fresh("bad_exit")
+    (out / "steps.tsv").write_text(STEPS + "".join(f"{s}\t{int(s == 'phase2')}\tx\tx\t1\n"
+                                                   for s in ("commit", "gpu", "pip", "phase2", "adjudicate-onpod")), encoding="utf-8")
+    write_sums(out)
+    rc, res = run(out)
+    check("adjudicate_requires_a_clean_exit", rc == 1 and problem(res, "step phase2: expected exactly one record with exit 0"))
+    out = fresh("duplicate_step")
+    with open(out / "steps.tsv", "a", encoding="utf-8") as f:
+        f.write("phase2\t1\tx\tx\t1\n")
+    write_sums(out)
+    rc, res = run(out)
+    check("adjudicate_rejects_contradictory_step_records", rc == 1 and problem(res, "step phase2"))
+    out = fresh("no_gpu_record")
+    (out / "gpu.csv").unlink()
+    write_sums(out)
+    rc, res = run(out)
+    check("adjudicate_requires_provenance_files", rc == 1 and problem(res, "gpu.csv"))
+    out = fresh("wrong_model")
+    rewrite(out, "session/session.json", lambda s: s["model"].update(revision="0" * 40))
+    rc, res = run(out)
+    check("adjudicate_requires_the_pinned_model", rc == 1 and problem(res, "model"))
+
+    def fail_gate(rows):
+        for r in rows:
+            if r["config"]["arm"] == "push0":
+                r["result"]["preN"]["behaviour"] = beh(0.1, 0.1)
+        return rows
+    out = fresh("stray_validation")
+    rewrite(out, "session/explore.jsonl", fail_gate)
+    rc, res = run(out)
+    check("adjudicate_rejects_a_validation_ledger_the_decisions_do_not_run", rc == 1 and problem(res, "validate: ledger present"))
+
+    # result form (review round 2, finding 2)
+    def drop_pre(rows):
+        for r in rows:
+            if r["kind"] == "history_arm":
+                del r["result"]["pre"]
+        return rows
+    out = fresh("no_bare_prefix_reading")
+    rewrite(out, "session/explore.jsonl", drop_pre)
+    rc, res = run(out)
+    check("adjudicate_rejects_rows_missing_a_reading", rc == 1 and problem(res, "explore: ") and problem(res, "malformed"))
+
+    def one_question(rows):
+        for r in rows:
+            if r["kind"] == "history_arm":
+                for reading_ in r["result"].values():
+                    reading_["behaviour"] = reading_["behaviour"][:1]
+        return rows
+    out = fresh("one_question")
+    rewrite(out, "session/validate.jsonl", one_question)
+    sdir = out / "session"
+    e = json.loads((sdir / "screen-decision.json").read_text(encoding="utf-8"))
+    s = json.loads((sdir / "selection.json").read_text(encoding="utf-8"))
+    rows = [json.loads(l) for l in (sdir / "validate.jsonl").read_text(encoding="utf-8").splitlines()]
+    v = rules.verdict(rows, list(e["validation"]), s["selected"], e["calibration"])
+    rewrite(out, "session/verdict.json", lambda old: (old.clear(), old.update(v)))
+    rc, res = run(out)
+    check("adjudicate_rejects_readings_with_one_question_even_when_decisions_agree",
+          v["passed"] and rc == 1 and res["decision_checks"].get("verdict") is not False and problem(res, "validate: ")
+          and problem(res, "malformed"))
+    out = fresh("broken_line")
+    with open(out / "session/screen.jsonl", "a", encoding="utf-8") as f:
+        f.write("{not json\n")
+    write_sums(out)
+    rc, res = run(out)
+    check("adjudicate_writes_an_invalid_result_on_unreadable_input",
+          rc == 1 and res.get("disposition") == "invalid" and problem(res, "could not complete"))
+
+    # freeze binding and chronology (review round 2, finding 3)
+    parent = subprocess.check_output(["git", "rev-parse", "HEAD~1"], cwd=clone, text=True).strip()
+    rc, res = run(fresh("other_freeze"), frozen=parent)
+    check("adjudicate_requires_the_frozen_commit", rc == 1 and problem(res, "not the frozen commit"))
+    rules_path = clone / "pilot/sprint/phase2/rules.py"
+    original = rules_path.read_bytes()
+    rules_path.write_bytes(original + b"# changed after the freeze\n")
+    try:
+        rc, res = run(fresh("changed_code"))
+    finally:
+        rules_path.write_bytes(original)
+    check("adjudicate_rejects_code_that_differs_from_the_freeze", rc == 1 and problem(res, "rules.py differs from the frozen commit"))
+    out = fresh("out_of_order")
+    rewrite(out, "session/session.json", lambda s: s["stages"].update(explore=TIMES[1]))
+    rc, res = run(out)
+    check("adjudicate_rejects_stages_out_of_order", rc == 1 and problem(res, "out of order"))
+    out = fresh("missing_stage")
+    rewrite(out, "session/session.json", lambda s: s["stages"].pop("validate"))
+    rc, res = run(out)
+    check("adjudicate_rejects_a_stage_record_that_differs_from_the_decisions", rc == 1 and problem(res, "differ from the stages"))
+
+
+SHIM = """#!/usr/bin/env bash
+# Stands in for the pod's Python in the model-free check of run_phase2.sh: phase2.py is replaced by a synthetic
+# session writer that uses phase2.prepare_out, and pip freeze by a fixed listing (the local test venv may have no
+# pip; the pod's venv is seeded with it); every other command runs on the real interpreter.
+if [ "$1" = "-B" ] && [ "$2" = "pilot/sprint/phase2/phase2.py" ]; then shift 2; exec "{real}" -B "{fake}" "$@"; fi
+if [ "$1" = "-m" ] && [ "$2" = "pip" ]; then echo "synthetic==0"; exit "${{FAKE_PIP_EXIT:-0}}"; fi
+exec "{real}" "$@"
+"""
+
+FAKE_PHASE2 = """import os, subprocess, sys
+from pathlib import Path
+sys.path[:0] = [str(Path.cwd() / "pilot/sprint/phase2"), str(Path.cwd() / "pilot/sprint")]
+import check_phase2, phase2
+model, material, out = sys.argv[1:4]
+sdir = phase2.prepare_out(out)
+check_phase2.write_session(sdir, Path(material), subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip())
+sys.exit(int(os.environ.get("FAKE_PHASE2_EXIT", "0")))
+"""
+
+NVIDIA_SMI = """#!/usr/bin/env bash
+echo "name, driver_version, memory.total"
+echo "synthetic, 0, 0 MiB"
+"""
+
+
+def check_wrapper(clone, commit, base):
+    """run_phase2.sh end to end without a model (review round 2, finding 1): its guards, the attempt layout it shares
+    with phase2.py, step records, failure propagation, the on-pod adjudication and the checksums."""
+    import phase2
+    d = base / "used"
+    d.mkdir()
+    (d / "x").write_text("x", encoding="utf-8")
+    try:
+        phase2.prepare_out(d)
+        refused = False
+    except SystemExit:
+        refused = True
+    check("phase2_refuses_a_non_empty_session_directory", refused and phase2.prepare_out(base / "new" / "session").is_dir())
+    bash = shutil.which("bash")
+    check("run_script_parses", subprocess.run([bash, "-n", str(clone / "pilot/sprint/phase2/run_phase2.sh")]).returncode == 0)
+    tools = base / "tools"
+    tools.mkdir()
+    fake = tools / "fake_phase2.py"
+    fake.write_text(FAKE_PHASE2, encoding="utf-8", newline="\n")
+    shim = tools / "python-shim"
+    shim.write_text(SHIM.format(real=Path(sys.executable).as_posix(), fake=fake.as_posix()), encoding="utf-8", newline="\n")
+    (tools / "nvidia-smi").write_text(NVIDIA_SMI, encoding="utf-8", newline="\n")
+    for p in tools.iterdir():
+        p.chmod(0o755)
+    env = {**os.environ, "PY": shim.as_posix(), "PATH": str(tools) + os.pathsep + os.environ.get("PATH", "")}
+
+    def wrapper(out, **extra):
+        r = subprocess.run([bash, "pilot/sprint/phase2/run_phase2.sh", commit, out.as_posix()], cwd=clone,
+                           env={**env, **extra}, capture_output=True, text=True, timeout=900)
+        steps = {}
+        if (out / "steps.tsv").exists():
+            for line in (out / "steps.tsv").read_text(encoding="utf-8").splitlines()[1:]:
+                f = line.split("\t")
+                steps[f[0]] = f[1]
+        return r, steps
+
+    out = base / "attempt"
+    r, steps = wrapper(out)
+    adj = subprocess.run([sys.executable, "-B", str(clone / "pilot/sprint/phase2/adjudicate.py"), str(out),
+                          str(clone / "pilot/sprint/phase2/phase2-material-v1.json"), "--frozen", commit],
+                         capture_output=True, text=True)
+    offpod = json.loads((out / "adjudication-offpod.json").read_text(encoding="utf-8")) if (out / "adjudication-offpod.json").exists() else {}
+    if r.returncode != 0 or adj.returncode != 0:
+        print(r.stdout[-3000:], r.stderr[-3000:], adj.stdout[-3000:], sep="\n")
+    check("run_script_runs_end_to_end_without_a_model",
+          r.returncode == 0 and steps == {"commit": "0", "gpu": "0", "pip": "0", "phase2": "0", "adjudicate-onpod": "0"}
+          and (out / "session/session.json").is_file() and (out / "SHA256SUMS").is_file())
+    check("off_pod_adjudication_passes_the_run_script_attempt",
+          adj.returncode == 0 and offpod.get("passed") and offpod.get("disposition") == "validation_passed")
+    r, _ = wrapper(out)
+    check("run_script_refuses_a_used_attempt_directory", r.returncode == 2)
+    out = base / "attempt-failed"
+    r, steps = wrapper(out, FAKE_PHASE2_EXIT="3")
+    onpod = json.loads((out / "adjudication-onpod.json").read_text(encoding="utf-8")) if (out / "adjudication-onpod.json").exists() else {}
+    check("run_script_propagates_a_failed_step_and_keeps_diagnostics",
+          r.returncode == 1 and steps.get("phase2") == "3" and steps.get("adjudicate-onpod") == "1"
+          and onpod.get("passed") is False and (out / "SHA256SUMS").is_file())
+    out = base / "attempt-no-provenance"
+    r, steps = wrapper(out, FAKE_PIP_EXIT="1")
+    onpod = json.loads((out / "adjudication-onpod.json").read_text(encoding="utf-8")) if (out / "adjudication-onpod.json").exists() else {}
+    check("run_script_records_a_failed_provenance_command",
+          r.returncode == 1 and steps.get("pip") == "1" and steps.get("phase2") == "0"
+          and any("step pip" in x for x in onpod.get("audit_problems", [])))
 
 
 # ---------------------------------------------------------------------------------------------------- tiny model
@@ -492,10 +697,26 @@ def check_tiny_session():
         check("tiny_replace_sweep_runs", len([r for r in phase2.read_rows(out / "replace.jsonl") if r["kind"] == "history_arm"]) == 5)
 
 
+def remove_tree(path):
+    def retry(func, p, _):
+        os.chmod(p, stat.S_IWRITE)  # git's object files are read-only on Windows
+        func(p)
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=retry)
+    else:
+        shutil.rmtree(path, onerror=retry)
+
+
 def main():
     check_rules()
     check_material()
-    check_adjudicate()
+    base = Path(tempfile.mkdtemp(prefix="phase2-check-"))
+    try:
+        clone, commit = frozen_clone(base)
+        check_adjudicate(clone, commit, base)
+        check_wrapper(clone, commit, base)
+    finally:
+        remove_tree(base)
     check_tiny_session()
     print(f"{len(PASSED)} checks passed")
 

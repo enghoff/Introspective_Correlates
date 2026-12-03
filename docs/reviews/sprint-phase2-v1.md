@@ -2,7 +2,7 @@
 
 Focused pre-freeze review of [sprint-phase2-v1.md](../sprint-phase2-v1.md), its code (`pilot/sprint/phase2/`) and its material, by Codex CLI (the project's default reviewer).
 
-## Attempt 1 (4 December 2026, 19:16Z): did not run
+## Attempt 1 (19:16Z on 3 December 2026; 4 December local time): did not run
 
 `codex exec` stopped before reviewing with "You've hit your usage limit ... try again at 12:55 AM" (19:25Z) and exit code 1; no output file was written. The review was retried after the stated reset rather than moved to the fallback reviewer, since the wait was about ten minutes.
 
@@ -31,7 +31,7 @@ Questions:
 Output: findings ranked by severity (high / moderate / low), each with the file and line or the section, the concrete failure, and the repair you recommend. End with one line: "ready to freeze", "ready to freeze after repairs", or "not ready".
 ```
 
-## Attempt 2 (4 December 2026, 19:27Z): round 1 output, verbatim
+## Attempt 2 (19:27Z on 3 December 2026; 4 December local time): round 1 output, verbatim
 
 `codex exec` (read-only instructions, workspace-write sandbox) on draft revision 1 (79bb406), exit code 0. Verdict: ready to freeze after repairs.
 
@@ -131,4 +131,113 @@ Every finding was accepted. The repairs are in code and material revision 2 (37a
 - the probe's null and broken controls are not repeated per family;
 - the material was written by one investigator on one day.
 
-Round 2, a focused check of the repairs, follows below when run.
+## Round 2 (19:44-19:55Z on 3 December 2026; 4 December local time): focused check of revision 2
+
+`codex exec` on draft revision 2 (code 37aef21, documents 5790105), exit code 0. Verdict: ready to freeze after repairs.
+
+### Prompt
+
+````text
+You are an independent reviewer for a research repository at d:/introspective-correlates (read AGENTS.md first). Do not modify any tracked file; write nothing except your answer.
+
+This is round 2: a focused check, before freeze, that the repairs to the sprint Phase 2 addendum are correct and complete. Your round 1 findings, verbatim, and the investigator's answer to each are in docs/reviews/sprint-phase2-v1.md. Revision 1 was commit 79bb406; the repairs are commits 37aef21 (code and material) and 5790105 (documents). `git diff 79bb406 5790105` shows everything that changed.
+
+Read:
+- docs/reviews/sprint-phase2-v1.md (your findings and the answers)
+- docs/sprint-phase2-v1.md (addendum, draft revision 2)
+- pilot/sprint/phase2/rules.py, phase2.py, adjudicate.py, run_phase2.sh, check_phase2.py, author_phase2.py, phase2-material-v1.json
+- pilot/sprint/explore_histories.py (family_rows with bridge=True; arms) and pilot/sprint/harness.py
+- docs/decisions.md (last two entries), docs/family-registry-v1.md (Retirements), docs/results/sprint-probe-first-v1/exploration-log.md (last entry)
+
+No model has read the Phase 2 material yet. The investigator reports 75 passing checks in check_phase2.py and 27 in check_harness.py (run with D:/ic-data/venv-olmo3/Scripts/python.exe; try it if you can, and say whether you could).
+
+Questions:
+1. Is each round 1 finding repaired, or answered acceptably where the investigator narrowed a claim instead? Say which, per finding.
+2. Did the repairs introduce new faults? In particular:
+   - Do the bridge trajectory's readings (preN, postN0, postN1) and the screen's boundary, post and donor-history readings measure the states the addendum says, with the neutral sentence present before every clue?
+   - Is E5's calibration (mid, half per layer from the four donor histories) computed and applied consistently in eligibility, pair_outcomes, selection and verdict? Can half be non-positive for an eligible family? Can calibration from validation families leak into selection?
+   - Is norm_resolves_early a sound control given E3, and is the replace-norm magnitude now P4's?
+   - Can the execution audit wrongly accept an incomplete or mis-bound session, or wrongly reject a valid one (for example through the SHA256SUMS listing, adjudication files written after the checksums, CRLF/LF differences in the material at the recorded commit, or the model digest comparison)?
+   - Does run_phase2.sh propagate failure correctly while keeping diagnostics?
+3. Is the registry disposition of the inherited sealed-word exposure (mint, boxer, page retired to development; builder output unedited) consistent with docs/family-registry-v1.md's own rules?
+4. Anything else that must change before freeze.
+
+Output: findings ranked by severity (high / moderate / low), each with the file and line or section, the concrete failure, and the repair you recommend. End with one line: "ready to freeze", "ready to freeze after repairs", or "not ready".
+````
+
+### Output, verbatim
+
+````text
+**Ready only after repairs.** The measurement-path repairs are substantially correct, but the wrapper currently prevents every launch, and the execution audit still accepts some incomplete or mis-bound records. These findings are from source inspection; I could not execute Python checks.
+
+1. **High — The wrapper makes its own output directory unacceptable to Phase 2.**  
+   **Files:** [run_phase2.sh:20](/D:/introspective-correlates/pilot/sprint/phase2/run_phase2.sh:20), [phase2.py:113](/D:/introspective-correlates/pilot/sprint/phase2/phase2.py:113).  
+   Before calling `phase2.py`, the wrapper creates `commit.txt`, `gpu.csv`, `pip-freeze.txt`, `steps.tsv` and, through redirection, `phase2.log` inside `OUT`. Phase 2 then refuses that non-empty directory. Every normal wrapper invocation therefore stops before model verification or screening.
+
+   **Repair:** Establish one attempt-directory contract shared by both programs. For example, keep wrapper diagnostics in the attempt root and give Phase 2 a new child directory. Preserve refusal to reuse scientific output. Add a model-free wrapper execution check; `bash -n` cannot detect this integration fault.
+
+2. **Moderate — Coverage checks count rows without establishing complete measurements.**  
+   **Files:** [adjudicate.py:68](/D:/introspective-correlates/pilot/sprint/phase2/adjudicate.py:68), [rules.py:30](/D:/introspective-correlates/pilot/sprint/phase2/rules.py:30).  
+   The audit validates row keys and metadata, but not result shapes. A ledger containing only one comprehension question per reading can still satisfy `sense`, eligibility, convergence and verdict after its decision files are recomputed. Deleting the descriptive `pre` reading from every history arm also escapes the audit. Thus complete row coverage does not establish execution of the specified measurements.
+
+   Some malformed or missing artifacts instead raise exceptions during reduction or loading, bypassing the promised `invalid` adjudication artifact.
+
+   **Repair:** Validate result schemas before reduction: exactly two questions and option orders, expected anchors/donors/clues, all required readings and probe layers, finite numeric values and valid masses. Convert malformed or missing inputs into explicit audit failures. Add corruptions that preserve row keys while dropping measurements.
+
+3. **Moderate — The audit does not bind execution to the frozen code or establish stage chronology.**  
+   **File:** [adjudicate.py:118](/D:/introspective-correlates/pilot/sprint/phase2/adjudicate.py:118), execution/session checks.  
+   `git show` retrieves only the material. The adjudicator imports its current local implementation and accepts any recorded commit containing matching material. It does not compare that commit with an independently supplied freeze identity or verify the relevant executable sources against it.
+
+   Likewise, any `phase2	0` entry satisfies the exit check, even alongside contradictory duplicate entries. `session["stages"]` and timestamp ordering are not checked. Presence of the expected ledgers establishes stage coverage, not their recorded execution order.
+
+   **Repair:** Supply the expected freeze identity, verify the relevant source identities, require exactly one terminal Phase 2 step record, and validate stage presence and chronological consistency. Keep authorized fault-repair attempts separately bound to their respective commits.
+
+4. **Moderate — An unusable early norm readout passes the new control.**  
+   **File:** [rules.py:190](/D:/introspective-correlates/pilot/sprint/phase2/rules.py:190), `norm_resolves_early`.  
+   The control is now non-vacuous, but `sense(...) is None` includes insufficient label mass. For example, norm margins `[5, 5]` with mass `0.01` pass this early control, provided later readings pass. E3 excludes that situation for clean prefixes by requiring adequate mass. The norm control therefore conflates unresolved meaning with failure of the measurement.
+
+   **Repair:** Require the norm boundary’s two label masses to meet `MIN_MASS`, in addition to remaining unresolved. Record insufficient mass as a separate control failure.
+
+Round 1 disposition, per finding:
+
+| Finding | Round 2 assessment |
+|---|---|
+| **1. Different boundaries** | **Repaired.** `preN` is prefix + neutral sentence; `postN0/1` append clues there. Screen boundary, post and donor-history passages use the same construction. |
+| **2. Probe qualification/threshold** | **Acceptable for the narrowed operational claim.** E5 supplies boundary qualification and a declared scale. Eligibility, pair scoring, selection and verdict consistently use the chosen variant’s per-layer calibration. For finite, correctly shaped scores, strict separation implies `half > 0`. Selection looks up calibration only for exploration words; I found no validation-calibration leakage into configuration selection. Donor-content decoding remains a stated limitation. |
+| **3. Controls** | **Partly repaired, partly acceptably narrowed.** Withdrawal of individual-donor inheritance is explicit; replacement norm now averages both displacement magnitudes, as P4 specifies. The unresolved-norm criterion has the remaining gap in finding 4 above. |
+| **4. Adjudication** | **Partly repaired.** Duplicate detection, row binding and stage coverage are materially improved. Findings 2–3 above remain. |
+| **5. Recovery/failure propagation** | **Partly repaired.** Python/adjudication failures now set the final non-zero status while diagnostics and checksums continue. The fresh-directory implementation introduces finding 1 above. Initial provenance-command failures are still unchecked; include those in the wrapper’s failure accounting. |
+| **6. Conflicting readings** | **Acceptably answered by narrowing.** Weak/conflicting classes are recorded, and deeper ambiguity is no longer claimed. |
+| **7. Sealed-word exposure** | **Repaired and consistently dispositioned.** Retiring mint, boxer and page to development while preserving the builder output follows the registry’s explicit retirement rules. No discretionary replacements are claimed. |
+| **8. Overstated rationale/convergence** | **Repaired.** The gate is heuristic, evidence is clustered, behaviour-only final judgment is explicit, and the two-nat bound is confined to the specified readout. |
+| **9. Material details** | **Repaired.** The digit, dummy and bun edits address the identified mismatches. |
+
+I found no additional defect in the normal `SHA256SUMS` listing/parser combination. The default off-pod adjudication filename is exempted from unlisted-file rejection, so writing it after checksums is supported. Material comparison hashes parsed JSON, so ordinary CRLF/LF differences do not cause rejection. `model_files(..., require_weights=True)` returns the filename-to-digest mapping compared with `SPEC_32B["files"]`; that comparison is consistent.
+
+I tried `D:/ic-data/venv-olmo3/Scripts/python.exe -B`. It failed before running checks with `No Python at ...PythonSoftwareFoundation.Python.3.12...\python.exe`. I therefore could not independently confirm the reported 75 Phase 2 or 27 harness checks. I wrote no files.
+
+ready to freeze after repairs
+````
+
+## Investigator's answers to round 2 (4 December 2026)
+
+All four findings were accepted and repaired in revision 3. Codex again could not run Python: the venv's base interpreter, a Microsoft Store Python, is not reachable from its sandbox. The investigator ran the checks: `check_phase2.py` passes 91, up from 75, and `check_harness.py` 27.
+
+1. **The pod script's diagnostics made the session directory non-empty (high). Repaired.** The fault was real: every launch would have stopped before model verification. The attempt directory now holds only the pod script's records (`commit.txt`, `gpu.csv`, `pip-freeze.txt`, `steps.tsv`, logs, `SHA256SUMS`). The session writes to `<attempt>/session`, which `phase2.prepare_out` creates and refuses to reuse. The pod script still refuses a used attempt directory. A new check runs the real `run_phase2.sh` end to end without a model: a shim replaces the session with a synthetic one written through `phase2.prepare_out`, and stands in for `nvidia-smi` and `pip freeze`. The check runs in a temporary clone whose HEAD commits the working tree, and an off-pod adjudication of the resulting attempt must pass. Further checks cover a refused used directory, a failed session step (exit propagated, on-pod adjudication failed, checksums still written) and a failed provenance command. That last case is now recorded in `steps.tsv` like every other command. Codex's remark under round 1 finding 5 about unchecked provenance commands is resolved by this.
+2. **Coverage without measurement form (moderate). Repaired.** The audit validates every result before reduction:
+   - two questions, each with both option orders;
+   - finite margins equal to their order mean, and label masses in [0, 1];
+   - every reading (`pre`, `preN`, `postN0`, `postN1`), anchor, clue and donor history;
+   - exactly the recorded probe layers, which must equal `probe_layers(64)`.
+
+   Decisions are recomputed only from well-formed ledgers. The whole adjudication runs inside a handler, so unreadable or malformed input yields an `invalid` result file instead of an exception. New checks drop the bare-prefix reading from every history row, and cut every validation reading to one question while rewriting a consistent verdict; both are rejected. A broken ledger line gives an `invalid` result file.
+3. **No binding to the frozen code; no chronology (moderate). Repaired.** The adjudicator now requires `--frozen <commit>`:
+   - the session's commit and `commit.txt` must equal it;
+   - eight source files must be identical, after line-ending normalisation, in the adjudicating checkout and at that commit (`rules.py`, `phase2.py`, `adjudicate.py`, `run_phase2.sh`, `harness.py`, `explore_histories.py`, `olmo_profile.py`, `run_screen_olmo.py`);
+   - `steps.tsv` must hold exactly one record each for `commit`, `gpu`, `pip` and `phase2`, all with exit 0. Off-pod it must also hold exactly one `adjudicate-onpod` record, whose exit is reported. Unknown steps are rejected;
+   - the session's start, model verification, stages and end must be well formed and nondecreasing, with exactly the stages the decisions run.
+
+   New checks cover another freeze commit, a changed `rules.py`, contradictory step records, a missing provenance file, stages out of order and a missing stage. A fault-repair attempt is adjudicated against its own repair commit, which is recorded in decisions.md.
+4. **An unmeasurable norm reading passed (moderate). Repaired.** At the boundary the norm arm must now have label mass ≥ 0.05 on both questions, recorded as `norm_early_label_mass` and kept apart from `norm_resolves_early`. A new rule check covers margins of 5 nats with mass 0.01.
+
+Round 3, a narrow check of these repairs, follows.
