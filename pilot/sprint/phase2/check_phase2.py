@@ -295,9 +295,51 @@ def check_tiny_session():
         check("tiny_sham_equals_clean", all(s["result"] == clean[0]["result"] for s in sham))
 
 
+def check_adjudicate():
+    import subprocess
+    m = json.loads(MATERIAL.read_text(encoding="utf-8"))
+    from harness import digest
+    configs = rules.configurations(64)
+    ex = ["drill", "tablet", "kite", "gum"]
+    screen = []
+    for w in ex:
+        screen += screen_rows("exploration", w, variants=AMB)
+    for w in m["validation_order"][:7]:
+        screen += screen_rows("validation_pool", w, variants=AMB)
+    explore = [r for w in ex for r in history_rows(w, configs[1], good_arms())]
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp)
+        def dump(name, rows_):
+            (out / name).write_text("".join(json.dumps(r) + "\n" for r in rows_), encoding="utf-8")
+        dump("screen.jsonl", screen)
+        dump("explore.jsonl", explore)
+        e = rules.eligibility(screen, m["validation_order"], 64)
+        s = rules.selection(explore, sorted(e["exploration"]), 64)
+        validate = [r for w in e["validation"] for r in history_rows(w, s["selected"]["config"], good_arms())]
+        dump("validate.jsonl", validate)
+        v = rules.verdict(validate, list(e["validation"]), s["selected"])
+        for name, value in (("screen-decision.json", e), ("selection.json", s), ("verdict.json", v),
+                            ("session.json", {"commit": "x", "material_sha256": digest(m), "n_layers": 64,
+                                              "disposition": rules.disposition(e, s, v)})):
+            (out / name).write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
+        run = lambda: subprocess.run([sys.executable, "-B", str(HERE / "adjudicate.py"), str(out), str(MATERIAL)],
+                                     capture_output=True, text=True)
+        r = run()
+        result = json.loads((out / "adjudication-offpod.json").read_text(encoding="utf-8"))
+        check("adjudicate_agrees_on_a_consistent_session", r.returncode == 0 and result["disposition"] == "validation_passed")
+        v["qualifying_pairs"] = 11
+        (out / "verdict.json").write_text(json.dumps(v, indent=1) + "\n", encoding="utf-8")
+        r = run()
+        result = json.loads((out / "adjudication-offpod.json").read_text(encoding="utf-8"))
+        check("adjudicate_catches_a_tampered_verdict", r.returncode == 1 and result["checks"]["verdict"] is False)
+    r = subprocess.run(["bash", "-n", str(HERE / "run_phase2.sh")], capture_output=True, text=True)
+    check("run_script_parses", r.returncode == 0)
+
+
 def main():
     check_rules()
     check_material()
+    check_adjudicate()
     check_tiny_session()
     print(f"{len(PASSED)} checks passed")
 

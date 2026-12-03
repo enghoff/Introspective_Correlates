@@ -3,8 +3,9 @@ selection and the verdict from the copied ledgers with rules.py, and compare the
 
 Checks: SHA256SUMS verify; the material in the repository at the session's commit has the recorded digest; every
 recomputed decision equals the one written on the pod (exact JSON equality after a round trip); the recomputed
-disposition equals session.json's. Writes adjudication.json beside the session files and exits 1 on any mismatch.
-Usage: python -B pilot/sprint/phase2/adjudicate.py <session dir> <material json>
+disposition equals session.json's. Writes <name> (default adjudication-offpod.json; the pod writes
+adjudication-onpod.json before SHA256SUMS) beside the session files and exits 1 on any mismatch.
+Usage: python -B pilot/sprint/phase2/adjudicate.py <session dir> <material json> [<name>]
 """
 
 from __future__ import annotations
@@ -66,7 +67,8 @@ def main():
     checks["disposition"] = disposition == session.get("disposition")
     result = {"session_commit": session["commit"], "disposition": disposition, "checks": checks,
               "passed": all(v is not False for v in checks.values())}
-    (out / "adjudication.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
+    name = sys.argv[3] if len(sys.argv) > 3 else "adjudication-offpod.json"
+    (out / name).write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(result, indent=1))
     sys.exit(0 if result["passed"] else 1)
 
