@@ -22,4 +22,4 @@ The aim is to establish whether model self-reports causally track independently 
 
 Use the repository skills under .agents/skills/ for measurement, research review, and survey. CLAUDE.md points here. No Perception machine, credential, spending allowance, gate or dataset access is inherited automatically. Use free/local compute initially, estimate paid work from measured throughput and obtain approval for the spending. Never store credentials.
 
-Record completed work in git with a clear commit. Keep current status and next action in docs/plan.md, and owner decisions in docs/decisions.md.
+Record completed work in git with a clear commit, and push every commit to origin straight after making it (standing owner rule, 4 December 2026). Keep current status and next action in docs/plan.md, and owner decisions in docs/decisions.md.
