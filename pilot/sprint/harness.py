@@ -19,6 +19,7 @@ from __future__ import annotations
 from contextlib import ExitStack
 import hashlib
 import json
+import os
 import math
 from pathlib import Path
 import time
@@ -59,8 +60,10 @@ class Harness:
         self.device = next(model.parameters()).device
 
     @classmethod
-    def load(cls, model_dir, device="cuda", dtype=torch.bfloat16, attn="eager"):
+    def load(cls, model_dir, device=None, dtype=torch.bfloat16, attn="eager"):
+        """device defaults to IC_SPRINT_DEVICE, else cuda (the CPU is for local smoke tests only)."""
         from transformers import AutoModelForCausalLM, AutoTokenizer
+        device = device or os.environ.get("IC_SPRINT_DEVICE", "cuda")
         tok = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
         model = AutoModelForCausalLM.from_pretrained(model_dir, torch_dtype=dtype, attn_implementation=attn,
                                                      local_files_only=True, use_safetensors=True).to(device)
