@@ -297,3 +297,15 @@ Decision: the route's second and last redesign is one bounded feasibility test o
 - the six fresh validation families.
 
 The test is implemented in an addendum v3 with its own Codex review before freeze. It runs in one session, with a $5 ceiling within the approved sprint cap, through the orchestrator. If the gate or validation fails, the route closes, and the choice the sprint plan reserves passes to the owner. A software-only probe on a tiny random model showed that the pinned OLMo 3 code honours a custom additive attention mask, and that masking a context from every later token reproduces a context-free run at shifted positions to within 2 × 10⁻⁶.
+
+2026-12-04 investigator: sprint Phase 2 addendum v3 frozen at revision 2 ([addendum](sprint-phase2-v3.md), [review](reviews/sprint-phase2-v3.md)). It implements the reassessment's masked-context test and changes only how the early history is induced. Codex reviewed it in two rounds:
+- round 1: the layout is coherent, with no donor-to-tail leak; "ready to freeze after repairs", with one high, three moderate and one low finding, all adopted in revision 2;
+- round 2: every repair complete, no new defect; "ready to freeze".
+
+The repairs set four rules:
+- **Instrument failure** (`masked_instrument_failed`) is sham inexactness alone. A donor that does not move the boundary is an ordinary gate outcome.
+- **A retry** needs a reproduced fault and a repair limited to it, never a tolerance fitted to the session's outputs.
+- **The span** of every word is frozen in `masked-spans.json`.
+- **The trade-off** may be said to recur only under a rule fixed in advance: at least 4 early-opposite cells from at least 2 families, more than half beyond 2 nats.
+
+The reassessment's matched-length null is amended (revision 3) to one fixed sentence of comparable length. A roles lock holds attempt 2's allocation. Code and checks are as of 842117b, with 134 Phase 2 and 27 harness checks run by the investigator only; Codex reconstructed the material hash, the allocation and the spans in Node. The freeze is the commit that adds this entry. The session (attempt 3) runs at it on one 80 GB GPU through the orchestrator, with a $5 ceiling within the approved sprint cap, and is adjudicated off the pod with `--frozen` at this commit.

@@ -107,3 +107,45 @@ All five findings are accepted and repaired in revision 2.
 
 134 Phase 2 checks and 27 harness checks pass after the repairs.
 
+## Round 2 (4 December 2026): narrow check of revision 2
+
+### Prompt
+
+````text
+You are an independent reviewer for a research repository at d:/introspective-correlates (read AGENTS.md first). Do not modify, create or delete any file in the repository or in D:/ic-data; write nothing except your answer.
+
+Round 2: a narrow check, before freeze, of the repairs to your round 1 findings on the sprint Phase 2 addendum v3. Your round 1 output and the investigator's answers are in docs/reviews/sprint-phase2-v3.md. Revision 1 was f2a2690; revision 2 is 842117b. `git diff f2a2690 842117b` shows the whole change (addendum, reassessment revision 3, rules.py, masked.py, masked-spans.json, adjudicate.py, describe_explore.py, check_phase2.py, plan).
+
+Questions:
+1. Is each round 1 finding repaired: (1) instrument failure restricted to sham inexactness, push reach descriptive, retry restricted to a reproduced fault with no fitted tolerance; (2) the narrowed gate-failure claim, the pre-specified recurrence rule and the disclosed donor-retrieval limitation; (3) the fixed null sentence described as such, amending the reassessment; (4) the span bound to a frozen table, enforced by the producer and the adjudicator; (5) the exactness and control wording?
+2. Does the change introduce a fault? In particular: can the frozen span table make a valid session fail or crash on the pod (the pod's tokenizer comes from the pinned checkpoint, verified by file digest); is masked-spans.json correctly bound to the frozen commit through the adjudicator's CODE list; is the recurrence rule well defined against what describe_explore.py computes; do the new checks test what they claim?
+
+Keep to defects in this change. The pinned Python may not run in your sandbox; the investigator reports 134 Phase 2 checks and 27 harness checks passing. End with one line: "ready to freeze", "ready to freeze after repairs", or "not ready".
+````
+
+### Output, verbatim
+
+````text
+Reviewed **842117b against f2a2690**, read-only. **All five round 1 findings are repaired; I found no new defect requiring repair.**
+
+1. **Instrument failure and retry:** `ok` now depends only on sham exactness. Push-boundary differences are descriptive. Ineffective donors receive an ordinary gate outcome. The retry requires a reproduced fault and a repair confined to it; fitting a tolerance cannot rescue this material.
+
+2. **Claims and recurrence:** Gate failure is appropriately limited to the fixed candidates’ coverage. Donor-content retrieval through prefix states and propagation into later states are disclosed. The recurrence rule is well defined against `describe_explore.py`: use `early_behaviour` cells, require at least four across two families, then require strictly more than half to have `late_gap > 2.0`. The per-family counts supply the family denominator. This is a descriptive recurrence rule, not probe-qualified history validation.
+
+3. **Null sentence:** Both documents now describe the fixed sentence and its length/content limitations, explicitly amending the reassessment.
+
+4. **Frozen spans:** The producer checks its computed span against the table; the adjudicator checks every row against that table. Including `masked-spans.json` in `CODE` correctly binds it to the frozen commit. I independently reconstructed the tokenizer’s byte-level BPE context lengths in Node: **48/48 family spans matched**, and the null was **12 tokens**. The tokenizer, tokenizer configuration, chat template and special-token files match their pinned digests. I found no table-induced valid-session failure or pod crash.
+
+5. **Exactness and controls:** The permitted-input argument is corrected. Sham is properly described as parity; deliberately dropping the mask is the broken control. E5 no longer guarantees detection in the masked layout.
+
+The new checks exercise the claimed distinctions and span rejection paths by source inspection. The unknown-word producer fixture tests a missing table entry; the all-material checks exercise computed-span equality for known entries.
+
+I could not rerun the reported **134 Phase 2 checks or 27 harness checks** because the pinned interpreter cannot find its base Python. GPU exactness remains unverified by this review. I wrote no files.
+
+ready to freeze
+````
+
+## Disposition
+
+Round 2 found every round 1 finding repaired and no new defect, and said "ready to freeze". The addendum is frozen at revision 2, with code and checks as of 842117b. In both rounds Codex inspected the source, and it reconstructed the material hash, the roles allocation and the span table independently in Node. Its sandbox could not run the pinned Python, so the 134 Phase 2 checks and 27 harness checks were run by the investigator only, a recorded limitation. Exactness on the 32B GPU is unverified until the session measures it.
+

@@ -1,6 +1,6 @@
 # Sprint Phase 2 addendum v3: masked natural histories
 
-4 December 2026. **Status: draft, revision 2** (after Codex round 1). No masked history has been read on the 32B. This addendum amends the [Phase 2 addendum v2](sprint-phase2-v2.md), frozen at revision 2 (22a5454), after [attempt 2](results/sprint-phase2-v2/README.md) failed its exploration gate. It implements option D of the [route reassessment](sprint-route-reassessment-v1.md) (revision 2), the route's second and last redesign. Everything in v2, and through it v1 revision 4, holds unless this document changes it.
+4 December 2026. **Status: frozen at revision 2 (4 December 2026)**, after two Codex rounds ([review record](reviews/sprint-phase2-v3.md)). Code and checks are those of 842117b. The freeze is the commit that records this status; the session runs at it, and the adjudicator is given it with `--frozen`. No masked history has been read on the 32B. This addendum amends the [Phase 2 addendum v2](sprint-phase2-v2.md), frozen at revision 2 (22a5454), after [attempt 2](results/sprint-phase2-v2/README.md) failed its exploration gate. It implements option D of the [route reassessment](sprint-route-reassessment-v1.md) (revision 2), the route's second and last redesign. Everything in v2, and through it v1 revision 4, holds unless this document changes it.
 
 ## Why
 
@@ -164,9 +164,10 @@ It could not run Python. It raised five findings, all adopted in revision 2:
 - **Moderate.** The span is bound to a frozen table.
 - **Low.** The exactness argument and the control names were corrected.
 
-It also judged the reassessment's nine earlier findings substantially repaired.
+It also judged the reassessment's nine earlier findings substantially repaired. Round 2 found all five repairs complete, with no new defect, and said "ready to freeze". It reconstructed the 48 spans and the null sentence's 12 tokens independently. Codex could not run Python; the investigator ran the checks.
 
 ## Revisions
 
 - 1 (4 December 2026): draft.
 - 2 (4 December 2026): after Codex round 1. The instrument check is sham exactness only, and push reach is descriptive. A retry needs a reproduced fault and no fitted tolerance. The span is frozen (`masked-spans.json`). The null sentence is described as what it is. The gate-failure claim is narrowed, with a pre-specified recurrence rule. Donor retrieval through the prefix is disclosed. 134 checks.
+- Frozen (4 December 2026) at revision 2 after Codex round 2, with code and checks as of 842117b.
