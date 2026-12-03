@@ -97,6 +97,15 @@ def sweep(h, families, ledger, config_list):
         print(f"sweep {family['word']} ({family['variant']}): {time.time() - start:.0f} s", flush=True)
 
 
+ROLES_LOCK = HERE / "roles-lock.json"
+
+
+def load_roles_lock(path=ROLES_LOCK):
+    """The roles lock a fault-repair commit adds after an attempt that ran histories (rules.roles_ok), or None."""
+    path = Path(path)
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
 def prepare_out(out):
     """The session's directory, created; refused if it exists and is not empty, so attempts never mix."""
     out = Path(out)
@@ -140,13 +149,16 @@ def main():
     screen(h, material, Ledger(args.out / "screen.jsonl"))
     decided = rules.eligibility(read_rows(args.out / "screen.jsonl"), material["validation_order"], n_layers)
     write_json(args.out / "screen-decision.json", decided)
+    lock = load_roles_lock()
+    roles = rules.roles_ok(decided, lock)
+    session.update({"roles_lock": lock, "roles_ok": roles})
     session["stages"]["screen"] = now()
     write_json(args.out / "session.json", session)
     print(json.dumps({"exploration": decided["exploration"], "validation": decided["validation"],
                       "exploration_groups": decided["exploration_groups"]}), flush=True)
 
     selected = judged = None
-    if decided["enough_exploration"]:
+    if roles and decided["enough_exploration"]:
         sweep(h, families_for(material, decided["exploration"]), Ledger(args.out / "explore.jsonl"),
               rules.configurations(n_layers))
         selected = rules.selection(read_rows(args.out / "explore.jsonl"), sorted(decided["exploration"]), n_layers,
@@ -162,7 +174,7 @@ def main():
                                    selected["selected"], decided["calibration"])
             write_json(args.out / "verdict.json", judged)
             session["stages"]["validate"] = now()
-    session["disposition"] = rules.disposition(decided, selected, judged)
+    session["disposition"] = rules.disposition(decided, selected, judged, roles=roles)
     session["ended_utc"] = now()
     write_json(args.out / "session.json", session)
     print(f"disposition {session['disposition']}", flush=True)

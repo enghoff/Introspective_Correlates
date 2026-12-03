@@ -263,9 +263,24 @@ def verdict(rows, words, selected, calibration):
             "every_family": every, "passed": passed}
 
 
-def disposition(screen, select=None, judged=None, valid=True):
+def allocation(screen):
+    """The roles a screen decision assigns: exploration and validation words with their chosen variants."""
+    return {"exploration": dict(screen["exploration"]), "validation": dict(screen["validation"])}
+
+
+def roles_ok(screen, lock):
+    """Roles on a fault retry (v2, review round 1, finding 1). With no lock (no history ran in an earlier attempt of
+    this protocol), the recomputed allocation stands. With a lock (written by the fault-repair commit after an attempt
+    that ran histories), the recomputed allocation must equal it exactly, words and variants, so that no explored
+    family becomes validation material and no scored validation family becomes exploration material."""
+    return lock is None or allocation(screen) == {"exploration": lock["exploration"], "validation": lock["validation"]}
+
+
+def disposition(screen, select=None, judged=None, valid=True, roles=True):
     if not valid:
         return "invalid"
+    if not roles:
+        return "roles_changed_on_retry"
     if not screen["enough_exploration"]:
         return "screen_too_few_exploration_families"
     if select is None:

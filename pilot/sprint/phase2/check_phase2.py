@@ -331,9 +331,9 @@ def write_sums(out):
     (out / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def write_session(sdir, material_path, commit):
+def write_session(sdir, material_path, commit, lock=None):
     """The scientific outputs of a complete, consistent synthetic session, as phase2.py writes them to
-    <attempt>/session."""
+    <attempt>/session, applying the roles lock `lock` (None: no lock) as phase2.py does."""
     sys.path.insert(0, str(ROOT / "pilot/screen_olmo"))
     from olmo_profile import SPEC_32B
     from harness import digest
@@ -348,33 +348,38 @@ def write_session(sdir, material_path, commit):
             variants = AMB if f["word"] in eligible else {v: ((3, 3), ((2, 2), (-2, -2))) for v in "ABC"}
             screen += screen_rows(g, f["word"], variants=variants, family_sha256=digest(f), family=f)
     e = rules.eligibility(screen, m["validation_order"], 64)
-    explore = []
-    for f in phase2.families_for(m, e["exploration"]):
-        for c in rules.configurations(64):
-            explore += history_rows(f["word"], c, good_arms(), digest(f))
-    s = rules.selection(explore, sorted(e["exploration"]), 64, e["calibration"])
-    validate = []
-    for f in phase2.families_for(m, e["validation"]):
-        validate += history_rows(f["word"], s["selected"]["config"], good_arms(), digest(f))
-    v = rules.verdict(validate, list(e["validation"]), s["selected"], e["calibration"])
+    roles = rules.roles_ok(e, lock)
 
     def dump(name, rows_):
         (sdir / name).write_text("".join(json.dumps(r) + "\n" for r in rows_), encoding="utf-8")
     dump("screen.jsonl", screen)
-    dump("explore.jsonl", explore)
-    dump("validate.jsonl", validate)
+    s = v = None
+    stages = {"screen": TIMES[2]}
+    if roles:
+        explore = []
+        for f in phase2.families_for(m, e["exploration"]):
+            for c in rules.configurations(64):
+                explore += history_rows(f["word"], c, good_arms(), digest(f))
+        s = rules.selection(explore, sorted(e["exploration"]), 64, e["calibration"])
+        validate = []
+        for f in phase2.families_for(m, e["validation"]):
+            validate += history_rows(f["word"], s["selected"]["config"], good_arms(), digest(f))
+        v = rules.verdict(validate, list(e["validation"]), s["selected"], e["calibration"])
+        dump("explore.jsonl", explore)
+        dump("validate.jsonl", validate)
+        stages.update(explore=TIMES[3], validate=TIMES[4])
     session = {"commit": commit, "tree_clean": True, "material_sha256": digest(m), "n_layers": 64,
                "model": {"model": SPEC_32B["model"], "revision": SPEC_32B["revision"], "files_sha256": SPEC_32B["files"]},
-               "started_utc": TIMES[0], "model_verified_utc": TIMES[1],
-               "stages": {"screen": TIMES[2], "explore": TIMES[3], "validate": TIMES[4]},
-               "disposition": rules.disposition(e, s, v), "ended_utc": TIMES[5]}
+               "started_utc": TIMES[0], "model_verified_utc": TIMES[1], "roles_lock": lock, "roles_ok": roles,
+               "stages": stages, "disposition": rules.disposition(e, s, v, roles=roles), "ended_utc": TIMES[5]}
     for name, value in (("screen-decision.json", e), ("selection.json", s), ("verdict.json", v), ("session.json", session)):
-        (sdir / name).write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
+        if value is not None:
+            (sdir / name).write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
 
 
-def synthetic_attempt(root, material_path, commit):
+def synthetic_attempt(root, material_path, commit, lock=None):
     """A complete attempt directory as run_phase2.sh leaves it: provenance, step records, session/ and SHA256SUMS."""
-    write_session(root / "session", material_path, commit)
+    write_session(root / "session", material_path, commit, lock)
     (root / "commit.txt").write_text(commit + "\n", encoding="utf-8")
     (root / "gpu.csv").write_text("name, driver_version, memory.total\nsynthetic, 0, 0 MiB\n", encoding="utf-8")
     (root / "pip-freeze.txt").write_text("synthetic==0\n", encoding="utf-8")
@@ -465,7 +470,21 @@ def check_adjudicate(clone, commit, base):
     diff = compare_screens.compare(ledger_ok, changed, m)
     check("screen_comparison_detects_a_changed_reading_and_eligibility",
           diff["rows_exactly_equal"] == diff["rows_common"] - 1 and diff["readings_changing_sense"] == 1
+          and diff["changed_readings"] == [{"row": ["screen_prefix", "validation_pool", first, "A"], "path": "/boundary",
+                                            "sense": [None, 0]}]
           and [f["family"] for f in diff["families_differing"]] == [f"validation_pool:{first}"] and not diff["decisions_equal"])
+    rows_ = [json.loads(l) for l in ledger_ok.read_text(encoding="utf-8").splitlines()]
+    for r in rows_:
+        if r["kind"] == "screen_prefix" and r["config"]["word"] == first and r["config"]["variant"] == "B":
+            r["result"]["boundary"] = beh(1.0, -1.0)  # weak -> conflicting; still unresolved, still not chosen
+    changed = base / "screen-kind.jsonl"
+    changed.write_text("".join(json.dumps(r) + "\n" for r in rows_), encoding="utf-8")
+    diff = compare_screens.compare(ledger_ok, changed, m)
+    fam = diff["families_differing"]
+    check("screen_comparison_reports_a_change_of_unresolved_kind_alone",
+          diff["decisions_equal"] and diff["readings_changing_sense"] == 0 and len(fam) == 1
+          and fam[0]["chosen"] == ["A", "A"] and fam[0]["eligible"]["B"] == [True, True]
+          and fam[0]["unresolved_kind"]["B"] == ["weak", "conflicting"])
     out = fresh("tampered_verdict")
     rewrite(out, "session/verdict.json", lambda v: v.update(qualifying_pairs=11))
     rc, res = run(out)
@@ -603,6 +622,43 @@ def check_adjudicate(clone, commit, base):
     rewrite(out, "session/session.json", lambda s: s["stages"].pop("validate"))
     rc, res = run(out)
     check("adjudicate_rejects_a_stage_record_that_differs_from_the_decisions", rc == 1 and problem(res, "differ from the stages"))
+
+    # roles lock on a fault retry (v2, review round 1, finding 1)
+    import phase2
+    check("no_roles_lock_at_the_frozen_commit_under_check", phase2.load_roles_lock(clone / "pilot/sprint/phase2/roles-lock.json") is None)
+    pool_explored = next(w for w, g in decided["exploration_groups"].items() if g == "validation_pool")
+    kept = {"from_attempt": "synthetic", "exploration": decided["exploration"], "validation": decided["validation"]}
+    moved_validation = dict(decided["validation"])
+    moved_validation.pop(next(iter(moved_validation)))
+    moved_validation[pool_explored] = decided["exploration"][pool_explored]
+    moved = {**kept, "validation": moved_validation}
+    g = ["git", "-c", "user.name=phase2-check", "-c", "user.email=phase2-check@invalid"]
+    lock_path = clone / "pilot/sprint/phase2/roles-lock.json"
+    locked = {}
+    for name, lock in (("kept", kept), ("moved", moved)):
+        lock_path.write_text(json.dumps(lock, indent=1) + "\n", encoding="utf-8", newline="\n")
+        subprocess.run(g + ["add", "-A"], cwd=clone, check=True, capture_output=True)
+        subprocess.run(g + ["commit", "-q", "-m", f"roles lock ({name})"], cwd=clone, check=True, capture_output=True)
+        locked[name] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=clone, text=True).strip()
+    check("roles_lock_is_read_from_the_repository", phase2.load_roles_lock(lock_path) == moved)
+
+    def locked_attempt(name, lock, commit_):
+        out_ = base / name
+        out_.mkdir()
+        synthetic_attempt(out_, mpath, commit_, lock)
+        return out_
+    rc, res = run(locked_attempt("lock_kept", kept, locked["kept"]), frozen=locked["kept"])
+    check("retry_with_the_locked_roles_proceeds",
+          rc == 0 and res["disposition"] == "validation_passed" and res["roles_lock"] == kept)
+    out = locked_attempt("lock_moved", moved, locked["moved"])
+    rc, res = run(out, frozen=locked["moved"])
+    check("retry_whose_roles_would_change_stops_after_the_screen",
+          rc == 0 and res["disposition"] == "roles_changed_on_retry" and res["decision_checks"]["roles"]
+          and not (out / "session/explore.jsonl").exists())
+    rc, res = run(locked_attempt("lock_ignored", None, locked["moved"]), frozen=locked["moved"])
+    check("adjudicate_rejects_a_session_that_ignored_the_roles_lock",
+          rc == 1 and problem(res, "roles lock differs") and res["disposition"] == "invalid")
+    subprocess.run(["git", "checkout", "-q", commit], cwd=clone, check=True, capture_output=True)
 
 
 SHIM = """#!/usr/bin/env bash

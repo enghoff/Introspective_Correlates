@@ -21,7 +21,8 @@ steps.tsv, step logs, SHA256SUMS) and, in session/, the session's scientific out
      every reading, anchor, clue, donor history and probe layer; every probe record complete, its score present even
      where it is legitimately None); the exploration and validation ledgers exist exactly when the decisions run
      those steps.
-2. Decisions: the eligibility decision, selection, verdict and disposition recomputed from the ledgers with rules.py
+   - roles lock (v2): the session applied exactly the roles lock present at the frozen commit, if any.
+2. Decisions: the eligibility decision, roles check, selection, verdict and disposition recomputed from the ledgers with rules.py
    and compared with the session's own files (exact JSON equality after a round trip), on well-formed ledgers only.
 
 Any failed check, and any error while reading or recomputing, makes the attempt invalid (disposition "invalid"),
@@ -52,6 +53,7 @@ import rules  # noqa: E402
 from phase2 import families_for  # noqa: E402
 
 MATERIAL_PATH = "pilot/sprint/phase2/phase2-material-v1.json"
+ROLES_LOCK_PATH = "pilot/sprint/phase2/roles-lock.json"
 CODE = ["pilot/sprint/phase2/rules.py", "pilot/sprint/phase2/phase2.py", "pilot/sprint/phase2/adjudicate.py",
         "pilot/sprint/phase2/run_phase2.sh", "pilot/sprint/harness.py", "pilot/sprint/explore_histories.py",
         "pilot/screen_olmo/olmo_profile.py", "pilot/screen_olmo/run_screen_olmo.py"]
@@ -307,6 +309,17 @@ def adjudicate(root, material_path, frozen, onpod):
         except subprocess.CalledProcessError:
             problems.append("material not found at the frozen commit")
 
+    # roles lock at the frozen commit (v2): the session must have applied exactly that lock
+    lock = None
+    if full:
+        try:
+            lock = json.loads(git("show", f"{full}:{ROLES_LOCK_PATH}").decode("utf-8"))
+        except subprocess.CalledProcessError:
+            lock = None
+    info["roles_lock"] = lock
+    if session.get("roles_lock") != lock:
+        problems.append("the session's roles lock differs from the frozen commit's")
+
     # files, model, tree, steps, provenance
     sums = sums_ok(root)
     if sums is False or (sums is None and not onpod):
@@ -335,18 +348,21 @@ def adjudicate(root, material_path, frozen, onpod):
     screen_ok = screen_audit(screen_rows, material, n_layers, problems)
     explore, validate = ledger(sdir / "explore.jsonl"), ledger(sdir / "validate.jsonl")
     screen = selected = judged = None
+    roles = True
     stages = ["screen"]
     if screen_ok:
         screen = rules.eligibility(screen_rows, material["validation_order"], n_layers)
         checks["screen_decision"] = roundtrip(screen) == load(sdir / "screen-decision.json")
-        if screen["enough_exploration"]:
+        roles = rules.roles_ok(screen, lock)
+        checks["roles"] = roles == session.get("roles_ok")
+        if roles and screen["enough_exploration"]:
             stages.append("explore")
             if history_audit(explore, families_for(material, screen["exploration"]),
                              rules.configurations(n_layers), n_layers, problems, "explore"):
                 selected = rules.selection(explore, sorted(screen["exploration"]), n_layers, screen["calibration"])
                 checks["selection"] = roundtrip(selected) == load(sdir / "selection.json")
         elif explore is not None:
-            problems.append("explore: ledger present although the screen stops the session")
+            problems.append("explore: ledger present although the screen decision or the roles lock stops the session")
         runs_validation = selected is not None and selected["gate_passed"] and screen["enough_validation"]
         if runs_validation:
             stages.append("validate")
@@ -356,12 +372,12 @@ def adjudicate(root, material_path, frozen, onpod):
                 checks["verdict"] = roundtrip(judged) == load(sdir / "verdict.json")
         elif validate is not None:
             problems.append("validate: ledger present although the decisions do not run validation")
-        checks["disposition"] = rules.disposition(screen, selected, judged) == session.get("disposition")
+        checks["disposition"] = rules.disposition(screen, selected, judged, roles=roles) == session.get("disposition")
         chronology(session, stages, problems)
     valid = not problems
     result = {**info, "valid": valid, "audit_problems": problems, "decision_checks": checks,
               "decisions_agree": bool(checks) and all(checks.values()),
-              "disposition": rules.disposition(screen, selected, judged, valid=valid) if screen else "invalid"}
+              "disposition": rules.disposition(screen, selected, judged, valid=valid, roles=roles) if screen else "invalid"}
     result["passed"] = valid and result["decisions_agree"]
     return result
 

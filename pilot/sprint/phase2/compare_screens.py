@@ -6,9 +6,9 @@ Reports:
 - rows present in both ledgers, and rows present in only one;
 - rows whose results are exactly equal;
 - for unequal rows, the largest absolute difference in any number (margins, per-order margins, label masses, probe
-  scores, prototype separations), and how many readings change sense under rules.sense;
-- the families whose eligibility, chosen variant or unresolved kind differs, and any difference in the exploration
-  and validation sets.
+  scores, prototype separations), and every reading that changes sense under rules.sense (row, path, both senses);
+- the families whose eligibility, chosen variant or unresolved kind differs, with both values of each per variant,
+  and any difference in the exploration and validation sets.
 Usage: python -B pilot/sprint/phase2/compare_screens.py <screen.jsonl A> <screen.jsonl B> <material json> [--out FILE]
 """
 
@@ -69,7 +69,7 @@ def compare(a_path, b_path, material):
     report = {"rows_a": len(a), "rows_b": len(b), "rows_common": len(common),
               "only_a": [list(k) for k in sorted(set(a) - set(b), key=str)],
               "only_b": [list(k) for k in sorted(set(b) - set(a), key=str)]}
-    equal, max_diff, worst, sense_changes, readings = 0, 0.0, None, 0, 0
+    equal, max_diff, worst, readings, changed = 0, 0.0, None, 0, []
     for key in common:
         ra, rb = a[key]["result"], b[key]["result"]
         if ra == rb:
@@ -80,11 +80,13 @@ def compare(a_path, b_path, material):
             if d > max_diff:
                 max_diff, worst = d, [list(key), p]
         la, lb = dict(answer_lists(ra)), dict(answer_lists(rb))
-        for p in set(la) & set(lb):
+        for p in sorted(set(la) & set(lb)):
             readings += 1
-            sense_changes += rules.sense(la[p]) != rules.sense(lb[p])
+            sa, sb = rules.sense(la[p]), rules.sense(lb[p])
+            if sa != sb:
+                changed.append({"row": list(key), "path": p, "sense": [sa, sb]})
     report.update({"rows_exactly_equal": equal, "max_abs_difference": max_diff, "max_at": worst,
-                   "readings_compared": readings, "readings_changing_sense": sense_changes})
+                   "readings_compared": readings, "readings_changing_sense": len(changed), "changed_readings": changed})
     ea = rules.eligibility(list(a.values()), material["validation_order"], 64)
     eb = rules.eligibility(list(b.values()), material["validation_order"], 64)
     fam_diff = []
@@ -98,7 +100,9 @@ def compare(a_path, b_path, material):
                 or fa["variants"][v].get("unresolved_kind") != fb["variants"][v].get("unresolved_kind")
                 for v in rules.VARIANTS):
             fam_diff.append({"family": name, "chosen": [fa["chosen"], fb["chosen"]],
-                             "eligible": {v: [fa["variants"][v]["eligible"], fb["variants"][v]["eligible"]] for v in rules.VARIANTS}})
+                             "eligible": {v: [fa["variants"][v]["eligible"], fb["variants"][v]["eligible"]] for v in rules.VARIANTS},
+                             "unresolved_kind": {v: [fa["variants"][v].get("unresolved_kind"), fb["variants"][v].get("unresolved_kind")]
+                                                 for v in rules.VARIANTS}})
     report.update({"families_differing": fam_diff,
                    "exploration": [ea["exploration"], eb["exploration"]],
                    "validation": [ea["validation"], eb["validation"]],

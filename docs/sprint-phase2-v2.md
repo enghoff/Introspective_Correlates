@@ -1,6 +1,6 @@
 # Sprint Phase 2 addendum v2: exploration enlarged by the unused eligible pool words
 
-4 December 2026. **Status: draft, revision 1.** No history has been run on any Phase 2 material. This addendum amends the [Phase 2 addendum v1](sprint-phase2-v1.md), frozen at revision 4 (09674e2), after [attempt 1](results/sprint-phase2-v1/README.md) stopped at the eligibility screen. Everything in v1 revision 4 holds unless this document changes it.
+4 December 2026. **Status: draft, revision 2** (after Codex round 1; [review record](reviews/sprint-phase2-v2.md)). No history has been run on any Phase 2 material. This addendum amends the [Phase 2 addendum v1](sprint-phase2-v1.md), frozen at revision 4 (09674e2), after [attempt 1](results/sprint-phase2-v1/README.md) stopped at the eligibility screen. Everything in v1 revision 4 holds unless this document changes it.
 
 ## Why
 
@@ -16,6 +16,11 @@ The reassessment ([decisions](decisions.md), 4 December) chose the smallest chan
 - **Allocation.** Exploration is the eligible development families together with the eligible pool words after the first six in the fixed validation order. Validation is still the first six eligible pool words in that order. There is no reserve. Each exploration word's group is recorded (`exploration_groups`).
 - **Everything else is unchanged.** That covers eligibility E1–E5, the variant choice, the 12 configurations and 3 probe layers, the pair rule and its controls, the selection and its tie-breaks, the gate (⌈0.75 × 2n⌉ of the 2n exploration pairs, with at least 4 exploration families), the validation bar (at least 10 of 12 pairs, with one in every family), the dispositions, the execution audit and the fault rule. The material is unchanged (`phase2-material-v1.json`, LF SHA-256 `4ef258ae…`).
 - **After `validation_failed`.** A new selection now needs newly authored fresh words, because no reserve remains.
+- **Roles are kept across fault retries.** v1's fault rule reruns a faulted session from the start, which recomputes the allocation. Without a guard, a retry could move a family across roles. A word explored before the fault could become validation material, or a validation family already scored could become exploration material.
+  - If a faulted attempt ran any history, the fault-repair commit adds `pilot/sprint/phase2/roles-lock.json`. It records that attempt's exploration and validation allocation, words and chosen variants.
+  - The retry recomputes the allocation from its own screen. If it differs from the lock in any way, the session stops after the screen with the new disposition `roles_changed_on_retry`, which leads to a reassessment instead of a history.
+  - The adjudicator reads the lock at the frozen commit and requires the session to have applied exactly that lock.
+  - If no history ran in the faulted attempt, no lock is written and the retry's allocation stands. That is the case for the move from attempt 1 to this session.
 
 ## The session
 
@@ -24,11 +29,11 @@ The v2 session reruns everything from the start, including the full clean-model 
 **Repeatability.** `compare_screens.py`, written before the session, compares the rerun's screen ledger with attempt 1's, row by row. It reports:
 - exactly equal rows;
 - the largest numerical difference;
-- readings that change sense;
-- families whose eligibility, chosen variant or unresolved kind changes;
+- every reading that changes sense, by row and path, with both senses;
+- every family whose eligibility, chosen variant or unresolved kind changes, with both values per variant;
 - any change in the exploration or validation sets.
 
-This is descriptive: a difference does not invalidate either attempt, and it is reported as a repeatability result.
+This is descriptive: a difference does not invalidate either attempt, and it is reported as a repeatability result. "The rerun's decisions govern" applies here because attempt 1 ran no history; later retries are governed by the roles lock above.
 
 **Expected allocation.** If the screen repeats exactly, the v2 rules applied to attempt 1's ledger give:
 - exploration: cape (A), sage (A), tank (B), and from the pool sling (A) and dummy (B). That is 5 families and 10 pairs, so the gate needs 8 of 10;
@@ -52,7 +57,13 @@ As in v1, with one addition. Two of the five exploration families come from the 
   - `rules.eligibility` gives the v2 allocation;
   - `phase2.families_for` looks words up across both groups;
   - `compare_screens.py` is new.
-- **Checks.** `check_phase2.py` passes 98, including the v2 allocation, a pool family explored and audited in a synthetic attempt, and the comparison on identical and changed ledgers. The 27 harness checks pass.
+- **Roles lock.** `rules.roles_ok` and the disposition `roles_changed_on_retry`; `phase2.load_roles_lock`; the adjudicator's lock check.
+- **Checks.** `check_phase2.py` passes 104. They cover:
+  - the v2 allocation, and a pool family explored and audited in a synthetic attempt;
+  - the comparison on identical ledgers, on a changed reading and eligibility, and on a change of unresolved kind alone;
+  - a retry that keeps the locked roles, a retry whose roles would change (stopped after the screen) and a session that ignored the lock (invalid).
+
+  The 27 harness checks pass.
 - **Adjudication.** An attempt under v1 is adjudicated from a checkout of 09674e2, as the freeze binding requires. The v2 attempt is adjudicated against v2's frozen commit.
 
 ## Compute
@@ -78,3 +89,4 @@ A focused Codex review of this amendment and its code comes before freeze. The q
 ## Revisions
 
 - 1 (4 December 2026): draft.
+- 2 (4 December 2026): after Codex round 1: roles lock across fault retries (`roles_changed_on_retry`); the comparison reports each changed reading and unresolved kind (104 checks).
