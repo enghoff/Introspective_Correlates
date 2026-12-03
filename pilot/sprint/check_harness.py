@@ -92,6 +92,9 @@ def main():
     early = ex.configs(64, "early")
     check("early_configurations_stay_in_the_first_three_eighths", len(early) == 28
           and max(l for c in early for l in c["layers"]) < 24 and min(l for c in early for l in c["layers"]) == 0)
+    single = ex.configs(64, "single")
+    check("single_layer_configurations", len(single) == 24 and all(len(c["layers"]) == 1 for c in single)
+          and sorted({c["layers"][0] for c in single}) == [2, 6, 10, 14, 18, 22])
     import side_generated as sg
     side = sg.Side(h)
     with tempfile.TemporaryDirectory() as tmp:

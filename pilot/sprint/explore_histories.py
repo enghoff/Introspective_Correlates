@@ -12,7 +12,7 @@ in both option orders. Every row goes to the ledger. `summarise` applies the P4 
   by at most CONVERGE nats on each question.
 
 Usage on the pod: python -B pilot/sprint/explore_histories.py <model dir> <material json> <ledger jsonl>
-  [--families a,b] [--configs default|early|small] [--neutral]
+  [--families a,b] [--configs default|early|single|small] [--neutral]
 """
 
 from __future__ import annotations
@@ -47,6 +47,11 @@ def configs(n_layers, which="default"):
         ranges = [(a, a + width) for a in range(0, 3 * n_layers // 8 - width + 1, step)]
         ranges += [(0, 2 * width), (width, 3 * width)]
         kinds = [("replace", 1.0), ("add", 0.5), ("add", 1.0), ("add", 1.5)]
+    elif which == "single":
+        # one edited layer: an additive push is applied once instead of compounding over a window (session 1)
+        step = max(1, n_layers // 16)
+        ranges = [(a, a + 1) for a in range(max(1, n_layers // 32), 3 * n_layers // 8, step)]
+        kinds = [("replace", 1.0), ("add", 1.0), ("add", 2.0), ("add", 4.0)]
     else:
         step = n_layers // 8
         ranges = [(a, a + 2 * step) for a in range(step // 2, n_layers - 2 * step, step)]
