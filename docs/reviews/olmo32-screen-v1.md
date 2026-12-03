@@ -303,4 +303,66 @@ All four required repairs are accepted. `check_olmo32.py` now passes 124 control
 3. **Deterministic preflight environment (moderate).** Accepted. The runner sets `CUBLAS_WORKSPACE_CONFIG=:4096:8` (with `IC_OLMO_CHECKPOINT`) for every subprocess and in its own environment. A control checks every recorded call.
 4. **Attempt-2 launch failures (moderate).** Accepted. Attempt 2 is launched only after attempt 1 ended as a resource-only stop and session 1 did not spend the retry. If attempt 2 leaves no exit record, a launcher refusal for time (the frozen launchers' "attempt 2 not started" message, with a nonzero exit) is recorded as `refused_for_time` and keeps the resource stop. Any other outcome is recorded as `launch_failed` and gives exit status 1, with the classification still the resource stop.
 
-Pending: a focused Codex check of revision 4 before freeze.
+Round 4 below is that check.
+
+## Round 4: focused check of revision 4
+
+3 December 2026. Reviewer: Codex CLI, fresh read-only prompt, commit `17cd3b0` (clean). The pinned interpreter failed before startup, so the review is static. No file was changed by the reviewer.
+
+Verdict: not ready to freeze. Provenance (judged a sound, conservative closure), the deterministic environment and attempt-2 failure propagation repaired; session-2 eligibility substantially implemented but incomplete; one required repair (high). Moving session 1's directory is compatible with authentication.
+
+### Prompt
+
+You are an independent reviewer doing a focused check. Do not edit, create or delete any file in the repository or in D:/ic-data. Read only, and write your whole answer as your final message.
+
+Repository: d:\introspective-correlates at commit 17cd3b06567131b6eaa37418879a34caa2adcace (clean). Read AGENTS.md first.
+
+Your check of revision 3 of the OLMo 3.1 32B screen (7088f13) judged it not ready to freeze, with four required repairs (two high, two moderate). Your review and the investigator's answers are in docs/reviews/olmo32-screen-v1.md, round 3. Revision 4 is docs/olmo32-screen-v1.md. Compare with: git diff 7088f136d96e5c2d0a5282f65a4e96317a0ea536 17cd3b06567131b6eaa37418879a34caa2adcace -- pilot/olmo32_screen docs/olmo32-screen-v1.md
+
+Changed code: pilot/olmo32_screen/run_session.py (git_commit, leftovers, prior_state, parse, main, Session attempt-2 handling and environment), decide_olmo32.py (session2_plan_errors, is_commit, combine, authenticate's exit-record commit check, the row-2 next action), check_olmo32.py (124 controls). Inherited census code is unchanged. The investigator reports the 124 controls passing in D:/ic-data/venv-olmo3, and eight further deliberate faults each caught; if the interpreter does not start in your sandbox, review statically and say so.
+
+For repair 2 the investigator simplified the policy instead of supporting mixed commits: both sessions run at one recorded screen commit, the repair rerun is unchanged at that commit, and a fault that needs a code change is outside the screen. Judge whether that is a sound closure of your finding.
+
+Questions:
+1. Are the four repairs done? Cite file:line.
+2. Do they introduce new defects? In particular: whether prior_state can wrongly refuse a legitimate session 2 or admit a prohibited one (including when on-pod and off-pod adjudications differ); whether leftovers() and the requirement to move session 1's outputs before session 2 are consistent with the launchers' fixed /workspace output names and with authentication of a moved session-1 directory (do exit records or adjudications bind absolute paths that moving would break?); whether the time-refusal match on the launchers' "not started" message is sound; and whether git_commit's clean-tree check can refuse a correctly set-up pod (for example because of files setup_pod.sh or the run itself write inside the repository).
+3. Is revision 4 ready to freeze? If not, list only the repairs required before freeze, most severe first.
+
+Keep the answer under 600 words.
+
+### Review (verbatim)
+
+**Verdict: revision 4 is not ready to freeze.** Three repairs are complete; session-2 admission still needs one repair concerning conflicting adjudications.
+
+I reviewed clean commit `17cd3b0` read-only. The pinned interpreter failed before startup (`No Python at …PythonSoftwareFoundation.Python.3.12…python.exe`), so I could not independently rerun the 124 controls or eight deliberate faults.
+
+The four repairs:
+
+- **Session-2 eligibility: substantially implemented, but incomplete.** `prior_state()` authenticates prior artifacts before execution, and the shared eligibility function rejects closed screens, valid reruns, redesign repairs and multiple repairs ([run_session.py:243](/D:/introspective-correlates/pilot/olmo32_screen/run_session.py:243), [decide_olmo32.py:261](/D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:261)). The adjudication-selection defect below remains.
+- **Provenance: repaired.** The single-commit policy is a sound, conservative closure of the mixed-commit finding. Session records, every retained exit record and authenticated manifests must agree; provenance survives even without a successful census ([decide_olmo32.py:120](/D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:120), [283](/D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:283)). The narrower unchanged-rerun allowance is explicit ([protocol:84](/D:/introspective-correlates/docs/olmo32-screen-v1.md:84)).
+- **Deterministic environment: repaired.** cuBLAS configuration is set in both the process and every subprocess environment ([run_session.py:100](/D:/introspective-correlates/pilot/olmo32_screen/run_session.py:100), [270](/D:/introspective-correlates/pilot/olmo32_screen/run_session.py:270)).
+- **Attempt-2 failure propagation: repaired.** Only resource stops trigger retries; unexpected launches without exit records make the session fail ([run_session.py:140](/D:/introspective-correlates/pilot/olmo32_screen/run_session.py:140)). The substring match is broader than necessary, but matches the current launchers’ explicit time-refusal message; I found no competing normal refusal using “not started” ([launch_graded.py:169](/D:/introspective-correlates/pilot/graded_contrast/launch_graded.py:169)).
+
+Moving session 1 is compatible with authentication: exit records retain absolute strings, but adjudicators compare output/command basenames, use relocated sibling evidence, and bind exit records by filename and digest ([adjudicate_graded.py:52](/D:/introspective-correlates/pilot/graded_contrast/adjudicate_graded.py:52), [178](/D:/introspective-correlates/pilot/graded_contrast/adjudicate_graded.py:178)). Move the console logs too. `leftovers()` omits attempt `.log` files, although launchers subsequently reject those leftovers ([run_session.py:231](/D:/introspective-correlates/pilot/olmo32_screen/run_session.py:231), [launch_graded.py:100](/D:/introspective-correlates/pilot/graded_contrast/launch_graded.py:100)).
+
+I found no setup/run-generated dirty-tree problem: dependencies, weights and outputs live outside the checkout; setup-created Python caches are ignored ([setup_pod.sh:22](/D:/introspective-correlates/pilot/olmo32_screen/setup_pod.sh:22), [.gitignore:1](/D:/introspective-correlates/.gitignore:1)).
+
+**Required before freeze — High: establish and bind the authoritative prior adjudication set.** Admission defaults to on-pod records and accepts any supplied prefix; session 2 binds only `session.json`, not the adjudications used for admission ([run_session.py:256](/D:/introspective-correlates/pilot/olmo32_screen/run_session.py:256), [284](/D:/introspective-correlates/pilot/olmo32_screen/run_session.py:284)).
+
+Consequently, on-pod failure followed by off-pod success can still admit a prohibited rerun using the default records. The reverse can refuse a legitimate repair. A mistyped prefix is worse: missing adjudications turn completed censuses into repairable invalid ones ([decide_olmo32.py:124](/D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:124)). Later off-pod rejection occurs after spending.
+
+Require reconciled prior status before launch, reject unresolved disagreement or an absent selected adjudication set, and bind that admission evidence into session 2. Add controls for both disagreement directions and a nonexistent prefix.
+
+### Answers (investigator, revision 5)
+
+The required repair and the note on leftovers are accepted. `check_olmo32.py` now passes 135 controls. Six further deliberate faults each make it fail: admission on on-pod records, an absent off-pod set accepted, any disagreement accepted, unbound admission evidence, a two-session decision on on-pod records, and consoles not counted as leftovers.
+
+1. **Authoritative prior adjudication set (high).** Accepted.
+   - The off-pod adjudications are authoritative, under the fixed prefix `offpod-adjudication-` (`decide_olmo32.OFFPOD_PREFIX`), and the runner no longer accepts a prefix option.
+   - `decide_olmo32.admission` requires an off-pod record (`.json` or `.failed`) for every session-1 census whose final attempt completed. It computes each census's effective status under both the on-pod and off-pod sets. A disagreement stops admission, with one exception: an on-pod failure (`adjudication-<census>.failed`, no on-pod `.json`) whose off-pod audit passed. The census is then valid and never rerun, which errs toward fewer paid reruns. This is the transient on-pod audit failure seen once on the 7B. The reverse direction, on-pod valid but off-pod failed, stops admission until it is resolved, so an unresolved disagreement can never buy a repair rerun.
+   - A mistyped prefix is impossible, and a census adjudicated nowhere is refused rather than treated as a repairable invalid one.
+   - The admission evidence is written into session 2's `session.json`: session 1's record digest, the prefix, the digest of every on- and off-pod adjudication file, the off-pod effective statuses and any accepted on-pod failure.
+   - `combine` makes a two-session decision only with the off-pod prefix. It recomputes the admission evidence from session 1's directory and refuses any difference, so a later change to an adjudication file, or a missing record, is caught.
+2. **Leftovers (note).** Accepted. Attempt consoles (`<attempt>.log`) and the runner's own logs now count as earlier session outputs, and the procedure says that consoles move with session 1's outputs.
+
+Pending: a focused Codex check of the revision-5 repair before freeze.

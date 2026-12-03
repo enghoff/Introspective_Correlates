@@ -3,14 +3,15 @@
 Usage:
   session 1: python -B pilot/olmo32_screen/run_session.py <pod fuse, ISO 8601 with UTC offset> 1
   session 2: python -B pilot/olmo32_screen/run_session.py <fuse> 2 --prior <session-1 directory> --censuses graded,v1
-             [--adjudication-prefix adjudication-]
 
 Before any census, the runner checks that the repository is clean and records its commit; that the work directory holds
-no output of an earlier session (the launchers' output names are fixed, so session 1's outputs must first be moved into
-their own directory); and, in session 2, that session 1's record names this same commit and that its censuses, freshly
-authenticated with decide_olmo32, permit the planned censuses (decide_olmo32.session2_plan_errors): session 1's decision
-must be invalid or incomplete, and the plan may hold only missing censuses and at most one repairable invalid census.
-Any breach stops with exit status 2 before any preflight or paid census.
+no output of an earlier session (the launchers' output names are fixed, so session 1's outputs, consoles and logs must
+first be moved into their own directory); and, in session 2, that session 1's record names this same commit, that
+session 1 is admissible on its off-pod adjudications (decide_olmo32.admission, which the investigator writes into session
+1's directory as offpod-adjudication-<census>.json or .failed), and that those authenticated censuses permit the planned
+censuses (decide_olmo32.session2_plan_errors): session 1's decision must be invalid or incomplete, and the plan may hold
+only missing censuses and at most one repairable invalid census. The admission evidence goes into session.json. Any
+breach stops with exit status 2 before any preflight or paid census.
 
 For each census in the fixed order graded (primary), v1 (gate 1), redesign (secondary), restricted in session 2 to the
 censuses named:
@@ -89,7 +90,8 @@ def exit_record(work, name):
 class Session:
     def __init__(self, work, python, model, fuse, number, censuses, prior=None, *, commit, runner=subprocess.run,
                  clock=lambda: datetime.now(timezone.utc), names=None, end_of=d32.end_of):
-        """prior: None in session 1; in session 2 {"sha256": digest of session 1's record, "attempts_used": {census: n}}."""
+        """prior: None in session 1; in session 2 {"sha256": digest of session 1's record, "attempts_used": {census: n},
+        "admission": decide_olmo32.admission evidence}."""
         self.work, self.python, self.model, self.fuse = Path(work), str(python), Path(model), fuse
         self.number, self.censuses, self.prior, self.commit = number, list(censuses), prior, commit
         self.runner, self.clock, self.end_of = runner, clock, end_of
@@ -178,6 +180,7 @@ class Session:
                   "censuses": {}}
         if self.prior is not None:
             record["prior_session_sha256"] = self.prior["sha256"]
+            record["admission"] = self.prior["admission"]
         for census in ORDER:
             if census in self.censuses:
                 record["censuses"][census] = self.census(census)
@@ -197,12 +200,12 @@ class Session:
 
 
 def parse(argv):
-    """(fuse, session number, censuses, options); options may hold --prior and --adjudication-prefix in session 2."""
+    """(fuse, session number, censuses, options); in session 2 options hold --prior."""
     if len(argv) < 2 or argv[1] not in ("1", "2"):
         stop("usage: run_session.py <fuse> 1 | <fuse> 2 --prior <session-1 directory> --censuses a,b")
     fuse, number = parse_fuse(argv[0]), int(argv[1])
     options = dict(zip(argv[2::2], argv[3::2]))
-    if len(argv[2:]) % 2 or set(options) - {"--prior", "--censuses", "--adjudication-prefix"}:
+    if len(argv[2:]) % 2 or set(options) - {"--prior", "--censuses"}:
         stop("unknown or incomplete options")
     if number == 1:
         if options:
@@ -231,17 +234,19 @@ def git_commit(root=ROOT, runner=subprocess.run):
 def leftovers(work, names=None):
     """Files or directories in the work directory that an earlier session left under this session's fixed names."""
     names = names or d32.launcher_names
-    found = [p for p in ("session.json", "decision-onpod.json") if (Path(work) / p).exists()]
+    found = [p for p in ("session.json", "decision-onpod.json", "decision-onpod.log") if (Path(work) / p).exists()]
     for census in ORDER:
         attempts, preflight = names(census)
-        fixed = [*attempts, *(f"{a}-exit.json" for a in attempts), preflight, f"skipped-{census}.json",
-                 f"resource-{census}.json", f"adjudication-{census}.json", f"adjudication-{census}.failed"]
+        fixed = [*attempts, *(f"{a}-exit.json" for a in attempts), *(f"{a}.log" for a in attempts), preflight,
+                 f"skipped-{census}.json", f"resource-{census}.json", f"adjudication-{census}.json",
+                 f"adjudication-{census}.failed", f"preflight-{census}.log", f"launch-{census}-1.log",
+                 f"launch-{census}-2.log", f"adjudication-{census}.log"]
         found += [f for f in fixed if (Path(work) / f).exists()]
     return found
 
 
-def prior_state(prior_dir, commit, censuses, prefix, work, names=None, spec=None):
-    """Authenticate session 1 and check that this session 2 is permitted; returns the Session prior, or stops."""
+def prior_state(prior_dir, commit, censuses, work, names=None, spec=None):
+    """Admit session 2 on session 1's off-pod adjudications and check the plan; returns the Session prior, or stops."""
     prior_dir = Path(prior_dir)
     if prior_dir.resolve() == Path(work).resolve():
         stop("session 1's outputs must be moved out of the work directory first")
@@ -253,13 +258,13 @@ def prior_state(prior_dir, commit, censuses, prefix, work, names=None, spec=None
     if record.get("commit") != commit:
         stop(f"session 1 ran at {record.get('commit')}; session 2 must run at the same commit, not {commit}")
     try:
-        entries, _ = d32.combine([prior_dir], prefix, spec or d32.spec_32b(), names=names or d32.launcher_names)
+        entries, evidence = d32.admission(prior_dir, names or d32.launcher_names, spec or d32.spec_32b())
     except (ValueError, KeyError, OSError) as error:
-        stop(f"session 1 does not authenticate: {error}")
+        stop(f"session 1 does not admit a session 2: {error}")
     errors = d32.session2_plan_errors(entries, censuses)
     if errors:
         stop("session 2 is not permitted: " + "; ".join(errors))
-    return {"sha256": digest, "attempts_used": {n: e["attempts_used"] for n, e in entries.items()}}
+    return {"sha256": digest, "attempts_used": {n: e["attempts_used"] for n, e in entries.items()}, "admission": evidence}
 
 
 def main(argv=None, work=Path("/workspace")):
@@ -281,7 +286,7 @@ def main(argv=None, work=Path("/workspace")):
         stop(f"the work directory holds earlier session outputs: {found}")
     prior = None
     if number == 2:
-        prior = prior_state(options["--prior"], commit, censuses, options.get("--adjudication-prefix", "adjudication-"), work)
+        prior = prior_state(options["--prior"], commit, censuses, work)
     session = Session(work, python, model, fuse, number, censuses, prior, commit=commit)
     print(f"session {number} at {commit} start {session.clock().isoformat()}, {session.remaining():.0f} s to the fuse",
           flush=True)

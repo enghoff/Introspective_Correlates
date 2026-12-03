@@ -17,6 +17,11 @@ permitted only while session 1's decision is invalid or incomplete, and may run 
 (the further session) and at most one graded or v1 census session 1 left invalid (the repair rerun, unchanged at the
 same commit). A census valid in session 1 is kept and never rerun, and each census has one resource-only retry over the
 whole screen. After session 2 both allowances are spent. A fault that needs a code change is outside this screen.
+Session 2 is admitted (`admission`) on session 1's off-pod adjudications (OFFPOD_PREFIX), which must exist for every
+census whose final attempt completed. A disagreement with the on-pod adjudications is accepted only where the off-pod
+one passed and the on-pod one failed (the census is then valid and never rerun); any other disagreement stops admission.
+Session 2's record carries that admission evidence, and a two-session decision, made on the off-pod adjudications,
+recomputes it and refuses any difference.
 
 Rows of `decide`, checked in order:
 1. a valid decisive failure: v1 gate 1 fails (semantic or format-limited) -> answer_channel_failed; otherwise the
@@ -52,6 +57,7 @@ SCHEMAS = {"graded": "graded-contrast-manifest-v1", "v1": "capability-screen-man
 LAUNCHERS = {"graded": "launch_graded", "v1": "launch_pod", "redesign": "launch_redesign"}
 ADJUDICATORS = {"graded": "adjudicate_graded", "v1": "adjudicate_pod", "redesign": "adjudicate_redesign"}
 REPAIRABLE = ("graded", "v1")
+ONPOD_PREFIX, OFFPOD_PREFIX = "adjudication-", "offpod-adjudication-"
 # Next actions follow the probe-first sprint plan (docs/sprint-probe-first-v1.md), fixed before any 32B output.
 UNQUALIFIED = "close_32b_screen_graded_readout_unqualified_sprint_continues_with_probe_first_histories"
 ACTIONS = {
@@ -258,6 +264,44 @@ def read_session(directory):
     return json.loads(path.read_text(encoding="utf-8")), sha(path)
 
 
+def adjudication_files(directory):
+    """Digests of every on- and off-pod adjudication record in a session directory."""
+    directory = Path(directory)
+    return {p.name: sha(p) for p in sorted(directory.iterdir())
+            if p.name.startswith((ONPOD_PREFIX, OFFPOD_PREFIX)) and p.suffix in (".json", ".failed")}
+
+
+def admission(prior_dir, names, spec):
+    """Session 1's authoritative entries and the admission evidence for a session 2; ValueError if not admissible."""
+    prior_dir = Path(prior_dir)
+    off, _ = combine([prior_dir], OFFPOD_PREFIX, spec, names=names)
+    on, _ = combine([prior_dir], ONPOD_PREFIX, spec, names=names)
+    problems, accepted = [], []
+    for name in CENSUSES:
+        attempts, _ = names(name)
+        exits = [prior_dir / f"{a}-exit.json" for a in attempts if (prior_dir / f"{a}-exit.json").exists()]
+        completed = bool(exits) and end_of(json.loads(exits[-1].read_text(encoding="utf-8")), name) == "completed"
+        has_off = any((prior_dir / f"{OFFPOD_PREFIX}{name}{s}").exists() for s in (".json", ".failed"))
+        if completed and not has_off:
+            problems.append(f"{name}: no off-pod adjudication of a completed run")
+        a, b = effective_status(name, on[name]), effective_status(name, off[name])
+        if a != b:
+            transient = (b == "valid" and a == "invalid" and (prior_dir / f"{ONPOD_PREFIX}{name}.failed").exists()
+                         and not (prior_dir / f"{ONPOD_PREFIX}{name}.json").exists())
+            if transient:
+                accepted.append(name)
+            else:
+                problems.append(f"{name}: on-pod {a} but off-pod {b}; unresolved disagreement")
+    if problems:
+        raise ValueError("session 2 is not admissible: " + "; ".join(problems))
+    record, digest = read_session(prior_dir)
+    evidence = {"session_1_sha256": digest, "adjudication_prefix": OFFPOD_PREFIX,
+                "adjudications_sha256": adjudication_files(prior_dir),
+                "status": {n: effective_status(n, off[n]) for n in CENSUSES},
+                "accepted_onpod_failures": accepted}
+    return off, evidence
+
+
 def session2_plan_errors(first_entries, planned):
     """Why a session 2 planning these censuses is not permitted after session 1's authenticated entries ([] if it is)."""
     decision = decide(first_entries)
@@ -305,6 +349,10 @@ def combine(directories, prefix, spec, names=launcher_names):
         second, (record2, _) = sessions[1], records[1]
         if record2.get("session") != 2 or record2.get("prior_session_sha256") != sessions[0]["session_sha256"]:
             raise ValueError("session 2 must bind session 1's record by digest")
+        if prefix != OFFPOD_PREFIX:
+            raise ValueError("a two-session decision is made on the off-pod adjudications")
+        if record2.get("admission") != admission(directories[0], names, spec)[1]:
+            raise ValueError("session 2's admission evidence differs from session 1's adjudications")
         errors = session2_plan_errors(sessions[0]["entries"], second["planned"])
         if errors:
             raise ValueError("session 2 was not permitted: " + "; ".join(errors))

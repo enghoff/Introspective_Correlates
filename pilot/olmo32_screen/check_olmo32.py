@@ -325,6 +325,7 @@ FAILED = {"exit_code": 1, "timed_out": False, "elapsed_seconds": 50.0, "timeout_
 
 CHECKPOINT32 = "olmo3.1-32b-instruct"
 C, D = "c" * 40, "d" * 40
+OFF = "offpod-adjudication-"
 FAKE_ATTEMPTS = {n: [f"{n}-a1", f"{n}-a2"] for n in d32.CENSUSES}
 
 
@@ -332,8 +333,9 @@ def fake_names(census):
     return FAKE_ATTEMPTS[census], f"{census}-preflight.json"
 
 
-def put_valid(root, census, summary, commit, retry=False):
-    """Write an authentic-looking valid census into a session directory (attempt 2 used when retry is set)."""
+def put_valid(root, census, summary, commit, retry=False, offpod=True):
+    """Write an authentic-looking valid census into a session directory (attempt 2 used when retry is set), with its
+    on-pod adjudication and, when offpod is set, the same record as its off-pod adjudication."""
     import hashlib
     sys.path[:0] = [str(ROOT / "pilot/screen_olmo")]
     import olmo_profile
@@ -351,11 +353,13 @@ def put_valid(root, census, summary, commit, retry=False):
     records = ([dict(RESOURCE, **env)] if retry else []) + [dict(COMPLETED, **env)]
     for name, record in zip(names, records):
         write(root / f"{name}-exit.json", record)
-    write(root / f"adjudication-{census}.json", {
+    adjudication = {
         "scientific_audit": {"status": "completed", "evidence_kind": "language_model_run",
                              "manifest_sha256": digest(out / "manifest.json")},
         "external": {"final_attempt": len(names),
-                     "exit_records_sha256": {f"{n}-exit.json": digest(root / f"{n}-exit.json") for n in names}}})
+                     "exit_records_sha256": {f"{n}-exit.json": digest(root / f"{n}-exit.json") for n in names}}}
+    for prefix in (d32.ONPOD_PREFIX, d32.OFFPOD_PREFIX) if offpod else (d32.ONPOD_PREFIX,):
+        write(root / f"{prefix}{census}.json", adjudication)
 
 
 def session_controls():
@@ -368,40 +372,46 @@ def session_controls():
     summaries = {"graded": gpass, "v1": v1, "redesign": rd}
 
     def session(number, valid_censuses, planned=d32.CENSUSES, commit=C, prior=None, retry=(), skipped=(), exits=None,
-                record_commit=None):
+                record_commit=None, offpod=True, admit=True):
         root = Path(tempfile.mkdtemp())
         for name in valid_censuses:
-            put_valid(root, name, summaries[name], commit, retry=name in retry)
+            put_valid(root, name, summaries[name], commit, retry=name in retry, offpod=offpod)
         for name in skipped:
             write(root / f"skipped-{name}.json", {"reason": "scheduling"})
         for name, rec in (exits or {}).items():
             write(root / f"{name}-exit.json", dict({"commit": commit}, **rec))
-        write(root / "session.json", {"session": number, "commit": record_commit or commit, "censuses_planned": list(planned),
-                                      "prior_session_sha256": d32.sha(prior / "session.json") if prior else None})
+        record = {"session": number, "commit": record_commit or commit, "censuses_planned": list(planned),
+                  "prior_session_sha256": d32.sha(prior / "session.json") if prior else None}
+        if prior is not None and admit:
+            try:
+                record["admission"] = d32.admission(prior, fake_names, spec)[1]
+            except ValueError:
+                record["admission"] = None
+        write(root / "session.json", record)
         return root
 
     def refused(name, directories):
         try:
-            d32.combine(directories, "adjudication-", spec, names=fake_names)
+            d32.combine(directories, OFF, spec, names=fake_names)
         except ValueError:
             PASSED.append(name)
         else:
             raise AssertionError(name)
 
     s1 = session(1, d32.CENSUSES)
-    merged, sessions = d32.combine([s1], "adjudication-", spec, names=fake_names)
+    merged, sessions = d32.combine([s1], OFF, spec, names=fake_names)
     check("one_complete_session_is_a_pass", d32.decide(merged)["disposition"] == "pass" and len(sessions) == 1)
     s1 = session(1, ["graded", "redesign"], skipped=["v1"])
-    merged, _ = d32.combine([s1], "adjudication-", spec, names=fake_names)
+    merged, _ = d32.combine([s1], OFF, spec, names=fake_names)
     r = d32.decide(merged)
     check("missing_v1_asks_for_the_further_session", r["disposition"] == "incomplete"
           and r["next_session"] == {"further": ["v1"], "repair_candidates": []})
     s2 = session(2, ["v1"], planned=["v1"], prior=s1)
-    merged, sessions = d32.combine([s1, s2], "adjudication-", spec, names=fake_names)
+    merged, sessions = d32.combine([s1, s2], OFF, spec, names=fake_names)
     check("further_session_completes_the_screen", d32.decide(merged, False, False)["disposition"] == "pass"
           and merged["graded"]["bound"] == sessions[0]["entries"]["graded"]["bound"])
     s2 = session(2, [], planned=["v1"], prior=s1, skipped=["v1"])
-    merged, _ = d32.combine([s1, s2], "adjudication-", spec, names=fake_names)
+    merged, _ = d32.combine([s1, s2], OFF, spec, names=fake_names)
     check("still_missing_after_session_2_closes", d32.decide(merged, False, False)["disposition"] == "closed_allowance_exhausted")
     refused("session_2_must_bind_session_1", [s1, session(2, ["v1"], planned=["v1"])])
     refused("session_2_cannot_rerun_a_valid_census", [s1, session(2, ["graded", "v1"], planned=["graded", "v1"], prior=s1)])
@@ -424,13 +434,13 @@ def session_controls():
     summaries["graded"] = gi
     s1i = session(1, ["graded", "v1", "redesign"])
     summaries["graded"] = gpass
-    merged, _ = d32.combine([s1i], "adjudication-", spec, names=fake_names)
+    merged, _ = d32.combine([s1i], OFF, spec, names=fake_names)
     r = d32.decide(merged)
     check("invalid_graded_asks_for_the_repair", r["disposition"] == "invalid"
           and r["next_session"] == {"further": [], "repair_candidates": ["graded"]})
     refused("repair_rerun_must_keep_the_screen_commit", [s1i, session(2, ["graded"], planned=["graded"], prior=s1i, commit=D)])
     s2 = session(2, ["graded"], planned=["graded"], prior=s1i)
-    merged, _ = d32.combine([s1i, s2], "adjudication-", spec, names=fake_names)
+    merged, _ = d32.combine([s1i, s2], OFF, spec, names=fake_names)
     check("repair_rerun_at_the_screen_commit_completes", d32.decide(merged, False, False)["disposition"] == "pass")
     summaries["graded"] = gi
     s1iv = session(1, ["graded", "redesign"], exits={"v1-a1": FAILED})
@@ -438,7 +448,7 @@ def session_controls():
     summaries["graded"] = gpass
     refused("two_repair_reruns_are_refused", [s1iv, session(2, ["graded", "v1"], planned=["graded", "v1"], prior=s1iv)])
     s2 = session(2, ["graded", "v1"], planned=["graded", "v1"], prior=s1im)
-    merged, _ = d32.combine([s1im, s2], "adjudication-", spec, names=fake_names)
+    merged, _ = d32.combine([s1im, s2], OFF, spec, names=fake_names)
     check("repair_and_further_census_together_at_the_screen_commit", d32.decide(merged, False, False)["disposition"] == "pass")
     summaries["graded"] = set_graded(gr, "fail", ["primary_below_threshold"])
     s1f = session(1, ["graded", "redesign"], skipped=["v1"])
@@ -456,10 +466,48 @@ def session_controls():
     s1g = session(1, ["redesign"], exits={"graded-a1": RESOURCE, "graded-a2": RESOURCE, "v1-a1": RESOURCE})
     refused("one_retry_per_census_over_the_screen", [s1g, session(2, ["graded", "v1"], planned=["graded", "v1"], prior=s1g, retry=["graded"])])
     s2 = session(2, ["graded", "v1"], planned=["graded", "v1"], prior=s1g, retry=["v1"])
-    merged, _ = d32.combine([s1g, s2], "adjudication-", spec, names=fake_names)
+    merged, _ = d32.combine([s1g, s2], OFF, spec, names=fake_names)
     check("retry_unused_in_session_1_is_available_in_session_2", d32.decide(merged, False, False)["disposition"] == "pass")
     del s1r, s1v
+    admission_controls(session, spec)
     on_pod_controls(session, s1g, session(1, d32.CENSUSES), s1f)
+
+
+def admission_controls(session, spec):
+    """Session 2 is admitted on session 1's off-pod adjudications, and its record binds that evidence."""
+    def refused(name, call):
+        try:
+            call()
+        except ValueError:
+            PASSED.append(name)
+        else:
+            raise AssertionError(name)
+
+    s1 = session(1, ["graded", "redesign"], skipped=["v1"], offpod=False)
+    refused("admission_needs_offpod_adjudications_of_completed_runs", lambda: d32.admission(s1, fake_names, spec))
+    s1 = session(1, ["redesign"], skipped=["v1"], exits={"graded-a1": COMPLETED})
+    refused("admission_refuses_a_completed_run_adjudicated_nowhere", lambda: d32.admission(s1, fake_names, spec))
+    s1 = session(1, ["graded", "redesign"], skipped=["v1"])
+    (s1 / f"{OFF}graded.json").unlink()
+    (s1 / f"{OFF}graded.failed").write_text("off-pod audit failed", encoding="utf-8")
+    refused("admission_refuses_onpod_valid_but_offpod_failed", lambda: d32.admission(s1, fake_names, spec))
+    s1 = session(1, ["graded", "redesign"], skipped=["v1"])
+    (s1 / "adjudication-graded.json").unlink()
+    (s1 / "adjudication-graded.failed").write_text("transient on-pod audit failure", encoding="utf-8")
+    entries, evidence = d32.admission(s1, fake_names, spec)
+    check("admission_accepts_an_onpod_failure_the_offpod_audit_passed_as_valid",
+          evidence["status"]["graded"] == "valid" and evidence["accepted_onpod_failures"] == ["graded"]
+          and d32.session2_plan_errors(entries, ["graded"]) and not d32.session2_plan_errors(entries, ["v1"]))
+    check("admission_evidence_binds_every_adjudication_file", set(evidence["adjudications_sha256"]) == {
+        "adjudication-graded.failed", "adjudication-redesign.json", f"{OFF}graded.json", f"{OFF}redesign.json"})
+    s2 = session(2, ["v1"], planned=["v1"], prior=s1)
+    merged, _ = d32.combine([s1, s2], OFF, spec, names=fake_names)
+    check("two_session_decision_on_offpod_adjudications", d32.decide(merged, False, False)["disposition"] == "pass")
+    refused("two_session_decision_refuses_the_onpod_prefix", lambda: d32.combine([s1, s2], "adjudication-", spec, names=fake_names))
+    refused("session_2_without_admission_evidence", lambda: d32.combine(
+        [s1, session(2, ["v1"], planned=["v1"], prior=s1, admit=False)], OFF, spec, names=fake_names))
+    (s1 / f"{OFF}redesign.json").write_text((s1 / f"{OFF}redesign.json").read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    refused("admission_evidence_changed_after_session_2", lambda: d32.combine([s1, s2], OFF, spec, names=fake_names))
 
 
 def on_pod_controls(session, s1g, s1_complete, s1_failed):
@@ -480,20 +528,26 @@ def on_pod_controls(session, s1g, s1_complete, s1_failed):
         else:
             raise AssertionError(name)
 
-    prior = rs.prior_state(s1g, C, ["graded", "v1"], "adjudication-", work, names=fake_names, spec=spec)
+    prior = rs.prior_state(s1g, C, ["graded", "v1"], work, names=fake_names, spec=spec)
     check("on_pod_session_2_permitted_plan_binds_session_1", prior["sha256"] == d32.sha(s1g / "session.json")
-          and prior["attempts_used"] == {"graded": 2, "v1": 1, "redesign": 1})
+          and prior["attempts_used"] == {"graded": 2, "v1": 1, "redesign": 1}
+          and prior["admission"] == d32.admission(s1g, fake_names, spec)[1])
     stops("on_pod_refuses_rerunning_a_valid_census",
-          lambda: rs.prior_state(s1g, C, ["redesign"], "adjudication-", work, names=fake_names, spec=spec))
+          lambda: rs.prior_state(s1g, C, ["redesign"], work, names=fake_names, spec=spec))
     stops("on_pod_refuses_another_commit",
-          lambda: rs.prior_state(s1g, D, ["graded"], "adjudication-", work, names=fake_names, spec=spec))
+          lambda: rs.prior_state(s1g, D, ["graded"], work, names=fake_names, spec=spec))
     stops("on_pod_refuses_a_session_after_a_complete_screen",
-          lambda: rs.prior_state(s1_complete, C, ["v1"], "adjudication-", work, names=fake_names, spec=spec))
+          lambda: rs.prior_state(s1_complete, C, ["v1"], work, names=fake_names, spec=spec))
     stops("on_pod_refuses_continuing_after_a_decisive_failure",
-          lambda: rs.prior_state(s1_failed, C, ["v1"], "adjudication-", work, names=fake_names, spec=spec))
+          lambda: rs.prior_state(s1_failed, C, ["v1"], work, names=fake_names, spec=spec))
     stops("on_pod_refuses_session_1_outputs_in_the_work_directory",
-          lambda: rs.prior_state(s1g, C, ["graded"], "adjudication-", s1g, names=fake_names, spec=spec))
+          lambda: rs.prior_state(s1g, C, ["graded"], s1g, names=fake_names, spec=spec))
     check("on_pod_empty_work_directory_has_no_leftovers", rs.leftovers(work, fake_names) == [])
+    (work / "graded-a1.log").write_text("console", encoding="utf-8")
+    check("on_pod_attempt_consoles_are_leftovers", rs.leftovers(work, fake_names) == ["graded-a1.log"])
+    (work / "graded-a1.log").unlink()
+    stops("on_pod_refuses_an_adjudication_prefix_option", lambda: rs.parse(
+        ["2026-12-05T12:00:00Z", "2", "--prior", str(s1g), "--censuses", "v1", "--adjudication-prefix", "x-"]))
     check("on_pod_session_1_outputs_are_leftovers", set(rs.leftovers(s1g, fake_names)) >= {
         "session.json", "redesign-a1", "graded-a1-exit.json", "graded-a2-exit.json", "adjudication-redesign.json"})
 
@@ -586,11 +640,11 @@ def runner_controls():
     work, calls, code, record = run({n: ["complete"] for n in d32.CENSUSES}, adjudication_rc=1)
     check("runner_adjudication_failure_is_kept_and_fails", code == 1 and (work / "adjudication-graded.failed").exists()
           and record["censuses"]["graded"]["outcome"] == "adjudication_failed")
-    prior = {"sha256": "p" * 64, "attempts_used": {"graded": 2, "v1": 1, "redesign": 1}}
+    prior = {"sha256": "p" * 64, "attempts_used": {"graded": 2, "v1": 1, "redesign": 1}, "admission": {"evidence": 1}}
     work, calls, code, record = run({"graded": ["resource", "complete"], "v1": ["resource", "complete"]}, number=2,
                                     censuses=["graded", "v1"], prior=prior)
     check("runner_session_2_honours_the_spent_retry", record["censuses"]["graded"]["outcome"] == "resource_stop"
-          and record["censuses"]["v1"]["outcome"] == "adjudicated" and record["prior_session_sha256"] == "p" * 64
+          and record["censuses"]["v1"]["outcome"] == "adjudicated" and record["prior_session_sha256"] == "p" * 64 and record["admission"] == {"evidence": 1}
           and not (work / "decision-onpod.json").exists() and "redesign" not in record["censuses"])
     for name, argv in (("fuse_without_offset", ["2026-12-05T12:00:00", "1"]), ("bad_fuse", ["noon", "1"]),
                        ("session_2_without_prior", ["2026-12-05T12:00:00Z", "2", "--censuses", "v1"]),
