@@ -249,3 +249,23 @@ Append dated decisions and their provenance. Distinguish owner decisions from in
 - round 4: "ready to freeze".
 
 Every finding was repaired, or answered by narrowing a claim. Code and material are those of 982abd7: material LF SHA-256 4ef258ae4b368ca1de237162b1392659639df2ef43f57aae3d12e5cc8c7acfe4; 94 Phase 2 and 27 harness checks, run by the investigator only, since Codex's sandbox could not run Python. The freeze is the commit that adds this entry. The session runs at it on one A100 80 GB, under the sprint's approved budget, through the orchestrator. Its disposition is decided by the off-pod adjudication with `--frozen` set to this commit.
+
+2026-12-04 compute record and disposition: sprint Phase 2, attempt 1 ([result](results/sprint-phase2-v1/README.md)). The orchestrator rented one A100-SXM4-80GB on Secure Cloud, because no Community A100 was free (pod zdyppmx5tl6g1y; created 20:18:13Z and terminated 20:44:46Z on 3 December UTC; 0.44 h, about $0.97). That makes the sprint about $6.57 of its $40 cap.
+- **Run.** Setup took about 5 min. The session ran at the frozen commit 09674e2 from 20:27:37 to 20:43:43Z, and every step exited 0. The outputs were copied back with every checksum verified. The off-pod adjudication with `--frozen` found no audit problem and agrees with the on-pod one.
+- **Disposition.** `screen_too_few_exploration_families`: 3 of 16 open families were eligible (cape, sage, tank) where 4 were needed, so no history was run. 8 of 32 pool words were eligible, 6 for validation and 2 for the reserve. All eight remain fresh.
+- **Cause.** The 32B resolves most prefixes at the boundary: 44 of 48 open variants and 85 of 96 pool variants. The tilt variants decided the sense rather than leaning towards it.
+
+2026-12-04 investigator reassessment after attempt 1. This is a shortage of eligible material, not a test of the hypothesis. The reassessment read the open families' full screen readings and only aggregate counts for the pool. It weighed three options:
+- **(a) Move the two eligible reserve words into exploration**, so that eligible pool words beyond the first six in the validation order join exploration. Exploration then has five families.
+- **(b) Author more open words.** At the observed eligible rate of about 20%, about 20 new words would be needed for every 4 eligible ones.
+- **(c) Change the route.**
+
+Choice: (a), as addendum v2, which keeps everything else in v1 revision 4. Every criterion, the gate (⌈0.75 × 2n⌉, at least 4 families), the bar and the validation families stay as they are; only the allocation of eligible pool words beyond the first six changes. The reasons:
+- the change relaxes no criterion;
+- it uses no history outcome;
+- the two reserve words could not serve their stated purpose, since a second selection needs six fresh validation families;
+- it is the smallest change that lets the frozen design test its question.
+
+The v2 session reruns the whole screen, so the allocation is recomputed mechanically, and it reports row by row whether the rerun repeats attempt 1. If the rerun's eligibility differs, the rerun's decisions govern, and the difference is reported as a repeatability result. Any later selection needs newly authored fresh words, because the reserve is used up.
+
+If v2's exploration gate fails, the ambiguous-prefix selection route has failed on its own terms. That counts as its first unsuccessful redesign, and the reassessment it triggers considers a genuinely different route. Option (c) is not taken now, because the route's question has not yet been tested. v2 gets a focused Codex review before freeze.

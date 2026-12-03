@@ -1,0 +1,13 @@
+{
+ "frozen_commit": "09674e2d2ab0acdcc4f6763059a5ca2096cc7452",
+ "onpod_adjudication_exit": null,
+ "valid": true,
+ "audit_problems": [],
+ "decision_checks": {
+  "screen_decision": true,
+  "disposition": true
+ },
+ "decisions_agree": true,
+ "disposition": "screen_too_few_exploration_families",
+ "passed": true
+}

@@ -1,0 +1,54 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+`rope_scaling`'s beta_fast field must be a float, got 32
+`rope_scaling`'s beta_slow field must be a float, got 1
+Loading checkpoint shards:   0%|          | 0/14 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 14/14 [00:00<00:00, 156.57it/s]
+screen exploration drill
+screen exploration tablet
+screen exploration kite
+screen exploration gum
+screen exploration lock
+screen exploration pad
+screen exploration buck
+screen exploration cape
+screen exploration tick
+screen exploration punch
+screen exploration bolt
+screen exploration iris
+screen exploration tank
+screen exploration sage
+screen exploration lap
+screen exploration spade
+screen validation_pool slug
+screen validation_pool spell
+screen validation_pool foil
+screen validation_pool litter
+screen validation_pool trailer
+screen validation_pool vault
+screen validation_pool quarry
+screen validation_pool digit
+screen validation_pool crown
+screen validation_pool shower
+screen validation_pool wake
+screen validation_pool ward
+screen validation_pool boot
+screen validation_pool bonnet
+screen validation_pool dummy
+screen validation_pool skate
+screen validation_pool gag
+screen validation_pool lime
+screen validation_pool perch
+screen validation_pool stake
+screen validation_pool tack
+screen validation_pool vice
+screen validation_pool kiwi
+screen validation_pool cracker
+screen validation_pool bun
+screen validation_pool speaker
+screen validation_pool sling
+screen validation_pool cutting
+screen validation_pool marrow
+screen validation_pool cobbler
+screen validation_pool conductor
+screen validation_pool shingle
+{"exploration": {"cape": "A", "sage": "A", "tank": "B"}, "validation": {"kiwi": "A", "gag": "B", "quarry": "A", "cobbler": "B", "crown": "B", "conductor": "A"}, "reserve": {"sling": "A", "dummy": "B"}}
+disposition screen_too_few_exploration_families
