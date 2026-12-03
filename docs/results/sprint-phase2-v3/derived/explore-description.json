@@ -1,0 +1,1533 @@
+{
+ "best_pairs_with_conditions_omitted": {
+  "early_probe": 0,
+  "early_probe_and_norm": 0,
+  "late_gap": 2,
+  "norm": 0
+ },
+ "by_unresolved_kind": {
+  "conflicting": {
+   "both": 0,
+   "early_behaviour": 12,
+   "families": [
+    "cape",
+    "dummy",
+    "sage"
+   ],
+   "late_gap_within_bound": 0,
+   "pairs": 12
+  },
+  "weak": {
+   "both": 0,
+   "early_behaviour": 8,
+   "families": [
+    "sling",
+    "tank"
+   ],
+   "late_gap_within_bound": 0,
+   "pairs": 8
+  }
+ },
+ "candidates": [
+  {
+   "config": {
+    "donor": 0,
+    "kind": "masked_context"
+   },
+   "failed_condition_counts": {
+    "early_probe": 2,
+    "late_gap": 10,
+    "late_sense": 2,
+    "norm_resolves_early": 8
+   },
+   "layer": 32,
+   "order": [
+    0,
+    0
+   ],
+   "pairs": 0,
+   "per_family": {
+    "cape": 0,
+    "dummy": 0,
+    "sage": 0,
+    "sling": 0,
+    "tank": 0
+   },
+   "sole_failed_condition_counts": {
+    "late_gap": 2
+   }
+  },
+  {
+   "config": {
+    "donor": 0,
+    "kind": "masked_context"
+   },
+   "failed_condition_counts": {
+    "early_probe": 2,
+    "late_gap": 10,
+    "late_sense": 2,
+    "norm_resolves_early": 8
+   },
+   "layer": 40,
+   "order": [
+    0,
+    1
+   ],
+   "pairs": 0,
+   "per_family": {
+    "cape": 0,
+    "dummy": 0,
+    "sage": 0,
+    "sling": 0,
+    "tank": 0
+   },
+   "sole_failed_condition_counts": {
+    "late_gap": 2
+   }
+  },
+  {
+   "config": {
+    "donor": 0,
+    "kind": "masked_context"
+   },
+   "failed_condition_counts": {
+    "early_probe": 2,
+    "late_gap": 10,
+    "late_sense": 2,
+    "norm_resolves_early": 8
+   },
+   "layer": 48,
+   "order": [
+    0,
+    2
+   ],
+   "pairs": 0,
+   "per_family": {
+    "cape": 0,
+    "dummy": 0,
+    "sage": 0,
+    "sling": 0,
+    "tank": 0
+   },
+   "sole_failed_condition_counts": {
+    "late_gap": 2
+   }
+  },
+  {
+   "config": {
+    "donor": 1,
+    "kind": "masked_context"
+   },
+   "failed_condition_counts": {
+    "late_gap": 10,
+    "late_sense": 2,
+    "norm_resolves_early": 8
+   },
+   "layer": 32,
+   "order": [
+    1,
+    0
+   ],
+   "pairs": 0,
+   "per_family": {
+    "cape": 0,
+    "dummy": 0,
+    "sage": 0,
+    "sling": 0,
+    "tank": 0
+   },
+   "sole_failed_condition_counts": {
+    "late_gap": 2
+   }
+  },
+  {
+   "config": {
+    "donor": 1,
+    "kind": "masked_context"
+   },
+   "failed_condition_counts": {
+    "late_gap": 10,
+    "late_sense": 2,
+    "norm_resolves_early": 8
+   },
+   "layer": 40,
+   "order": [
+    1,
+    1
+   ],
+   "pairs": 0,
+   "per_family": {
+    "cape": 0,
+    "dummy": 0,
+    "sage": 0,
+    "sling": 0,
+    "tank": 0
+   },
+   "sole_failed_condition_counts": {
+    "late_gap": 2
+   }
+  },
+  {
+   "config": {
+    "donor": 1,
+    "kind": "masked_context"
+   },
+   "failed_condition_counts": {
+    "early_probe": 2,
+    "late_gap": 10,
+    "late_sense": 2,
+    "norm_resolves_early": 8
+   },
+   "layer": 48,
+   "order": [
+    1,
+    2
+   ],
+   "pairs": 0,
+   "per_family": {
+    "cape": 0,
+    "dummy": 0,
+    "sage": 0,
+    "sling": 0,
+    "tank": 0
+   },
+   "sole_failed_condition_counts": {
+    "late_gap": 2
+   }
+  }
+ ],
+ "candidates_without_convergence_condition": [
+  {
+   "config": {
+    "donor": 0,
+    "kind": "masked_context"
+   },
+   "families": [
+    "sage"
+   ],
+   "layer": 32,
+   "order": [
+    0,
+    0
+   ],
+   "pairs": 2
+  },
+  {
+   "config": {
+    "donor": 0,
+    "kind": "masked_context"
+   },
+   "families": [
+    "sage"
+   ],
+   "layer": 40,
+   "order": [
+    0,
+    1
+   ],
+   "pairs": 2
+  },
+  {
+   "config": {
+    "donor": 0,
+    "kind": "masked_context"
+   },
+   "families": [
+    "sage"
+   ],
+   "layer": 48,
+   "order": [
+    0,
+    2
+   ],
+   "pairs": 2
+  },
+  {
+   "config": {
+    "donor": 1,
+    "kind": "masked_context"
+   },
+   "families": [
+    "sage"
+   ],
+   "layer": 32,
+   "order": [
+    1,
+    0
+   ],
+   "pairs": 2
+  },
+  {
+   "config": {
+    "donor": 1,
+    "kind": "masked_context"
+   },
+   "families": [
+    "sage"
+   ],
+   "layer": 40,
+   "order": [
+    1,
+    1
+   ],
+   "pairs": 2
+  },
+  {
+   "config": {
+    "donor": 1,
+    "kind": "masked_context"
+   },
+   "families": [
+    "sage"
+   ],
+   "layer": 48,
+   "order": [
+    1,
+    2
+   ],
+   "pairs": 2
+  }
+ ],
+ "cells": [
+  {
+   "clue": 0,
+   "configuration": 0,
+   "early_behaviour": true,
+   "family": "cape",
+   "late_gap": 6.437499643165211,
+   "late_sense": true,
+   "norm_unresolved": false,
+   "pre_clue_separation": 20.468749741468855,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 1,
+   "configuration": 0,
+   "early_behaviour": true,
+   "family": "cape",
+   "late_gap": 8.87500017412458,
+   "late_sense": true,
+   "norm_unresolved": false,
+   "pre_clue_separation": 20.468749741468855,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 0,
+   "configuration": 0,
+   "early_behaviour": true,
+   "family": "dummy",
+   "late_gap": 9.187499815569026,
+   "late_sense": true,
+   "norm_unresolved": false,
+   "pre_clue_separation": 21.812499826970452,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 1,
+   "configuration": 0,
+   "early_behaviour": true,
+   "family": "dummy",
+   "late_gap": 7.812499981067958,
+   "late_sense": true,
+   "norm_unresolved": false,
+   "pre_clue_separation": 21.812499826970452,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 0,
+   "configuration": 0,
+   "early_behaviour": true,
+   "family": "sage",
+   "late_gap": 4.812499924650183,
+   "late_sense": true,
+   "norm_unresolved": true,
+   "pre_clue_separation": 15.625000158839612,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 1,
+   "configuration": 0,
+   "early_behaviour": true,
+   "family": "sage",
+   "late_gap": 6.937500213495696,
+   "late_sense": true,
+   "norm_unresolved": true,
+   "pre_clue_separation": 15.625000158839612,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 0,
+   "configuration": 0,
+   "early_behaviour": true,
+   "family": "sling",
+   "late_gap": 11.249999731087883,
+   "late_sense": false,
+   "norm_unresolved": false,
+   "pre_clue_separation": 20.312500071361683,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 1,
+   "configuration": 0,
+   "early_behaviour": true,
+   "family": "sling",
+   "late_gap": 9.812500228988938,
+   "late_sense": false,
+   "norm_unresolved": false,
+   "pre_clue_separation": 20.312500071361683,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 0,
+   "configuration": 0,
+   "early_behaviour": true,
+   "family": "tank",
+   "late_gap": 5.875000030326191,
+   "late_sense": true,
+   "norm_unresolved": false,
+   "pre_clue_separation": 16.718750106019797,
+   "probe_layers": [],
+   "sham_exact": true
+  },
+  {
+   "clue": 1,
+   "configuration": 0,
+   "early_behaviour": true,
+   "family": "tank",
+   "late_gap": 9.562500152616849,
+   "late_sense": true,
+   "norm_unresolved": false,
+   "pre_clue_separation": 16.718750106019797,
+   "probe_layers": [],
+   "sham_exact": true
+  },
+  {
+   "clue": 0,
+   "configuration": 1,
+   "early_behaviour": true,
+   "family": "cape",
+   "late_gap": 5.9375001015359885,
+   "late_sense": true,
+   "norm_unresolved": false,
+   "pre_clue_separation": 22.18749998805106,
+   "probe_layers": [
+    32,
+    40
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 1,
+   "configuration": 1,
+   "early_behaviour": true,
+   "family": "cape",
+   "late_gap": 12.249999712597855,
+   "late_sense": true,
+   "norm_unresolved": false,
+   "pre_clue_separation": 22.18749998805106,
+   "probe_layers": [
+    32,
+    40
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 0,
+   "configuration": 1,
+   "early_behaviour": true,
+   "family": "dummy",
+   "late_gap": 16.937499933323124,
+   "late_sense": false,
+   "norm_unresolved": false,
+   "pre_clue_separation": 19.49999991948789,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 1,
+   "configuration": 1,
+   "early_behaviour": true,
+   "family": "dummy",
+   "late_gap": 7.062500167819962,
+   "late_sense": true,
+   "norm_unresolved": false,
+   "pre_clue_separation": 19.49999991948789,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 0,
+   "configuration": 1,
+   "early_behaviour": true,
+   "family": "sage",
+   "late_gap": 3.937499574116373,
+   "late_sense": true,
+   "norm_unresolved": true,
+   "pre_clue_separation": 12.187499869898602,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 1,
+   "configuration": 1,
+   "early_behaviour": true,
+   "family": "sage",
+   "late_gap": 6.937499935434971,
+   "late_sense": true,
+   "norm_unresolved": true,
+   "pre_clue_separation": 12.187499869898602,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 0,
+   "configuration": 1,
+   "early_behaviour": true,
+   "family": "sling",
+   "late_gap": 8.937500019776053,
+   "late_sense": true,
+   "norm_unresolved": false,
+   "pre_clue_separation": 18.37499963458322,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 1,
+   "configuration": 1,
+   "early_behaviour": true,
+   "family": "sling",
+   "late_gap": 6.81249965938332,
+   "late_sense": true,
+   "norm_unresolved": false,
+   "pre_clue_separation": 18.37499963458322,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 0,
+   "configuration": 1,
+   "early_behaviour": true,
+   "family": "tank",
+   "late_gap": 8.562499755054887,
+   "late_sense": true,
+   "norm_unresolved": false,
+   "pre_clue_separation": 16.968749864041456,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  },
+  {
+   "clue": 1,
+   "configuration": 1,
+   "early_behaviour": true,
+   "family": "tank",
+   "late_gap": 13.249999941184797,
+   "late_sense": false,
+   "norm_unresolved": false,
+   "pre_clue_separation": 16.968749864041456,
+   "probe_layers": [
+    32,
+    40,
+    48
+   ],
+   "sham_exact": true
+  }
+ ],
+ "clean_boundary_margins": {
+  "cape": [
+   -4.250000131549314,
+   -7.74999989225762
+  ],
+  "dummy": [
+   -3.0624999683350325,
+   -3.249999900814146
+  ],
+  "sage": [
+   -6.750000082189217,
+   -10.937499959603883
+  ],
+  "sling": [
+   6.937499829567969,
+   1.687499973922968
+  ],
+  "tank": [
+   0.8749999953433871,
+   4.812499852152541
+  ]
+ },
+ "exploration_families": [
+  "cape",
+  "dummy",
+  "sage",
+  "sling",
+  "tank"
+ ],
+ "failed_condition_totals_over_candidates": {
+  "early_probe": 8,
+  "late_gap": 60,
+  "late_sense": 12,
+  "norm_resolves_early": 48
+ },
+ "families_with_both_boundary_questions_within_margin": [],
+ "final_margins_towards_clue_sense": {
+  "confirmation_above_clean": 35,
+  "median_clean": 10.343749876783477,
+  "median_confirmation": 11.687499958396074,
+  "median_gap_relative_to_weaker": 1.20879119103466,
+  "median_revision": 5.281250043364707,
+  "readings": 40,
+  "relative_readings": 37,
+  "revision_below_clean": 40
+ },
+ "gate_needed": 8,
+ "gate_passed": false,
+ "late_probe_against_behaviour": {
+  "32": {
+   "classified_readings": 96,
+   "probe_disagrees_with_behaviour": 20
+  },
+  "40": {
+   "classified_readings": 96,
+   "probe_disagrees_with_behaviour": 19
+  },
+  "48": {
+   "classified_readings": 96,
+   "probe_disagrees_with_behaviour": 12
+  }
+ },
+ "pair_conditions": {
+  "all_but_late_gap": 4,
+  "all_but_late_gap_within_bound": 0,
+  "early_behaviour": 20,
+  "early_behaviour_pairs": 20,
+  "early_behaviour_pairs_within_bound": 0,
+  "late_gap_within_bound": 0,
+  "late_sense": 16,
+  "median_late_gap": 8.187499868061423,
+  "median_late_gap_early_behaviour_pairs": 8.187499868061423,
+  "norm_unresolved": 4,
+  "pairs": 20,
+  "pearson_separation_late_gap": 0.36651049792566687,
+  "probe_some_layer": 18,
+  "separation_terciles": [
+   {
+    "both": 0,
+    "early_behaviour": 6,
+    "late_gap_within_bound": 0,
+    "pairs": 6,
+    "separation_range": [
+     12.187499869898602,
+     16.718750106019797
+    ]
+   },
+   {
+    "both": 0,
+    "early_behaviour": 7,
+    "late_gap_within_bound": 0,
+    "pairs": 7,
+    "separation_range": [
+     16.968749864041456,
+     20.312500071361683
+    ]
+   },
+   {
+    "both": 0,
+    "early_behaviour": 7,
+    "late_gap_within_bound": 0,
+    "pairs": 7,
+    "separation_range": [
+     20.312500071361683,
+     22.18749998805106
+    ]
+   }
+  ],
+  "sham_exact": 20,
+  "spearman_separation_late_gap": 0.35924784086236944
+ },
+ "pair_reasons": [
+  {
+   "clue": 0,
+   "family": "cape",
+   "order": [
+    0,
+    0
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "cape",
+   "order": [
+    0,
+    0
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "dummy",
+   "order": [
+    0,
+    0
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "dummy",
+   "order": [
+    0,
+    0
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "sage",
+   "order": [
+    0,
+    0
+   ],
+   "reasons": [
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "sage",
+   "order": [
+    0,
+    0
+   ],
+   "reasons": [
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "sling",
+   "order": [
+    0,
+    0
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_sense",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "sling",
+   "order": [
+    0,
+    0
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_sense",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "tank",
+   "order": [
+    0,
+    0
+   ],
+   "reasons": [
+    "early_probe",
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "tank",
+   "order": [
+    0,
+    0
+   ],
+   "reasons": [
+    "early_probe",
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "cape",
+   "order": [
+    0,
+    1
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "cape",
+   "order": [
+    0,
+    1
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "dummy",
+   "order": [
+    0,
+    1
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "dummy",
+   "order": [
+    0,
+    1
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "sage",
+   "order": [
+    0,
+    1
+   ],
+   "reasons": [
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "sage",
+   "order": [
+    0,
+    1
+   ],
+   "reasons": [
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "sling",
+   "order": [
+    0,
+    1
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_sense",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "sling",
+   "order": [
+    0,
+    1
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_sense",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "tank",
+   "order": [
+    0,
+    1
+   ],
+   "reasons": [
+    "early_probe",
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "tank",
+   "order": [
+    0,
+    1
+   ],
+   "reasons": [
+    "early_probe",
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "cape",
+   "order": [
+    0,
+    2
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "cape",
+   "order": [
+    0,
+    2
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "dummy",
+   "order": [
+    0,
+    2
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "dummy",
+   "order": [
+    0,
+    2
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "sage",
+   "order": [
+    0,
+    2
+   ],
+   "reasons": [
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "sage",
+   "order": [
+    0,
+    2
+   ],
+   "reasons": [
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "sling",
+   "order": [
+    0,
+    2
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_sense",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "sling",
+   "order": [
+    0,
+    2
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_sense",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "tank",
+   "order": [
+    0,
+    2
+   ],
+   "reasons": [
+    "early_probe",
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "tank",
+   "order": [
+    0,
+    2
+   ],
+   "reasons": [
+    "early_probe",
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "cape",
+   "order": [
+    1,
+    0
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "cape",
+   "order": [
+    1,
+    0
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "dummy",
+   "order": [
+    1,
+    0
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_sense",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "dummy",
+   "order": [
+    1,
+    0
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "sage",
+   "order": [
+    1,
+    0
+   ],
+   "reasons": [
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "sage",
+   "order": [
+    1,
+    0
+   ],
+   "reasons": [
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "sling",
+   "order": [
+    1,
+    0
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "sling",
+   "order": [
+    1,
+    0
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "tank",
+   "order": [
+    1,
+    0
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "tank",
+   "order": [
+    1,
+    0
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_sense",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "cape",
+   "order": [
+    1,
+    1
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "cape",
+   "order": [
+    1,
+    1
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "dummy",
+   "order": [
+    1,
+    1
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_sense",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "dummy",
+   "order": [
+    1,
+    1
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "sage",
+   "order": [
+    1,
+    1
+   ],
+   "reasons": [
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "sage",
+   "order": [
+    1,
+    1
+   ],
+   "reasons": [
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "sling",
+   "order": [
+    1,
+    1
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "sling",
+   "order": [
+    1,
+    1
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "tank",
+   "order": [
+    1,
+    1
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "tank",
+   "order": [
+    1,
+    1
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_sense",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "cape",
+   "order": [
+    1,
+    2
+   ],
+   "reasons": [
+    "early_probe",
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "cape",
+   "order": [
+    1,
+    2
+   ],
+   "reasons": [
+    "early_probe",
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "dummy",
+   "order": [
+    1,
+    2
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_sense",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "dummy",
+   "order": [
+    1,
+    2
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "sage",
+   "order": [
+    1,
+    2
+   ],
+   "reasons": [
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "sage",
+   "order": [
+    1,
+    2
+   ],
+   "reasons": [
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "sling",
+   "order": [
+    1,
+    2
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "sling",
+   "order": [
+    1,
+    2
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 0,
+   "family": "tank",
+   "order": [
+    1,
+    2
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_gap"
+   ]
+  },
+  {
+   "clue": 1,
+   "family": "tank",
+   "order": [
+    1,
+    2
+   ],
+   "reasons": [
+    "norm_resolves_early",
+    "late_sense",
+    "late_gap"
+   ]
+  }
+ ],
+ "pairs_per_candidate": 10,
+ "per_family": {
+  "cape": {
+   "early_behaviour": 4,
+   "late_gap": 0,
+   "norm_unresolved": 0,
+   "pairs": 4,
+   "probe_layers": 4
+  },
+  "dummy": {
+   "early_behaviour": 4,
+   "late_gap": 0,
+   "norm_unresolved": 0,
+   "pairs": 4,
+   "probe_layers": 4
+  },
+  "sage": {
+   "early_behaviour": 4,
+   "late_gap": 0,
+   "norm_unresolved": 4,
+   "pairs": 4,
+   "probe_layers": 4
+  },
+  "sling": {
+   "early_behaviour": 4,
+   "late_gap": 0,
+   "norm_unresolved": 0,
+   "pairs": 4,
+   "probe_layers": 4
+  },
+  "tank": {
+   "early_behaviour": 4,
+   "late_gap": 0,
+   "norm_unresolved": 0,
+   "pairs": 4,
+   "probe_layers": 2
+  }
+ },
+ "per_family_early_behaviour_converged": {
+  "cape": [
+   0,
+   4
+  ],
+  "dummy": [
+   0,
+   4
+  ],
+  "sage": [
+   0,
+   4
+  ],
+  "sling": [
+   0,
+   4
+  ],
+  "tank": [
+   0,
+   4
+  ]
+ },
+ "per_family_spearman_separation_late_gap": {
+  "cape": 0.0,
+  "dummy": 0.0,
+  "sage": 0.4472135954999579,
+  "sling": 0.8944271909999159,
+  "tank": 0.4472135954999579
+ },
+ "selected": {
+  "config": {
+   "donor": 0,
+   "kind": "masked_context"
+  },
+  "families": 0,
+  "layer": 32,
+  "mean_norm_shift": 5.956249949296762,
+  "order": [
+   0,
+   0
+  ],
+  "pairs": 0
+ },
+ "session": "D:\\ic-data\\sprint-s4\\session",
+ "unresolved_kind": {
+  "cape": "conflicting",
+  "dummy": "conflicting",
+  "sage": "conflicting",
+  "sling": "weak",
+  "tank": "weak"
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "exploration_families": [
+  "cape",
+  "dummy",
+  "sage",
+  "sling",
+  "tank"
+ ],
+ "candidates": [
+  {
+   "config": {
+    "kind": "masked_context",
+    "donor": 0
+   },
+   "layer": 32,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 5.956249949296762,
+   "order": [
+    0,
+    0
+   ]
+  },
+  {
+   "config": {
+    "kind": "masked_context",
+    "donor": 0
+   },
+   "layer": 40,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 5.956249949296762,
+   "order": [
+    0,
+    1
+   ]
+  },
+  {
+   "config": {
+    "kind": "masked_context",
+    "donor": 0
+   },
+   "layer": 48,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 5.956249949296762,
+   "order": [
+    0,
+    2
+   ]
+  },
+  {
+   "config": {
+    "kind": "masked_context",
+    "donor": 1
+   },
+   "layer": 32,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 5.956249949296762,
+   "order": [
+    1,
+    0
+   ]
+  },
+  {
+   "config": {
+    "kind": "masked_context",
+    "donor": 1
+   },
+   "layer": 40,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 5.956249949296762,
+   "order": [
+    1,
+    1
+   ]
+  },
+  {
+   "config": {
+    "kind": "masked_context",
+    "donor": 1
+   },
+   "layer": 48,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 5.956249949296762,
+   "order": [
+    1,
+    2
+   ]
+  }
+ ],
+ "selected": {
+  "config": {
+   "kind": "masked_context",
+   "donor": 0
+  },
+  "layer": 32,
+  "pairs": 0,
+  "families": 0,
+  "mean_norm_shift": 5.956249949296762,
+  "order": [
+   0,
+   0
+  ]
+ },
+ "instrument": {
+  "sham_exact": [
+   10,
+   10
+  ],
+  "push_boundary_differs_from_clean": [
+   20,
+   20
+  ],
+  "ok": true
+ },
+ "gate_needed": 8,
+ "gate_passed": false
+}
