@@ -240,4 +240,60 @@ All four findings were accepted and repaired in revision 3. Codex again could no
    New checks cover another freeze commit, a changed `rules.py`, contradictory step records, a missing provenance file, stages out of order and a missing stage. A fault-repair attempt is adjudicated against its own repair commit, which is recorded in decisions.md.
 4. **An unmeasurable norm reading passed (moderate). Repaired.** At the boundary the norm arm must now have label mass ≥ 0.05 on both questions, recorded as `norm_early_label_mass` and kept apart from `norm_resolves_early`. A new rule check covers margins of 5 nats with mass 0.01.
 
-Round 3, a narrow check of these repairs, follows.
+## Round 3 (20:07-20:09Z on 3 December 2026; 4 December local time): narrow check of revision 3
+
+`codex exec` on revision 3 (3555400), exit code 0. Verdict: ready to freeze after repairs.
+
+### Prompt
+
+````text
+You are an independent reviewer for a research repository at d:/introspective-correlates (read AGENTS.md first). Do not modify any tracked file; write nothing except your answer.
+
+This is round 3: a narrow check, before freeze, of the repairs to your round 2 findings on the sprint Phase 2 addendum. Your round 2 output, verbatim, and the investigator's answer to each finding are at the end of docs/reviews/sprint-phase2-v1.md. Revision 2 was 37aef21 (code) and 5790105 (documents); revision 3 is commit 3555400. `git diff 5790105 3555400` shows everything that changed.
+
+Read the diff, then as needed:
+- pilot/sprint/phase2/run_phase2.sh, phase2.py (prepare_out, main), adjudicate.py, rules.py (pair_outcomes), check_phase2.py (frozen_clone, check_adjudicate, check_wrapper and the shim)
+- docs/sprint-phase2-v1.md (revision 3: norm control, attempt layout, execution audit, software faults, review, revisions)
+
+The investigator reports 91 passing checks in check_phase2.py and 27 in check_harness.py, including a model-free end-to-end run of run_phase2.sh in a temporary clone. Python may again be unavailable in your sandbox; say whether you could run anything.
+
+Questions:
+1. Is each of the four round 2 findings repaired? Say which, per finding.
+2. Did the repairs introduce a new fault that would stop a launch, make the on-pod or off-pod adjudication wrongly fail a valid attempt or wrongly pass an invalid one, or change any scientific rule beyond the norm label-mass control? Consider especially: the attempt/session layout across run_phase2.sh, phase2.py and adjudicate.py; the steps.tsv contract on-pod (before the adjudicate-onpod record exists) and off-pod; the code-identity check across Linux (pod) and Windows (CRLF working tree) checkouts; the chronology check against the order in which phase2.py writes stage times; and whether the check suite's shim or clone could make a check pass that the real pod run would fail.
+3. Anything else that must change before freeze. Keep to defects; do not re-open findings already judged repaired unless the new code breaks them.
+
+Output: findings ranked by severity (high / moderate / low), each with the file and line, the concrete failure, and the repair you recommend. End with one line: "ready to freeze", "ready to freeze after repairs", or "not ready".
+````
+
+### Output, verbatim
+
+````text
+1. **Moderate — Missing probe scores still pass the result-schema audit.**  
+   **File:** [adjudicate.py:134](/D:/introspective-correlates/pilot/sprint/phase2/adjudicate.py:134).  
+   `score_ok(p.get("score"))` accepts `{}` because the missing key becomes `None`, which is allowed. An incomplete measurement is therefore indistinguishable from an explicitly recorded undefined score.
+
+   Concrete failure: delete `"score"` from every layer of the descriptive `pre` reading in all history arms, including clean and sham, and regenerate checksums. The schema accepts these empty objects; clean/sham equality survives; selection, verdict and saved decisions remain unchanged. Both adjudications can consequently pass an incomplete attempt.
+
+   **Repair:** Require `"score" in p` before validating its value. Preserve explicit `None` where the probe legitimately returns it. Add a corruption check that deletes these keys while retaining layer objects and otherwise consistent artifacts.
+
+Round 2 disposition:
+
+| Finding | Assessment |
+|---|---|
+| **1. Wrapper makes session directory non-empty** | **Repaired.** Wrapper records occupy the attempt root; Phase 2 creates `session/`; adjudication reads that child. Provenance failures now contribute to wrapper failure. |
+| **2. Coverage without complete measurements** | **Partly repaired.** Question counts, option-order counts, readings, layers and malformed-input handling are covered. The missing-score loophole above remains. |
+| **3. Frozen-code binding and chronology** | **Repaired for the requested contract.** Explicit freeze identity and normalized source comparison support Linux LF and Windows CRLF checkouts. Required step records are unique; on-pod adjudication correctly permits its own record to be absent. Stage ordering matches when `phase2.py` writes completion times. |
+| **4. Unmeasurable norm reading passes** | **Repaired.** Both boundary label masses must meet `MIN_MASS`; insufficient mass has a separate failure reason. |
+
+I found no additional launch blocker or scientific-rule change beyond the declared norm label-mass control. The shim and clone exercise the repaired directory contract, but their synthetic outputs do not close the schema loophole above.
+
+`bash -n pilot/sprint/phase2/run_phase2.sh` passed. Python could not start: the specified venv reports a missing Microsoft Store base interpreter. I could not independently verify the reported 91 Phase 2 or 27 harness checks. I wrote no files.
+
+ready to freeze after repairs
+````
+
+## Investigator's answer to round 3 (4 December 2026)
+
+1. **Missing probe scores passed the form check (moderate). Repaired in revision 4.** A history reading's probe record must now be the record the harness writes, with exactly the keys `score`, `cosines` and `prototype_cosine`. The score must be finite or an explicit `None`. The two cosines and the prototype cosine must be finite. A new check deletes every score from the bare-prefix readings of all exploration arms, keeping the decisions consistent; the attempt is rejected. Two further checks run the tiny random model's real screen and sweep output through the audit's form checks, so the form rules cannot reject what the harness actually writes. That is 94 checks; `check_harness.py` still passes 27. Codex could again run only `bash -n`, not Python.
+
+Round 4, a narrow check of this repair, follows.

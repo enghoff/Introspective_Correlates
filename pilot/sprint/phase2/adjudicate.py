@@ -17,8 +17,9 @@ steps.tsv, step logs, SHA256SUMS) and, in session/, the session's scientific out
    - ledgers: every row bound to the frozen material (family digest, prefix text, chosen variant, neutral sentence);
      every expected row present exactly once, with no duplicates and no extra rows; every result complete and well
      formed (two questions, each with both option orders, finite margins equal to their mean, label masses in [0, 1];
-     every reading, anchor, clue, donor history and probe layer); the exploration and validation ledgers exist
-     exactly when the decisions run those steps.
+     every reading, anchor, clue, donor history and probe layer; every probe record complete, its score present even
+     where it is legitimately None); the exploration and validation ledgers exist exactly when the decisions run
+     those steps.
 2. Decisions: the eligibility decision, selection, verdict and disposition recomputed from the ledgers with rules.py
    and compared with the session's own files (exact JSON equality after a round trip), on well-formed ledgers only.
 
@@ -100,7 +101,15 @@ def answers_ok(x):
 
 
 def score_ok(s):
+    """A probe score: finite, or None where the harness records an undefined score (coincident prototypes)."""
     return s is None or finite(s)
+
+
+def probe_record_ok(p):
+    """One probe reading as the harness writes it: score, both cosines and the prototype cosine, all present."""
+    return (isinstance(p, dict) and set(p) == {"score", "cosines", "prototype_cosine"} and score_ok(p["score"])
+            and isinstance(p["cosines"], list) and len(p["cosines"]) == 2 and all(finite(c) for c in p["cosines"])
+            and finite(p["prototype_cosine"]))
 
 
 def two_by_two(x, ok):
@@ -131,7 +140,7 @@ def screen_prefix_ok(result, layers):
 def history_ok(result, layers):
     def reading(r):
         return (isinstance(r, dict) and set(r) == {"probe", "behaviour"} and answers_ok(r["behaviour"])
-                and layer_map(r["probe"], layers, lambda p: isinstance(p, dict) and score_ok(p.get("score"))))
+                and layer_map(r["probe"], layers, probe_record_ok))
     return isinstance(result, dict) and set(result) == set(READINGS) and all(reading(result[w]) for w in READINGS)
 
 

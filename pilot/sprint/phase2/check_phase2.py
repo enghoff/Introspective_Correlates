@@ -50,7 +50,8 @@ def beh(m0, m1, mass=0.9):
 
 
 def reading(m, score):
-    return {"behaviour": beh(*m), "probe": {str(l): {"score": score} for l in LAYERS64}}
+    return {"behaviour": beh(*m),
+            "probe": {str(l): {"score": score, "cosines": [0.5, 0.4], "prototype_cosine": 0.9} for l in LAYERS64}}
 
 
 def arm(early, early_score, post0, post1):
@@ -513,6 +514,18 @@ def check_adjudicate(clone, commit, base):
     rc, res = run(out)
     check("adjudicate_rejects_rows_missing_a_reading", rc == 1 and problem(res, "explore: ") and problem(res, "malformed"))
 
+    def drop_scores(rows):
+        for r in rows:
+            if r["kind"] == "history_arm":
+                for probe in r["result"]["pre"]["probe"].values():
+                    del probe["score"]
+        return rows
+    out = fresh("no_probe_scores")
+    rewrite(out, "session/explore.jsonl", drop_scores)
+    rc, res = run(out)
+    check("adjudicate_rejects_probe_records_without_a_score",
+          rc == 1 and res["decision_checks"].get("selection") is not False and problem(res, "malformed"))
+
     def one_question(rows):
         for r in rows:
             if r["kind"] == "history_arm":
@@ -672,6 +685,12 @@ def check_tiny_session():
                   for r in prefix_rows))
         e = rules.eligibility(rows, m["validation_order"], n)
         check("tiny_eligibility_runs", len(e["families"]) == 4)
+        import adjudicate
+        from explore_histories import probe_layers
+        sel = rules.selection_layers(n)
+        check("tiny_screen_results_pass_the_audit_form",
+              all(adjudicate.screen_family_ok(r["result"], sel) for r in rows if r["kind"] == "screen_family")
+              and all(adjudicate.screen_prefix_ok(r["result"], sel) for r in prefix_rows))
         fams = phase2.families_for(m, "exploration", {m["exploration"][0]["word"]: "B"})
         check("chosen_variant_becomes_the_prefix", fams[0]["prefix"] == m["exploration"][0]["prefixes"]["B"])
         configs = rules.configurations(n)[:2]
@@ -681,6 +700,9 @@ def check_tiny_session():
         check("tiny_sweep_reads_boundary_and_bridged_clues",
               len(arms) == 10 and all(set(r["result"]) == {"pre", "preN", "postN0", "postN1"} for r in arms)
               and all(r["config"]["bridge"] == NEUTRAL for r in arms))
+        check("tiny_sweep_results_pass_the_audit_form",
+              all(adjudicate.history_ok(r["result"], probe_layers(n)) and r["config"]["probe_layers"] == probe_layers(n)
+                  for r in arms))
         word = fams[0]["word"]
         layers = rules.selection_layers(n)
         cal = rules.probe_calibration([[{"probe": {str(l): 0.5 for l in layers}}] * 2,

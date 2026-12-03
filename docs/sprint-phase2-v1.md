@@ -1,6 +1,6 @@
 # Sprint Phase 2 addendum v1: fresh-family validation of a history configuration (OLMo 3.1 32B Instruct)
 
-4 December 2026. **Status: draft, revision 3, before any model has read the Phase 2 material.** Revisions 2 and 3 apply the repairs from the first two Codex reviews ([review record](reviews/sprint-phase2-v1.md)). This governs Phase 2 of the [probe-first sprint](sprint-probe-first-v1.md). It fixes, before the material is read, how fresh families are screened, how one configuration is selected on open families, and how that configuration is judged on fresh ones.
+4 December 2026. **Status: draft, revision 4, before any model has read the Phase 2 material.** Revisions 2 to 4 apply the repairs from the first three Codex reviews ([review record](reviews/sprint-phase2-v1.md)). This governs Phase 2 of the [probe-first sprint](sprint-probe-first-v1.md). It fixes, before the material is read, how fresh families are screened, how one configuration is selected on open families, and how that configuration is judged on fresh ones.
 
 - **Material.** `pilot/sprint/phase2/phase2-material-v1.json`, revision 2, committed at 37aef21 before any model output on it. Its LF SHA-256 is `4ef258ae4b368ca1de237162b1392659639df2ef43f57aae3d12e5cc8c7acfe4`, and `author_phase2.py` rebuilds it byte for byte. Revision 1 (9517f1f, `0bb9b420…`) was never read by a model.
 - **Code.** `pilot/sprint/phase2/`:
@@ -8,11 +8,11 @@
   - `phase2.py` runs the session;
   - `adjudicate.py` audits the execution and recomputes the decisions off the pod;
   - `run_phase2.sh` is the pod entry point.
-  - `check_phase2.py` passes 91 checks. They cover:
+  - `check_phase2.py` passes 94 checks. They cover:
     - the rules on synthetic ledgers, and the material;
     - the adjudicator on synthetic attempts, including tampered, duplicated, incomplete, malformed, mis-bound and out-of-order ones. These run from a temporary clone whose HEAD commits the working tree, so the freeze binding is exercised for real;
     - `run_phase2.sh` end to end with no model, using a stand-in for `phase2.py`. This covers the script's guards, its directory layout, failure propagation, the on-pod adjudication and the checksums;
-    - the model path on a tiny random model, which checks the software only.
+    - the model path on a tiny random model, which checks the software only. Its real harness output must also pass the audit's form checks.
 
     The Phase 1 harness checks (`check_harness.py`, 27) also pass.
 
@@ -178,7 +178,7 @@ This step runs only when the gate passed and at least six pool words are eligibl
 - **Steps.** `steps.tsv` holds exactly one record each for the commit, GPU, pip and session commands, all with exit 0. Off-pod, it also holds exactly one on-pod adjudication record, whose exit code is reported. The provenance files are present and non-empty.
 - **Chronology.** The session's start, model verification, the stages the decisions run (and no others) and its end are recorded in that order.
 - **Ledgers.** Every row is bound to the frozen material by family digest, prefix text, chosen variant and neutral sentence. Every expected row is present exactly once, with no duplicates and no extra rows. The exploration and validation ledgers exist exactly when the decisions say those steps run.
-- **Result form.** Every result is complete and well formed: two questions, each with both option orders; finite margins equal to their order mean; label masses between 0 and 1; and every reading, anchor, clue, donor history and probe layer.
+- **Result form.** Every result is complete and well formed: two questions, each with both option orders; finite margins equal to their order mean; label masses between 0 and 1; every reading, anchor, clue, donor history and probe layer; and every probe record complete, with its score present even where the harness legitimately records it as undefined.
 
 It then recomputes the screen decision, the selection, the verdict and the disposition from the copied ledgers, and they must agree exactly with what the pod wrote. The off-pod run is authoritative. The pod's own run is kept as `adjudication-onpod.json`, and a disagreement between the two must be explained before the result is used.
 
@@ -227,10 +227,13 @@ That is under about an hour in all, about $2 at $2.19 per hour, with a 3-hour fu
 - the audit did not bind the attempt to the frozen code or check its chronology;
 - the norm control accepted an unmeasurable norm reading.
 
-**Round 3**, a narrow check of those repairs, comes before freeze.
+**Round 3** (Codex, 4 December): "ready to freeze after repairs". It judged three of the four repaired. The fourth, result form, was only partly repaired: a probe record with its score deleted passed the form check. Revision 4 requires complete probe records. No launch blocker or other rule change was found.
+
+**Round 4**, a narrow check of that repair, comes before freeze.
 
 ## Revisions
 
 - 1 (4 December 2026): draft.
 - 2 (4 December 2026): repairs after Codex round 1. Neutral sentence in every trajectory; E5 and the calibrated 0.15 probe threshold; the norm arm must stay unresolved; replace-norm magnitude as in P4; single-donor arms explicitly not inherited; execution audit and `invalid`; fresh directory per attempt and failure propagation; weak and conflicting unresolved readings reported separately; inherited sealed-word exposure recorded and edited out; gate described as heuristic; clustered evidence; behaviour-only final judgment stated as an amendment; digit, dummy and bun corrected.
 - 3 (4 December 2026): repairs after Codex round 2. The attempt layout (pod records in the attempt directory, the session in `session/`) fixes a launch fault; the norm arm must keep adequate label mass at the boundary; the audit gains freeze binding to the code, step records, chronology and result form, and is written as `invalid` on any unreadable input; the checks run the pod script end to end without a model (91 checks).
+- 4 (4 December 2026): repair after Codex round 3. Probe records must be complete (score, cosines, prototype cosine); the tiny model's real output must pass the audit's form checks (94 checks).
