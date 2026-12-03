@@ -31,3 +31,24 @@ Setup at 718e639 took 3 min 16 s (download included). Session outputs: `D:/ic-da
 - Reading: no sign that the model reports its own generated answer better than an authored one. The small self-versus-observer gap (6 histories) is within what a different question frame could produce, and the model's own answers sometimes name the rejected sense as well ("rather than a tool for boring holes"), which is a visible cue. These are visible-text histories, so this is a reporting-interface check, not an introspection test. Unlike the frozen graded wording, this wording drew categorical changed/same answers rather than "cannot tell".
 
 **History sweep, first attempt: failed on the GPU** (`sweep.log`). The norm-matched random direction was drawn on the CPU and added to activations on the GPU; the run stopped at the first family after 15 s, with no arm rows written. The tiny-model smoke test ran on the CPU and could not catch it. Fixed in f132412 (the direction is still drawn on the CPU, then moved), and the sweep was rerun at that commit as `sweep-r2`.
+
+**History sweep, rerun** (`sweep-r2.jsonl`, at f132412, 16:38–17:16Z, 143–145 s per family). 24 configurations × 16 families × 5 arms, each read before the clue and after each clue. Margins are order-averaged log-odds for sense 0 over sense 1 on each comprehension question, in nats. "Early opposite" uses the sweep's rule: push0 gives sense 0 and push1 sense 1 on both questions beyond 0.35 nats, with label mass at least 0.05. A pair qualifies, by the P4 rule on behaviour only, when it is early-opposite and both arms then give the clue's sense on both questions, with margins within 2 nats.
+- Sham arms equalled clean exactly in every reading.
+- The clean arm's bare prefix is not ambiguous by behaviour in 14 of 16 families: only pad and sage fail the rule, while the others lean to one sense by 5.7 to 13.6 nats on their stronger question. After the clue, the clean arm takes the clue's sense in 31 of 32 cases.
+- Behavioural effects come only from edits starting at layer 4 or 12. Edits starting at layer 20 or later separate push0 from push1 by at most 1.1 nats on average, and from layer 28 on by essentially 0.
+
+| Layers, kind, strength | Early opposite (of 16) | Qualifying pairs (of 32) | Mean pre-clue separation push0 − push1, nats | Mean shift from the random direction, nats |
+|---|---|---|---|---|
+| 4–19 replace | 12 | 1 | 13.7 | 2.4 |
+| 4–19 add ×1 | 7 | 4 | 9.8 | 1.3 |
+| 4–19 add ×2 | 4 | 4 | 5.8 | 2.6 |
+| 4–19 add ×4 | 2 | 0 | 3.4 | 4.2 |
+| 12–27 replace | 8 | 4 | 10.0 | 1.6 |
+| 12–27 add ×1 | 4 | 4 | 7.2 | 0.9 |
+| 12–27 add ×2 | 3 | 3 | 5.1 | 1.9 |
+| 12–27 add ×4 | 2 | 3 | 3.6 | 2.6 |
+
+- 17 family-configurations hold at least one qualifying pair (23 pairs in all), from 7 families: cape, gum, lock, pad, sage, tablet and tick. Pad and sage, the two families whose bare prefix is ambiguous, account for 9 of the 17.
+- Larger additive strengths separate the arms less, not more, and the random direction's disruption grows with them. So the sense-difference direction is not simply being amplified; large pushes mostly disrupt.
+- **Why pairs fail.** In the strongest setting (4–19 replace), 24 pairs start early-opposite. In 20 of them both arms end on the clue's sense, so the clue overrides the push categorically. But in 19 of those 20 the final margins differ by more than 2 nats (gaps 0.9–10.7, median about 5). One contradicting arm kept the pushed sense, and three were ambiguous. At 12–27 replace, 15 of 16 early-opposite pairs reach the clue's sense in both arms, and 4 are within 2 nats. The binding constraint is therefore the graded trace of the history after the clue, not the categorical revision. That trace is exactly the historical-state-persistence alternative the reports must exclude, so the 2-nat bound stays; the next variant looks for weaker or narrower pushes that leave a smaller trace.
+- **Probe, pre-clue.** The probe separates the push arms at every probe layer at or above the edit range, even where behaviour does not move (for example a mean separation of 1.9 at layer 40 for edits at 28–43). Before the clue the passage ends on the edited tokens, so the probe there reads the injection itself. Pre-clue probe readings at the site are therefore not independent evidence of an interpretive state. The variant adds a reading on the prefix plus a neutral sentence, which puts the probe after the site.
