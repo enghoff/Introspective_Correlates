@@ -32,7 +32,9 @@ A configuration is {"kind": "masked_context", "donor": d}: arm push<s> uses fami
 
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 
 import torch
 
@@ -41,6 +43,13 @@ from harness import digest
 
 NULL_CONTEXT = "It was a grey morning in the middle of the week."
 MARKER = "Passage:\n"
+SPANS = Path(__file__).resolve().parent / "masked-spans.json"
+
+
+def expected_spans():
+    """The frozen span length G of every material word, computed with the pinned tokenizer before any 32B masked
+    reading, and the same for every prefix variant (review round 1, finding 4)."""
+    return json.loads(SPANS.read_text(encoding="utf-8"))["spans"]
 
 
 class Layout:
@@ -106,6 +115,8 @@ class Family:
         self.contexts = [d for group in family["donors"] for d in group] + [NULL_CONTEXT]
         probe = [layout(h, self.prefix, c, self.prefix) for c in self.contexts]
         self.span = max(len(p.context) for p in probe)
+        if expected_spans().get(family["word"]) != self.span:
+            raise ValueError("the span differs from the frozen table (masked-spans.json)")
 
     def pieces(self, rest, question):
         """Head, tail and prefix length for this reading, checked identical under every context; and each context's

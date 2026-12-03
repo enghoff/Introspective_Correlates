@@ -67,12 +67,13 @@ def good_arms():
 
 
 NULL = "It was a grey morning in the middle of the week."
+SPANS = json.loads((HERE / "masked-spans.json").read_text(encoding="utf-8"))["spans"]
 
 
 def history_rows(word, config, arms, family_sha256=None):
     return [{"kind": "history_arm", "config": {"word": word, "arm": a, **config, "probe_layers": LAYERS64,
                                                "family_sha256": family_sha256, "bridge": NEUTRAL,
-                                               "null_context": NULL, "span_tokens": 16},
+                                               "null_context": NULL, "span_tokens": SPANS.get(word, 16)},
              "result": r} for a, r in arms.items()]
 
 
@@ -258,7 +259,8 @@ def check_rules():
     rows = [r for w in words for c in configs for r in history_rows(w, c, good_arms())]
     s = rules.selection(rows, words, 64, cal)
     check("v3_instrument_holds_on_good_arms",
-          s["instrument"] == {"sham_exact": [8, 8], "context_reaches_prefix": [16, 16], "ok": True} and s["gate_passed"])
+          s["instrument"] == {"sham_exact": [8, 8], "push_boundary_differs_from_clean": [16, 16], "ok": True}
+          and s["gate_passed"])
     leaky = copy.deepcopy(rows)
     for r in leaky:
         if r["config"]["word"] == "c" and r["config"]["arm"] == "sham" and r["config"]["donor"] == 1:
@@ -267,14 +269,17 @@ def check_rules():
     check("v3_instrument_fails_on_one_inexact_sham",
           s["instrument"]["sham_exact"] == [7, 8] and not s["instrument"]["ok"] and not s["gate_passed"]
           and rules.disposition(e_ok, s) == "masked_instrument_failed")
-    blocked = copy.deepcopy(rows)
-    clean_pre = {r["config"]["word"]: r["result"]["preN"] for r in blocked if r["config"]["arm"] == "clean"}
-    for r in blocked:
-        if r["config"]["word"] == "a" and r["config"]["arm"] == "push1" and r["config"]["donor"] == 0:
-            r["result"]["preN"] = copy.deepcopy(clean_pre["a"])
-    s = rules.selection(blocked, words, 64, cal)
-    check("v3_instrument_fails_when_a_context_does_not_reach_the_prefix",
-          s["instrument"]["context_reaches_prefix"] == [15, 16] and rules.disposition(e_ok, s) == "masked_instrument_failed")
+    # a working mask with ineffective donors (every push arm reads as clean at the boundary) is an ordinary gate
+    # failure, not an instrument failure (review round 1, finding 1)
+    inert = copy.deepcopy(rows)
+    clean_of = {r["config"]["word"]: r["result"] for r in inert if r["config"]["arm"] == "clean"}
+    for r in inert:
+        if r["config"]["arm"] in ("push0", "push1"):
+            r["result"] = copy.deepcopy(clean_of[r["config"]["word"]])
+    s = rules.selection(inert, words, 64, cal)
+    check("v3_ineffective_donors_are_a_gate_outcome_not_an_instrument_failure",
+          s["instrument"] == {"sham_exact": [8, 8], "push_boundary_differs_from_clean": [0, 16], "ok": True}
+          and rules.disposition(e_ok, s) == "exploration_gate_failed")
 
     # verdict
     vw = [f"v{i}" for i in range(6)]
@@ -604,6 +609,15 @@ def check_adjudicate(clone, commit, base):
     rc, res = run(out)
     check("v3_adjudicate_rejects_a_history_row_with_another_null_context",
           rc == 1 and res.get("disposition") == "invalid" and problem(res, "null context or span length"))
+    def other_span(rows):
+        r = next(r for r in rows if r["kind"] == "history_arm" and r["config"]["arm"] == "push1")
+        r["config"]["span_tokens"] += 1
+        return rows
+    out = fresh("other_span")
+    rewrite(out, "session/explore.jsonl", other_span)
+    rc, res = run(out)
+    check("v3_adjudicate_rejects_a_row_whose_span_differs_from_the_frozen_table",
+          rc == 1 and res.get("disposition") == "invalid" and problem(res, "null context or span length"))
     out = fresh("no_induction")
     rewrite(out, "session/session.json", lambda s: s.pop("induction"))
     rc, res = run(out)
@@ -897,7 +911,7 @@ def check_tiny_session():
         s = rules.selection(rows, [word], n, {word: cal})
         check("tiny_selection_runs", s["selected"]["layer"] in layers and not s["gate_passed"])
         check("tiny_masked_instrument_holds_on_the_model",
-              s["instrument"] == {"sham_exact": [2, 2], "context_reaches_prefix": [4, 4], "ok": True})
+              s["instrument"] == {"sham_exact": [2, 2], "push_boundary_differs_from_clean": [4, 4], "ok": True})
         v = rules.verdict(rows, [word], {"config": configs[0], "layer": layers[0]}, {word: cal})
         check("tiny_verdict_runs", v["pairs"] == 2 and not v["passed"])
         sham = [r for r in arms if r["config"]["arm"] == "sham"]
@@ -908,7 +922,8 @@ def check_tiny_session():
               all(by[(d, a)]["preN"] != by[(d, "clean")]["preN"] for d in (0, 1) for a in ("push0", "push1", "norm"))
               and by[(0, "push0")]["preN"] != by[(1, "push0")]["preN"])
         check("tiny_masked_rows_carry_null_context_and_span",
-              all(r["config"]["null_context"] == masked.NULL_CONTEXT and r["config"]["span_tokens"] >= 1 for r in arms))
+              all(r["config"]["null_context"] == masked.NULL_CONTEXT
+                  and r["config"]["span_tokens"] == SPANS[r["config"]["word"]] for r in arms))
         replace = [c for c in rules.push_configurations(n) if c["kind"] == "replace"][:1]
         phase2.sweep(h, fams, Ledger(out / "replace.jsonl"), replace)
         check("tiny_v2_push_sweep_still_runs",
@@ -932,6 +947,18 @@ def check_tiny_session():
         finally:
             h.forward = forward
         check("broken_mask_makes_sham_differ_from_clean", broken != clean_r)
+        # and the whole chain names it: a sweep with the mask dropped fails the instrument check, so the disposition
+        # is masked_instrument_failed, where the working mask's sweep above held (review round 1, finding 1)
+        h.forward = lambda ids, **kw: forward(ids, **{k: v for k, v in kw.items() if k != "allowed"})
+        try:
+            phase2.sweep(h, fams, Ledger(out / "broken.jsonl"), configs)
+        finally:
+            h.forward = forward
+        s_broken = rules.selection(phase2.read_rows(out / "broken.jsonl"), [word], n, {word: cal})
+        check("broken_mask_sweep_is_a_masked_instrument_failure",
+              s_broken["instrument"]["sham_exact"] == [0, 2] and not s_broken["instrument"]["ok"]
+              and rules.disposition({"enough_exploration": True, "enough_validation": True}, s_broken)
+              == "masked_instrument_failed")
 
 
 def check_masked():
@@ -982,6 +1009,18 @@ def check_masked():
                         fam.pieces(rest, prompt)
                         n_layouts += 1
     check("masked_layouts_valid_for_all_material", n_layouts == 48 * 3 * 4 * 5 and min(spans) >= 1)
+    table = json.loads(masked.SPANS.read_text(encoding="utf-8"))
+    words = [f["word"] for g in ("exploration", "validation_pool") for f in m[g]]
+    check("masked_span_table_matches_the_pinned_tokenizer",
+          table["null_context"] == masked.NULL_CONTEXT and sorted(table["spans"]) == sorted(words)
+          and spans == [table["spans"][w] for w in words for _ in rules.VARIANTS]
+          and table["material_lf_sha256"] == hashlib.sha256(MATERIAL.read_bytes().replace(b"\r\n", b"\n")).hexdigest())
+    try:
+        masked.Family(h, {**m["exploration"][0], "prefix": m["exploration"][0]["prefixes"]["A"], "word": "not-a-word"})
+        refused = False
+    except ValueError:
+        refused = True
+    check("masked_family_refuses_a_span_outside_the_frozen_table", refused)
 
     # The 32B's sliding/full layer mix in BF16, through masked.assemble and Harness.forward, under eager attention (as
     # the harness loads) and sdpa: a context masked from every later row leaves those rows bit-identical to a

@@ -265,9 +265,12 @@ def selection(rows, words, n_layers, calibration):
 
 
 def instrument(grouped, words, n_layers):
-    """v3's instrument check on the exploration ledger, before any pair is counted. In every (family, configuration)
-    the sham's readings must equal clean's exactly (the mask hides the context from every later row), and each push
-    arm's boundary reading must differ from clean's (the context reaches the prefix). Counts are [holding, checked]."""
+    """v3's instrument check on the exploration ledger (review round 1, finding 1). In every (family, configuration)
+    the sham's readings must equal clean's exactly. The sham and clean differ only in span columns that no later row
+    may attend to, so an inexact sham is an implementation or numerical fault whatever the model does with its
+    contexts; it is the only instrument failure. Whether each push arm's boundary reading differs from clean's is
+    reported descriptively and does not enter `ok`: a working mask may carry an ineffective donor, which is an
+    ordinary gate outcome. Counts are [holding, checked]."""
     sham, reach = [0, 0], [0, 0]
     for w in words:
         for config in configurations(n_layers):
@@ -281,8 +284,8 @@ def instrument(grouped, words, n_layers):
                 if a in arms:
                     reach[1] += 1
                     reach[0] += arms[a]["preN"] != arms["clean"]["preN"]
-    ok = sham[1] > 0 and sham[0] == sham[1] and reach[1] > 0 and reach[0] == reach[1]
-    return {"sham_exact": sham, "context_reaches_prefix": reach, "ok": ok}
+    ok = sham[1] > 0 and sham[0] == sham[1]
+    return {"sham_exact": sham, "push_boundary_differs_from_clean": reach, "ok": ok}
 
 
 # ---------------------------------------------------------------------------------------------------- verdict

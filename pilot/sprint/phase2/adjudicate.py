@@ -23,7 +23,7 @@ steps.tsv, step logs, SHA256SUMS) and, in session/, the session's scientific out
      those steps.
    - roles lock (v2): the session applied exactly the roles lock present at the frozen commit, if any.
    - induction (v3): the session records the masked-context induction and the frozen null context, and every history
-     row carries that null context and a positive span length.
+     row carries that null context and its word's span length from the frozen table (masked-spans.json).
 2. Decisions: the eligibility decision, roles check, selection, verdict and disposition recomputed from the ledgers with rules.py
    and compared with the session's own files (exact JSON equality after a round trip), on well-formed ledgers only.
 
@@ -53,12 +53,14 @@ from harness import digest  # noqa: E402
 from explore_histories import NEUTRAL, probe_layers  # noqa: E402
 import rules  # noqa: E402
 from phase2 import families_for  # noqa: E402
-from masked import NULL_CONTEXT  # noqa: E402
+from masked import NULL_CONTEXT, expected_spans  # noqa: E402
+
+SPANS = expected_spans()
 
 MATERIAL_PATH = "pilot/sprint/phase2/phase2-material-v1.json"
 ROLES_LOCK_PATH = "pilot/sprint/phase2/roles-lock.json"
 CODE = ["pilot/sprint/phase2/rules.py", "pilot/sprint/phase2/phase2.py", "pilot/sprint/phase2/adjudicate.py",
-        "pilot/sprint/phase2/masked.py",
+        "pilot/sprint/phase2/masked.py", "pilot/sprint/phase2/masked-spans.json",
         "pilot/sprint/phase2/run_phase2.sh", "pilot/sprint/harness.py", "pilot/sprint/explore_histories.py",
         "pilot/screen_olmo/olmo_profile.py", "pilot/screen_olmo/run_screen_olmo.py"]
 PROVENANCE = {"commit": "commit.txt", "gpu": "gpu.csv", "pip": "pip-freeze.txt"}
@@ -241,7 +243,7 @@ def history_audit(rows, families, configs, n_layers, problems, label):
         if c.get("probe_layers") != layers:
             problems.append(f"{label}: probe layers differ for {key}")
         if c.get("kind") == "masked_context" and (c.get("null_context") != NULL_CONTEXT
-                                                  or not isinstance(c.get("span_tokens"), int) or c["span_tokens"] < 1):
+                                                  or c.get("span_tokens") != SPANS.get(c["word"])):
             problems.append(f"{label}: null context or span length differs for {key}")
         if not history_ok(r.get("result"), layers):
             malformed += 1

@@ -49,7 +49,7 @@ def pearson(xs, ys):
     mx, my = st.mean(xs), st.mean(ys)
     num = sum((a - mx) * (b - my) for a, b in zip(xs, ys))
     den = (sum((a - mx) ** 2 for a in xs) * sum((b - my) ** 2 for b in ys)) ** 0.5
-    return num / den
+    return num / den if den > 0 else None  # undefined when either variable is constant
 
 
 def describe(session):

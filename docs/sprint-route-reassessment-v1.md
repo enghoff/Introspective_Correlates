@@ -1,6 +1,6 @@
 # Sprint route reassessment after Phase 2 attempt 2
 
-4 December 2026. **Status: revision 2, after Codex criticism** ([review](reviews/sprint-route-reassessment-v1.md)). It is model-free and uses no new model output. The exploration ledger it analyses is open development material, and no validation family has been read beyond the clean-model screen. One software-only probe on a tiny random model is reported, as a feasibility fact for option D.
+4 December 2026. **Status: revision 3, after Codex criticism** ([review](reviews/sprint-route-reassessment-v1.md)); revision 3 makes three narrowing corrections from the review of addendum v3 ([record](reviews/sprint-phase2-v3.md)). It is model-free and uses no new model output. The exploration ledger it analyses is open development material, and no validation family has been read beyond the clean-model screen. One software-only probe on a tiny random model is reported, as a feasibility fact for option D.
 
 ## Question and decision
 
@@ -79,7 +79,7 @@ Three further facts are post hoc and descriptive. They are computed by `pilot/sp
 **D. A natural history source with identical visible text.** This is the sprint plan's second induction kind: states produced by real context instead of an added direction.
 - **The mechanism.** The model reads the prefix after a donor sentence that sets one sense. Every later token is then masked from that sentence: the neutral sentence, the clue and the question. Whatever history the prefix carries comes from a natural reading, and the text visible after the prefix is identical in both arms.
 - **What it tests.** This differs from the pushes in kind: a whole natural state across all prefix positions and layers, not one direction at one position in a layer window. Whether it lingers less is unknown. Attempt 1's tilt sentences cannot answer that, because they stayed visible to the clue: the clue failed to set its sense (E4) after 37 of 96 tilted variants, against 2 of 48 original prefixes.
-- **Engineering.** It is cheap. On a tiny random OLMo 3 model, an additive attention mask reproduced default attention exactly, under both eager and sdpa attention. Masking every later token from a context reproduced a context-free run at the shifted positions to within 2 × 10⁻⁶. That is the broken control, and it works. Phase 1's replacement edits set one position's state to a donor mean, which is a different intervention.
+- **Engineering.** It is cheap. On a tiny random OLMo 3 model, an additive attention mask reproduced default attention exactly, under both eager and sdpa attention. Masking every later token from a context reproduced a context-free run at the shifted positions to within 2 × 10⁻⁶. That is a parity control, and it works; the broken control is a mask deliberately dropped, which the addendum's software checks include. Phase 1's replacement edits set one position's state to a donor mean, which is a different intervention.
 
   Natural garden paths with differing text, and same-text syntactic ambiguity with an independently qualified early parse, are also untested. The first gives up identical text, which reopens the observer problem. The second needs new material and a new parse readout on this checkpoint. Neither is chosen.
 
@@ -95,7 +95,7 @@ Three further facts are post hoc and descriptive. They are computed by `pilot/sp
 **Run option D once, as a bounded feasibility test. It is the route's second and last redesign. If it fails, close the route (F).**
 
 Option D is genuinely different from the pushes, cheap, and testable with everything else unchanged. Either outcome is informative:
-- **If natural states also fail,** the trade-off is not an artefact of artificial pushes, which is a substantive point for any write-up.
+- **If natural states also fail,** the fixed masked-context candidates did not give the required coverage. That the convergence trade-off itself recurs may be claimed only if the results show it among early-opposite masked histories, under the rule addendum v3 fixes in advance.
 - **If they pass,** milestone 2 can be validated on fresh families before 17 December.
 
 The other options are either untested at higher cost (A, B, C) or cannot support the claim (E).
@@ -114,7 +114,7 @@ The specification is fixed here before any model reads a masked history. The det
 - **The arms.** The push arms become masked-context arms, one per sense, from the family's donor sentences. The candidates are the donor choices (two per sense) at the three probe layers.
 - **Controls.**
   - **Known positive.** The donor left visible: E5 already requires those histories to read their own sense.
-  - **Known null.** A sense-irrelevant sentence of matched length, masked the same way. It replaces the norm arm and must leave the boundary unresolved.
+  - **Known null.** A sense-irrelevant sentence of matched length, masked the same way. It replaces the norm arm and must leave the boundary unresolved. *(Amended in revision 3: addendum v3 uses one fixed sentence of comparable length, 12 tokens against donors of 6–14. It is not matched to each donor in length or content, and the norm conditions test only that it does not resolve the boundary.)*
   - **Sham.** A context masked from every later token, including the prefix. It must equal the context-free reading at the same positions. The addendum states whether that equality is exact or within a stated tolerance, since shifted positions in BF16 may not reproduce bit for bit; measuring this is part of its checks.
   - **Broken control.** A mask that does not take effect must fail a software check.
 - **Cost ceiling.** One session of about 40 minutes (about $1.50), plus at most one fault retry. That is $5 in all, within the approved sprint cap, through the orchestrator.
@@ -142,3 +142,4 @@ Codex criticised revision 1 and did not support closing on the stated grounds. C
 
 - 1 (4 December 2026): draft, recommending F.
 - 2 (4 December 2026): after Codex criticism. The case for F is narrowed to opportunity cost, and option D is specified as a bounded feasibility test and recommended, with F as its fallback.
+- 3 (4 December 2026): after Codex's review of addendum v3. The tiny-model masking result is a parity control, not the broken control. What a failure of D shows is narrowed. The null sentence is fixed and of comparable length, not matched.
