@@ -86,6 +86,12 @@ def main():
         check("sweep_writes_every_arm", len(rows) == 10 and len(lines) == 10)
         table = ex.summarise(rows)
         check("summary_has_both_configurations", len(table) == 2 and all(len(t["pairs"]) == 2 for t in table))
+        rows = ex.family_rows(h, family, Ledger(Path(tmp) / "neutral.jsonl"), ex.configs(8, "small")[:1], 8, neutral=True)
+        check("neutral_reading_is_after_the_site", all(set(r["result"]) == {"pre", "post0", "post1", "preN"} for r in rows)
+              and rows[0]["result"]["preN"]["probe"] != rows[0]["result"]["pre"]["probe"])
+    early = ex.configs(64, "early")
+    check("early_configurations_stay_in_the_first_three_eighths", len(early) == 28
+          and max(l for c in early for l in c["layers"]) < 24 and min(l for c in early for l in c["layers"]) == 0)
     import side_generated as sg
     side = sg.Side(h)
     with tempfile.TemporaryDirectory() as tmp:

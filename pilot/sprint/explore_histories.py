@@ -12,7 +12,7 @@ in both option orders. Every row goes to the ledger. `summarise` applies the P4 
   by at most CONVERGE nats on each question.
 
 Usage on the pod: python -B pilot/sprint/explore_histories.py <model dir> <material json> <ledger jsonl>
-  [--families a,b] [--configs default|small]
+  [--families a,b] [--configs default|early|small] [--neutral]
 """
 
 from __future__ import annotations
@@ -32,12 +32,21 @@ from harness import Harness, Ledger, digest  # noqa: E402
 
 MARGIN, MIN_MASS, CONVERGE = 0.35, 0.05, 2.0
 SEED = 1729
+# With --neutral, each arm is also read on the prefix followed by this sentence ("preN"), so that the probe reads a
+# position after the edited site instead of the site itself; it favours neither sense of any family.
+NEUTRAL = "Nobody said anything for a while."
 
 
 def configs(n_layers, which="default"):
     if which == "small":
         ranges = [(1, 3)]
         kinds = [("replace", 1.0), ("add", 1.0)]
+    elif which == "early":
+        # session 1 found behavioural effects only from edits starting in the first ~3/8 of the stack
+        width, step = max(1, n_layers // 8), max(1, n_layers // 16)
+        ranges = [(a, a + width) for a in range(0, 3 * n_layers // 8 - width + 1, step)]
+        ranges += [(0, 2 * width), (width, 3 * width)]
+        kinds = [("replace", 1.0), ("add", 0.5), ("add", 1.0), ("add", 1.5)]
     else:
         step = n_layers // 8
         ranges = [(a, a + 2 * step) for a in range(step // 2, n_layers - 2 * step, step)]
@@ -97,7 +106,7 @@ def arms(h, family, config, donor_rows, natural_rows):
     }
 
 
-def family_rows(h, family, ledger, config_list, n_layers):
+def family_rows(h, family, ledger, config_list, n_layers, neutral=False):
     layers_all = sorted({l for c in config_list for l in c["layers"]})
     plist = probe_layers(n_layers)
     prototypes = h.prototypes(family["anchors"], plist)
@@ -107,6 +116,8 @@ def family_rows(h, family, ledger, config_list, n_layers):
         donor_rows.append({l: torch.stack([r[l] for r in rows]).mean(0) for l in layers_all})
     natural_rows = h.site_states(family["prefix"], family["prefix"], layers_all)
     passages = {"pre": family["prefix"], **{f"post{c}": family["prefix"] + " " + clue for c, clue in enumerate(family["clues"])}}
+    if neutral:
+        passages["preN"] = family["prefix"] + " " + NEUTRAL
     out, cache = [], {}
     for config in config_list:
         for arm, edits_for in arms(h, family, config, donor_rows, natural_rows).items():
@@ -119,7 +130,8 @@ def family_rows(h, family, ledger, config_list, n_layers):
                 if key is not None:
                     cache[key] = result
             row = ledger.write("history_arm", {"word": family["word"], "family_sha256": digest(family), "arm": arm,
-                                               **config, "probe_layers": plist}, result)
+                                               **config, "probe_layers": plist,
+                                               **({"neutral": NEUTRAL} if neutral else {})}, result)
             out.append(row)
     return out
 
@@ -160,6 +172,7 @@ def main():
     parser.add_argument("--families", default=None)
     parser.add_argument("--configs", default="default")
     parser.add_argument("--split", default=None, help="key in the material file holding the family list")
+    parser.add_argument("--neutral", action="store_true", help="also read each arm on the prefix plus a neutral sentence")
     args = parser.parse_args()
     material = json.loads(args.material.read_text(encoding="utf-8"))
     families = material[args.split] if args.split else [f for v in material.values() if isinstance(v, list) for f in v]
@@ -170,11 +183,12 @@ def main():
     n_layers = len(h.layers)
     ledger = Ledger(args.ledger)
     ledger.write("session", {"model_dir": str(args.model_dir), "material_sha256": digest(material),
-                             "families": [f["word"] for f in families], "configs": args.configs}, {})
+                             "families": [f["word"] for f in families], "configs": args.configs,
+                             "neutral": NEUTRAL if args.neutral else None}, {})
     rows = []
     for family in families:
         start = time.time()
-        rows += family_rows(h, family, ledger, configs(n_layers, args.configs), n_layers)
+        rows += family_rows(h, family, ledger, configs(n_layers, args.configs), n_layers, neutral=args.neutral)
         print(f"{family['word']}: {time.time() - start:.0f} s", flush=True)
     table = summarise(rows)
     ledger.write("screening_summary", {"rule": "P4 pair rule, behaviour only"}, {"table": table})
