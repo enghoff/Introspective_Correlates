@@ -240,4 +240,67 @@ All four required repairs are accepted. `check_olmo32.py` now passes 101 control
 
 Also changed in revision 3: the next-action strings now follow the owner's probe-first sprint direction of 2 December, fixed before any 32B output.
 
-Pending: a last focused Codex check of revision 3 before freeze.
+Round 3 below is that check.
+
+## Round 3: focused check of revision 3
+
+3 December 2026. Reviewer: Codex CLI, fresh read-only prompt, commit `7088f13` (clean). The pinned interpreter failed before startup, so the review is static. No file was changed by the reviewer.
+
+Verdict: not ready to freeze. Repairs 1 (resource/missing classification) and 3 (invalid redesign) complete; 2 (cumulative continuation) and 4 (fail closed) partly repaired; four required repairs (two high, two moderate).
+
+### Prompt
+
+You are an independent reviewer doing a last focused check. Do not edit, create or delete any file in the repository or in D:/ic-data. Read only, and write your whole answer as your final message.
+
+Repository: d:\introspective-correlates at commit 7088f136d96e5c2d0a5282f65a4e96317a0ea536 (clean; HEAD d3bec4f7caaed4ebbcf6560e86cbad988741e359 adds only pilot/sprint/, exploration code outside this review). Read AGENTS.md first.
+
+Your re-check of revision 2 of the OLMo 3.1 32B screen (b4635c9) judged it not ready to freeze, with four required repairs (two high, two moderate). Your review and the investigator's answers are in docs/reviews/olmo32-screen-v1.md, round 2. Revision 3 is docs/olmo32-screen-v1.md. Compare with: git diff b4635c9 7088f136d96e5c2d0a5282f65a4e96317a0ea536 -- pilot docs/olmo32-screen-v1.md docs/sprint-probe-first-v1.md
+
+Changed code: pilot/olmo32_screen/run_session.py (new; replaces run_session.sh), decide_olmo32.py (end_of, authenticate, combine, effective_status, concordance, main, ACTIONS), check_olmo32.py (101 controls). The inherited census code is unchanged since b4635c9. The investigator reports 101 olmo32 controls and the six inherited suites passing in D:/ic-data/venv-olmo3; if the interpreter does not start in your sandbox, review statically and say so.
+
+Revision 3 also changes the next-action column to follow a probe-first sprint plan (docs/sprint-probe-first-v1.md, Phase 0), which the owner directed on 2 December before any 32B output. Check only that the screen's dispositions are unchanged and that the new next actions cannot rescue a failure.
+
+Questions:
+1. Are the four repairs done? Cite file:line.
+2. Do they introduce new defects? In particular: run_session.py's handling of attempt-2 admission and of the final attempt; its exit status; how session 2 is started and what it can rerun; whether combine() in decide_olmo32.py can wrongly accept or refuse a legitimate two-session history (including a repair at a new commit alongside a further-session census); whether authentication and the runner agree on file names; and whether anything the on-pod run writes would make an authentic session fail authentication.
+3. Is revision 3 ready to freeze? If not, list only the repairs required before freeze, most severe first.
+
+Keep the answer under 700 words.
+
+### Review (verbatim)
+
+**Verdict: revision 3 is not ready to freeze.** Two repairs are complete; cumulative continuation and fail-closed execution remain partly repaired.
+
+I reviewed the requested snapshot and diff read-only, using the repository review guidance. The pinned interpreter failed before startup (`No Python at …PythonSoftwareFoundation.Python.3.12…python.exe`), so I could not rerun the 101 controls or six inherited suites. No files were changed.
+
+The four previous repairs:
+
+- **Resource/missing classification: repaired.** `end_of()` distinguishes completion, recorded resource breaches, backstops and guard faults; authentication classifies the last attempt before considering failed adjudication ([decide_olmo32.py:96](D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:96), [118](D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:118)). Attempt-2 admission correctly delegates to the inherited launcher. The runner uses attempt 2 when its exit record exists and adjudicates only a completed final attempt. Passing attempt 1’s directory remains correct: adjudication discovers attempt 2 ([run_session.py:128](D:/introspective-correlates/pilot/olmo32_screen/run_session.py:128)).
+- **Cumulative continuation: partly repaired.** Two-directory combination retains valid results, checks prior-record binding and prevents further allowances after session 2 ([decide_olmo32.py:255](D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:255), [335](D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:335)). Execution eligibility and mixed-commit histories remain defective.
+- **Invalid redesign concordance: repaired.** It returns `not_comparable` before accessing missing qualification fields ([decide_olmo32.py:191](D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:191)).
+- **Fail closed: partly repaired.** Fuse/path validation, measured scheduling and ordinary failure statuses are implemented. Attempt-2 failures can still be concealed.
+
+Required repairs before freeze, most severe first:
+
+1. **High — enforce session-2 eligibility before paid execution.** Parsing checks only session number and census names; the prior record supplies only retry accounting ([run_session.py:190](D:/introspective-correlates/pilot/olmo32_screen/run_session.py:190), [103](D:/introspective-correlates/pilot/olmo32_screen/run_session.py:103)). A fresh pod can rerun a previously valid census, repair the redesign, repair two censuses, or continue after a decisive failure. Off-pod rejection happens after execution. Authenticate prior state and reject prohibited plans before preflight, including continuation after screen closure.
+
+2. **High — enforce provenance per census, while supporting the permitted repair-plus-further history.** `combine()` requires one commit within each session ([decide_olmo32.py:268](D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:268)). Consequently, a legitimate session containing a repaired graded census at commit B and a previously missing v1 census at original commit A is refused. Conversely, including any repair disables the cross-session commit check, allowing the missing census to run at B too ([290](D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:290)). Original provenance is also unavailable when session 1 has no authenticated valid census. Bind original execution provenance independently of successful summaries and apply the repair exception only to the repaired census. Make the runner support that policy.
+
+3. **Moderate — restore the deterministic preflight environment.** The replacement runner sets only checkpoint selection ([run_session.py:85](D:/introspective-correlates/pilot/olmo32_screen/run_session.py:85)); the removed shell runner also exported `CUBLAS_WORKSPACE_CONFIG=:4096:8`. CUDA preflight enables deterministic algorithms ([cuda_preflight.py:80](D:/introspective-correlates/pilot/screen_olmo/cuda_preflight.py:80)). Without the variable, deterministic cuBLAS operations can fail before census launch. Set it explicitly for every subprocess.
+
+4. **Moderate — propagate unexpected attempt-2 launch failures.** Its return code is discarded ([run_session.py:129](D:/introspective-correlates/pilot/olmo32_screen/run_session.py:129)). After a resource-stopped first attempt, an unexpected launcher failure leaving no second exit record can therefore produce exit 0. Preserve the resource classification, but distinguish expected admission refusal from orchestration failure and return nonzero for the latter.
+
+Names and locations agree between runner and authentication. I found no runner-created filename or inventory collision that rejects an otherwise authentic completed session.
+
+The scientific dispositions and precedence remain unchanged. The sprint actions preserve screen failures and never promote a failed readout to qualification.
+
+### Answers (investigator, revision 4)
+
+All four required repairs are accepted. `check_olmo32.py` now passes 124 controls. Eight further deliberate faults each make it fail: no on-pod eligibility check, no cuBLAS setting, a hidden attempt-2 failure, a retry after a non-resource failure, an unchecked session commit, an unchecked exit-record commit, a session after a closed screen, and a dirty tree accepted.
+
+1. **Session-2 eligibility before paid execution (high).** Accepted. `run_session.py` session 2 now takes session 1's directory (`--prior`), not its record alone. Before any preflight, it reads session 1's record and requires the same commit. It then authenticates session 1's censuses with `decide_olmo32.combine` and checks the plan with the new `decide_olmo32.session2_plan_errors`. That check permits a session 2 only while session 1's decision is `invalid` or `incomplete`. It refuses rerunning a census valid in session 1, any census that is neither missing nor a repairable invalid one (so the redesign has no repair), more than one repair, and an empty plan. Any breach stops with exit status 2. The runner also refuses to start if the work directory still holds outputs under the fixed launcher names, so session 1's outputs must be moved into their own directory first. `combine` applies the same `session2_plan_errors` off the pod.
+2. **Provenance per census (high).** Accepted, by simplifying the policy rather than supporting mixed commits. Both sessions now run at one screen commit. Each `session.json` records the commit, which the runner reads from a clean tree (`git rev-parse HEAD`, `git status --porcelain`). `combine` requires session 1's record to name a full commit and session 2's to name the same one. `authenticate` checks the manifest of a valid census and every exit record of any census against it, so provenance no longer depends on a successful summary. The repair rerun therefore becomes an unchanged rerun at the screen commit, made after the fault failed to reproduce off the pod. A fault that needs a code change is outside this screen, and the row-2 next action says so. This removes the mixed-commit case instead of binding it: the alternative, two checkouts in one session with per-census source binding, would add machinery for an unlikely history.
+3. **Deterministic preflight environment (moderate).** Accepted. The runner sets `CUBLAS_WORKSPACE_CONFIG=:4096:8` (with `IC_OLMO_CHECKPOINT`) for every subprocess and in its own environment. A control checks every recorded call.
+4. **Attempt-2 launch failures (moderate).** Accepted. Attempt 2 is launched only after attempt 1 ended as a resource-only stop and session 1 did not spend the retry. If attempt 2 leaves no exit record, a launcher refusal for time (the frozen launchers' "attempt 2 not started" message, with a nonzero exit) is recorded as `refused_for_time` and keeps the resource stop. Any other outcome is recorded as `launch_failed` and gives exit status 1, with the classification still the resource stop.
+
+Pending: a focused Codex check of revision 4 before freeze.

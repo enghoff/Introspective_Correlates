@@ -2,7 +2,15 @@
 
 Usage:
   session 1: python -B pilot/olmo32_screen/run_session.py <pod fuse, ISO 8601 with UTC offset> 1
-  session 2: python -B pilot/olmo32_screen/run_session.py <fuse> 2 --prior <session-1 session.json> --censuses graded,v1
+  session 2: python -B pilot/olmo32_screen/run_session.py <fuse> 2 --prior <session-1 directory> --censuses graded,v1
+             [--adjudication-prefix adjudication-]
+
+Before any census, the runner checks that the repository is clean and records its commit; that the work directory holds
+no output of an earlier session (the launchers' output names are fixed, so session 1's outputs must first be moved into
+their own directory); and, in session 2, that session 1's record names this same commit and that its censuses, freshly
+authenticated with decide_olmo32, permit the planned censuses (decide_olmo32.session2_plan_errors): session 1's decision
+must be invalid or incomplete, and the plan may hold only missing censuses and at most one repairable invalid census.
+Any breach stops with exit status 2 before any preflight or paid census.
 
 For each census in the fixed order graded (primary), v1 (gate 1), redesign (secondary), restricted in session 2 to the
 censuses named:
@@ -10,16 +18,17 @@ censuses named:
    block measured so far in this session + the 900 s export reserve); otherwise skipped-<census>.json;
 2. its CUDA preflight to its tagged record; a failed preflight gives skipped-<census>.json;
 3. attempt 1 through its frozen launcher; no exit record means the launcher refused it: skipped-<census>.json;
-4. attempt 2 only if attempt 1 did not complete, the census has not used its one retry in an earlier session, and the
-   launcher admits it under its own resource-only rule (guard exit 75 with a recorded breach, or the backstop);
+4. attempt 2 only if attempt 1 ended as a resource-only stop (decide_olmo32.end_of), the census has not used its one
+   retry in session 1, and the launcher admits it. A launcher refusal for time ("not started") is expected and leaves
+   the resource stop; any other launch of attempt 2 that leaves no exit record fails the session;
 5. the final attempt, classified by the adjudicators' resource-only rule (decide_olmo32.end_of): completed -> combined
    adjudication to adjudication-<census>.json, or adjudication-<census>.failed; a resource-only stop ->
    resource-<census>.json and no adjudication; any other end -> no adjudication (authentication classes it invalid).
-session.json records the session, its censuses, each census's outcome, block seconds and attempts used, and in session 2
-the digest of the prior session record. In session 1, decide_olmo32.py then writes decision-onpod.json; a session-2
+session.json records the session, its commit, its censuses, each census's outcome, block seconds and attempts used, and
+in session 2 the digest of session 1's record. In session 1, decide_olmo32.py then writes decision-onpod.json; a session-2
 decision needs both sessions' records and is made off the pod.
-Exit status: 2 for invalid arguments, a fuse without a UTC offset, or a missing repository, interpreter or model, before
-any census; otherwise 0 only if every planned census ended adjudicated, as a scheduling skip or as a resource stop, and
+Exit status: 2 for invalid arguments, a fuse without a UTC offset, a missing repository, interpreter or model, a dirty
+tree, leftover session outputs or a session 2 that is not permitted, before any census; otherwise 0 only if every planned census ended adjudicated, as a scheduling skip or as a resource stop, and
 the session-1 decision was written; else 1.
 """
 
@@ -43,6 +52,8 @@ import decide_olmo32 as d32  # noqa: E402
 ORDER = d32.CENSUSES
 PACKAGES = {"graded": "graded_contrast", "v1": "screen_olmo", "redesign": "report_redesign"}
 START_MARGIN, EXPORT_RESERVE, GROWTH = 3600, 900, 1.5
+CUBLAS = ":4096:8"
+TIME_REFUSAL = "not started"
 TAIL = 4000
 
 
@@ -76,13 +87,14 @@ def exit_record(work, name):
 
 
 class Session:
-    def __init__(self, work, python, model, fuse, number, censuses, prior=None, *, runner=subprocess.run,
+    def __init__(self, work, python, model, fuse, number, censuses, prior=None, *, commit, runner=subprocess.run,
                  clock=lambda: datetime.now(timezone.utc), names=None, end_of=d32.end_of):
+        """prior: None in session 1; in session 2 {"sha256": digest of session 1's record, "attempts_used": {census: n}}."""
         self.work, self.python, self.model, self.fuse = Path(work), str(python), Path(model), fuse
-        self.number, self.censuses, self.prior = number, list(censuses), prior
+        self.number, self.censuses, self.prior, self.commit = number, list(censuses), prior, commit
         self.runner, self.clock, self.end_of = runner, clock, end_of
         self.names = names or (lambda census: d32.launcher_names(census))
-        self.env = dict(os.environ, IC_OLMO_CHECKPOINT=d32.CHECKPOINT_32B)
+        self.env = dict(os.environ, IC_OLMO_CHECKPOINT=d32.CHECKPOINT_32B, CUBLAS_WORKSPACE_CONFIG=CUBLAS)
         self.blocks, self.record, self.ok = [], {}, True
 
     def remaining(self):
@@ -101,7 +113,7 @@ class Session:
         return {"outcome": "skipped", "reason": reason}
 
     def retry_used_before(self, census):
-        return bool(self.prior and self.prior["censuses"].get(census, {}).get("attempts_used", 0) >= 2)
+        return bool(self.prior and self.prior["attempts_used"].get(census, 0) >= 2)
 
     def census(self, census):
         attempts, preflight = self.names(census)
@@ -124,14 +136,21 @@ class Session:
             if first is None:
                 self.ok = False
                 return self.skip(census, "launcher_refused_attempt_1", exit_code=rc, output_tail=tail)
-            used, final = 1, first
-            if self.end_of(first, census) != "completed" and not self.retry_used_before(census):
-                self.call(launch + [a2, str(self.model), self.fuse.isoformat()], f"launch-{census}-2.log")
+            used, final, retry = 1, first, None
+            if self.end_of(first, census) == "resource_only" and not self.retry_used_before(census):
+                rc, _, tail = self.call(launch + [a2, str(self.model), self.fuse.isoformat()], f"launch-{census}-2.log")
                 second = exit_record(self.work, attempts[1])
                 if second is not None:
                     used, final = 2, second
+                elif rc != 0 and TIME_REFUSAL in tail:
+                    retry = {"attempt_2": "refused_for_time", "exit_code": rc}
+                else:
+                    self.ok = False
+                    retry = {"attempt_2": "launch_failed", "exit_code": rc, "output_tail": tail}
             end = self.end_of(final, census)
             result = {"attempts_used": used, "final_attempt_end": end}
+            if retry is not None:
+                result["retry"] = retry
             if end == "completed":
                 rc, out, tail = self.call([self.python, "-B", f"pilot/{package}/{adjudicator}.py", a1, str(self.model)],
                                           f"adjudication-{census}.log")
@@ -154,8 +173,9 @@ class Session:
             self.blocks.append(time.monotonic() - start)
 
     def run(self):
-        record = {"session": self.number, "censuses_planned": self.censuses, "fuse_utc": self.fuse.isoformat(),
-                  "started_utc": self.clock().isoformat(), "prior_session_sha256": None, "censuses": {}}
+        record = {"session": self.number, "commit": self.commit, "censuses_planned": self.censuses,
+                  "fuse_utc": self.fuse.isoformat(), "started_utc": self.clock().isoformat(), "prior_session_sha256": None,
+                  "censuses": {}}
         if self.prior is not None:
             record["prior_session_sha256"] = self.prior["sha256"]
         for census in ORDER:
@@ -177,27 +197,69 @@ class Session:
 
 
 def parse(argv):
+    """(fuse, session number, censuses, options); options may hold --prior and --adjudication-prefix in session 2."""
     if len(argv) < 2 or argv[1] not in ("1", "2"):
-        stop("usage: run_session.py <fuse> 1 | <fuse> 2 --prior <session.json> --censuses a,b")
+        stop("usage: run_session.py <fuse> 1 | <fuse> 2 --prior <session-1 directory> --censuses a,b")
     fuse, number = parse_fuse(argv[0]), int(argv[1])
     options = dict(zip(argv[2::2], argv[3::2]))
-    if len(argv[2:]) % 2 or set(options) - {"--prior", "--censuses"}:
+    if len(argv[2:]) % 2 or set(options) - {"--prior", "--censuses", "--adjudication-prefix"}:
         stop("unknown or incomplete options")
     if number == 1:
         if options:
             stop("session 1 takes no options")
-        return fuse, number, list(ORDER), None
+        return fuse, number, list(ORDER), {}
     if "--prior" not in options or "--censuses" not in options:
         stop("session 2 needs --prior and --censuses")
     censuses = options["--censuses"].split(",")
     if not censuses or set(censuses) - set(ORDER) or len(set(censuses)) != len(censuses):
         stop("censuses must be distinct names from graded, v1, redesign")
-    path = Path(options["--prior"])
-    prior = json.loads(path.read_text(encoding="utf-8"))
-    if prior.get("session") != 1:
+    return fuse, number, [c for c in ORDER if c in censuses], options
+
+
+def git_commit(root=ROOT, runner=subprocess.run):
+    """The clean repository's full commit; stops if the tree is dirty."""
+    head = runner(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True)
+    status = runner(["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True)
+    commit = (head.stdout or "").strip()
+    if head.returncode != 0 or status.returncode != 0 or not d32.is_commit(commit):
+        stop("cannot read the repository's commit")
+    if (status.stdout or "").strip():
+        stop("the repository tree is dirty")
+    return commit
+
+
+def leftovers(work, names=None):
+    """Files or directories in the work directory that an earlier session left under this session's fixed names."""
+    names = names or d32.launcher_names
+    found = [p for p in ("session.json", "decision-onpod.json") if (Path(work) / p).exists()]
+    for census in ORDER:
+        attempts, preflight = names(census)
+        fixed = [*attempts, *(f"{a}-exit.json" for a in attempts), preflight, f"skipped-{census}.json",
+                 f"resource-{census}.json", f"adjudication-{census}.json", f"adjudication-{census}.failed"]
+        found += [f for f in fixed if (Path(work) / f).exists()]
+    return found
+
+
+def prior_state(prior_dir, commit, censuses, prefix, work, names=None, spec=None):
+    """Authenticate session 1 and check that this session 2 is permitted; returns the Session prior, or stops."""
+    prior_dir = Path(prior_dir)
+    if prior_dir.resolve() == Path(work).resolve():
+        stop("session 1's outputs must be moved out of the work directory first")
+    if not (prior_dir / "session.json").exists():
+        stop(f"{prior_dir} holds no session.json")
+    record, digest = d32.read_session(prior_dir)
+    if record.get("session") != 1:
         stop("the prior record must be session 1's")
-    prior["sha256"] = sha(path)
-    return fuse, number, censuses, prior
+    if record.get("commit") != commit:
+        stop(f"session 1 ran at {record.get('commit')}; session 2 must run at the same commit, not {commit}")
+    try:
+        entries, _ = d32.combine([prior_dir], prefix, spec or d32.spec_32b(), names=names or d32.launcher_names)
+    except (ValueError, KeyError, OSError) as error:
+        stop(f"session 1 does not authenticate: {error}")
+    errors = d32.session2_plan_errors(entries, censuses)
+    if errors:
+        stop("session 2 is not permitted: " + "; ".join(errors))
+    return {"sha256": digest, "attempts_used": {n: e["attempts_used"] for n, e in entries.items()}}
 
 
 def main(argv=None, work=Path("/workspace")):
@@ -205,15 +267,24 @@ def main(argv=None, work=Path("/workspace")):
     if os.environ.get("IC_OLMO_CHECKPOINT", d32.CHECKPOINT_32B) != d32.CHECKPOINT_32B:
         stop("IC_OLMO_CHECKPOINT selects another checkpoint")
     os.environ["IC_OLMO_CHECKPOINT"] = d32.CHECKPOINT_32B
-    fuse, number, censuses, prior = parse(argv)
+    os.environ["CUBLAS_WORKSPACE_CONFIG"] = CUBLAS
+    fuse, number, censuses, options = parse(argv)
     python, model = work / "venv/bin/python", work / "olmo-3.1-32b-instruct"
     for path in (work, python, model, ROOT / ".git"):
         if not path.exists():
             stop(f"{path} is missing")
     if Path.cwd().resolve() != ROOT:
         stop(f"run from the repository root {ROOT}")
-    session = Session(work, python, model, fuse, number, censuses, prior)
-    print(f"session {number} start {session.clock().isoformat()}, {session.remaining():.0f} s to the fuse", flush=True)
+    commit = git_commit()
+    found = leftovers(work)
+    if found:
+        stop(f"the work directory holds earlier session outputs: {found}")
+    prior = None
+    if number == 2:
+        prior = prior_state(options["--prior"], commit, censuses, options.get("--adjudication-prefix", "adjudication-"), work)
+    session = Session(work, python, model, fuse, number, censuses, prior, commit=commit)
+    print(f"session {number} at {commit} start {session.clock().isoformat()}, {session.remaining():.0f} s to the fuse",
+          flush=True)
     raise SystemExit(session.run())
 
 

@@ -11,10 +11,12 @@ A census without an adjudication record is classed from its last exit record by 
 rule (`end_of`): a resource-only stop is missing; any other end, or a completed run whose adjudication failed, is
 invalid; a census never started is missing.
 
-Cumulative limits (`combine`): at most two sessions. Session 2 binds session 1's record by digest and may run only
-censuses session 1 left missing (the further session, at session 1's commit) and at most one graded or v1 census session
-1 left invalid (the repair rerun, which may be at a reviewed repair commit). A census valid in session 1 is kept and never
-rerun, and each census has one resource-only retry over the whole screen. After session 2 both allowances are spent.
+Cumulative limits (`combine`, `session2_plan_errors`): at most two sessions, both at the one screen commit that
+session 1's record names; every exit record and manifest must carry it. Session 2 binds session 1's record by digest, is
+permitted only while session 1's decision is invalid or incomplete, and may run only censuses session 1 left missing
+(the further session) and at most one graded or v1 census session 1 left invalid (the repair rerun, unchanged at the
+same commit). A census valid in session 1 is kept and never rerun, and each census has one resource-only retry over the
+whole screen. After session 2 both allowances are spent. A fault that needs a code change is outside this screen.
 
 Rows of `decide`, checked in order:
 1. a valid decisive failure: v1 gate 1 fails (semantic or format-limited) -> answer_channel_failed; otherwise the
@@ -57,7 +59,7 @@ ACTIONS = {
     "graded_instrument_failed": UNQUALIFIED,
     "graded_fail": UNQUALIFIED,
     "graded_nonspecific": UNQUALIFIED,
-    "invalid": "reproduce_fault_then_the_screens_single_reviewed_repair_rerun_of_the_affected_census_via_orchestrator",
+    "invalid": "reproduce_fault_off_pod_then_if_it_does_not_reproduce_the_screens_single_unchanged_rerun_at_the_screen_commit_via_orchestrator",
     "incomplete": "the_screens_single_further_session_for_unfinished_censuses_only_via_orchestrator",
     "closed_allowance_exhausted": "close_32b_screen_sprint_continues_with_probe_first_histories_if_gate1_was_not_failed",
     "pass": "graded_contrast_is_the_candidate_report_readout_sprint_continues_with_probe_first_histories",
@@ -115,6 +117,10 @@ def authenticate(session, census, attempts, prefix, spec, commit=None):
     adjudication, failed = session / f"{prefix}{census}.json", session / f"{prefix}{census}.failed"
     exits = [session / f"{a}-exit.json" for a in attempts if (session / f"{a}-exit.json").exists()]
     used = len(exits)
+    if commit is not None:
+        for path in exits:
+            if json.loads(path.read_text(encoding="utf-8")).get("commit") != commit:
+                raise ValueError(f"{census}: {path.name} ran at another commit than the session's")
     if not adjudication.exists():
         if exits:
             last = json.loads(exits[-1].read_text(encoding="utf-8"))
@@ -252,6 +258,28 @@ def read_session(directory):
     return json.loads(path.read_text(encoding="utf-8")), sha(path)
 
 
+def session2_plan_errors(first_entries, planned):
+    """Why a session 2 planning these censuses is not permitted after session 1's authenticated entries ([] if it is)."""
+    decision = decide(first_entries)
+    if decision["disposition"] not in ("invalid", "incomplete"):
+        return [f"session 1 closed the screen ({decision['disposition']}); no further session"]
+    allowed = decision["next_session"]
+    errors = [] if planned else ["session 2 plans no census"]
+    for name in planned:
+        if first_entries[name]["status"] == "valid" and effective_status(name, first_entries[name]) == "valid":
+            errors.append(f"{name} was valid in session 1 and is never rerun")
+        elif name not in allowed["further"] and name not in allowed["repair_candidates"]:
+            errors.append(f"{name} has no allowance: neither missing nor a repairable invalid census")
+    repairs = [n for n in planned if n in allowed["repair_candidates"]]
+    if len(repairs) > 1:
+        errors.append(f"more than one repair rerun: {repairs}")
+    return errors
+
+
+def is_commit(value):
+    return isinstance(value, str) and len(value) == 40 and all(c in "0123456789abcdef" for c in value)
+
+
 def combine(directories, prefix, spec, names=launcher_names):
     """Authenticate every census of each session and apply the cumulative limits; return the census used per name."""
     if not 1 <= len(directories) <= 2:
@@ -259,36 +287,30 @@ def combine(directories, prefix, spec, names=launcher_names):
     records = [read_session(d) for d in directories]
     if records[0][0].get("session") != 1 or records[0][0].get("censuses_planned") != list(CENSUSES):
         raise ValueError("the first directory must be session 1, which plans every census")
+    commit = records[0][0].get("commit")
+    if not is_commit(commit):
+        raise ValueError("session 1's record names no full screen commit")
     sessions = []
     for (record, digest), directory in zip(records, directories):
-        entries, commits = {}, set()
+        if record.get("commit") != commit:
+            raise ValueError(f"session {record.get('session')} ran at {record.get('commit')}, not the screen commit {commit}")
+        entries = {}
         for name in record["censuses_planned"]:
             attempts, _ = names(name)
-            entries[name] = authenticate(directory, name, attempts, prefix, spec)
-            if entries[name]["status"] == "valid":
-                commits.add(entries[name]["commit"])
-        if len(commits) > 1:
-            raise ValueError(f"session {record['session']} censuses ran at different commits: {sorted(commits)}")
+            entries[name] = authenticate(directory, name, attempts, prefix, spec, commit=commit)
         sessions.append({"directory": str(directory), "session_sha256": digest, "entries": entries,
-                         "commit": next(iter(commits), None), "planned": record["censuses_planned"]})
+                         "commit": commit, "planned": record["censuses_planned"]})
     merged = dict(sessions[0]["entries"])
     if len(sessions) == 2:
         second, (record2, _) = sessions[1], records[1]
         if record2.get("session") != 2 or record2.get("prior_session_sha256") != sessions[0]["session_sha256"]:
             raise ValueError("session 2 must bind session 1's record by digest")
-        first = {n: effective_status(n, e) for n, e in sessions[0]["entries"].items()}
-        repairs = [n for n in second["planned"] if first[n] == "invalid"]
+        errors = session2_plan_errors(sessions[0]["entries"], second["planned"])
+        if errors:
+            raise ValueError("session 2 was not permitted: " + "; ".join(errors))
         for name in second["planned"]:
-            if first[name] == "valid":
-                raise ValueError(f"session 2 reran {name}, which session 1 completed validly")
-            if first[name] == "invalid" and name not in REPAIRABLE:
-                raise ValueError(f"session 2 reran {name}, which has no repair allowance")
             if sessions[0]["entries"][name]["attempts_used"] >= 2 and second["entries"][name]["attempts_used"] >= 2:
                 raise ValueError(f"{name} used its one resource-only retry in both sessions")
-        if len(repairs) > 1:
-            raise ValueError(f"session 2 repaired more than one census: {repairs}")
-        if not repairs and None not in (sessions[0]["commit"], second["commit"]) and sessions[0]["commit"] != second["commit"]:
-            raise ValueError("a further session without a repair must run at session 1's commit")
         merged.update(second["entries"])
     return merged, sessions
 
