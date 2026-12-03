@@ -1,5 +1,5 @@
-"""Adjudication of a Phase 2 attempt (addendum v2, docs/sprint-phase2-v2.md, on v1 revision 4). An attempt under
-v1 is adjudicated from a checkout of its own frozen commit (09674e2), as the freeze binding requires.
+"""Adjudication of a Phase 2 attempt (addendum v3, docs/sprint-phase2-v3.md, on v2 and v1 revision 4). An attempt under
+v1 or v2 is adjudicated from a checkout of its own frozen commit (09674e2, c1f6edc), as the freeze binding requires.
 
 An attempt directory holds the pod script's provenance and step records (commit.txt, gpu.csv, pip-freeze.txt,
 steps.tsv, step logs, SHA256SUMS) and, in session/, the session's scientific outputs written by phase2.py.
@@ -22,6 +22,8 @@ steps.tsv, step logs, SHA256SUMS) and, in session/, the session's scientific out
      where it is legitimately None); the exploration and validation ledgers exist exactly when the decisions run
      those steps.
    - roles lock (v2): the session applied exactly the roles lock present at the frozen commit, if any.
+   - induction (v3): the session records the masked-context induction and the frozen null context, and every history
+     row carries that null context and a positive span length.
 2. Decisions: the eligibility decision, roles check, selection, verdict and disposition recomputed from the ledgers with rules.py
    and compared with the session's own files (exact JSON equality after a round trip), on well-formed ledgers only.
 
@@ -51,10 +53,12 @@ from harness import digest  # noqa: E402
 from explore_histories import NEUTRAL, probe_layers  # noqa: E402
 import rules  # noqa: E402
 from phase2 import families_for  # noqa: E402
+from masked import NULL_CONTEXT  # noqa: E402
 
 MATERIAL_PATH = "pilot/sprint/phase2/phase2-material-v1.json"
 ROLES_LOCK_PATH = "pilot/sprint/phase2/roles-lock.json"
 CODE = ["pilot/sprint/phase2/rules.py", "pilot/sprint/phase2/phase2.py", "pilot/sprint/phase2/adjudicate.py",
+        "pilot/sprint/phase2/masked.py",
         "pilot/sprint/phase2/run_phase2.sh", "pilot/sprint/harness.py", "pilot/sprint/explore_histories.py",
         "pilot/screen_olmo/olmo_profile.py", "pilot/screen_olmo/run_screen_olmo.py"]
 PROVENANCE = {"commit": "commit.txt", "gpu": "gpu.csv", "pip": "pip-freeze.txt"}
@@ -219,7 +223,11 @@ def history_audit(rows, families, configs, n_layers, problems, label):
             problems.append(f"{label}: unexpected row kind {r['kind']}")
             continue
         c = r["config"]
-        key = (c["word"], rules.config_key(c), c["arm"])
+        try:
+            key = (c["word"], rules.config_key(c), c["arm"])
+        except (KeyError, TypeError, ValueError):
+            problems.append(f"{label}: malformed configuration {c!r:.120}")
+            continue
         if key in seen:
             problems.append(f"{label}: duplicate {key}")
         seen.add(key)
@@ -232,6 +240,9 @@ def history_audit(rows, families, configs, n_layers, problems, label):
             problems.append(f"{label}: neutral sentence differs for {key}")
         if c.get("probe_layers") != layers:
             problems.append(f"{label}: probe layers differ for {key}")
+        if c.get("kind") == "masked_context" and (c.get("null_context") != NULL_CONTEXT
+                                                  or not isinstance(c.get("span_tokens"), int) or c["span_tokens"] < 1):
+            problems.append(f"{label}: null context or span length differs for {key}")
         if not history_ok(r.get("result"), layers):
             malformed += 1
     if malformed:
@@ -331,6 +342,8 @@ def adjudicate(root, material_path, frozen, onpod):
         problems.append("layer count differs from SPEC_32B")
     if session.get("tree_clean") is not True:
         problems.append("tree not clean at session start")
+    if session.get("induction") != "masked_context" or session.get("null_context") != NULL_CONTEXT:
+        problems.append("the session's induction or null context differs from v3's")
     if "disposition" not in session:
         problems.append("session did not record its disposition")
     records = step_records(root, onpod, problems)

@@ -1,0 +1,19 @@
+{
+ "from_attempt": "sprint Phase 2 attempt 2 (addendum v2), docs/results/sprint-phase2-v2/attempt2",
+ "reason": "addendum v3 changes the induction only; the allocation stays that of attempt 2, whose exploration families were read under histories",
+ "exploration": {
+  "cape": "A",
+  "dummy": "B",
+  "sage": "A",
+  "sling": "A",
+  "tank": "B"
+ },
+ "validation": {
+  "kiwi": "A",
+  "gag": "B",
+  "quarry": "A",
+  "cobbler": "B",
+  "crown": "B",
+  "conductor": "A"
+ }
+}

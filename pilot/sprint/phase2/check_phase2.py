@@ -1,4 +1,4 @@
-"""Software checks for the Phase 2 session (addendum v2, docs/sprint-phase2-v2.md, on v1 revision 4): the decision rules on synthetic
+"""Software checks for the Phase 2 session (addendum v3, docs/sprint-phase2-v3.md, on v2 and v1 revision 4): the decision rules on synthetic
 ledgers; the material; the adjudicator's execution audit on synthetic attempts, run from a temporary clone whose HEAD
 commits the working tree (so the freeze binding is real); the pod script end to end with a stand-in for phase2.py and
 no model; and the model steps end to end on a tiny random OLMo-3 model on the CPU (software only; no 32B output).
@@ -66,9 +66,13 @@ def good_arms():
             "push1": arm((-2.0, -2.0), -0.3, (2.5, 2.5), (-3.5, -3.5))}
 
 
+NULL = "It was a grey morning in the middle of the week."
+
+
 def history_rows(word, config, arms, family_sha256=None):
     return [{"kind": "history_arm", "config": {"word": word, "arm": a, **config, "probe_layers": LAYERS64,
-                                               "family_sha256": family_sha256, "bridge": NEUTRAL},
+                                               "family_sha256": family_sha256, "bridge": NEUTRAL,
+                                               "null_context": NULL, "span_tokens": 16},
              "result": r} for a, r in arms.items()]
 
 
@@ -104,8 +108,11 @@ def check_rules():
           and rules.sense(beh(2, 2, mass=0.04)) is None)
     check("unresolved_kinds", rules.unresolved_kind(beh(1.5, -8.1)) == "conflicting"
           and rules.unresolved_kind(beh(0.6, 0.2)) == "weak")
-    spans = [(c["layers"][0], c["layers"][-1], len(c["layers"]), c["kind"], c["alpha"]) for c in rules.configurations(64)]
-    check("twelve_configurations_on_64_layers", spans == [
+    check("v3_two_masked_context_configurations", rules.configurations(64) == rules.configurations(8) == [
+        {"kind": "masked_context", "donor": 0}, {"kind": "masked_context", "donor": 1}])
+    check("v3_config_keys_distinct", len({rules.config_key(c) for c in rules.configurations(64)}) == 2)
+    spans = [(c["layers"][0], c["layers"][-1], len(c["layers"]), c["kind"], c["alpha"]) for c in rules.push_configurations(64)]
+    check("v2_twelve_push_configurations_kept_on_64_layers", spans == [
         (12, 19, 8, "add", 0.5), (12, 19, 8, "add", 1.0), (12, 19, 8, "add", 1.5), (12, 19, 8, "replace", 1.0),
         (8, 15, 8, "add", 1.0), (8, 15, 8, "add", 1.5), (4, 11, 8, "add", 1.0), (0, 7, 8, "add", 1.0),
         (10, 10, 1, "add", 1.0), (10, 10, 1, "add", 2.0), (14, 14, 1, "add", 1.0), (14, 14, 1, "add", 2.0)])
@@ -114,7 +121,7 @@ def check_rules():
     import explore_histories
     check("selection_layers_are_probe_layers", set(rules.selection_layers(64)) <= set(explore_histories.probe_layers(64))
           and set(rules.selection_layers(8)) <= set(explore_histories.probe_layers(8)))
-    check("configurations_nonempty_on_8_layers", all(c["layers"] for c in rules.configurations(8)))
+    check("push_configurations_nonempty_on_8_layers", all(c["layers"] for c in rules.push_configurations(8)))
 
     # eligibility
     v = {"A": ((3, 3), ((2, 2), (-2, -2))), "B": ((1.5, -0.5), ((2, 2), (-2, -2))), "C": ((0.5, -0.5), ((2, 2), (-2, -2)))}
@@ -216,27 +223,24 @@ def check_rules():
     configs = rules.configurations(64)
     words = ["a", "b", "c", "d"]
     cal = {w: CAL for w in words}
-    rows = [r for w in words for r in history_rows(w, configs[3], good_arms())]
+    rows = [r for w in words for r in history_rows(w, configs[1], good_arms())]
     rows += [r for w in words[:3] for r in history_rows(w, configs[0], good_arms())]
     s = rules.selection(rows, words, 64, cal)
-    check("selection_most_pairs", s["selected"]["config"] == configs[3] and s["selected"]["layer"] == 32
-          and s["selected"]["pairs"] == 8)
+    check("selection_most_pairs", s["selected"]["config"] == configs[1] and s["selected"]["layer"] == 32
+          and s["selected"]["pairs"] == 8 and len(s["candidates"]) == 6)
     check("gate_threshold_three_quarters", s["gate_needed"] == math.ceil(0.75 * 8) and s["gate_passed"])
     check("selection_uses_each_familys_calibration",
           rules.selection(rows, words, 64, {**cal, "a": None, "b": None})["selected"]["pairs"] == 4)
     rows = []
     for w in words:
-        rows += history_rows(w, configs[5], good_arms())
-        one = good_arms()
-        one["push0"]["postN1"]["behaviour"] = beh(1, 1)
-        rows += history_rows(w, configs[6], one if w != "a" else good_arms())
-    check("selection_tie_on_pairs_prefers_earlier", rules.selection(rows, words, 64, cal)["selected"]["config"] == configs[5])
+        rows += history_rows(w, configs[0], good_arms()) + history_rows(w, configs[1], good_arms())
+    check("selection_tie_on_pairs_prefers_earlier", rules.selection(rows, words, 64, cal)["selected"]["config"] == configs[0])
     rows = []
     for w in words:
         quiet = good_arms()
         quiet["norm"]["preN"]["behaviour"] = beh(0.1, -0.1)
-        rows += history_rows(w, configs[0], good_arms()) + history_rows(w, configs[7], quiet)
-    check("selection_tie_prefers_smaller_norm_shift", rules.selection(rows, words, 64, cal)["selected"]["config"] == configs[7])
+        rows += history_rows(w, configs[0], good_arms()) + history_rows(w, configs[1], quiet)
+    check("selection_tie_prefers_smaller_norm_shift", rules.selection(rows, words, 64, cal)["selected"]["config"] == configs[1])
     rows = [r for w in words[:2] for r in history_rows(w, configs[0], good_arms())]
     for w in words:
         partial = good_arms()
@@ -247,6 +251,30 @@ def check_rules():
     check("gate_fails_below_three_quarters", not s["gate_passed"])
     s3 = rules.selection([r for r in rows if r["config"]["word"] != "d"], words[:3], 64, cal)
     check("gate_needs_four_exploration_families", not s3["gate_passed"])
+
+    # v3 instrument check: a sham that differs from clean anywhere, or a context that never reaches the prefix, is a
+    # failed instrument, which the disposition names ahead of the gate
+    e_ok = {"enough_exploration": True, "enough_validation": True}
+    rows = [r for w in words for c in configs for r in history_rows(w, c, good_arms())]
+    s = rules.selection(rows, words, 64, cal)
+    check("v3_instrument_holds_on_good_arms",
+          s["instrument"] == {"sham_exact": [8, 8], "context_reaches_prefix": [16, 16], "ok": True} and s["gate_passed"])
+    leaky = copy.deepcopy(rows)
+    for r in leaky:
+        if r["config"]["word"] == "c" and r["config"]["arm"] == "sham" and r["config"]["donor"] == 1:
+            r["result"]["postN0"]["probe"]["40"]["score"] += 1e-7
+    s = rules.selection(leaky, words, 64, cal)
+    check("v3_instrument_fails_on_one_inexact_sham",
+          s["instrument"]["sham_exact"] == [7, 8] and not s["instrument"]["ok"] and not s["gate_passed"]
+          and rules.disposition(e_ok, s) == "masked_instrument_failed")
+    blocked = copy.deepcopy(rows)
+    clean_pre = {r["config"]["word"]: r["result"]["preN"] for r in blocked if r["config"]["arm"] == "clean"}
+    for r in blocked:
+        if r["config"]["word"] == "a" and r["config"]["arm"] == "push1" and r["config"]["donor"] == 0:
+            r["result"]["preN"] = copy.deepcopy(clean_pre["a"])
+    s = rules.selection(blocked, words, 64, cal)
+    check("v3_instrument_fails_when_a_context_does_not_reach_the_prefix",
+          s["instrument"]["context_reaches_prefix"] == [15, 16] and rules.disposition(e_ok, s) == "masked_instrument_failed")
 
     # verdict
     vw = [f"v{i}" for i in range(6)]
@@ -277,7 +305,9 @@ def check_rules():
           and rules.disposition(e_ok, {"gate_passed": True}, {"passed": True}) == "validation_passed"
           and rules.disposition(e_ok, {"gate_passed": True}, {"passed": False}) == "validation_failed"
           and rules.disposition(e_ok, None) == "incomplete"
-          and rules.disposition(e_ok, {"gate_passed": True}, {"passed": True}, valid=False) == "invalid")
+          and rules.disposition(e_ok, {"gate_passed": True}, {"passed": True}, valid=False) == "invalid"
+          and rules.disposition(e_ok, {"gate_passed": False, "instrument": {"ok": False}}) == "masked_instrument_failed"
+          and rules.disposition(e_ok, {"gate_passed": False, "instrument": {"ok": True}}) == "exploration_gate_failed")
 
 
 # ---------------------------------------------------------------------------------------------------- material
@@ -331,7 +361,7 @@ def write_sums(out):
     (out / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def write_session(sdir, material_path, commit, lock=None, ineligible=()):
+def write_session(sdir, material_path, commit, lock=None, ineligible=(), explore_arms=None):
     """The scientific outputs of a complete, consistent synthetic session, as phase2.py writes them to
     <attempt>/session, applying the roles lock `lock` (None: no lock) as phase2.py does; words in `ineligible` read
     a sense at every boundary (a screen that differs from an earlier attempt's)."""
@@ -360,27 +390,31 @@ def write_session(sdir, material_path, commit, lock=None, ineligible=()):
         explore = []
         for f in phase2.families_for(m, e["exploration"]):
             for c in rules.configurations(64):
-                explore += history_rows(f["word"], c, good_arms(), digest(f))
+                explore += history_rows(f["word"], c, (explore_arms or (lambda w, c: good_arms()))(f["word"], c),
+                                        digest(f))
         s = rules.selection(explore, sorted(e["exploration"]), 64, e["calibration"])
-        validate = []
-        for f in phase2.families_for(m, e["validation"]):
-            validate += history_rows(f["word"], s["selected"]["config"], good_arms(), digest(f))
-        v = rules.verdict(validate, list(e["validation"]), s["selected"], e["calibration"])
         dump("explore.jsonl", explore)
-        dump("validate.jsonl", validate)
-        stages.update(explore=TIMES[3], validate=TIMES[4])
+        stages.update(explore=TIMES[3])
+        if s["gate_passed"]:
+            validate = []
+            for f in phase2.families_for(m, e["validation"]):
+                validate += history_rows(f["word"], s["selected"]["config"], good_arms(), digest(f))
+            v = rules.verdict(validate, list(e["validation"]), s["selected"], e["calibration"])
+            dump("validate.jsonl", validate)
+            stages.update(validate=TIMES[4])
     session = {"commit": commit, "tree_clean": True, "material_sha256": digest(m), "n_layers": 64,
                "model": {"model": SPEC_32B["model"], "revision": SPEC_32B["revision"], "files_sha256": SPEC_32B["files"]},
                "started_utc": TIMES[0], "model_verified_utc": TIMES[1], "roles_lock": lock, "roles_ok": roles,
+               "induction": "masked_context", "null_context": NULL,
                "stages": stages, "disposition": rules.disposition(e, s, v, roles=roles), "ended_utc": TIMES[5]}
     for name, value in (("screen-decision.json", e), ("selection.json", s), ("verdict.json", v), ("session.json", session)):
         if value is not None:
             (sdir / name).write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
 
 
-def synthetic_attempt(root, material_path, commit, lock=None, ineligible=()):
+def synthetic_attempt(root, material_path, commit, lock=None, ineligible=(), explore_arms=None):
     """A complete attempt directory as run_phase2.sh leaves it: provenance, step records, session/ and SHA256SUMS."""
-    write_session(root / "session", material_path, commit, lock, ineligible)
+    write_session(root / "session", material_path, commit, lock, ineligible, explore_arms)
     (root / "commit.txt").write_text(commit + "\n", encoding="utf-8")
     (root / "gpu.csv").write_text("name, driver_version, memory.total\nsynthetic, 0, 0 MiB\n", encoding="utf-8")
     (root / "pip-freeze.txt").write_text("synthetic==0\n", encoding="utf-8")
@@ -392,7 +426,9 @@ def synthetic_attempt(root, material_path, commit, lock=None, ineligible=()):
 def frozen_clone(base):
     """A clone of this repository whose HEAD commits the working tree as it is now (tracked changes and untracked
     files, text with LF endings as in the repository), so that the freeze binding and the pod script's guards can be
-    exercised before the work is committed. Returns the clone and its HEAD."""
+    exercised before the work is committed. The repository's real roles lock (v3: attempt 2's allocation) is left out
+    of the clone, because the synthetic sessions have their own allocation; the lock mechanism is checked with
+    synthetic locks, and the real lock by check_roles_lock. Returns the clone and its HEAD."""
     clone = base / "repo"
     subprocess.run(["git", "clone", "-q", "-c", "core.autocrlf=false", str(ROOT), str(clone)], check=True, capture_output=True)
     changed = subprocess.check_output(["git", "diff", "--name-only", "-z", "HEAD"], cwd=ROOT).split(b"\0")
@@ -406,11 +442,26 @@ def frozen_clone(base):
             dst.write_bytes(data.replace(b"\r\n", b"\n") if src.suffix in TEXT_SUFFIXES else data)
         elif dst.exists():
             dst.unlink()
+    (clone / "pilot/sprint/phase2/roles-lock.json").unlink(missing_ok=True)
     g = ["git", "-c", "user.name=phase2-check", "-c", "user.email=phase2-check@invalid"]
     subprocess.run(g + ["add", "-A"], cwd=clone, check=True, capture_output=True)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=clone).returncode:
         subprocess.run(g + ["commit", "-q", "-m", "working tree under check"], cwd=clone, check=True, capture_output=True)
     return clone, subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=clone, text=True).strip()
+
+
+def check_roles_lock():
+    """v3 keeps attempt 2's allocation: the repository's roles lock is that attempt's recorded screen decision, words
+    and variants, and the session applies it (a changed screen stops after the screen, roles_changed_on_retry)."""
+    import phase2
+    lock = phase2.load_roles_lock()
+    decided = json.loads((ROOT / "docs/results/sprint-phase2-v2/attempt2/session/screen-decision.json")
+                         .read_text(encoding="utf-8"))
+    check("v3_roles_lock_is_attempt_2s_allocation",
+          lock is not None and rules.allocation(decided) == {"exploration": lock["exploration"], "validation": lock["validation"]}
+          and lock["exploration"] == {"cape": "A", "sage": "A", "tank": "B", "sling": "A", "dummy": "B"}
+          and lock["validation"] == {"kiwi": "A", "gag": "B", "quarry": "A", "cobbler": "B", "crown": "B", "conductor": "A"}
+          and rules.roles_ok(decided, lock))
 
 
 def check_adjudicate(clone, commit, base):
@@ -543,6 +594,54 @@ def check_adjudicate(clone, commit, base):
     rewrite(out, "session/session.json", lambda s: s["model"].update(revision="0" * 40))
     rc, res = run(out)
     check("adjudicate_requires_the_pinned_model", rc == 1 and problem(res, "model"))
+
+    # v3: the induction is part of what the audit binds
+    def wrong_null(rows):
+        rows[0]["config"]["null_context"] = "It was a bright morning at the end of the week."
+        return rows
+    out = fresh("wrong_null_context")
+    rewrite(out, "session/explore.jsonl", wrong_null)
+    rc, res = run(out)
+    check("v3_adjudicate_rejects_a_history_row_with_another_null_context",
+          rc == 1 and res.get("disposition") == "invalid" and problem(res, "null context or span length"))
+    out = fresh("no_induction")
+    rewrite(out, "session/session.json", lambda s: s.pop("induction"))
+    rc, res = run(out)
+    check("v3_adjudicate_rejects_a_session_without_the_masked_induction",
+          rc == 1 and res.get("disposition") == "invalid" and problem(res, "induction"))
+
+    def push_row(rows):
+        r = rows[0]["config"]
+        for k in ("donor", "null_context", "span_tokens"):
+            r.pop(k)
+        r.update(kind="add", layers=[12, 13], alpha=1.0)
+        return rows
+    out = fresh("push_config_row")
+    rewrite(out, "session/explore.jsonl", push_row)
+    rc, res = run(out)
+    check("v3_adjudicate_rejects_a_v2_push_configuration_row",
+          rc == 1 and res.get("disposition") == "invalid" and problem(res, "unexpected"))
+
+    def malformed_config(rows):
+        rows[0]["config"].pop("donor")
+        return rows
+    def leaky_sham(word, config):
+        arms = good_arms()
+        if config["donor"] == 1:
+            arms["sham"]["preN"]["probe"]["40"]["score"] += 1e-7
+        return arms
+    out = base / "instrument_failed"
+    out.mkdir()
+    synthetic_attempt(out, mpath, commit, explore_arms=leaky_sham)
+    rc, res = run(out)
+    check("v3_adjudicate_confirms_a_recorded_instrument_failure_without_validation",
+          rc == 0 and res["valid"] and res["decisions_agree"] and res["disposition"] == "masked_instrument_failed"
+          and not (out / "session/validate.jsonl").exists())
+    out = fresh("malformed_config_row")
+    rewrite(out, "session/explore.jsonl", malformed_config)
+    rc, res = run(out)
+    check("adjudicate_reports_a_malformed_configuration_without_crashing",
+          rc == 1 and res.get("disposition") == "invalid" and problem(res, "malformed configuration"))
 
     def fail_gate(rows):
         for r in rows:
@@ -755,6 +854,7 @@ def check_wrapper(clone, commit, base):
 
 def check_tiny_session():
     import check_harness
+    import masked
     import phase2
     from harness import Ledger
     h = check_harness.tiny()
@@ -796,14 +896,120 @@ def check_tiny_session():
                                        [{"probe": {str(l): -0.5 for l in layers}}] * 2], layers)
         s = rules.selection(rows, [word], n, {word: cal})
         check("tiny_selection_runs", s["selected"]["layer"] in layers and not s["gate_passed"])
+        check("tiny_masked_instrument_holds_on_the_model",
+              s["instrument"] == {"sham_exact": [2, 2], "context_reaches_prefix": [4, 4], "ok": True})
         v = rules.verdict(rows, [word], {"config": configs[0], "layer": layers[0]}, {word: cal})
         check("tiny_verdict_runs", v["pairs"] == 2 and not v["passed"])
         sham = [r for r in arms if r["config"]["arm"] == "sham"]
         clean = [r for r in arms if r["config"]["arm"] == "clean"]
         check("tiny_sham_equals_clean", all(x["result"] == clean[0]["result"] for x in sham))
-        replace = [c for c in rules.configurations(n) if c["kind"] == "replace"][:1]
+        by = {(r["config"]["donor"], r["config"]["arm"]): r["result"] for r in arms}
+        check("tiny_masked_contexts_move_the_boundary",
+              all(by[(d, a)]["preN"] != by[(d, "clean")]["preN"] for d in (0, 1) for a in ("push0", "push1", "norm"))
+              and by[(0, "push0")]["preN"] != by[(1, "push0")]["preN"])
+        check("tiny_masked_rows_carry_null_context_and_span",
+              all(r["config"]["null_context"] == masked.NULL_CONTEXT and r["config"]["span_tokens"] >= 1 for r in arms))
+        replace = [c for c in rules.push_configurations(n) if c["kind"] == "replace"][:1]
         phase2.sweep(h, fams, Ledger(out / "replace.jsonl"), replace)
-        check("tiny_replace_sweep_runs", len([r for r in phase2.read_rows(out / "replace.jsonl") if r["kind"] == "history_arm"]) == 5)
+        check("tiny_v2_push_sweep_still_runs",
+              len([r for r in phase2.read_rows(out / "replace.jsonl") if r["kind"] == "history_arm"]) == 5)
+        try:
+            phase2.sweep(h, fams, Ledger(out / "mixed.jsonl"), [rules.configurations(n)[0], replace[0]])
+            mixed = False
+        except ValueError:
+            mixed = True
+        check("sweep_refuses_mixed_inductions", mixed)
+
+        # the mask is what keeps the context from later tokens: without it, the sham no longer equals clean, so the
+        # pair rule's sham condition fails every pair (a mask that does not take effect is caught at run time)
+        fam = masked.Family(h, fams[0])
+        rest = fams[0]["prefix"] + " " + NEUTRAL
+        clean_r = fam.read("clean", 0, rest, h.prototypes(fams[0]["anchors"], probe_layers(n)))
+        forward = h.forward
+        h.forward = lambda ids, **kw: forward(ids, **{k: v for k, v in kw.items() if k != "allowed"})
+        try:
+            broken = fam.read("sham", 0, rest, h.prototypes(fams[0]["anchors"], probe_layers(n)))
+        finally:
+            h.forward = forward
+        check("broken_mask_makes_sham_differ_from_clean", broken != clean_r)
+
+
+def check_masked():
+    """masked.py without a model run: the attention structure, and every layout of the material on the pinned tokenizer."""
+    import torch
+    import check_harness
+    import masked
+    ids, allowed = masked.assemble(head=[1, 2], context=[7, 8], tail=[10, 11, 12, 13], prefix_tokens=2, span=4,
+                                   mode="prefix", pad=0)
+    check("masked_sequence_layout", ids == [1, 2, 0, 0, 7, 8, 10, 11, 12, 13])
+    pads, ctx, prefix, later = [2, 3], [4, 5], [6, 7], [8, 9]
+    check("masked_pads_unseen", all(not allowed[r, c] for c in pads for r in range(10) if r != c)
+          and all(allowed[c, c] for c in pads))
+    check("masked_context_seen_by_prefix_only", all(allowed[r, c] for r in prefix for c in ctx)
+          and not any(allowed[r, c] for r in later for c in ctx) and allowed[5, 4] and allowed[4, 0])
+    check("masked_rest_is_causal", all(allowed[r, c] == (c <= r) for r in range(10) for c in range(10)
+                                       if c not in pads + ctx))
+    _, sham = masked.assemble([1, 2], [7, 8], [10, 11, 12, 13], 2, 4, "none", 0)
+    check("masked_sham_hides_context_from_prefix", not any(sham[r, c] for r in prefix + later for c in ctx))
+    _, clean = masked.assemble([1, 2], [], [10, 11, 12, 13], 2, 4, "prefix", 0)
+    check("masked_clean_is_pads_only", not any(clean[r, c] for r in prefix + later for c in [2, 3, 4, 5]))
+    try:
+        masked.assemble([1], [7, 8, 9], [10], 1, 2, "prefix", 0)
+        long_ok = False
+    except ValueError:
+        long_ok = True
+    check("masked_refuses_context_longer_than_span", long_ok)
+    from harness import Harness
+    h = check_harness.tiny()
+    try:
+        h.forward([1, 2, 3], allowed=torch.ones((3, 3), dtype=torch.bool))
+        future = False
+    except ValueError:
+        future = True
+    check("forward_refuses_a_noncausal_mask", future)
+    m = json.loads(MATERIAL.read_text(encoding="utf-8"))
+    n_layouts, spans = 0, []
+    for g in ("exploration", "validation_pool"):
+        for f in m[g]:
+            for v in rules.VARIANTS:
+                fam = masked.Family(h, {**f, "prefix": f["prefixes"][v]})
+                spans.append(fam.span)
+                b = fam.prefix + " " + NEUTRAL
+                for rest in (fam.prefix, b, *(b + " " + c for c in f["clues"])):
+                    prompts = [None] + [f"{q}\nA. {x}\nB. {y}\nAnswer with only A or B."
+                                        for q, a, bb in f["questions"] for x, y in ((a, bb), (bb, a))]
+                    for prompt in prompts:
+                        fam.pieces(rest, prompt)
+                        n_layouts += 1
+    check("masked_layouts_valid_for_all_material", n_layouts == 48 * 3 * 4 * 5 and min(spans) >= 1)
+
+    # The 32B's sliding/full layer mix in BF16, through masked.assemble and Harness.forward, under eager attention (as
+    # the harness loads) and sdpa: a context masked from every later row leaves those rows bit-identical to a
+    # pads-only span, and a context visible to the prefix changes them.
+    from transformers import AutoConfig, AutoModelForCausalLM
+    cfg = AutoConfig.from_pretrained(check_harness.TOKENIZER, local_files_only=True)
+    mix = list(cfg.layer_types[:8])
+    cfg.update({"hidden_size": 64, "intermediate_size": 128, "num_hidden_layers": 8, "num_attention_heads": 4,
+                "num_key_value_heads": 4, "head_dim": 16})
+    cfg.layer_types = mix
+    tok = h.tokenizer
+    text = h.ids("Passage:\nThe farm collected rainwater for the dry season. The tank was nearly empty. "
+                 "Nobody said anything for a while.")
+    head, context, tail = text[:3], text[3:13], text[13:]
+    exact = {}
+    for impl in ("eager", "sdpa"):
+        torch.manual_seed(0)
+        hb = Harness(AutoModelForCausalLM.from_config(cfg, attn_implementation=impl).to(torch.bfloat16), tok)
+        reads = {}
+        for name, ctx_, mode in (("clean", [], "prefix"), ("sham", context, "none"), ("push", context, "prefix")):
+            ids_, allowed_ = masked.assemble(head, ctx_, tail, 6, 12, mode, tok.eos_token_id)
+            t0 = len(head) + 12
+            captured, scores = hb.forward(ids_, capture={7: tuple(range(t0, len(ids_)))}, score=True, allowed=allowed_)
+            reads[name] = (captured[7], scores)
+        exact[impl] = (torch.equal(reads["sham"][0], reads["clean"][0]) and torch.equal(reads["sham"][1], reads["clean"][1])
+                       and not torch.equal(reads["push"][1], reads["clean"][1]))
+    check("masked_sham_bit_exact_in_bf16_with_the_32b_layer_mix",
+          {"sliding_attention", "full_attention"} <= set(mix) and cfg.sliding_window >= 4096 and all(exact.values()))
 
 
 def remove_tree(path):
@@ -819,6 +1025,7 @@ def remove_tree(path):
 def main():
     check_rules()
     check_material()
+    check_roles_lock()
     base = Path(tempfile.mkdtemp(prefix="phase2-check-"))
     try:
         clone, commit = frozen_clone(base)
@@ -826,6 +1033,7 @@ def main():
         check_wrapper(clone, commit, base)
     finally:
         remove_tree(base)
+    check_masked()
     check_tiny_session()
     print(f"{len(PASSED)} checks passed")
 

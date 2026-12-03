@@ -101,9 +101,12 @@ class Harness:
     # ------------------------------------------------------------------ one forward with edits and captures
 
     @torch.inference_mode()
-    def forward(self, ids, *, edits=None, capture=None, score=False):
+    def forward(self, ids, *, edits=None, capture=None, score=False, allowed=None):
         """edits: {layer: (positions, fn)} where fn maps the residual rows at those positions entering that layer to
         new rows. capture: {layer: positions} whose input residual rows (after any edit) are returned, float32.
+        allowed: optional n x n boolean tensor, True where row i may attend to column j (addendum v3's masked
+        contexts); it must not allow any later position, and it is passed to every layer as an additive mask in the
+        model's dtype. Without it the model's own causal mask is used, unchanged.
         Returns (captured, log_probs at the last position)."""
         edits, capture, captured, fired = edits or {}, capture or {}, {}, set()
 
@@ -128,7 +131,18 @@ class Harness:
             for layer in sorted(set(edits) | set(capture)):
                 stack.callback(self.layers[layer].register_forward_pre_hook(hook(layer), with_kwargs=True).remove)
             sequence = torch.tensor([ids], dtype=torch.long, device=self.device)
-            hidden = self.model.model(input_ids=sequence, use_cache=False).last_hidden_state
+            if allowed is None:
+                hidden = self.model.model(input_ids=sequence, use_cache=False).last_hidden_state
+            else:
+                n = len(ids)
+                if tuple(allowed.shape) != (n, n) or allowed.dtype != torch.bool:
+                    raise ValueError("allowed must be an n x n boolean tensor")
+                if torch.triu(allowed, diagonal=1).any() or not allowed.any(dim=1).all():
+                    raise ValueError("allowed must be causal and give every row a key")
+                dtype = next(self.model.parameters()).dtype
+                mask = torch.zeros((n, n), dtype=dtype).masked_fill(~allowed, torch.finfo(dtype).min)
+                hidden = self.model.model(input_ids=sequence, attention_mask=mask[None, None].to(self.device),
+                                          use_cache=False).last_hidden_state
             log_probs = torch.log_softmax(self.model.lm_head(hidden[0, -1]).float(), dim=-1) if score else None
         if fired != set(edits) or set(captured) != set(capture):
             raise RuntimeError("an edit or capture hook did not fire")

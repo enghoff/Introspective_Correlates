@@ -1,5 +1,6 @@
-"""Phase 2 session (addendum v2, docs/sprint-phase2-v2.md, on v1 revision 4): eligibility screen, exploration and selection, then
-validation, in one process on OLMo 3.1 32B Instruct. Every model call goes to a JSON Lines ledger; every decision is a
+"""Phase 2 session (addendum v3, docs/sprint-phase2-v3.md, on v2 and v1 revision 4): eligibility screen, exploration and
+selection, then validation, in one process on OLMo 3.1 32B Instruct. v3 changes only the induction: the histories are
+masked natural contexts (masked.py) instead of residual-stream pushes. Every model call goes to a JSON Lines ledger; every decision is a
 pure function of the ledgers (rules.py) and is written next to them, so adjudicate.py can recompute it off the pod.
 
 Every trajectory carries the neutral sentence before the clue (explore_histories.NEUTRAL): the boundary is
@@ -37,6 +38,7 @@ PILOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 from harness import Harness, Ledger, digest  # noqa: E402
 from explore_histories import NEUTRAL, family_rows  # noqa: E402
+import masked  # noqa: E402
 import rules  # noqa: E402
 
 
@@ -90,10 +92,15 @@ def families_for(material, chosen):
 
 
 def sweep(h, families, ledger, config_list):
+    """Every arm of every configuration on each family: masked contexts (v3) or, for v1-v2 configurations, pushes."""
     n_layers = len(h.layers)
+    kinds = {c["kind"] == "masked_context" for c in config_list}
+    if len(kinds) != 1:
+        raise ValueError("a sweep runs either masked contexts or pushes, not both")
+    run = masked.family_rows if kinds == {True} else (lambda *a: family_rows(*a, bridge=True))
     for family in families:
         start = time.time()
-        family_rows(h, family, ledger, config_list, n_layers, bridge=True)
+        run(h, family, ledger, config_list, n_layers)
         print(f"sweep {family['word']} ({family['variant']}): {time.time() - start:.0f} s", flush=True)
 
 
@@ -143,7 +150,8 @@ def main():
     n_layers = len(h.layers)
     session.update({"device": str(next(h.model.parameters()).device), "dtype": str(next(h.model.parameters()).dtype),
                     "cuda": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
-                    "n_layers": n_layers, "neutral": NEUTRAL, "stages": {}})
+                    "n_layers": n_layers, "neutral": NEUTRAL, "induction": "masked_context",
+                    "null_context": masked.NULL_CONTEXT, "stages": {}})
     write_json(args.out / "session.json", session)
 
     screen(h, material, Ledger(args.out / "screen.jsonl"))

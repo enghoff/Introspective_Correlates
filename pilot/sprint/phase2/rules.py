@@ -1,5 +1,9 @@
-"""Phase 2 decision rules (addendum v2, docs/sprint-phase2-v2.md, on v1 revision 4), as pure functions of ledger rows so that every
-decision can be recomputed off the pod from the copied ledgers (adjudicate.py).
+"""Phase 2 decision rules (addendum v3, docs/sprint-phase2-v3.md, on v2 and v1 revision 4), as pure functions of ledger rows so
+that every decision can be recomputed off the pod from the copied ledgers (adjudicate.py).
+
+v3 changes only the induction: the candidate configurations are masked natural contexts (masked.py), two of them, in
+place of v2's twelve residual-stream pushes (kept as push_configurations, which no session runs). Every other rule is
+v2's.
 
 Every trajectory carries the neutral sentence before the clue: the pre-clue boundary is prefix + NEUTRAL ("boundary"
 in the screen, "preN" in the sweeps) and the final readings are boundary + clue c ("post" in the screen, "postN<c>" in
@@ -52,7 +56,14 @@ def selection_layers(n_layers):
 
 
 def configurations(n_layers):
-    """The fixed candidate list, in tie-break order, defined on 64 layers and scaled for other depths (tests)."""
+    """v3's fixed candidate list, in tie-break order: the masked natural context from the family's first or second
+    donor sentence of each sense (masked.py). n_layers is kept for the callers' signature."""
+    return [{"kind": "masked_context", "donor": 0}, {"kind": "masked_context", "donor": 1}]
+
+
+def push_configurations(n_layers):
+    """v2's twelve residual-stream pushes, in its tie-break order, defined on 64 layers and scaled for other depths.
+    Kept for the record and for descriptive re-analysis of attempts 1-2; no v3 session runs them."""
     def span(a, b):
         lo, hi = a * n_layers // 64, max(a * n_layers // 64 + 1, b * n_layers // 64)
         return list(range(lo, hi))
@@ -63,6 +74,8 @@ def configurations(n_layers):
 
 
 def config_key(config):
+    if config["kind"] == "masked_context":
+        return ("masked_context", int(config["donor"]))
     return (tuple(config["layers"]), config["kind"], float(config["alpha"]))
 
 
@@ -244,8 +257,32 @@ def selection(rows, words, n_layers, calibration):
                                "mean_norm_shift": mean_shift, "order": [i, j]})
     best = min(candidates, key=lambda c: (-c["pairs"], -c["families"], c["mean_norm_shift"], c["order"]))
     needed = math.ceil(GATE_SHARE * 2 * len(words))
-    return {"exploration_families": list(words), "candidates": candidates, "selected": best,
-            "gate_needed": needed, "gate_passed": len(words) >= MIN_EXPLORATION and best["pairs"] >= needed}
+    checked = instrument(grouped, words, n_layers)
+    # the gate cannot pass on a failed instrument; the disposition then names the instrument, not the gate
+    return {"exploration_families": list(words), "candidates": candidates, "selected": best, "instrument": checked,
+            "gate_needed": needed,
+            "gate_passed": checked["ok"] and len(words) >= MIN_EXPLORATION and best["pairs"] >= needed}
+
+
+def instrument(grouped, words, n_layers):
+    """v3's instrument check on the exploration ledger, before any pair is counted. In every (family, configuration)
+    the sham's readings must equal clean's exactly (the mask hides the context from every later row), and each push
+    arm's boundary reading must differ from clean's (the context reaches the prefix). Counts are [holding, checked]."""
+    sham, reach = [0, 0], [0, 0]
+    for w in words:
+        for config in configurations(n_layers):
+            arms = grouped.get((w, config_key(config)), {})
+            if "clean" not in arms:
+                continue
+            if "sham" in arms:
+                sham[1] += 1
+                sham[0] += arms["sham"] == arms["clean"]
+            for a in ("push0", "push1"):
+                if a in arms:
+                    reach[1] += 1
+                    reach[0] += arms[a]["preN"] != arms["clean"]["preN"]
+    ok = sham[1] > 0 and sham[0] == sham[1] and reach[1] > 0 and reach[0] == reach[1]
+    return {"sham_exact": sham, "context_reaches_prefix": reach, "ok": ok}
 
 
 # ---------------------------------------------------------------------------------------------------- verdict
@@ -272,7 +309,8 @@ def roles_ok(screen, lock):
     """Roles on a fault retry (v2, review round 1, finding 1). With no lock (no history ran in an earlier attempt of
     this protocol), the recomputed allocation stands. With a lock (written by the fault-repair commit after an attempt
     that ran histories), the recomputed allocation must equal it exactly, words and variants, so that no explored
-    family becomes validation material and no scored validation family becomes exploration material."""
+    family becomes validation material and no scored validation family becomes exploration material. v3 adds the lock
+    for attempt 2's allocation, which it keeps unchanged (docs/sprint-phase2-v3.md)."""
     return lock is None or allocation(screen) == {"exploration": lock["exploration"], "validation": lock["validation"]}
 
 
@@ -285,6 +323,8 @@ def disposition(screen, select=None, judged=None, valid=True, roles=True):
         return "screen_too_few_exploration_families"
     if select is None:
         return "incomplete"
+    if not select.get("instrument", {"ok": True})["ok"]:
+        return "masked_instrument_failed"
     if not select["gate_passed"]:
         return "exploration_gate_failed"
     if not screen["enough_validation"]:

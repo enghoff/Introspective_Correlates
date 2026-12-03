@@ -62,12 +62,15 @@ def describe(session):
     cal = decided["calibration"]
     grouped = rules.arms_by(rows)
     layers = rules.selection_layers(n_layers)
+    # the candidate list the ledger was run with: v3's masked contexts, or v1-v2's pushes (attempts 1-2)
+    masked = any(r["kind"] == "history_arm" and r["config"].get("kind") == "masked_context" for r in rows)
+    candidate_list = rules.configurations(n_layers) if masked else rules.push_configurations(n_layers)
 
     candidates, reason_totals, pair_reasons = [], collections.Counter(), []
     omissions = {"early_probe": ("early_probe",), "norm": ("norm",), "late_gap": ("late_gap",),
                  "early_probe_and_norm": ("early_probe", "norm")}
     best_without = {k: 0 for k in omissions}
-    for i, config in enumerate(rules.configurations(n_layers)):
+    for i, config in enumerate(candidate_list):
         key = rules.config_key(config)
         for layer in layers:
             reasons, sole, per_family = collections.Counter(), collections.Counter(), {}
@@ -92,7 +95,7 @@ def describe(session):
                                "failed_condition_counts": dict(reasons), "sole_failed_condition_counts": dict(sole)})
 
     cells = []
-    for i, config in enumerate(rules.configurations(n_layers)):
+    for i, config in enumerate(candidate_list):
         key = rules.config_key(config)
         for w in words:
             arms = grouped[(w, key)]
@@ -120,7 +123,7 @@ def describe(session):
     # final margins towards the clue's sense (positive margin = sense 0), per arm and question; the revision arm is the
     # push towards the other sense, the confirmation arm the push towards the clue's sense
     finals = []
-    for i, config in enumerate(rules.configurations(n_layers)):
+    for i, config in enumerate(candidate_list):
         key = rules.config_key(config)
         for w in words:
             arms = grouped[(w, key)]
@@ -144,7 +147,7 @@ def describe(session):
 
     # the frozen pair rule with the 2-nat convergence condition removed, every other condition kept
     without = []
-    for i, config in enumerate(rules.configurations(n_layers)):
+    for i, config in enumerate(candidate_list):
         for layer in layers:
             sel = [x for x in cells if x["configuration"] == i and x["early_behaviour"] and x["norm_unresolved"]
                    and x["sham_exact"] and x["late_sense"] and layer in x["probe_layers"]]
@@ -152,7 +155,7 @@ def describe(session):
                             "families": sorted({x["family"] for x in sel})})
     without.sort(key=lambda c: (-c["pairs"], -len(c["families"]), c["order"]))
 
-    clean_key = rules.config_key(rules.configurations(n_layers)[0])
+    clean_key = rules.config_key(candidate_list[0])
     clean_boundary = {w: [b["margin"] for b in grouped[(w, clean_key)]["clean"]["preN"]["behaviour"]] for w in words}
 
     # results by unresolved kind, as the frozen code labels it (rules.unresolved_kind: 'conflicting' when the two
@@ -176,7 +179,7 @@ def describe(session):
     late_probe = {}
     for l in layers:
         classified = disagree = 0
-        for i, config in enumerate(rules.configurations(n_layers)):
+        for i, config in enumerate(candidate_list):
             key = rules.config_key(config)
             for w in words:
                 for arm in rules.ARMS:
