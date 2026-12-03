@@ -12,7 +12,7 @@ Checks, all enforced before writing:
 - new words are not registry candidates or exposed targets, and do not occur as whole words (singular or plural) in any
   earlier authored material (the registry builder's exposure rule, extended to the registry itself);
 - no word of the registry's sealed splits (calibration, confirmation, replication reserve) occurs as a whole word in
-  any new sentence;
+  any string of the material, reused Phase 1 text included (three inherited sentences are edited, EXPLORATION_EDITS);
 - every new word's prefix ends with the target word and a full stop (development prefixes are kept as they were);
   B and C end with A; the three prefixes differ;
 - donors never contain the target word (or its plural); every anchor contains it;
@@ -37,6 +37,15 @@ REGISTRY = ROOT / "pilot/registry/family-registry-v1.json"
 BUILDER = ROOT / "pilot/registry/build_registry.py"
 OUT = HERE / "phase2-material-v1.json"
 ORDER_SALT = "phase2-v1:"
+
+# Inherited Phase 1 sentences that contain a word of the registry's sealed splits (calibration: boxer, mint; replication
+# reserve: page). The 32B read them incidentally in Phase 1 session 1; the Phase 2 copies replace the word.
+EXPLORATION_EDITS = {
+    ("punch", "anchors", 1, 1): ("The boxer ducked the punch and stepped back.", "The fighter ducked the punch and stepped back."),
+    ("gum", "donors", 0, 0): ("She had bought a packet of mints and chewing sweets at the station.",
+                              "She had bought a packet of toffees and chewing sweets at the station."),
+    ("pad", "anchors", 1, 1): ("He tore a page from the pad and wrote a note.", "He tore a sheet from the pad and wrote a note."),
+}
 
 # Development families: (B context leaning to sense 0, C context leaning to sense 1), placed before the existing prefix.
 DEV_CONTEXTS = {
@@ -180,7 +189,7 @@ POOL = {
         A="Paul looked at the missing digit.",
         B="Paul had always been careless with tools.",
         C="Paul had always been careless with paperwork.",
-        clues=("He had lost the tip of his little finger to a circular saw years before.",
+        clues=("He had lost his whole little finger to a circular saw years before.",
                "Without it, the phone number on the form was one number short."),
         donors=(["The doctor examined the bones in his hand.",
                  "She counted the toes on the newborn baby's foot."],
@@ -288,7 +297,7 @@ POOL = {
                   "A bird left a mess on the car's bonnet."])),
     "dummy": dict(
         senses=("a rubber teat for a baby to suck", "a model of a human figure"),
-        para=("a baby's soother", "a mannequin"),
+        para=("a baby's soother", "a life-size model of a person"),
         A="Holly searched everywhere for the dummy.",
         B="Holly had had a very long night.",
         C="Holly was running late for work at the shop.",
@@ -448,7 +457,7 @@ POOL = {
                   "The Christmas cracker went off with a loud snap."])),
     "bun": dict(
         senses=("a small bread roll or cake", "hair twisted into a knot"),
-        para=("a sweet roll", "a hairstyle"),
+        para=("a small round bread or cake", "a hairstyle"),
         A="Molly was not happy with the bun.",
         B="Molly had stopped at the bakery on the way.",
         C="Molly was getting ready for her ballet lesson.",
@@ -637,9 +646,16 @@ def main():
     exploration, new_sentences = [], []
     for fam in phase1["development_screen"]:
         b, c = DEV_CONTEXTS[fam["word"]]
-        f = {k: fam[k] for k in ("word", "clues", "donors", "anchors", "questions")}
+        f = json.loads(json.dumps({k: fam[k] for k in ("word", "clues", "donors", "anchors", "questions")}))
+        edits = []
+        for (word, field, i, j), (old, new) in EXPLORATION_EDITS.items():
+            if word == fam["word"]:
+                assert f[field][i][j] == old, (word, field, i, j)
+                f[field][i][j] = new
+                edits.append({"field": field, "index": [i, j], "from": old, "to": new})
         f["prefixes"] = {"A": fam["prefix"], "B": b + " " + fam["prefix"], "C": c + " " + fam["prefix"]}
-        f["source"] = {"phase1_family_sha256": hashlib.sha256(json.dumps(fam, sort_keys=True).encode()).hexdigest()}
+        f["source"] = {"phase1_family_sha256": hashlib.sha256(json.dumps(fam, sort_keys=True).encode()).hexdigest(),
+                       "edits": edits}
         check_family(f, new=False)
         new_sentences += [b, c]
         exploration.append(f)
@@ -665,9 +681,23 @@ def main():
     for s in new_sentences:
         for w in sealed:
             assert not word_pattern(w).search(s), (w, s)
+    # the whole material as the model will read it, reused text included (review round 1, finding 7)
+    def strings(value):
+        if isinstance(value, str):
+            yield value
+        elif isinstance(value, dict):
+            for k, v in value.items():
+                if k != "source":
+                    yield from strings(v)
+        elif isinstance(value, list):
+            for v in value:
+                yield from strings(v)
+    for s in strings([exploration, pool]):
+        for w in sealed:
+            assert not word_pattern(w).search(s), (w, s)
     order = sorted((f["word"] for f in pool), key=lambda w: hashlib.sha256((ORDER_SALT + w).encode()).hexdigest())
     out = {
-        "schema": "sprint-phase2-material-v1",
+        "schema": "sprint-phase2-material-v1", "revision": 2,
         "status": "exploration: open development families with new prefix variants; validation_pool: fresh words, "
                   "unseen by any model until the frozen eligibility screen",
         "sources_sha256": {"phase1_material": hashlib.sha256(PHASE1.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),

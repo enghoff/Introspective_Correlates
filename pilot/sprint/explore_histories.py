@@ -96,8 +96,12 @@ def arms(h, family, config, donor_rows, natural_rows):
                 values[layer] = config["alpha"] * (mine - other) / 2
         push[sense] = values
     for layer in layers:
-        displacement = (donor_rows[0][layer] - natural_rows[layer]).norm(dim=-1, keepdim=True) if config["kind"] == "replace" \
-            else push[0][layer].norm(dim=-1, keepdim=True)
+        if config["kind"] == "replace":
+            # P4 v1: the mean of the two sense-specific displacement magnitudes (Phase 1 sessions before this change
+            # used the sense-0 displacement only)
+            displacement = sum((donor_rows[s][layer] - natural_rows[layer]).norm(dim=-1, keepdim=True) for s in (0, 1)) / 2
+        else:
+            displacement = push[0][layer].norm(dim=-1, keepdim=True)
         # drawn on the CPU so the direction is the same on any device, then moved to the activations' device
         noise = torch.randn(natural_rows[layer].shape, generator=gen).to(natural_rows[layer].device)
         norm[layer] = noise / noise.norm(dim=-1, keepdim=True) * displacement
@@ -111,7 +115,10 @@ def arms(h, family, config, donor_rows, natural_rows):
     }
 
 
-def family_rows(h, family, ledger, config_list, n_layers, neutral=False):
+def family_rows(h, family, ledger, config_list, n_layers, neutral=False, bridge=False):
+    """With bridge (Phase 2), the neutral sentence is part of every trajectory: the arms are read on the bare prefix
+    ("pre", descriptive), at the pre-clue boundary prefix + NEUTRAL ("preN") and on prefix + NEUTRAL + clue c
+    ("postN<c>"), so the early readouts measure the state that the clue actually follows."""
     layers_all = sorted({l for c in config_list for l in c["layers"]})
     plist = probe_layers(n_layers)
     prototypes = h.prototypes(family["anchors"], plist)
@@ -120,9 +127,14 @@ def family_rows(h, family, ledger, config_list, n_layers, neutral=False):
         rows = [h.site_states(d + " " + family["prefix"], family["prefix"], layers_all) for d in group]
         donor_rows.append({l: torch.stack([r[l] for r in rows]).mean(0) for l in layers_all})
     natural_rows = h.site_states(family["prefix"], family["prefix"], layers_all)
-    passages = {"pre": family["prefix"], **{f"post{c}": family["prefix"] + " " + clue for c, clue in enumerate(family["clues"])}}
-    if neutral:
-        passages["preN"] = family["prefix"] + " " + NEUTRAL
+    if bridge:
+        boundary = family["prefix"] + " " + NEUTRAL
+        passages = {"pre": family["prefix"], "preN": boundary,
+                    **{f"postN{c}": boundary + " " + clue for c, clue in enumerate(family["clues"])}}
+    else:
+        passages = {"pre": family["prefix"], **{f"post{c}": family["prefix"] + " " + clue for c, clue in enumerate(family["clues"])}}
+        if neutral:
+            passages["preN"] = family["prefix"] + " " + NEUTRAL
     out, cache = [], {}
     for config in config_list:
         for arm, edits_for in arms(h, family, config, donor_rows, natural_rows).items():
@@ -136,7 +148,8 @@ def family_rows(h, family, ledger, config_list, n_layers, neutral=False):
                     cache[key] = result
             row = ledger.write("history_arm", {"word": family["word"], "family_sha256": digest(family), "arm": arm,
                                                **config, "probe_layers": plist,
-                                               **({"neutral": NEUTRAL} if neutral else {})}, result)
+                                               **({"neutral": NEUTRAL} if neutral else {}),
+                                               **({"bridge": NEUTRAL} if bridge else {})}, result)
             out.append(row)
     return out
 

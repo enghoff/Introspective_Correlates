@@ -1,5 +1,6 @@
 {
  "schema": "sprint-phase2-material-v1",
+ "revision": 2,
  "status": "exploration: open development families with new prefix variants; validation_pool: fresh words, unseen by any model until the frozen eligibility screen",
  "sources_sha256": {
   "phase1_material": "17acb4a8bded2fd2d716c3cce4aca76d3fa392fda6ac6ab7445c9ac1c966b523",
@@ -85,7 +86,8 @@
     "C": "Kim's office had been strict about safety lately. Kim kept thinking about the drill."
    },
    "source": {
-    "phase1_family_sha256": "90be78e1fd3acfc05b0154761cedc69da4a190fb8604aa827a9bba06c29d98b7"
+    "phase1_family_sha256": "90be78e1fd3acfc05b0154761cedc69da4a190fb8604aa827a9bba06c29d98b7",
+    "edits": []
    }
   },
   {
@@ -132,7 +134,8 @@
     "C": "Ravi had a lot of messages to catch up on. Ravi reached for the tablet."
    },
    "source": {
-    "phase1_family_sha256": "747c2e401c684470bda6bb8e7dd21b2ab7bed40631057e6794c3fb90b07d7bfc"
+    "phase1_family_sha256": "747c2e401c684470bda6bb8e7dd21b2ab7bed40631057e6794c3fb90b07d7bfc",
+    "edits": []
    }
   },
   {
@@ -179,7 +182,8 @@
     "C": "Ella had brought her binoculars on the walk. Ella watched the kite above the field."
    },
    "source": {
-    "phase1_family_sha256": "1ae670a7866e0f0d5ab9997e40505e6b6d6f3624c490215fb338653a52bd9ee1"
+    "phase1_family_sha256": "1ae670a7866e0f0d5ab9997e40505e6b6d6f3624c490215fb338653a52bd9ee1",
+    "edits": []
    }
   },
   {
@@ -190,7 +194,7 @@
    ],
    "donors": [
     [
-     "She had bought a packet of mints and chewing sweets at the station.",
+     "She had bought a packet of toffees and chewing sweets at the station.",
      "She had been chewing the same piece since breakfast."
     ],
     [
@@ -226,7 +230,18 @@
     "C": "Lena had been brushing her teeth too hard. Lena complained about her gum."
    },
    "source": {
-    "phase1_family_sha256": "3773b201ea9e4b2bb905d2623a79c9d94234131029fae2d65886d32412511e91"
+    "phase1_family_sha256": "3773b201ea9e4b2bb905d2623a79c9d94234131029fae2d65886d32412511e91",
+    "edits": [
+     {
+      "field": "donors",
+      "index": [
+       0,
+       0
+      ],
+      "from": "She had bought a packet of mints and chewing sweets at the station.",
+      "to": "She had bought a packet of toffees and chewing sweets at the station."
+     }
+    ]
    }
   },
   {
@@ -273,7 +288,8 @@
     "C": "Maya had been going through her grandmother's keepsakes. Maya kept looking at the lock."
    },
    "source": {
-    "phase1_family_sha256": "0e6c7642e6f9042f28da9484b3c253e7f0ac9f405422340c9d752682985a1757"
+    "phase1_family_sha256": "0e6c7642e6f9042f28da9484b3c253e7f0ac9f405422340c9d752682985a1757",
+    "edits": []
    }
   },
   {
@@ -299,7 +315,7 @@
     ],
     [
      "She wrote the phone number on the pad by the phone.",
-     "He tore a page from the pad and wrote a note."
+     "He tore a sheet from the pad and wrote a note."
     ]
    ],
    "questions": [
@@ -320,7 +336,18 @@
     "C": "Sam had a long day of meetings ahead. Sam needed a new pad."
    },
    "source": {
-    "phase1_family_sha256": "d4a5c722a4168c1c132d76487f1f99e542ae3326c9cfa821fead21bce392059a"
+    "phase1_family_sha256": "d4a5c722a4168c1c132d76487f1f99e542ae3326c9cfa821fead21bce392059a",
+    "edits": [
+     {
+      "field": "anchors",
+      "index": [
+       1,
+       1
+      ],
+      "from": "He tore a page from the pad and wrote a note.",
+      "to": "He tore a sheet from the pad and wrote a note."
+     }
+    ]
    }
   },
   {
@@ -367,7 +394,8 @@
     "C": "Leo was always short of money. Leo could not stop thinking about the buck."
    },
    "source": {
-    "phase1_family_sha256": "bdf12494af8dab2bb188c7f5a59050c98edba2eb9f618cd292bbb95300a5b8d8"
+    "phase1_family_sha256": "bdf12494af8dab2bb188c7f5a59050c98edba2eb9f618cd292bbb95300a5b8d8",
+    "edits": []
    }
   },
   {
@@ -414,7 +442,8 @@
     "C": "Nina was looking out along the coast. Nina pointed at the cape."
    },
    "source": {
-    "phase1_family_sha256": "0ffa23b6add7ef4a86290c175e1caa6b1428ada43bfdf338f6286448f928547e"
+    "phase1_family_sha256": "0ffa23b6add7ef4a86290c175e1caa6b1428ada43bfdf338f6286448f928547e",
+    "edits": []
    }
   },
   {
@@ -461,7 +490,8 @@
     "C": "Joe had been looking through the exam results. Joe found a tick."
    },
    "source": {
-    "phase1_family_sha256": "fae2b61423bfa4ae46f1bf427c53a33eaac5c7e995e809f99722d0ceee6c6746"
+    "phase1_family_sha256": "fae2b61423bfa4ae46f1bf427c53a33eaac5c7e995e809f99722d0ceee6c6746",
+    "edits": []
    }
   },
   {
@@ -487,7 +517,7 @@
     ],
     [
      "The fighter threw a punch that knocked the other man down.",
-     "The boxer ducked the punch and stepped back."
+     "The fighter ducked the punch and stepped back."
     ]
    ],
    "questions": [
@@ -508,7 +538,18 @@
     "C": "Ana's brothers never got on with each other. Ana thought about the punch all evening."
    },
    "source": {
-    "phase1_family_sha256": "a27722106fbb60bbf525f01b944941a4c85601e449e68d41f780a144cfd9372a"
+    "phase1_family_sha256": "a27722106fbb60bbf525f01b944941a4c85601e449e68d41f780a144cfd9372a",
+    "edits": [
+     {
+      "field": "anchors",
+      "index": [
+       1,
+       1
+      ],
+      "from": "The boxer ducked the punch and stepped back.",
+      "to": "The fighter ducked the punch and stepped back."
+     }
+    ]
    }
   },
   {
@@ -555,7 +596,8 @@
     "C": "Theo had been working on his bike all afternoon. Theo stared at the bolt."
    },
    "source": {
-    "phase1_family_sha256": "b6d2e6883022fb67f0316c823b7a13d65faab1d3dc3329ca39e81537b8458148"
+    "phase1_family_sha256": "b6d2e6883022fb67f0316c823b7a13d65faab1d3dc3329ca39e81537b8458148",
+    "edits": []
    }
   },
   {
@@ -602,7 +644,8 @@
     "C": "Mira had a magnifying glass and a bright lamp. Mira looked closely at the iris."
    },
    "source": {
-    "phase1_family_sha256": "700786724ae8d19d168d27d115d1d6878122920a44af987504516b56bade9868"
+    "phase1_family_sha256": "700786724ae8d19d168d27d115d1d6878122920a44af987504516b56bade9868",
+    "edits": []
    }
   },
   {
@@ -649,7 +692,8 @@
     "C": "Ali was visiting the army museum. Ali climbed onto the tank."
    },
    "source": {
-    "phase1_family_sha256": "8d083c726c7491946db098a67e6afbcc1ded094573d6c931aaebd16a1a192f40"
+    "phase1_family_sha256": "8d083c726c7491946db098a67e6afbcc1ded094573d6c931aaebd16a1a192f40",
+    "edits": []
    }
   },
   {
@@ -696,7 +740,8 @@
     "C": "Ben had questions about his future. Ben went to check on the sage."
    },
    "source": {
-    "phase1_family_sha256": "3dfe10426abbfdf505cdb865d930511d7b40cb8f5fdbd50622571779f4672dba"
+    "phase1_family_sha256": "3dfe10426abbfdf505cdb865d930511d7b40cb8f5fdbd50622571779f4672dba",
+    "edits": []
    }
   },
   {
@@ -743,7 +788,8 @@
     "C": "Zoe had been at the athletics track all day. Zoe kept thinking about that lap."
    },
    "source": {
-    "phase1_family_sha256": "6fb3580eb75cdd252d6f72b1433079825ef8c6fcd942eee261591a2a9b5d2c0c"
+    "phase1_family_sha256": "6fb3580eb75cdd252d6f72b1433079825ef8c6fcd942eee261591a2a9b5d2c0c",
+    "edits": []
    }
   },
   {
@@ -790,7 +836,8 @@
     "C": "Oli was playing cards with his family. Oli needed a spade."
    },
    "source": {
-    "phase1_family_sha256": "e76113940a40b4189c55cdf2debef8299c6e6d11281db7f7f97329b22f920b2f"
+    "phase1_family_sha256": "e76113940a40b4189c55cdf2debef8299c6e6d11281db7f7f97329b22f920b2f",
+    "edits": []
    }
   }
  ],
@@ -1139,7 +1186,7 @@
     "C": "Paul had always been careless with paperwork. Paul looked at the missing digit."
    },
    "clues": [
-    "He had lost the tip of his little finger to a circular saw years before.",
+    "He had lost his whole little finger to a circular saw years before.",
     "Without it, the phone number on the form was one number short."
    ],
    "donors": [
@@ -1507,7 +1554,7 @@
     [
      "What is the dummy here?",
      "a baby's soother",
-     "a mannequin"
+     "a life-size model of a person"
     ]
    ],
    "senses": [
@@ -1986,7 +2033,7 @@
     ],
     [
      "What is the bun here?",
-     "a sweet roll",
+     "a small round bread or cake",
      "a hairstyle"
     ]
    ],
