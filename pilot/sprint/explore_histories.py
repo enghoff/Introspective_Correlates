@@ -106,10 +106,17 @@ def family_rows(h, family, ledger, config_list, n_layers):
         donor_rows.append({l: torch.stack([r[l] for r in rows]).mean(0) for l in layers_all})
     natural_rows = h.site_states(family["prefix"], family["prefix"], layers_all)
     passages = {"pre": family["prefix"], **{f"post{c}": family["prefix"] + " " + clue for c, clue in enumerate(family["clues"])}}
-    out = []
+    out, cache = [], {}
     for config in config_list:
         for arm, edits_for in arms(h, family, config, donor_rows, natural_rows).items():
-            result = {when: read(h, text, family, prototypes, edits_for) for when, text in passages.items()}
+            # clean is the same in every configuration, sham in every configuration with the same layers
+            key = ("clean",) if arm == "clean" else ("sham", tuple(config["layers"])) if arm == "sham" else None
+            if key is not None and key in cache:
+                result = cache[key]
+            else:
+                result = {when: read(h, text, family, prototypes, edits_for) for when, text in passages.items()}
+                if key is not None:
+                    cache[key] = result
             row = ledger.write("history_arm", {"word": family["word"], "family_sha256": digest(family), "arm": arm,
                                                **config, "probe_layers": plist}, result)
             out.append(row)

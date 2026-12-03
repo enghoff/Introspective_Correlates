@@ -3,7 +3,8 @@
 No language-model evidence: the model is randomly initialised. Checks: the open-turn rendering keeps the passage at
 the end; the prefix site is found unchanged in prefix, clue and question sequences; a sham edit changes nothing; a
 replace edit at a layer changes later states and leaves earlier positions untouched (causality); probes and the
-behavioural branch return finite values; and one family runs end to end through the sweep into the ledger.
+behavioural branch return finite values; one family runs end to end through the sweep into the ledger; the side test covers every condition; and the Phase 1
+material (16 development families) runs through every readout calibration test and baseline.
 Run: D:/ic-data/venv-olmo3/Scripts/python.exe -B pilot/sprint/check_harness.py
 """
 
@@ -100,6 +101,25 @@ def main():
         check("side_test_summary", summary["used"] == 2 and summary["self"]["n_changed"] == 1)
     check("auroc_reference_values", sg.auroc([2.0, 1.0], [0.0]) == 1.0 and sg.auroc([0.0], [0.0]) == 0.5
           and sg.auroc([], [1.0]) is None)
+    import calibrate_readouts as cr
+    phase1 = json.loads((ROOT / "pilot/sprint/phase1-material-v1.json").read_text(encoding="utf-8"))["development_screen"]
+    check("phase1_material_has_the_16_development_families", len(phase1) == 16
+          and all(len(f["clues"]) == 2 and [len(g) for g in f["donors"]] == [2, 2] for f in phase1))
+    cal = cr.Calibration(h, [2, 4, 6])
+    probe, prefix = cal.probe_rows(phase1[0], phase1[1])
+    kinds = [r["test"] for r in probe]
+    check("calibration_runs_every_probe_test", kinds.count("anchor_cv") == 4 and kinds.count("clue") == 2
+          and kinds.count("donor") == 4 and set(prefix) == {"2", "4", "6"})
+    check("calibration_has_every_baseline", all({"probe", "mixed", "foreign", "bag"} <= set(r["scores"]) for r in probe
+                                                if r["test"] != "anchor_cv")
+          and all(r["scores"]["bag"] is not None for r in probe))
+    beh = cal.behaviour_rows(phase1[0])
+    check("calibration_asks_both_questions_of_every_passage", len(beh) == 20 and all(0 < r["label_mass"] <= 1 for r in beh))
+    summary = cr.summarise([{"probe": probe, "behaviour": beh}])
+    check("calibration_summary_counts", summary["probe_accuracy"]["clue|probe|4"]["n"] == 2
+          and summary["behaviour_accuracy"]["donor|q1"]["n"] == 4)
+    check("calibration_sign_rule_counts_zero_and_missing_as_wrong", cr.correct(1.0, 0) and cr.correct(-1.0, 1)
+          and not cr.correct(None, 0) and not cr.correct(0.0, 1))
     print(json.dumps({"passed": len(PASSED), "checks": PASSED}, indent=1))
 
 
