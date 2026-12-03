@@ -292,16 +292,232 @@ def authentication_controls():
     root = Path(tempfile.mkdtemp())
     write(root / "skipped-graded.json", {"reason": "time"})
     check("skipped_census_is_missing", d32.authenticate(root, "graded", attempts, "adjudication-", spec)["status"] == "missing")
-    root = Path(tempfile.mkdtemp())
-    write(root / f"{attempts[0]}-exit.json", {"exit_code": 75, "timed_out": False})
-    check("resource_stop_is_missing", d32.authenticate(root, "graded", attempts, "adjudication-", spec)["detail"] == "resource stop")
-    write(root / f"{attempts[0]}-exit.json", {"exit_code": 70, "timed_out": False})
-    check("other_exit_without_adjudication_is_invalid",
-          d32.authenticate(root, "graded", attempts, "adjudication-", spec)["status"] == "invalid")
+    def ended(records, failed=False):
+        root = Path(tempfile.mkdtemp())
+        for name, record in zip(attempts, records):
+            write(root / f"{name}-exit.json", record)
+        if failed:
+            (root / "adjudication-graded.failed").write_text("final attempt did not complete", encoding="utf-8")
+        return d32.authenticate(root, "graded", attempts, "adjudication-", spec)
+
+    for name, records, failed, status in (
+            ("resource_stop_is_missing", [RESOURCE], False, "missing"),
+            ("resource_stop_with_failed_adjudication_is_missing", [RESOURCE], True, "missing"),
+            ("backstop_is_missing", [BACKSTOP], False, "missing"),
+            ("resource_then_backstop_on_attempt_2_is_missing", [RESOURCE, BACKSTOP], True, "missing"),
+            ("exit_75_without_a_recorded_breach_is_invalid", [dict(RESOURCE, stop_records={})], False, "invalid"),
+            ("guard_fault_is_invalid", [dict(RESOURCE, stop_records={"guard-fault.json": {}})], False, "invalid"),
+            ("other_exit_without_adjudication_is_invalid", [FAILED], False, "invalid"),
+            ("completed_run_with_failed_adjudication_is_invalid", [COMPLETED], True, "invalid"),
+            ("completed_run_not_adjudicated_is_invalid", [COMPLETED], False, "invalid"),
+            ("resource_then_failed_attempt_2_is_invalid", [RESOURCE, FAILED], False, "invalid")):
+        check(name, ended(records, failed)["status"] == status)
+    check("attempts_used_counted", ended([RESOURCE, BACKSTOP])["attempts_used"] == 2)
     check("not_run_is_missing", d32.authenticate(Path(tempfile.mkdtemp()), "graded", attempts, "adjudication-", spec)["detail"] == "not run")
 
 
+COMPLETED = {"exit_code": 0, "timed_out": False, "stop_records": {}}
+RESOURCE = {"exit_code": 75, "timed_out": False, "elapsed_seconds": 100.0, "timeout_seconds": 3660,
+            "stop_records": {"resource-stop.json": {"reason": "host_memory_floor", "measurements": {"host_available": -1}}}}
+BACKSTOP = {"exit_code": -9, "timed_out": True, "elapsed_seconds": 3660.2, "timeout_seconds": 3660, "stop_records": {}}
+FAILED = {"exit_code": 1, "timed_out": False, "elapsed_seconds": 50.0, "timeout_seconds": 3660, "stop_records": {}}
+
+
 CHECKPOINT32 = "olmo3.1-32b-instruct"
+FAKE_ATTEMPTS = {n: [f"{n}-a1", f"{n}-a2"] for n in d32.CENSUSES}
+
+
+def fake_names(census):
+    return FAKE_ATTEMPTS[census], f"{census}-preflight.json"
+
+
+def put_valid(root, census, summary, commit, retry=False):
+    """Write an authentic-looking valid census into a session directory (attempt 2 used when retry is set)."""
+    import hashlib
+    sys.path[:0] = [str(ROOT / "pilot/screen_olmo")]
+    import olmo_profile
+    spec = olmo_profile.SPEC_32B
+    digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+    names = FAKE_ATTEMPTS[census][:2 if retry else 1]
+    out = root / names[-1]
+    out.mkdir()
+    write(out / "summary.json", summary)
+    write(out / "manifest.json", {"schema": d32.SCHEMAS[census], "git_commit": commit, "working_tree_dirty": False,
+                                  "signature": {"model": spec["model"], "revision": spec["revision"],
+                                                "model_files_sha256": spec["files"]},
+                                  "files": {"summary.json": digest(out / "summary.json")}})
+    env = {"environment": {"child_env": {"IC_OLMO_CHECKPOINT": CHECKPOINT32}}}
+    records = ([dict(RESOURCE, **env)] if retry else []) + [dict(COMPLETED, **env)]
+    for name, record in zip(names, records):
+        write(root / f"{name}-exit.json", record)
+    write(root / f"adjudication-{census}.json", {
+        "scientific_audit": {"status": "completed", "evidence_kind": "language_model_run",
+                             "manifest_sha256": digest(out / "manifest.json")},
+        "external": {"final_attempt": len(names),
+                     "exit_records_sha256": {f"{n}-exit.json": digest(root / f"{n}-exit.json") for n in names}}})
+
+
+def session_controls():
+    import tempfile
+    sys.path[:0] = [str(ROOT / "pilot/screen_olmo")]
+    import olmo_profile
+    spec = olmo_profile.SPEC_32B
+    v1, rd, gr = fixtures()
+    gpass = set_graded(gr, "pass")
+    summaries = {"graded": gpass, "v1": v1, "redesign": rd}
+
+    def session(number, valid_censuses, planned=d32.CENSUSES, commit="c" * 40, prior=None, retry=(), skipped=()):
+        root = Path(tempfile.mkdtemp())
+        for name in valid_censuses:
+            put_valid(root, name, summaries[name], commit, retry=name in retry)
+        for name in skipped:
+            write(root / f"skipped-{name}.json", {"reason": "scheduling"})
+        write(root / "session.json", {"session": number, "censuses_planned": list(planned),
+                                      "prior_session_sha256": d32.sha(prior / "session.json") if prior else None})
+        return root
+
+    def refused(name, directories):
+        try:
+            d32.combine(directories, "adjudication-", spec, names=fake_names)
+        except ValueError:
+            PASSED.append(name)
+        else:
+            raise AssertionError(name)
+
+    s1 = session(1, d32.CENSUSES)
+    merged, sessions = d32.combine([s1], "adjudication-", spec, names=fake_names)
+    check("one_complete_session_is_a_pass", d32.decide(merged)["disposition"] == "pass" and len(sessions) == 1)
+    s1 = session(1, ["graded", "redesign"], skipped=["v1"])
+    merged, _ = d32.combine([s1], "adjudication-", spec, names=fake_names)
+    r = d32.decide(merged)
+    check("missing_v1_asks_for_the_further_session", r["disposition"] == "incomplete"
+          and r["next_session"] == {"further": ["v1"], "repair_candidates": []})
+    s2 = session(2, ["v1"], planned=["v1"], prior=s1)
+    merged, sessions = d32.combine([s1, s2], "adjudication-", spec, names=fake_names)
+    check("further_session_completes_the_screen", d32.decide(merged, False, False)["disposition"] == "pass"
+          and merged["graded"]["bound"] == sessions[0]["entries"]["graded"]["bound"])
+    s2 = session(2, [], planned=["v1"], prior=s1, skipped=["v1"])
+    merged, _ = d32.combine([s1, s2], "adjudication-", spec, names=fake_names)
+    check("still_missing_after_session_2_closes", d32.decide(merged, False, False)["disposition"] == "closed_allowance_exhausted")
+    refused("session_2_must_bind_session_1", [s1, session(2, ["v1"], planned=["v1"])])
+    refused("session_2_cannot_rerun_a_valid_census", [s1, session(2, ["graded", "v1"], planned=["graded", "v1"], prior=s1)])
+    refused("further_session_keeps_session_1s_commit", [s1, session(2, ["v1"], planned=["v1"], prior=s1, commit="d" * 40)])
+    s1r = session(1, ["graded", "redesign"], skipped=["v1"], retry=["graded"])
+    s1v = session(1, ["redesign"], skipped=["graded", "v1"])
+    refused("second_session_must_be_session_2", [s1, session(1, ["v1"], planned=["v1"], prior=s1)])
+    refused("first_directory_must_be_session_1", [session(2, ["v1"], planned=["v1"], prior=s1)])
+    gi = copy.deepcopy(gr)
+    gi["result"]["decision"].update(disposition="invalid", reasons=["nonfinite"])
+    summaries["graded"] = gi
+    s1i = session(1, ["graded", "v1", "redesign"])
+    summaries["graded"] = gpass
+    merged, _ = d32.combine([s1i], "adjudication-", spec, names=fake_names)
+    r = d32.decide(merged)
+    check("invalid_graded_asks_for_the_repair", r["disposition"] == "invalid"
+          and r["next_session"] == {"further": [], "repair_candidates": ["graded"]})
+    s2 = session(2, ["graded"], planned=["graded"], prior=s1i, commit="d" * 40)
+    merged, _ = d32.combine([s1i, s2], "adjudication-", spec, names=fake_names)
+    check("repair_may_run_at_a_repair_commit", d32.decide(merged, False, False)["disposition"] == "pass")
+    rd_invalid = copy.deepcopy(rd)
+    rd_invalid["result"]["decision"]["disposition"] = "invalid"
+    summaries["redesign"] = rd_invalid
+    s1x = session(1, d32.CENSUSES)
+    summaries["redesign"] = rd
+    refused("redesign_has_no_repair_allowance", [s1x, session(2, ["redesign"], planned=["redesign"], prior=s1x, commit="d" * 40)])
+    del rd_invalid["result"]["decision"]["uncertainty_option_qualifies"]
+    r = d32.decide(census(valid(v1), valid(rd_invalid), valid(gpass)))
+    check("invalid_redesign_is_not_comparable", r["secondary"] is None and r["secondary_concordance"] == "not_comparable")
+    s1g = session(1, ["redesign"], retry=())
+    for name, rec in (("graded-a1", RESOURCE), ("graded-a2", RESOURCE)):
+        write(s1g / f"{name}-exit.json", rec)
+    write(s1g / "v1-a1-exit.json", RESOURCE)
+    write(s1g / "session.json", {"session": 1, "censuses_planned": list(d32.CENSUSES), "prior_session_sha256": None})
+    refused("one_retry_per_census_over_the_screen", [s1g, session(2, ["graded", "v1"], planned=["graded", "v1"], prior=s1g, retry=["graded"])])
+    s2 = session(2, ["graded", "v1"], planned=["graded", "v1"], prior=s1g, retry=["v1"])
+    merged, _ = d32.combine([s1g, s2], "adjudication-", spec, names=fake_names)
+    check("retry_unused_in_session_1_is_available_in_session_2", d32.decide(merged, False, False)["disposition"] == "pass")
+    del s1r, s1v
+
+
+def runner_controls():
+    import tempfile
+    from datetime import datetime, timedelta, timezone
+    from types import SimpleNamespace
+    import run_session as rs
+    start = datetime(2026, 12, 5, 9, 0, tzinfo=timezone.utc)
+
+    def run(plan, fuse_hours=3.0, number=1, censuses=d32.CENSUSES, prior=None, preflight_rc=0, adjudication_rc=0):
+        work, calls = Path(tempfile.mkdtemp()), []
+
+        def runner(cmd, **kw):
+            calls.append(cmd)
+            script = Path(cmd[2]).name
+            if script == "cuda_preflight.py":
+                return SimpleNamespace(returncode=preflight_rc, stdout="", stderr="")
+            if script.startswith("launch_"):
+                name = Path(cmd[3]).name
+                census, attempt = name.rsplit("-a", 1)
+                end = plan[census][int(attempt) - 1] if int(attempt) <= len(plan[census]) else "refuse"
+                if end == "refuse":
+                    return SimpleNamespace(returncode=1, stdout="", stderr="attempt refused")
+                write(work / f"{name}-exit.json", {"complete": COMPLETED, "resource": RESOURCE, "backstop": BACKSTOP,
+                                                    "fail": FAILED}[end])
+                return SimpleNamespace(returncode=0, stdout="{}", stderr="")
+            if script.startswith("adjudicate_"):
+                return SimpleNamespace(returncode=adjudication_rc, stdout='{"adjudicated": true}', stderr="warning")
+            return SimpleNamespace(returncode=0, stdout='{"decision": true}', stderr="")
+
+        session = rs.Session(work, "py", "model", start + timedelta(hours=fuse_hours), number, censuses, prior,
+                             runner=runner, clock=lambda: start, names=fake_names)
+        code = session.run()
+        record = json.loads((work / "session.json").read_text(encoding="utf-8"))
+        return work, calls, code, record
+
+    work, calls, code, record = run({"graded": ["complete"], "v1": ["resource", "complete"], "redesign": ["resource"]})
+    c = record["censuses"]
+    check("runner_adjudicates_completed_censuses", code == 0 and c["graded"]["outcome"] == "adjudicated"
+          and c["v1"] == {"attempts_used": 2, "final_attempt_end": "completed", "outcome": "adjudicated"}
+          and json.loads((work / "adjudication-v1.json").read_text(encoding="utf-8")) == {"adjudicated": True})
+    check("runner_records_a_resource_stop_without_adjudication", c["redesign"]["outcome"] == "resource_stop"
+          and (work / "resource-redesign.json").exists() and not (work / "adjudication-redesign.json").exists()
+          and not (work / "adjudication-redesign.failed").exists())
+    check("runner_adjudicates_attempt_1_path", [x for x in calls if "adjudicate_pod.py" in x[2]][0][3].endswith("v1-a1"))
+    check("runner_writes_the_session_1_decision", json.loads((work / "decision-onpod.json").read_text(encoding="utf-8")) == {"decision": True})
+    work, calls, code, record = run({"graded": ["backstop"], "v1": ["fail"], "redesign": ["refuse"]})
+    c = record["censuses"]
+    check("runner_retries_after_a_backstop", c["graded"]["outcome"] == "resource_stop"
+          and sum("launch_graded.py" in x[2] for x in calls) == 2)
+    check("runner_leaves_a_failed_run_unadjudicated_and_fails", code == 1 and c["v1"]["outcome"] == "failed_unadjudicated"
+          and not any("adjudicate_pod.py" in x[2] for x in calls))
+    check("runner_records_a_launcher_refusal_and_fails", c["redesign"]["outcome"] == "skipped"
+          and json.loads((work / "skipped-redesign.json").read_text(encoding="utf-8"))["reason"] == "launcher_refused_attempt_1")
+    work, calls, code, record = run({n: ["complete"] for n in d32.CENSUSES}, fuse_hours=0.9)
+    check("runner_scheduling_skip_runs_nothing", code == 0 and not [x for x in calls if "decide_olmo32.py" not in x[2]]
+          and all(v["reason"] == "scheduling" for v in record["censuses"].values()))
+    check("runner_scheduling_uses_measured_blocks", rs.required_seconds([]) == 3600
+          and rs.required_seconds([1000.0, 3000.0]) == 1.5 * 3000.0 + 900)
+    work, calls, code, record = run({n: ["complete"] for n in d32.CENSUSES}, preflight_rc=1)
+    check("runner_preflight_failure_skips_and_fails", code == 1
+          and all(v["reason"] == "cuda_preflight_failed" for v in record["censuses"].values()))
+    work, calls, code, record = run({n: ["complete"] for n in d32.CENSUSES}, adjudication_rc=1)
+    check("runner_adjudication_failure_is_kept_and_fails", code == 1 and (work / "adjudication-graded.failed").exists()
+          and record["censuses"]["graded"]["outcome"] == "adjudication_failed")
+    prior = {"session": 1, "sha256": "p" * 64, "censuses": {"graded": {"attempts_used": 2}, "v1": {"attempts_used": 1}}}
+    work, calls, code, record = run({"graded": ["resource", "complete"], "v1": ["resource", "complete"]}, number=2,
+                                    censuses=["graded", "v1"], prior=prior)
+    check("runner_session_2_honours_the_spent_retry", record["censuses"]["graded"]["outcome"] == "resource_stop"
+          and record["censuses"]["v1"]["outcome"] == "adjudicated" and record["prior_session_sha256"] == "p" * 64
+          and not (work / "decision-onpod.json").exists() and "redesign" not in record["censuses"])
+    for name, argv in (("fuse_without_offset", ["2026-12-05T12:00:00", "1"]), ("bad_fuse", ["noon", "1"]),
+                       ("session_2_without_prior", ["2026-12-05T12:00:00Z", "2", "--censuses", "v1"]),
+                       ("session_1_with_options", ["2026-12-05T12:00:00Z", "1", "--censuses", "v1"]),
+                       ("unknown_session", ["2026-12-05T12:00:00Z", "3"])):
+        try:
+            rs.parse(argv)
+        except SystemExit as error:
+            check(f"runner_refuses_{name}", error.code == 2)
+        else:
+            raise AssertionError(f"runner_refuses_{name}")
 
 
 def preflight_and_entry_controls():
@@ -346,6 +562,8 @@ def main():
     tokenizer_controls()
     decision_controls()
     authentication_controls()
+    session_controls()
+    runner_controls()
     preflight_and_entry_controls()
     print(json.dumps({"passed": len([p for p in PASSED if not p.startswith("(")]), "controls": PASSED}, indent=1))
 

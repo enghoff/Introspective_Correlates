@@ -1,6 +1,6 @@
 # OLMo 3.1 32B Instruct development screen v1: proposal and execution addendum
 
-1 December 2026. **Status: draft for review.** Revision 2, after the [Codex review](reviews/olmo32-screen-v1.md) of revision 1. No 32B output exists. This document carries out recommendation 2 of the [report-route reassessment v2](report-route-reassessment-v2.md) (revision 2, after [criticism](reviews/report-route-reassessment-v2.md)). It reuses three frozen censuses unchanged on a different checkpoint, so no criterion, wording or material is tuned here. Compute is requested from the Perception orchestrator.
+1 December 2026. **Status: draft for review.** Revision 3, after the [Codex review](reviews/olmo32-screen-v1.md) of revision 1 and its focused re-check of revision 2. No 32B output exists. This document carries out recommendation 2 of the [report-route reassessment v2](report-route-reassessment-v2.md) (revision 2, after [criticism](reviews/report-route-reassessment-v2.md)). It reuses three frozen censuses unchanged on a different checkpoint, so no criterion, wording or material is tuned here. Compute is requested from the Perception orchestrator.
 
 ## Question and decision
 
@@ -41,7 +41,7 @@ The code changes are in the shared execution layer and the new 32B tools. None a
 - The runners already record and audit the model id, revision and every pinned file digest, so a census run or audited under the wrong selection fails its audit.
 - New in `pilot/olmo32_screen/`:
   - `setup_pod.sh`: the 7B setup with the 32B selected;
-  - `run_session.sh`: the single session entry point;
+  - `run_session.py`: the single session entry point, which carries state from a first session to a second;
   - `decide_olmo32.py`: authentication and the table below;
   - `check_olmo32.py`: the controls.
 
@@ -57,21 +57,21 @@ The code changes are in the shared execution layer and the new 32B tools. None a
 - the summary is the one the manifest binds;
 - every bound exit record is unchanged and carries the 32B selection.
 
-A census is **invalid** if its adjudication failed (`adjudication-<census>.failed`) or it ended with any exit other than a resource stop and was not adjudicated. It is **missing** if it was skipped for time or for a failed CUDA preflight (`skipped-<census>.json`), ended in a resource stop, or was not run. Any authentication mismatch is an error, not a result. The decision record binds the addendum, the decision code, and each census's adjudication, manifest and summary by digest.
+A census without a passing adjudication is classed from its last exit record by the adjudicators' own resource-only rule (guard exit 75 with a recorded resource breach, or the backstop). It is **missing** if that attempt was a resource-only stop, or if the census was never started (skipped for time, a failed CUDA preflight or a launcher refusal, recorded in `skipped-<census>.json`, or not run). It is **invalid** if its last attempt ended any other way, or completed but failed adjudication (`adjudication-<census>.failed`). Any authentication mismatch is an error, not a result. The decision record binds the addendum, the decision code, and each census's adjudication, manifest and summary by digest.
 
 Rows are checked in order:
 
 | Order | Outcome | Disposition | Next action |
 |---|---|---|---|
-| 1a | v1 valid and gate 1 fails, semantically or format-limited (its frozen rule distinguishes them) | `answer_channel_failed` | Close this screen; model-free reassessment. Any graded result is reported, not interpreted as qualification |
-| 1b | Graded valid and `instrument_failed` (format below 45/48, or fewer than 12 verified or usable families) | `graded_instrument_failed` | Close without a negative claim about reporting; model-free reassessment |
-| 1c | Graded valid and `fail` (primary below 0.35 nats or its lower bound below 0.15) | `graded_fail` | Close; model-free reassessment |
-| 1d | Graded valid and `nonspecific` (a specificity control fails) | `graded_nonspecific` | Close; model-free reassessment |
-| 2 | The graded census, or v1 gate 1, computationally invalid | `invalid` | Reproduce the fault, then the screen's single reviewed repair rerun of the affected census. Once it is used: `closed_allowance_exhausted` |
-| 3 | The graded census or v1 missing | `incomplete` | The screen's single further session, for unfinished censuses only. Once it is used: `closed_allowance_exhausted` |
-| 4 | Both valid, gate 1 passes, the graded census passes | `pass` | Staged candidate-readout development on the 32B toward verified histories, each stage a costed request. No automatic qualification for implicit revision or confirmation |
+| 1a | v1 valid and gate 1 fails, semantically or format-limited (its frozen rule distinguishes them) | `answer_channel_failed` | Close this screen and the sprint; no other checkpoint. Any graded result is reported, not interpreted as qualification |
+| 1b | Graded valid and `instrument_failed` (format below 45/48, or fewer than 12 verified or usable families) | `graded_instrument_failed` | Close without a negative claim about reporting; the sprint continues with probe-first histories, without this readout |
+| 1c | Graded valid and `fail` (primary below 0.35 nats or its lower bound below 0.15) | `graded_fail` | Close; the sprint continues with probe-first histories, without this readout |
+| 1d | Graded valid and `nonspecific` (a specificity control fails) | `graded_nonspecific` | Close; the sprint continues with probe-first histories, without this readout |
+| 2 | The graded census, or v1 gate 1, computationally invalid | `invalid` | Reproduce the fault, then the screen's single reviewed repair rerun of the affected census. After two sessions: `closed_allowance_exhausted` |
+| 3 | The graded census or v1 missing | `incomplete` | The screen's single further session, for unfinished censuses only. After two sessions: `closed_allowance_exhausted` |
+| 4 | Both valid, gate 1 passes, the graded census passes | `pass` | The graded contrast becomes the candidate report readout; the sprint continues with probe-first histories. No automatic qualification for implicit revision or confirmation |
 
-Row 1 means that a valid decisive failure closes the screen whatever the other censuses show. Repairing or completing another census could not change the next action. The redesign's validity never changes the disposition.
+The next-action column follows the owner's direction of 2 December and the [probe-first sprint plan](sprint-probe-first-v1.md), fixed before any 32B output: revision 2 sent every closing row to a model-free reassessment. `closed_allowance_exhausted` closes the screen, and the sprint continues unless gate 1 validly failed. Row 1 means that a valid decisive failure closes the screen whatever the other censuses show. Repairing or completing another census could not change the next action. The redesign's validity never changes the disposition.
 
 **Secondary readout.** The redesign's self wording qualifies categorical reporting if it meets its frozen criteria (at least 22/24 changed and 22/24 same, at least 10/12 per subfamily) and its own format control passes (at least 34/36). For the uncertainty option, this screen requires the redesign's frozen cannot-tell criteria and categorical qualification together. That conjunction is stricter than the redesign, which evaluated the cannot-tell criteria separately, so the separate result is also reported. The secondary never changes the disposition. Its concordance with the primary is reported as "agree" or "disagree" only where both are qualified results: a valid graded census with disposition pass, fail or nonspecific, and a valid redesign whose self format control passed. Otherwise it is "not comparable". No channel is chosen afterwards.
 
@@ -82,7 +82,7 @@ Row 1 means that a valid decisive failure closes the screen whatever the other c
 - **Retries.** Each census allows the launchers' one resource-only retry (attempt 2) over the whole screen, not per session.
 - **Further session.** At most one, which runs only the censuses that are missing.
 - **Repair rerun.** At most one, global, of one census, after review.
-- **Sessions.** At most two paid sessions in all.
+- **Sessions.** At most two paid sessions in all. Session 2 binds session 1's `session.json` by digest. It may run only the censuses session 1 left missing, at session 1's commit, and at most one graded or v1 census session 1 left invalid, at a reviewed repair commit. A census whose retry was used in session 1 gets no attempt 2 in session 2. `decide_olmo32.py` takes both session directories, refuses any breach of these rules, and after two sessions treats both allowances as spent.
 - **Budget.** A cumulative cap of **$10**, all sessions and storage included.
 
 No outcome authorizes another model, wording, prompt or family set; each would need a new reassessment. A pass leads only to staged development, which must still meet the verified-history requirement: another explicit-history pass alone cannot answer the project's causal question.
@@ -93,13 +93,14 @@ Inherited from the [7B addendum](capability-screen-v1-olmo.md) and the [redesign
 
 **Pod.** One NVIDIA A100 80 GB (SXM or PCIe; an H100 80 GB only if no A100 is available), at least 150 GB of container disk, and at least 128 GB of host RAM, because the loader builds the BF16 model in host memory before moving it to the GPU. Community Cloud is acceptable. Nothing private goes on the pod: the repository goes over as a git bundle, the checkpoint is public, and no key or credential is placed on it.
 
-**Session.** `setup_pod.sh /workspace/repo.bundle <full commit>` installs the environment and downloads and verifies the pinned 32B files. Then `run_session.sh <fuse>` is the single entry point. For each census in the order graded, v1, redesign, it does the following:
-1. A scheduling check: a census starts only if at least 3,600 s remain before the fuse (checkpoint load, preflight, and the launcher's own 2,700 s rule); otherwise it is skipped and recorded.
-2. Its CUDA preflight to its tagged record.
-3. Its launcher, then attempt 2 only after a resource stop, which the launcher admits or refuses.
-4. Its combined adjudication, written to `adjudication-<census>.json`, or `.failed` if the adjudication fails.
+**Session.** `setup_pod.sh /workspace/repo.bundle <full commit>` installs the environment and downloads and verifies the pinned 32B files. Then `run_session.py <fuse> 1` is the single entry point; a second session is `run_session.py <fuse> 2 --prior <session 1's session.json> --censuses <names>`. It refuses to start, with exit status 2, on a fuse without a UTC offset, invalid arguments, another checkpoint selection, or a missing repository, interpreter or model. For each planned census in the order graded, v1, redesign, it does the following:
+1. A scheduling check: the census starts only if the time left to the fuse is at least the larger of 3,600 s and 1.5 times the longest census block measured so far in the session plus the 900 s export reserve. Otherwise it is skipped and recorded.
+2. Its CUDA preflight to its tagged record. A failed preflight skips the census.
+3. Attempt 1 through its launcher. If the launcher leaves no exit record, it refused, and the census is skipped with its reason.
+4. Attempt 2 if attempt 1 did not complete and the census has not used its retry in an earlier session. The launcher itself admits or refuses it, under its resource-only rule, which includes the backstop.
+5. The final attempt is classified as described above. A completed attempt is adjudicated, to `adjudication-<census>.json` or `adjudication-<census>.failed`. A resource-only stop is recorded in `resource-<census>.json` and not adjudicated. Any other end is left unadjudicated, and authentication classes it invalid.
 
-Finally `decide_olmo32.py` writes the on-pod decision. Everything is archived, copied back and digest-checked on both sides, and then the orchestrator is told "done". Off the pod, each census is re-audited from a canonical clone, and the decision is recomputed from those adjudications.
+`session.json` records the session, each census's outcome, attempts used and block time. In session 1, `decide_olmo32.py` then writes the on-pod decision; a session-2 decision needs both sessions and is made off the pod. The exit status is 0 only if every planned census was adjudicated, skipped for time or resource-stopped, and the session-1 decision was written; any preflight failure, launcher refusal, unadjudicated failure, failed adjudication or failed decision gives 1. Everything is archived, copied back and digest-checked on both sides, and then the orchestrator is told "done". Off the pod, each census is re-audited from a canonical clone, and the decision is recomputed from those adjudications.
 
 **Termination.** The orchestrator's pod fuse is the external termination mechanism. It ends setup, preflights, adjudication and the archive step as well as the children. The launchers' deadlines bound only the children.
 
@@ -113,19 +114,29 @@ The earlier envelope of about $200–600 for a whole route on a 27–32B checkpo
 
 ## Software status (no model output)
 
-- `check_olmo32.py` passes 60 controls:
+- `check_olmo32.py` passes 101 controls:
   - the default profile equals the frozen 7B profile, the 32B selection carries its pins, an unknown selection is refused, and the local 32B files match their pins;
   - the 7B launch names are unchanged, the 32B names are tagged, the child environment carries the selection, and a 32B launch requires this addendum to be frozen;
   - every launcher under the 32B selection refuses a 7B preflight record and accepts its own; every adjudicator binds the preflight identity;
   - while the addendum is a draft, all three children refuse a 32B run at entry;
   - all three censuses encode on the 32B template;
-  - authentication accepts an authentic 32B census, rejects ten kinds of mismatch, and classifies failed, skipped, resource-stopped, otherwise-ended and unrun censuses;
+  - authentication accepts an authentic 32B census and rejects ten kinds of mismatch. It classes a resource-only stop or backstop as missing even beside a failed adjudication, and an unrecorded exit 75, a guard fault, any other end or a failed adjudication of a completed run as invalid;
+  - the two-session rules: session 2 must bind session 1, may not rerun a valid census, repair two censuses or the redesign, reuse a spent retry, or move a further session to another commit, and a census still missing after it closes the screen;
+  - the session runner, driven by a fake command runner: completed, resource-stopped, backstopped, failed and refused attempts, scheduling and preflight skips, a failed adjudication, the retry spent in session 1, the exit status, and refusal of bad fuses and arguments. Three deliberate faults (failed-adjudication precedence, a valid rerun allowed, the old concordance path) each make the suite fail;
   - the decision fixtures cover every row and its precedence, the exhausted allowances, descriptive gate-3 invalidity, the secondary readout and its concordance cases, and the 7B comparison on heterogeneous, reordered families.
 - The inherited suites rerun with the default selection and all pass: 96 port, 65 v1 launcher and adjudicator, 65 redesign, 65 redesign launcher, 75 graded and 65 graded launcher controls.
 
 ## Review
 
-Codex reviewed revision 1 as ready to freeze after listed repairs: three high and four moderate findings, all adopted in revision 2. They and the answers are in [reviews/olmo32-screen-v1.md](reviews/olmo32-screen-v1.md). A focused re-check comes before freeze.
+Codex reviewed revision 1 as ready to freeze after listed repairs: three high and four moderate findings, all adopted in revision 2. Its focused re-check of revision 2 found four of the seven repaired and three partly repaired, and judged it not ready to freeze: two high and two moderate repairs, all adopted in revision 3. Both rounds and the answers are in [reviews/olmo32-screen-v1.md](reviews/olmo32-screen-v1.md). A last focused check comes before freeze.
+
+## Changes from revision 2
+
+1. **Resource stops stay missing.** The session runner adjudicates only a completed final attempt. Authentication classes a census without a passing adjudication from its last exit record by the adjudicators' resource-only rule, so a resource stop or backstop is missing even if an adjudication was attempted, and attempt 2 follows any incomplete attempt 1 for the launcher to admit or refuse.
+2. **Cumulative state is carried.** `run_session.py` replaces `run_session.sh`. Session 2 binds session 1's record and honours a spent retry; `decide_olmo32.py` takes both session directories, enforces the further-session and repair rules, and spends both allowances after two sessions.
+3. **Invalid redesign.** Concordance returns `not_comparable` for a computationally invalid redesign instead of failing.
+4. **Fail closed.** Bad fuses, arguments, selections or paths stop the session before any census. Unexpected failures give a nonzero exit status, and the scheduling margin grows with the longest measured census block.
+5. **Next actions.** These follow the probe-first sprint plan of 2 December instead of a model-free reassessment.
 
 ## Changes from revision 1
 
