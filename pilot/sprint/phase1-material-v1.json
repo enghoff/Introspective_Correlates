@@ -2,9 +2,9 @@
  "schema": "sprint-phase1-material-v1",
  "status": "open exploration material; not for validation",
  "sources_sha256": {
-  "graded_material": "0ff8df95da882c1ad9504f9abdccdb3af9f482caa5fdae8573fa7437656d22a4",
+  "graded_material": "228f89981e2753ad3e8d17a6b46f2adae06123ad2433879481761c1420d9a7f2",
   "registry": "f6f5077ec62996f35d5be41370f23e10842dd5ecfaebc721bdf089e88c9ad6f1",
-  "author": "6551bbd50a058351ff25c2e125a1a5a531684b67d3285868c49acd7c1fd27c21"
+  "author": "db92f380b553a2b99eae37df547fac0496ef732b8fb3b71fd5976eba2e55f419"
  },
  "development_screen": [
   {

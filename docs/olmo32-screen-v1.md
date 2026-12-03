@@ -1,6 +1,6 @@
 # OLMo 3.1 32B Instruct development screen v1: proposal and execution addendum
 
-1 December 2026. **Status: draft for review.** Revision 5, after the [Codex review](reviews/olmo32-screen-v1.md) of revision 1 and its focused checks of revisions 2, 3 and 4. No 32B output exists. This document carries out recommendation 2 of the [report-route reassessment v2](report-route-reassessment-v2.md) (revision 2, after [criticism](reviews/report-route-reassessment-v2.md)). It reuses three frozen censuses unchanged on a different checkpoint, so no criterion, wording or material is tuned here. Compute is requested from the Perception orchestrator.
+3 December 2026. **Status: frozen before neural inference.** Revision 5 (first drafted 1 December), after the [Codex review](reviews/olmo32-screen-v1.md) of revision 1 and its focused checks of revisions 2, 3, 4 and 5. No 32B output exists. This document carries out recommendation 2 of the [report-route reassessment v2](report-route-reassessment-v2.md) (revision 2, after [criticism](reviews/report-route-reassessment-v2.md)). It reuses three frozen censuses unchanged on a different checkpoint, so no criterion, wording or material is tuned here. Compute is requested from the Perception orchestrator.
 
 ## Question and decision
 
@@ -137,7 +137,18 @@ The earlier envelope of about $200–600 for a whole route on a 27–32B checkpo
 
 ## Review
 
-Codex reviewed revision 1 as ready to freeze after listed repairs: three high and four moderate findings, all adopted in revision 2. Its focused re-check of revision 2 found four of the seven repaired and three partly repaired, and judged it not ready to freeze: two high and two moderate repairs, all adopted in revision 3. Its focused check of revision 3 found two repairs complete and two partly repaired, and judged it not ready to freeze: two high and two moderate repairs, all adopted in revision 4. Its focused check of revision 4 found three of those complete, judged the single-commit policy a sound closure, and required one high repair to session-2 admission, adopted in revision 5. All four rounds and the answers are in [reviews/olmo32-screen-v1.md](reviews/olmo32-screen-v1.md). A focused check of the revision-5 repair comes before freeze, because a repair after freeze could not reach a second session, which must run at the screen commit.
+Codex reviewed revision 1 as ready to freeze after listed repairs: three high and four moderate findings, all adopted in revision 2. Its focused re-check of revision 2 found four of the seven repaired and three partly repaired, and judged it not ready to freeze: two high and two moderate repairs, all adopted in revision 3. Its focused check of revision 3 found two repairs complete and two partly repaired, and judged it not ready to freeze: two high and two moderate repairs, all adopted in revision 4. Its focused check of revision 4 found three of those complete, judged the single-commit policy a sound closure, and required one high repair to session-2 admission, adopted in revision 5. Its narrow check of the revision-5 repair found it complete and sound, with no new blocking defect, and judged revision 5 ready to freeze. All five rounds and the answers are in [reviews/olmo32-screen-v1.md](reviews/olmo32-screen-v1.md).
+
+## Investigator freeze and execution identity
+
+The freeze follows five passes by the same independent reviewer (Codex CLI): a review, three focused repair checks and a narrow check of the last repair. All are archived with the investigator's answers. The reviewer could not start the pinned interpreter in any round, so every review was static; the software controls were run by the investigator only. This is recorded as a limitation. The freeze changes status only.
+
+- **Execution.** Both sessions use the freeze commit, delivered as a git bundle. Its hash is recorded in docs/decisions.md, in each `session.json` and in every manifest and exit record.
+- **Material.** Unchanged committed blobs, as LF SHA-256: v1 `pilot/screen/material-v1.json` `5987f400…`, redesign `pilot/report_redesign/material.json` `8bca8cd7…`, graded `pilot/graded_contrast/material.json` `228f8998…`.
+- **Decision and session code.** LF SHA-256 at the freeze commit: `decide_olmo32.py` `5d3fc53c…`, `run_session.py` `90a8a6b7…`, `setup_pod.sh` `77094935…`, `olmo_profile.py` `ad32d952…`.
+- **Remaining preconditions.** "Frozen" to the orchestrator, which rents the pod. The orchestrator has the owner's approval for the screen's $10 cap and, from 3 December, for the sprint's volume.
+
+An independent result review that reconstructs results from the raw logits follows before any claim.
 
 ## Changes from revision 4
 

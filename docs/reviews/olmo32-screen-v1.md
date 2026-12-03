@@ -365,4 +365,49 @@ The required repair and the note on leftovers are accepted. `check_olmo32.py` no
    - `combine` makes a two-session decision only with the off-pod prefix. It recomputes the admission evidence from session 1's directory and refuses any difference, so a later change to an adjudication file, or a missing record, is caught.
 2. **Leftovers (note).** Accepted. Attempt consoles (`<attempt>.log`) and the runner's own logs now count as earlier session outputs, and the procedure says that consoles move with session 1's outputs.
 
-Pending: a focused Codex check of the revision-5 repair before freeze.
+Round 5 below is that check.
+
+## Round 5: narrow check of the revision-5 repair
+
+3 December 2026. Reviewer: Codex CLI, fresh read-only prompt, commit `f5fc078`. The pinned interpreter failed before startup, so the review is static. No file was changed by the reviewer.
+
+Verdict: the required repair is complete and the single accepted disagreement is sound; no new blocking defect; ready to freeze within the review's scope.
+
+### Prompt
+
+You are an independent reviewer doing a narrow focused check. Do not edit, create or delete any file in the repository or in D:/ic-data. Read only, and write your whole answer as your final message.
+
+Repository: d:\introspective-correlates at commit f5fc078dbdaab6de6f3d6fefd7dde2c978c61686. Read AGENTS.md first. (Untracked files under pilot/sprint/ are outside this review.)
+
+Your check of revision 4 of the OLMo 3.1 32B screen (17cd3b0) found three repairs complete and required one high repair: establish and bind the authoritative prior adjudication set for session-2 admission (round 4 in docs/reviews/olmo32-screen-v1.md, with the investigator's answers). Revision 5 is the repair. Compare: git diff 17cd3b06567131b6eaa37418879a34caa2adcace f5fc078dbdaab6de6f3d6fefd7dde2c978c61686 -- pilot/olmo32_screen docs/olmo32-screen-v1.md
+
+Changed code: decide_olmo32.py (ONPOD_PREFIX/OFFPOD_PREFIX, adjudication_files, admission, combine's two-session checks), run_session.py (prior_state, parse, leftovers, Session.run's admission record), check_olmo32.py (135 controls). The investigator reports all 135 passing in D:/ic-data/venv-olmo3 and six further deliberate faults each caught; if the interpreter does not start in your sandbox, review statically and say so.
+
+Scope: only the revision-5 repair and anything it breaks. Do not reopen findings you judged repaired, unless the diff breaks them.
+
+Questions:
+1. Is the required repair done? Cite file:line.
+2. Does it introduce defects? In particular: can admission wrongly refuse a legitimate session 2 or admit a prohibited one; is the single accepted disagreement (on-pod failed, off-pod passed; census valid and never rerun) sound; can the admission evidence be recomputed identically off the pod after session 2 (for example, does anything written into session 1's directory after admission change adjudication_files); and does the one-session on-pod decision of session 1 still work.
+3. Is revision 5 ready to freeze? If not, list only the repairs required before freeze, most severe first.
+
+Keep the answer under 450 words.
+
+### Review (verbatim)
+
+**Revision 5 completes the required repair and is ready to freeze within this review’s scope.** I found no new blocking defect.
+
+I reviewed commit `f5fc078` and the requested diff read-only. The pinned interpreter failed before startup (`No Python at …PythonSoftwareFoundation.Python.3.12…python.exe`), so I could not independently verify the reported 135 controls or six deliberate faults. No files were changed.
+
+1. **Authoritative admission is established and bound.** The prefixes are fixed; admission authenticates both sets and requires an off-pod record for every completed final attempt ([decide_olmo32.py:60](D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:60), [273](D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:273)). The runner removes prefix selection, checks eligibility before execution, and records the admission evidence in session 2 ([run_session.py:202](D:/introspective-correlates/pilot/olmo32_screen/run_session.py:202), [261](D:/introspective-correlates/pilot/olmo32_screen/run_session.py:261), [183](D:/introspective-correlates/pilot/olmo32_screen/run_session.py:183)). Two-session combination requires off-pod adjudications and exact recomputation of that evidence ([decide_olmo32.py:352](D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:352)).
+
+2. **The disagreement exception is sound.** It requires an explicit on-pod `.failed`, no on-pod `.json`, and an authenticated, effectively valid off-pod result. That census remains valid and cannot be rerun. Reverse disagreement stops admission; this is the specified conservative reconciliation requirement, not an erroneous refusal ([decide_olmo32.py:288](D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:288), [312](D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:312)).
+
+3. **Evidence remains reproducible after session 2.** The digest inventory selects only on/off-pod adjudication `.json` and `.failed` files; logs and decisions are excluded. Session 2 writes into its separate work directory. Ordinary execution therefore adds no matching file to session 1. Preserve the admitted adjudications byte-for-byte: replacing them during a later re-audit intentionally causes rejection ([decide_olmo32.py:267](D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:267)).
+
+4. **Session 1’s on-pod decision still works.** The off-pod restriction applies only to two-session combination; the runner’s one-directory invocation retains the on-pod default ([run_session.py:191](D:/introspective-correlates/pilot/olmo32_screen/run_session.py:191), [decide_olmo32.py:393](D:/introspective-correlates/pilot/olmo32_screen/decide_olmo32.py:393)).
+
+**Required repairs before freeze: none identified.**
+
+### Answers (investigator)
+
+No repair was required. The reviewer's caution is adopted as a procedure: session 1's admitted adjudication files are kept byte for byte, and a later re-audit writes to new names rather than replacing them, because replacing them would, by design, make a two-session decision refuse. The addendum is frozen at revision 5 with status only changed. Limitation: no round could run the controls, which the investigator alone has run.

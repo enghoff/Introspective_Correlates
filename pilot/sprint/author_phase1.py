@@ -126,7 +126,8 @@ AUTHORED = {
 
 
 def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    """SHA-256 of the file as LF bytes, so that Windows (CRLF) and Linux checkouts give the same digest."""
+    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def paraphrase(high):
