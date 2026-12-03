@@ -84,7 +84,8 @@ def arms(h, family, config, donor_rows, natural_rows):
     for layer in layers:
         displacement = (donor_rows[0][layer] - natural_rows[layer]).norm(dim=-1, keepdim=True) if config["kind"] == "replace" \
             else push[0][layer].norm(dim=-1, keepdim=True)
-        noise = torch.randn(natural_rows[layer].shape, generator=gen)
+        # drawn on the CPU so the direction is the same on any device, then moved to the activations' device
+        noise = torch.randn(natural_rows[layer].shape, generator=gen).to(natural_rows[layer].device)
         norm[layer] = noise / noise.norm(dim=-1, keepdim=True) * displacement
     kind = config["kind"]
     return {
