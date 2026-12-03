@@ -1,4 +1,4 @@
-"""Phase 2 session (docs/sprint-phase2-v1.md, revision 3): eligibility screen, exploration and selection, then
+"""Phase 2 session (addendum v2, docs/sprint-phase2-v2.md, on v1 revision 4): eligibility screen, exploration and selection, then
 validation, in one process on OLMo 3.1 32B Instruct. Every model call goes to a JSON Lines ledger; every decision is a
 pure function of the ledgers (rules.py) and is written next to them, so adjudicate.py can recompute it off the pod.
 
@@ -81,8 +81,11 @@ def screen(h, material, ledger, limit=None):
             print(f"screen {group} {family['word']}", flush=True)
 
 
-def families_for(material, group, chosen):
-    by_word = {f["word"]: f for f in material[group]}
+def families_for(material, chosen):
+    """The families to run, each with its chosen prefix variant. Words are unique across the material's groups, so
+    exploration may hold development families and (v2) pool families alike."""
+    by_word = {f["word"]: f for g in ("exploration", "validation_pool") for f in material[g]}
+    assert len(by_word) == len(material["exploration"]) + len(material["validation_pool"]), "word in two groups"
     return [{**by_word[w], "prefix": by_word[w]["prefixes"][v], "variant": v} for w, v in chosen.items()]
 
 
@@ -140,11 +143,11 @@ def main():
     session["stages"]["screen"] = now()
     write_json(args.out / "session.json", session)
     print(json.dumps({"exploration": decided["exploration"], "validation": decided["validation"],
-                      "reserve": decided["reserve"]}), flush=True)
+                      "exploration_groups": decided["exploration_groups"]}), flush=True)
 
     selected = judged = None
     if decided["enough_exploration"]:
-        sweep(h, families_for(material, "exploration", decided["exploration"]), Ledger(args.out / "explore.jsonl"),
+        sweep(h, families_for(material, decided["exploration"]), Ledger(args.out / "explore.jsonl"),
               rules.configurations(n_layers))
         selected = rules.selection(read_rows(args.out / "explore.jsonl"), sorted(decided["exploration"]), n_layers,
                                    decided["calibration"])
@@ -153,7 +156,7 @@ def main():
         write_json(args.out / "session.json", session)
         print(json.dumps({k: selected[k] for k in ("selected", "gate_needed", "gate_passed")}), flush=True)
         if selected["gate_passed"] and decided["enough_validation"]:
-            sweep(h, families_for(material, "validation_pool", decided["validation"]),
+            sweep(h, families_for(material, decided["validation"]),
                   Ledger(args.out / "validate.jsonl"), [selected["selected"]["config"]])
             judged = rules.verdict(read_rows(args.out / "validate.jsonl"), list(decided["validation"]),
                                    selected["selected"], decided["calibration"])

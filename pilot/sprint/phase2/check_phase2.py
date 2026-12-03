@@ -1,4 +1,4 @@
-"""Software checks for the Phase 2 session (docs/sprint-phase2-v1.md, revision 3): the decision rules on synthetic
+"""Software checks for the Phase 2 session (addendum v2, docs/sprint-phase2-v2.md, on v1 revision 4): the decision rules on synthetic
 ledgers; the material; the adjudicator's execution audit on synthetic attempts, run from a temporary clone whose HEAD
 commits the working tree (so the freeze binding is real); the pod script end to end with a stand-in for phase2.py and
 no model; and the model steps end to end on a tiny random OLMo-3 model on the CPU (software only; no 32B output).
@@ -157,9 +157,16 @@ def check_rules():
         rows += screen_rows("exploration", w, variants=AMB)
     e = rules.eligibility(rows, list(reversed(pool)), 64)
     check("validation_takes_first_six_eligible_in_fixed_order",
-          list(e["validation"]) == ["p8", "p7", "p6", "p5", "p4", "p3"] and list(e["reserve"]) == ["p1", "p0"]
+          list(e["validation"]) == ["p8", "p7", "p6", "p5", "p4", "p3"]
           and set(e["calibration"]) == {"x1", "x2", "x3", "p0", "p1", "p3", "p4", "p5", "p6", "p7", "p8"})
-    check("too_few_exploration_families_flagged", not e["enough_exploration"] and e["enough_validation"])
+    check("v2_eligible_pool_words_after_the_first_six_join_exploration",
+          e["exploration"] == {"p0": "A", "p1": "A", "x1": "A", "x2": "A", "x3": "A"} and "reserve" not in e
+          and e["exploration_groups"] == {"p0": "validation_pool", "p1": "validation_pool", "x1": "exploration",
+                                          "x2": "exploration", "x3": "exploration"}
+          and e["enough_exploration"] and e["enough_validation"])
+    e = rules.eligibility([r for r in rows if r["config"]["word"] not in ("p0", "p1")], list(reversed(pool)), 64)
+    check("too_few_exploration_families_flagged",
+          not e["enough_exploration"] and e["enough_validation"] and list(e["exploration"]) == ["x1", "x2", "x3"])
     check("disposition_stops_on_too_few_exploration", rules.disposition(e) == "screen_too_few_exploration_families")
 
     # pair rule
@@ -342,12 +349,12 @@ def write_session(sdir, material_path, commit):
             screen += screen_rows(g, f["word"], variants=variants, family_sha256=digest(f), family=f)
     e = rules.eligibility(screen, m["validation_order"], 64)
     explore = []
-    for f in phase2.families_for(m, "exploration", e["exploration"]):
+    for f in phase2.families_for(m, e["exploration"]):
         for c in rules.configurations(64):
             explore += history_rows(f["word"], c, good_arms(), digest(f))
     s = rules.selection(explore, sorted(e["exploration"]), 64, e["calibration"])
     validate = []
-    for f in phase2.families_for(m, "validation_pool", e["validation"]):
+    for f in phase2.families_for(m, e["validation"]):
         validate += history_rows(f["word"], s["selected"]["config"], good_arms(), digest(f))
     v = rules.verdict(validate, list(e["validation"]), s["selected"], e["calibration"])
 
@@ -432,9 +439,33 @@ def check_adjudicate(clone, commit, base):
     def problem(res, text):
         return any(text in p for p in res.get("audit_problems", []))
 
-    rc, res = run(fresh("ok"))
+    out = fresh("ok")
+    rc, res = run(out)
+    decided = json.loads((out / "session/screen-decision.json").read_text(encoding="utf-8"))
     check("adjudicate_passes_a_complete_consistent_attempt",
           rc == 0 and res.get("valid") and res.get("disposition") == "validation_passed" and res.get("frozen_commit") == commit)
+    check("v2_attempt_explores_a_pool_family_and_the_audit_binds_it",
+          list(decided["exploration_groups"].values()).count("validation_pool") == 1 and len(decided["exploration"]) == 6)
+
+    # the pre-registered screen repeatability comparison (v2)
+    import compare_screens
+    m = json.loads(mpath.read_text(encoding="utf-8"))
+    ledger_ok = out / "session/screen.jsonl"
+    same = compare_screens.compare(ledger_ok, ledger_ok, m)
+    check("screen_comparison_of_identical_ledgers",
+          same["rows_exactly_equal"] == same["rows_common"] == same["rows_a"] == same["rows_b"] > 0
+          and same["max_abs_difference"] == 0 and same["decisions_equal"] and not same["families_differing"])
+    first = list(decided["validation"])[0]
+    rows_ = [json.loads(l) for l in ledger_ok.read_text(encoding="utf-8").splitlines()]
+    for r in rows_:
+        if r["kind"] == "screen_prefix" and r["config"]["word"] == first and r["config"]["variant"] == "A":
+            r["result"]["boundary"] = beh(2, 2)
+    changed = base / "screen-changed.jsonl"
+    changed.write_text("".join(json.dumps(r) + "\n" for r in rows_), encoding="utf-8")
+    diff = compare_screens.compare(ledger_ok, changed, m)
+    check("screen_comparison_detects_a_changed_reading_and_eligibility",
+          diff["rows_exactly_equal"] == diff["rows_common"] - 1 and diff["readings_changing_sense"] == 1
+          and [f["family"] for f in diff["families_differing"]] == [f"validation_pool:{first}"] and not diff["decisions_equal"])
     out = fresh("tampered_verdict")
     rewrite(out, "session/verdict.json", lambda v: v.update(qualifying_pairs=11))
     rc, res = run(out)
@@ -691,7 +722,7 @@ def check_tiny_session():
         check("tiny_screen_results_pass_the_audit_form",
               all(adjudicate.screen_family_ok(r["result"], sel) for r in rows if r["kind"] == "screen_family")
               and all(adjudicate.screen_prefix_ok(r["result"], sel) for r in prefix_rows))
-        fams = phase2.families_for(m, "exploration", {m["exploration"][0]["word"]: "B"})
+        fams = phase2.families_for(m, {m["exploration"][0]["word"]: "B"})
         check("chosen_variant_becomes_the_prefix", fams[0]["prefix"] == m["exploration"][0]["prefixes"]["B"])
         configs = rules.configurations(n)[:2]
         phase2.sweep(h, fams, Ledger(out / "explore.jsonl"), configs)

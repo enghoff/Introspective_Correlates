@@ -1,4 +1,5 @@
-"""Adjudication of a Phase 2 attempt (docs/sprint-phase2-v1.md, revision 3).
+"""Adjudication of a Phase 2 attempt (addendum v2, docs/sprint-phase2-v2.md, on v1 revision 4). An attempt under
+v1 is adjudicated from a checkout of its own frozen commit (09674e2), as the freeze binding requires.
 
 An attempt directory holds the pod script's provenance and step records (commit.txt, gpu.csv, pip-freeze.txt,
 steps.tsv, step logs, SHA256SUMS) and, in session/, the session's scientific outputs written by phase2.py.
@@ -340,7 +341,7 @@ def adjudicate(root, material_path, frozen, onpod):
         checks["screen_decision"] = roundtrip(screen) == load(sdir / "screen-decision.json")
         if screen["enough_exploration"]:
             stages.append("explore")
-            if history_audit(explore, families_for(material, "exploration", screen["exploration"]),
+            if history_audit(explore, families_for(material, screen["exploration"]),
                              rules.configurations(n_layers), n_layers, problems, "explore"):
                 selected = rules.selection(explore, sorted(screen["exploration"]), n_layers, screen["calibration"])
                 checks["selection"] = roundtrip(selected) == load(sdir / "selection.json")
@@ -349,7 +350,7 @@ def adjudicate(root, material_path, frozen, onpod):
         runs_validation = selected is not None and selected["gate_passed"] and screen["enough_validation"]
         if runs_validation:
             stages.append("validate")
-            if history_audit(validate, families_for(material, "validation_pool", screen["validation"]),
+            if history_audit(validate, families_for(material, screen["validation"]),
                              [selected["selected"]["config"]], n_layers, problems, "validate"):
                 judged = rules.verdict(validate, list(screen["validation"]), selected["selected"], screen["calibration"])
                 checks["verdict"] = roundtrip(judged) == load(sdir / "verdict.json")

@@ -1,4 +1,4 @@
-"""Phase 2 decision rules (docs/sprint-phase2-v1.md, revision 3), as pure functions of ledger rows so that every
+"""Phase 2 decision rules (addendum v2, docs/sprint-phase2-v2.md, on v1 revision 4), as pure functions of ledger rows so that every
 decision can be recomputed off the pod from the copied ledgers (adjudicate.py).
 
 Every trajectory carries the neutral sentence before the clue: the pre-clue boundary is prefix + NEUTRAL ("boundary"
@@ -7,8 +7,9 @@ the sweeps). Both early readouts are read at the boundary.
 
 Order of decisions, each fixed before the material is read by any model:
 1. eligibility (screen ledger): per family, the prefix variants passing E1-E5; the chosen variant and its probe
-   calibration; the exploration families and the first N_VALIDATION eligible validation-pool families in the fixed
-   validation order;
+   calibration; the first N_VALIDATION eligible validation-pool families in the fixed validation order for validation,
+   and for exploration the eligible development families together with (v2) the eligible pool families after the
+   first N_VALIDATION;
 2. selection (exploration ledger): the (configuration, probe layer) with the most qualifying pairs, by fixed
    tie-breaks, and the exploration gate;
 3. verdict (validation ledger): the pass bar on the validation families' pairs.
@@ -136,19 +137,23 @@ def eligibility(rows, validation_order, n_layers):
         ok = [v for v in VARIANTS if variants[v]["eligible"]]
         chosen = min(ok, key=lambda v: (variants[v]["imbalance"], VARIANTS.index(v))) if ok else None
         out["families"][f"{key[0]}:{key[1]}"] = {"group": key[0], "word": key[1], "variants": variants, "chosen": chosen}
-    exploration = sorted(v["word"] for v in out["families"].values() if v["group"] == "exploration" and v["chosen"])
+    development = sorted(v["word"] for v in out["families"].values() if v["group"] == "exploration" and v["chosen"])
     eligible_pool = {v["word"] for v in out["families"].values() if v["group"] == "validation_pool" and v["chosen"]}
     ordered = [w for w in validation_order if w in eligible_pool]
-    out["exploration"] = {w: out["families"][f"exploration:{w}"]["chosen"] for w in exploration}
+    # v2: eligible pool words after the first N_VALIDATION join exploration (in v1 they were a reserve, which could not
+    # form a second validation set of N_VALIDATION families)
+    groups = {**{w: "exploration" for w in development}, **{w: "validation_pool" for w in ordered[N_VALIDATION:]}}
+    out["exploration_groups"] = dict(sorted(groups.items()))
+    out["exploration"] = {w: out["families"][f"{g}:{w}"]["chosen"] for w, g in out["exploration_groups"].items()}
     out["validation"] = {w: out["families"][f"validation_pool:{w}"]["chosen"] for w in ordered[:N_VALIDATION]}
-    out["reserve"] = {w: out["families"][f"validation_pool:{w}"]["chosen"] for w in ordered[N_VALIDATION:]}
     out["calibration"] = {}
-    for group, words in (("exploration", out["exploration"]), ("validation_pool", {**out["validation"], **out["reserve"]})):
+    for words, group_of in ((out["exploration"], out["exploration_groups"]),
+                            (out["validation"], {w: "validation_pool" for w in out["validation"]})):
         for w, v in words.items():
-            out["calibration"][w] = out["families"][f"{group}:{w}"]["variants"][v]["calibration"]
+            out["calibration"][w] = out["families"][f"{group_of[w]}:{w}"]["variants"][v]["calibration"]
     out["screened"] = {"exploration": sum(v["group"] == "exploration" for v in out["families"].values()),
                        "validation_pool": sum(v["group"] == "validation_pool" for v in out["families"].values())}
-    out["enough_exploration"] = len(exploration) >= MIN_EXPLORATION
+    out["enough_exploration"] = len(out["exploration"]) >= MIN_EXPLORATION
     out["enough_validation"] = len(ordered) >= N_VALIDATION
     return out
 

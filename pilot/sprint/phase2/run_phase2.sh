@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One Phase 2 attempt (docs/sprint-phase2-v1.md, revision 3) on a pod prepared by pilot/sprint/setup_sprint_pod.sh,
+# One Phase 2 attempt (addendum v2, docs/sprint-phase2-v2.md, on v1 revision 4) on a pod prepared by pilot/sprint/setup_sprint_pod.sh,
 # at the frozen commit given as the first argument, into a new attempt directory given as the second.
 # The attempt directory holds this script's provenance (commit.txt, gpu.csv, pip-freeze.txt), step records (steps.tsv)
 # and step logs; the session's scientific outputs go to <attempt>/session, which phase2.py creates and refuses to reuse.
