@@ -1,0 +1,35 @@
+{
+ "session": 1,
+ "commit": "02a97f8a07185152e4d9674081c0acde5ddda45e",
+ "censuses_planned": [
+  "graded",
+  "v1",
+  "redesign"
+ ],
+ "fuse_utc": "2026-12-03T18:39:17+00:00",
+ "started_utc": "2026-12-03T15:48:43.210564+00:00",
+ "prior_session_sha256": null,
+ "censuses": {
+  "graded": {
+   "attempts_used": 1,
+   "final_attempt_end": "completed",
+   "outcome": "adjudicated"
+  },
+  "v1": {
+   "attempts_used": 1,
+   "final_attempt_end": "completed",
+   "outcome": "adjudicated"
+  },
+  "redesign": {
+   "attempts_used": 1,
+   "final_attempt_end": "completed",
+   "outcome": "adjudicated"
+  }
+ },
+ "block_seconds": [
+  376.8,
+  383.8,
+  296.5
+ ],
+ "ended_utc": "2026-12-03T16:06:20.318641+00:00"
+}

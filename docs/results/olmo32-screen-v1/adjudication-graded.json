@@ -1,0 +1,57 @@
+{
+ "scientific_audit": {
+  "status": "completed",
+  "calls": 978,
+  "manifest_sha256": "3acf85ddceca92177db06c7daaa74a8f03fadea62c58bf139b892b67945e8a88",
+  "evidence_kind": "language_model_run",
+  "weights_rehashed": true,
+  "decision": {
+   "disposition": "nonspecific",
+   "next_action": "close_graded_readout_on_7b_then_new_reassessment_of_routes",
+   "reasons": [
+    "null_equivalence",
+    "decoy"
+   ],
+   "controls": {
+    "low_overlap": true,
+    "incongruent_overlap": true,
+    "null_equivalence": false,
+    "null_magnitude": true,
+    "decoy": false,
+    "conflict": true
+   }
+  }
+ },
+ "external": {
+  "final_attempt": 1,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 233.715,
+  "timeout_seconds": 3660,
+  "remaining_seconds_at_spawn": 9243.496321,
+  "session_deadline_utc": "2026-12-03T18:39:17+00:00",
+  "gpu": "NVIDIA A100-SXM4-80GB, 595.112.07, 81920 MiB, GPU-780b024b-fb5d-ea61-d068-9b00fa136fce",
+  "cuda_preflight": {
+   "checks": {
+    "repeat_exact": true,
+    "sham_L0_exact": true,
+    "inject_L0_changes": true,
+    "sham_L2_exact": true,
+    "inject_L2_changes": true
+   },
+   "passes": true,
+   "median_seconds": 0.15011686898651533,
+   "device": "NVIDIA A100-SXM4-80GB"
+  },
+  "attempt1_stop": null,
+  "exit_records_sha256": {
+   "graded-contrast-v1-olmo32b-exit.json": "334e88fcbe6f302c119d7710bc39ed789a2cdaf260773005a0f85ed20c7ad049"
+  },
+  "inventory": [
+   "graded-contrast-v1-olmo32b",
+   "graded-contrast-v1-olmo32b-exit.json",
+   "graded-contrast-v1-olmo32b.log",
+   "olmo32b-graded-cuda-preflight.json"
+  ]
+ }
+}

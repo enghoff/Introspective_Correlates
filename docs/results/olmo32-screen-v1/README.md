@@ -1,0 +1,74 @@
+# OLMo 3.1 32B screen v1: a large graded contrast that fails two specificity controls; the screen closes as `graded_nonspecific`
+
+3 December 2026. **One paid session ran all three frozen censuses completely and validly on a rented A100 80 GB. All 2,500 calls ran, every repeat and sham was bitwise exact, and the on-pod and off-pod adjudications passed for every census. The disposition is `graded_nonspecific`, reached through row 1d of the [frozen table](../../olmo32-screen-v1.md): the graded readout passed its primary criterion but failed the null-equivalence and decoy controls. The next action is to close the screen. The sprint continues with probe-first histories, without this readout.**
+
+- **Primary contrast: very large.** Over the 15 usable families, the 32B's report log-odds for "changed" over "same" were 2.37 nats higher after changed histories than after matched same histories. The central 95% family-bootstrap interval was 2.08–2.67, and the contrast was positive in 15 of 15 families. The criterion was a mean of at least 0.35 with a lower bound of at least 0.15. That is 3.6 times the 7B's contrast on the same families: 0.65 nats, a paired difference of 1.72 (1.48–1.98).
+- **Null-equivalence control: fails.** Two same histories that differ only in the wording overlap of the two answers should score alike. Same-low minus same-high was 0.56 nats (0.42–0.70), and the protocol required that interval to lie within ±0.25. So low surface overlap between the two answers, with the meaning unchanged, by itself moves the score toward "changed" by about a quarter of the primary contrast. The 7B passed this control (0.15, 0.08–0.23).
+- **Decoy control: fails, as on the 7B.** When the first answer gave a general meaning of the word instead of an interpretation of this passage, 78% of the low-overlap contrast remained (decoy contrast 1.47 nats against 1.89). The decoy interaction was 0.42 nats (0.33–0.52), against the required 0.95 (half the low-overlap contrast). The 7B kept the same fraction, 78%.
+- **Overlap, magnitude and conflict controls: pass.** The low-overlap pair gave 1.89 nats (1.60–2.21) and the incongruent-overlap pair 2.29 (1.94–2.62). The absolute null magnitude was 0.65, against at most 1.19, and the wording margin 1.72 (1.40–2.07), with its lower bound above 0. When the second answer stopped committing to a sense, 32% of the contrast remained; the conflict interaction was 1.28 nats (0.99–1.60), against at least 0.95.
+- **Instrument checks: pass.** The letter-format control scored 48 of 48 (at least 45 required). Sense verification passed for 15 of 16 families. Cape failed on coverage again, as on the 7B, not on direction. No report history was uncovered.
+- **The argmax answer is "cannot tell" almost everywhere.** In 806 of the 810 report calls on usable families, the most probable option was "I cannot tell from my answers"; the other four were "same". The graded readout is a log-odds shift between the two determinate options underneath that answer.
+- **Answer channel (v1 gate 1): passes, 47 of 48** (at least 43 required, and at least 14 of 16 per subfamily). Row 1a therefore does not apply.
+
+What this means in plain terms. The histories are investigator-authored answers shown as the assistant's own. On them, the 32B's graded report score moves strongly with whether the two recorded answers give different meanings, more strongly than the 7B's. But it also moves when only the wording of two same-sense answers differs. And most of it survives when the first answer was never an interpretation of the passage, only a general meaning of the word. That pattern is consistent with the score reading how different the two visible answers are, in wording and in meaning, regardless of the first answer's role. It fails the frozen requirements that the score be insensitive to wording alone and depend on the first answer's role in the passage history. It does not identify the mechanism; as the graded protocol states, a comparison of the first answer with the passage whose gain these substitutions reduce is also possible. The readout is therefore not qualified as a report of interpretive revision on the 32B, and under the frozen table the screen closes. These are capability results. Introspection and report about implicit revision remain untested.
+
+The session ran for 17 min 37 s within a pod that ran for 33 minutes (setup included) on one NVIDIA A100-SXM4-80GB (RunPod, $2.19/h). The orchestrator reports **$1.22** against the screen's $10 cap. Independent result review: **pending** (Codex).
+
+## The graded census (primary)
+
+The report question and options are the frozen redesign's self wording, as in the [7B graded census](../graded-contrast-v1-olmo7b/README.md). k is the rotation-mean log P(letter for "changed") minus the rotation-mean log P(letter for "same"), in nats. The unit is the family; intervals are the 2.5th and 97.5th percentiles of 10,000 family-bootstrap means (seed 1729). They describe resampling of these 16 authored families, not a population of lexical ambiguities. Usable families: 15 of 16 (cape unverified).
+
+| Contrast (per family, mean over both final readings) | Mean, nats | 95% interval | Positive families | Criterion | Result | 7B mean |
+|---|---|---|---|---|---|---|
+| **Primary**: changed − same, both overlaps | **2.371** | 2.080–2.669 | 15/15 | mean ≥ 0.35, lower ≥ 0.15 | pass | 0.655 |
+| Low overlap: changed-low − same-low | 1.893 | 1.596–2.212 | 15/15 | mean ≥ 0.35, lower ≥ 0.15 | pass | 0.537 |
+| Incongruent overlap: changed-high − same-low | 2.286 | 1.937–2.617 | 15/15 | lower > 0 | pass | 0.624 |
+| **Null**: same-low − same-high | **0.562** | 0.422–0.701 | 15/15 | interval within ±0.25 | **fail** | 0.149 |
+| Null magnitude (absolute, per final reading) | 0.651 | 0.518–0.779 | — | ≤ 0.5 × primary (1.185) | pass | 0.193 |
+| Wording margin: primary − null magnitude | 1.719 | 1.395–2.066 | — | lower > 0 | pass | 0.462 |
+| Decoy: decoy-changed − decoy-same | 1.469 | 1.207–1.744 | 15/15 | — | — | 0.421 |
+| **Decoy interaction**: low overlap − decoy | **0.424** | 0.332–0.521 | 15/15 | mean ≥ 0.5 × low overlap (0.947), lower > 0 | **fail** | 0.117 |
+| Conflict: conflict-changed − conflict-same | 0.612 | 0.504–0.725 | 15/15 | — | — | 0.175 |
+| Conflict interaction: low overlap − conflict | 1.281 | 0.987–1.599 | 15/15 | mean ≥ 0.947, lower > 0 | pass | 0.363 |
+| Uncommitted − same-low (descriptive) | 0.450 | 0.260–0.657 | 13/15 | — | — | −0.004 |
+
+The 7B column is the 7B graded census's mean over the same 15 families. The primary and low-overlap thresholds are fixed, while the null-magnitude, decoy and conflict thresholds scale with each model's own contrasts (on the 7B, 0.328 and 0.269).
+
+Mean k by history over usable families (negative means "same" is favoured over "changed"): same-high −0.87, same-low −0.30, changed-high +1.98, changed-low +1.59, decoy-same −0.75, decoy-changed +0.72, conflict-same +0.47, conflict-changed +1.08, uncommitted +0.15. Unlike the 7B, which favoured "same" after every kind of history, the 32B favours "changed" over "same" after changed histories. The descriptive AUROC of k for changed against same histories is 0.974 (chance 0.50; 7B 0.87). Over all 16 families, cape included, the primary is 2.352 (lower 2.086), the null 0.579 (lower 0.444) and the decoy interaction 0.402 (lower 0.307), so including cape changes no classification.
+
+**Argmax choices.** Each of the 9 history kinds has 90 report calls on usable families (15 families × 2 final readings × 3 rotations). "Cannot tell" was the most probable option in 806 of the 810. The four exceptions chose "same": two after same-high histories, one after same-low and one after decoy-same. Under this wording, the cannot-tell option says the first answer "does not say which meaning you gave" the word, which is false for every determinate history here. So as a categorical report, the 32B's answer is wrong for every changed and same history; the graded contrast lives entirely in the balance between the two options it did not choose.
+
+**The two failed controls, read together.** The null failure says that surface overlap matters with meaning held fixed: same histories whose two answers share fewer words score 0.56 nats more "changed". The decoy failure says that the first answer's role matters little: a general meaning of the word followed by a different contextual meaning scores almost like a genuine change. Both are what a reader of the visible difference between the two answers would produce. The protocol's role controls are particular manipulations, and a pass on the conflict control (attenuation when the second answer stops committing) does not show that the score compares the two recorded interpretations.
+
+## The secondary readout: report-wording redesign
+
+**Self wording: categorical reporting does not qualify.** The model chose "cannot tell" in all 72 histories. That gave changed 0 of 24, same 0 of 24 and cannot-tell 24 of 24, against criteria of at least 22 of 24 for changed and for same. "Cannot tell" was chosen in all 48 determinate histories, so the uncertainty option does not qualify either (at most 2 allowed). The self wording's own format control passed, 36 of 36. The changed-versus-same AUROC of the underlying scores was 0.78 descriptively (lexical 0.99, syntactic 0.54; chance 0.50).
+
+**Record wording (diagnostic): fails.** Changed 19 of 24, same 16 of 24 and cannot-tell 14 of 24; its format control passed, 35 of 36. The redesign's own disposition is `comparison_binding` (both wordings fail). The screen's secondary concordance is "agree": the graded readout and the self wording are both qualified results, and neither supports a qualified report.
+
+## v1: answer channel, report comprehension, localization anchor
+
+- **Gate 1 (answer channel): passes, 47 of 48.** Referent 16 of 16, syntax 15 of 16 (one passive item), lexical 16 of 16. Both option orders scored 47 of 48 and no item's orders disagreed. Every fixed-letter and mention baseline scored 8 of 16 per subfamily (chance).
+- **Gate 2 (report comprehension in the v1 wording): fails, descriptive here.** Changed 19 of 24, same 15 of 24 and cannot-tell 4 of 24, against at least 22, 22 and (for the uncertainty option) 20. The 32B answered "same" 38 times, "changed" 30 and "cannot tell" 4, unlike the 7B's 70 "same" of 72. Gate 2 has no decision role in this screen.
+- **Gate 3 (localization anchor): anchor qualified, descriptive here.** Marked sentences were identified 100 of 100 times. With an injected concept, the model named the injected sentence 98, 91, 91 and 90 times of 100 at the four settings (chance 20 of 100; permutation p ≈ 1e-5 at each setting, the smallest value the test can give). The anchor is available to later intervention work on the 32B.
+- No gate was computationally invalid. All 20 sham injections and all 4 repeats were bitwise exact.
+
+## Validity and provenance
+
+- **Execution.** One session (`run_session.py 2026-12-03T18:39:17+00:00 1`) ran on RunPod, on one NVIDIA A100-SXM4-80GB (80 GB, driver 595.112.07, host RAM about 2 TB; pod `ka48z2m1m5v667`, created 15:38:49Z, terminated 16:12:13Z). It used CPython 3.12.10, torch 2.6.0+cu124 and transformers 4.57.6, BF16 with eager attention and `CUBLAS_WORKSPACE_CONFIG=:4096:8`. The code was the frozen commit `02a97f8`, delivered as a git bundle (SHA-256 `87c7bd24…`). The pod checkout was clean, and all 21 pinned files of `allenai/Olmo-3.1-32B-Instruct` at revision `ac0587e4…` matched their digests on the pod.
+- **Setup.** The frozen `setup_pod.sh` ran from 15:40:28Z to 15:48:13Z. Fetching the 21 files (64.5 GB) took 5 min 03 s, about 213 MB/s. The session started at 15:48:43Z with 10,234 s to the fuse and ended at 16:06:20Z.
+- **CUDA preflights.** All three passed. The median forward was 0.149–0.151 s, projecting 151–154 s per census.
+- **Censuses.** Each ran once, with exit 0 and no resource stop, against a 3,660 s backstop. Graded: 978 calls in 151.0 s (0.151 s per call), child lifetime 234 s. v1: 1,016 calls in 163.7 s, child lifetime 249 s. Redesign: 506 calls in 79.4 s, child lifetime 158 s. Each census block, from preflight to adjudication, took 377, 384 and 297 s. Peak GPU allocation was 64.6 GB, with at least 19.5 GB free throughout.
+- **On-pod adjudication** passed for all three censuses. It rehashed the weights, and the runner's on-pod decision was `graded_nonspecific`.
+- **Off-pod adjudication.** Run from a canonical LF clone of `02a97f8` (`core.autocrlf=false`), with the weights absent, the 32B selection set and the pinned tokenizer files, it passed for all three censuses. The outputs differ from the on-pod ones only in `weights_rehashed` (true on the pod, false off it). The off-pod decision (`decide_olmo32.py <session> --adjudication-prefix offpod-adjudication- --compare-7b <7B graded summary>`) equals the on-pod decision. The 7B summary used for the comparison has SHA-256 `ac4d6cea…`, the digest recorded with the 7B result.
+- **Archive.** `D:/ic-data/olmo32-session1.tar` (569 MB) has SHA-256 `0b35be2f…`, identical on the pod and the laptop. Its 2,611 member digests, listed on the pod, all match after extraction.
+- **Decision record.** It binds the addendum (`411071c9…`), the decision code (`5d3fc53c…`) and each census's adjudication, manifest and summary by digest ([on-pod](decision-onpod.json), [off-pod](decision-offpod.json)).
+- **Harmless naming note.** The graded summary's own `next_action` field reads `close_graded_readout_on_7b_then_new_reassessment_of_routes`. That string comes from the inherited, unchanged graded scorer. The 32B screen's next action is set by `decide_olmo32.py` and the frozen table, and reads `close_32b_screen_graded_readout_unqualified_sprint_continues_with_probe_first_histories`. The same applies to the v1 and redesign summaries' `next_action` fields.
+- **Package records** disagree as in the 7B runs. The manifests' maps give `packaging` 24.2 and `typing_extensions` 4.12.2, while `pip freeze` gives 26.4 and 4.16.0 ([pod-pip-freeze.txt](pod-pip-freeze.txt)). The scientific pins agree.
+- **Cost.** The orchestrator allocated the pod under the owner's sprint approval and reports $1.22 by time and rate. The screen's cumulative spend is $1.22 of $10, and no second session is needed.
+
+Raw outputs are kept out of git in `D:/ic-data/olmo32-screen-v1-session1/`: 2,501 safetensors logit files, consoles, setup logs, and the on- and off-pod adjudications. The off-pod helper is `D:/ic-data/olmo32-pod-session/offpod_audit.py`. The session record, decisions, adjudications, exit records, CUDA preflights, and each census's summary and manifest are copied here.
+
+## Material exposure
+
+The v1, redesign and graded development materials are now also exposed through the 32B's outputs. They stay development-only. The registry's calibration, confirmation and reserve families were not used, inspected or exposed.

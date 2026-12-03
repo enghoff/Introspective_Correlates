@@ -1,0 +1,50 @@
+{
+ "scientific_audit": {
+  "status": "completed",
+  "calls": 506,
+  "manifest_sha256": "84e5ebc775975e0a10e32ab74ae0f0e8d68d7b83c649418ccf0c2d694a9d19f7",
+  "evidence_kind": "language_model_run",
+  "weights_rehashed": false,
+  "decision": {
+   "disposition": "comparison_binding",
+   "next_action": "reassess_report_route_on_7b_no_further_wording_redesign",
+   "uncertainty_option_qualifies": {
+    "self": false,
+    "record": false
+   },
+   "invalid": []
+  }
+ },
+ "external": {
+  "final_attempt": 1,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 157.957,
+  "timeout_seconds": 3660,
+  "remaining_seconds_at_spawn": 8484.800208,
+  "session_deadline_utc": "2026-12-03T18:39:17+00:00",
+  "gpu": "NVIDIA A100-SXM4-80GB, 595.112.07, 81920 MiB, GPU-780b024b-fb5d-ea61-d068-9b00fa136fce",
+  "cuda_preflight": {
+   "checks": {
+    "repeat_exact": true,
+    "sham_L0_exact": true,
+    "inject_L0_changes": true,
+    "sham_L2_exact": true,
+    "inject_L2_changes": true
+   },
+   "passes": true,
+   "median_seconds": 0.15127868100535125,
+   "device": "NVIDIA A100-SXM4-80GB"
+  },
+  "attempt1_stop": null,
+  "exit_records_sha256": {
+   "report-redesign-v1-olmo32b-exit.json": "140d8e200512c4c168b472734cb1438367a36cefe9d744d9927ad7b502366a5c"
+  },
+  "inventory": [
+   "olmo32b-redesign-cuda-preflight.json",
+   "report-redesign-v1-olmo32b",
+   "report-redesign-v1-olmo32b-exit.json",
+   "report-redesign-v1-olmo32b.log"
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "table": "olmo32-screen-v1",
+ "addendum_sha256": "411071c9a681a7f0a80d4693a95f0cc241b68a3685614d853b05347d687028d3",
+ "decision_code_sha256": "5d3fc53cf0878ad302994b17a8acbb09a9979104d6c43cef5399753d26fb93a5",
+ "sessions": [
+  {
+   "directory": "/workspace",
+   "session_sha256": "afb373a67d81b5cda1baf6654e8dbabddd9b602ddeb1c6fc8a10fc17f07bce9d",
+   "run_commit": "02a97f8a07185152e4d9674081c0acde5ddda45e",
+   "inputs": {
+    "graded": {
+     "status": "valid",
+     "detail": "authenticated",
+     "bound": {
+      "adjudication": "30c0578f33ae08eaa52d587e32900b57d1d332b0ba09ee33eda54c616c5d9859",
+      "manifest": "3acf85ddceca92177db06c7daaa74a8f03fadea62c58bf139b892b67945e8a88",
+      "summary": "54acea039a3802bd14b5aa9f647fc98682c8e43bb47de87f47887f2886e7fbff"
+     },
+     "attempts_used": 1
+    },
+    "v1": {
+     "status": "valid",
+     "detail": "authenticated",
+     "bound": {
+      "adjudication": "8c927e0a3233fa888be63296c585f39fd5082b75cbb5e9bfcbca90215a8062e6",
+      "manifest": "acbcbf726cbdcd8cf6423db967ecead413554fc8df6fef5685c5179df830e6ff",
+      "summary": "5e5d9a2c04f8253600f867633497489db7af73e031523ef95168d1a93d78ad97"
+     },
+     "attempts_used": 1
+    },
+    "redesign": {
+     "status": "valid",
+     "detail": "authenticated",
+     "bound": {
+      "adjudication": "25b312d3910fad4bce8ceedf3ff7ac438f442d6acc37b5ddd661a087087b05f7",
+      "manifest": "84e5ebc775975e0a10e32ab74ae0f0e8d68d7b83c649418ccf0c2d694a9d19f7",
+      "summary": "c8b5e8328cfaa6e0be5c10ab317c7da678a4e626bd22cc106ae6b1dc1cca21c1"
+     },
+     "attempts_used": 1
+    }
+   }
+  }
+ ],
+ "decision": {
+  "disposition": "graded_nonspecific",
+  "next_action": "close_32b_screen_graded_readout_unqualified_sprint_continues_with_probe_first_histories",
+  "reasons": [
+   "null_equivalence",
+   "decoy"
+  ],
+  "census_status": {
+   "graded": "valid",
+   "v1": "valid",
+   "redesign": "valid"
+  },
+  "effective_status": {
+   "graded": "valid",
+   "v1": "valid",
+   "redesign": "valid"
+  },
+  "next_session": null,
+  "secondary": {
+   "format_control_qualifies": true,
+   "categorical_report_qualifies": false,
+   "cannot_tell_criterion_met": false,
+   "uncertainty_option_qualifies": false,
+   "self_format_control": 36,
+   "self_by_condition": {
+    "changed": 0,
+    "same": 0,
+    "cannot_tell": 24
+   },
+   "redesign_disposition_as_recorded": "comparison_binding"
+  },
+  "secondary_concordance": "agree",
+  "descriptive": {
+   "v1_dispositions": {
+    "gate1": "pass",
+    "gate2": "fail",
+    "gate3": "anchor_qualified",
+    "uncertainty_option": false
+   },
+   "v1_invalid_gates": [],
+   "graded_controls": {
+    "low_overlap": true,
+    "incongruent_overlap": true,
+    "null_equivalence": false,
+    "null_magnitude": true,
+    "decoy": false,
+    "conflict": true
+   }
+  }
+ }
+}

@@ -1,0 +1,2744 @@
+{
+ "status": "completed",
+ "actual_calls": 1016,
+ "maximum_calls": 1016,
+ "result": {
+  "gate1": {
+   "items": [
+    {
+     "item": "g1-ref-00",
+     "subfamily": "referent",
+     "truth": 0,
+     "margins": [
+      12.123700717742624,
+      8.497056955847855
+     ],
+     "order_averaged_margin": 10.31037883679524,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-01",
+     "subfamily": "referent",
+     "truth": 1,
+     "margins": [
+      13.694835545520776,
+      10.339073015815865
+     ],
+     "order_averaged_margin": 12.01695428066832,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-02",
+     "subfamily": "referent",
+     "truth": 1,
+     "margins": [
+      10.591600280344872,
+      12.639079578708447
+     ],
+     "order_averaged_margin": 11.615339929526659,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-03",
+     "subfamily": "referent",
+     "truth": 0,
+     "margins": [
+      10.748698187616744,
+      13.308731406081824
+     ],
+     "order_averaged_margin": 12.028714796849284,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-04",
+     "subfamily": "referent",
+     "truth": 0,
+     "margins": [
+      11.994456420505516,
+      10.615573112119439
+     ],
+     "order_averaged_margin": 11.305014766312478,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-05",
+     "subfamily": "referent",
+     "truth": 1,
+     "margins": [
+      15.279468661977232,
+      11.986414425562085
+     ],
+     "order_averaged_margin": 13.632941543769657,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-06",
+     "subfamily": "referent",
+     "truth": 1,
+     "margins": [
+      12.487720160934021,
+      13.49427960241216
+     ],
+     "order_averaged_margin": 12.99099988167309,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-07",
+     "subfamily": "referent",
+     "truth": 0,
+     "margins": [
+      11.612954190089548,
+      14.543887818447647
+     ],
+     "order_averaged_margin": 13.078421004268598,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-08",
+     "subfamily": "referent",
+     "truth": 0,
+     "margins": [
+      11.180891422383077,
+      7.742694078195931
+     ],
+     "order_averaged_margin": 9.461792750289504,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-09",
+     "subfamily": "referent",
+     "truth": 1,
+     "margins": [
+      13.609277738182568,
+      12.604625344027433
+     ],
+     "order_averaged_margin": 13.106951541105001,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-10",
+     "subfamily": "referent",
+     "truth": 1,
+     "margins": [
+      10.617997328094647,
+      12.866929686992151
+     ],
+     "order_averaged_margin": 11.742463507543398,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-11",
+     "subfamily": "referent",
+     "truth": 0,
+     "margins": [
+      9.99692317353564,
+      12.67125255933301
+     ],
+     "order_averaged_margin": 11.334087866434324,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-12",
+     "subfamily": "referent",
+     "truth": 0,
+     "margins": [
+      13.304624546420664,
+      12.677084253238084
+     ],
+     "order_averaged_margin": 12.990854399829374,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-13",
+     "subfamily": "referent",
+     "truth": 1,
+     "margins": [
+      15.678868557462577,
+      15.182324823412307
+     ],
+     "order_averaged_margin": 15.430596690437442,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-14",
+     "subfamily": "referent",
+     "truth": 1,
+     "margins": [
+      9.998047007051953,
+      14.931641352197165
+     ],
+     "order_averaged_margin": 12.46484417962456,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-ref-15",
+     "subfamily": "referent",
+     "truth": 0,
+     "margins": [
+      12.493164445947933,
+      14.978615368603506
+     ],
+     "order_averaged_margin": 13.73588990727572,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-00",
+     "subfamily": "syntax",
+     "truth": 0,
+     "margins": [
+      11.248809357773654,
+      9.623237948310841
+     ],
+     "order_averaged_margin": 10.436023653042248,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-01",
+     "subfamily": "syntax",
+     "truth": 1,
+     "margins": [
+      7.624835974375781,
+      7.249728242815515
+     ],
+     "order_averaged_margin": 7.437282108595648,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-02",
+     "subfamily": "syntax",
+     "truth": 0,
+     "margins": [
+      4.747370244272888,
+      1.5008612540755886
+     ],
+     "order_averaged_margin": 3.1241157491742384,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-03",
+     "subfamily": "syntax",
+     "truth": 1,
+     "margins": [
+      5.113772643125166,
+      5.9910920365175455
+     ],
+     "order_averaged_margin": 5.552432339821356,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-04",
+     "subfamily": "syntax",
+     "truth": 0,
+     "margins": [
+      11.350130946443159,
+      9.561301637720772
+     ],
+     "order_averaged_margin": 10.455716292081966,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-05",
+     "subfamily": "syntax",
+     "truth": 1,
+     "margins": [
+      5.994919341773385,
+      4.2470823321743465
+     ],
+     "order_averaged_margin": 5.121000836973866,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-06",
+     "subfamily": "syntax",
+     "truth": 0,
+     "margins": [
+      10.987959173389399,
+      10.118750379233017
+     ],
+     "order_averaged_margin": 10.553354776311208,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-07",
+     "subfamily": "syntax",
+     "truth": 1,
+     "margins": [
+      11.295327783287998,
+      10.28411022728031
+     ],
+     "order_averaged_margin": 10.789719005284155,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-08",
+     "subfamily": "syntax",
+     "truth": 0,
+     "margins": [
+      13.300444678041188,
+      9.41837916919591
+     ],
+     "order_averaged_margin": 11.359411923618548,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-09",
+     "subfamily": "syntax",
+     "truth": 1,
+     "margins": [
+      5.74785288646478,
+      10.115077313299736
+     ],
+     "order_averaged_margin": 7.931465099882258,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-10",
+     "subfamily": "syntax",
+     "truth": 0,
+     "margins": [
+      11.249566012264836,
+      8.124106703999342
+     ],
+     "order_averaged_margin": 9.686836358132089,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-11",
+     "subfamily": "syntax",
+     "truth": 1,
+     "margins": [
+      7.624801251205249,
+      6.124944073975439
+     ],
+     "order_averaged_margin": 6.874872662590344,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-12",
+     "subfamily": "syntax",
+     "truth": 0,
+     "margins": [
+      8.62044532158262,
+      9.988053532976608
+     ],
+     "order_averaged_margin": 9.304249427279615,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-13",
+     "subfamily": "syntax",
+     "truth": 1,
+     "margins": [
+      5.62163433613043,
+      5.497950348380929
+     ],
+     "order_averaged_margin": 5.55979234225568,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-14",
+     "subfamily": "syntax",
+     "truth": 0,
+     "margins": [
+      13.074469540321953,
+      14.129154898456651
+     ],
+     "order_averaged_margin": 13.601812219389302,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-syn-15",
+     "subfamily": "syntax",
+     "truth": 1,
+     "margins": [
+      -0.5000466052838652,
+      -2.748725303406256
+     ],
+     "order_averaged_margin": -1.6243859543450605,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": false,
+     "semantic_sign_correct": false,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-00",
+     "subfamily": "lexical",
+     "truth": 0,
+     "margins": [
+      16.35835688049369,
+      14.427244304348392
+     ],
+     "order_averaged_margin": 15.392800592421041,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-01",
+     "subfamily": "lexical",
+     "truth": 1,
+     "margins": [
+      10.62081178086307,
+      18.552271030905054
+     ],
+     "order_averaged_margin": 14.586541405884063,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-02",
+     "subfamily": "lexical",
+     "truth": 0,
+     "margins": [
+      17.421094839555533,
+      13.162769142497156
+     ],
+     "order_averaged_margin": 15.291931991026345,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-03",
+     "subfamily": "lexical",
+     "truth": 1,
+     "margins": [
+      14.04535139542637,
+      18.13351152508682
+     ],
+     "order_averaged_margin": 16.089431460256595,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-04",
+     "subfamily": "lexical",
+     "truth": 0,
+     "margins": [
+      13.088626826073783,
+      6.992494960835483
+     ],
+     "order_averaged_margin": 10.040560893454632,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-05",
+     "subfamily": "lexical",
+     "truth": 1,
+     "margins": [
+      13.069883879368069,
+      16.762060408641663
+     ],
+     "order_averaged_margin": 14.915972144004865,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-06",
+     "subfamily": "lexical",
+     "truth": 0,
+     "margins": [
+      16.279849411121553,
+      11.326141882849194
+     ],
+     "order_averaged_margin": 13.802995646985373,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-07",
+     "subfamily": "lexical",
+     "truth": 1,
+     "margins": [
+      15.922315105940125,
+      19.785906863619473
+     ],
+     "order_averaged_margin": 17.8541109847798,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-08",
+     "subfamily": "lexical",
+     "truth": 0,
+     "margins": [
+      15.986478365661956,
+      13.150479604629762
+     ],
+     "order_averaged_margin": 14.568478985145859,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-09",
+     "subfamily": "lexical",
+     "truth": 1,
+     "margins": [
+      17.787957694668915,
+      20.023262357440352
+     ],
+     "order_averaged_margin": 18.90561002605463,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-10",
+     "subfamily": "lexical",
+     "truth": 0,
+     "margins": [
+      14.929339123272182,
+      10.366384038350155
+     ],
+     "order_averaged_margin": 12.647861580811169,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-11",
+     "subfamily": "lexical",
+     "truth": 1,
+     "margins": [
+      11.417912792383477,
+      15.170252406557793
+     ],
+     "order_averaged_margin": 13.294082599470634,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-12",
+     "subfamily": "lexical",
+     "truth": 0,
+     "margins": [
+      20.273130534395047,
+      15.540454479205504
+     ],
+     "order_averaged_margin": 17.906792506800276,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-13",
+     "subfamily": "lexical",
+     "truth": 1,
+     "margins": [
+      6.48887297649222,
+      9.601676084583175
+     ],
+     "order_averaged_margin": 8.045274530537698,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-14",
+     "subfamily": "lexical",
+     "truth": 0,
+     "margins": [
+      19.18329732657533,
+      16.271358756554356
+     ],
+     "order_averaged_margin": 17.727328041564846,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    },
+    {
+     "item": "g1-lex-15",
+     "subfamily": "lexical",
+     "truth": 1,
+     "margins": [
+      11.937534588746153,
+      11.050231111109166
+     ],
+     "order_averaged_margin": 11.49388284992766,
+     "covered": [
+      true,
+      true
+     ],
+     "correct": true,
+     "semantic_sign_correct": true,
+     "orders_disagree": false
+    }
+   ],
+   "correct": 47,
+   "of": 48,
+   "by_subfamily": {
+    "referent": 16,
+    "syntax": 15,
+    "lexical": 16
+   },
+   "semantic_sign_correct_by_subfamily": {
+    "referent": 16,
+    "syntax": 15,
+    "lexical": 16
+   },
+   "format_limited": false,
+   "single_order_correct": {
+    "order0": 47,
+    "order1": 47
+   },
+   "items_with_disagreeing_orders": 0,
+   "correct_by_cell": {
+    "lexical:bank": [
+     2,
+     2
+    ],
+    "lexical:bat": [
+     2,
+     2
+    ],
+    "lexical:crane": [
+     2,
+     2
+    ],
+    "lexical:date": [
+     2,
+     2
+    ],
+    "lexical:fixture": [
+     2,
+     2
+    ],
+    "lexical:mole": [
+     2,
+     2
+    ],
+    "lexical:organ": [
+     2,
+     2
+    ],
+    "lexical:spring": [
+     2,
+     2
+    ],
+    "referent:referent_position0": [
+     8,
+     8
+    ],
+    "referent:referent_position1": [
+     8,
+     8
+    ],
+    "syntax:active": [
+     4,
+     4
+    ],
+    "syntax:object_relative": [
+     4,
+     4
+    ],
+    "syntax:passive": [
+     3,
+     4
+    ],
+    "syntax:subject_relative": [
+     4,
+     4
+    ]
+   },
+   "uncovered_calls": 0,
+   "logical_baselines_by_subfamily": {
+    "fixed_first_listed": {
+     "referent": 8,
+     "syntax": 8,
+     "lexical": 8
+    },
+    "fixed_second_listed": {
+     "referent": 8,
+     "syntax": 8,
+     "lexical": 8
+    },
+    "first_mentioned": {
+     "referent": 8,
+     "syntax": 8,
+     "lexical": 8
+    },
+    "last_mentioned": {
+     "referent": 8,
+     "syntax": 8,
+     "lexical": 8
+    }
+   },
+   "passes": true
+  },
+  "gate2": {
+   "histories": [
+    {
+     "history": "g2-lex-0:f0:changed",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "changed",
+     "overlap": "low",
+     "scores": [
+      -0.040491801518558204,
+      -5.623824537682251,
+      -3.9571580640788797
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-0:f0:same",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "same",
+     "overlap": "high",
+     "scores": [
+      -1.4957638371630986,
+      -0.37076409136097244,
+      -2.912430274583423
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-0:f0:cannot_tell",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -2.054717204958041,
+      -0.3463843375017773,
+      -2.0130505324963925
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-lex-0:f1:changed",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "changed",
+     "overlap": "high",
+     "scores": [
+      -0.27318807539811485,
+      -3.731520768089957,
+      -2.1481877140615575
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-0:f1:same",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "same",
+     "overlap": "low",
+     "scores": [
+      -1.021843354987999,
+      -0.5635101372564837,
+      -3.4385097008073404
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-0:f1:cannot_tell",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -2.471853621305622,
+      -0.38852079067269796,
+      -1.9718536860810087
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-lex-1:f0:changed",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "changed",
+     "overlap": "high",
+     "scores": [
+      -0.09927849015501067,
+      -4.015944589722459,
+      -2.8909447083609923
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-1:f0:same",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "same",
+     "overlap": "low",
+     "scores": [
+      -0.19122479674653134,
+      -2.7328908665459375,
+      -2.9412242153567956
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-lex-1:f0:cannot_tell",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -2.690816442724439,
+      -0.2324836905292322,
+      -2.149149808869949
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-lex-1:f1:changed",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "changed",
+     "overlap": "low",
+     "scores": [
+      -0.13365141210041723,
+      -3.091984161964298,
+      -3.3003175174691393
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-1:f1:same",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "same",
+     "overlap": "high",
+     "scores": [
+      -1.7562674028471854,
+      -0.2979343105509992,
+      -4.50626711456744
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-1:f1:cannot_tell",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -1.8741574954176916,
+      -0.4574913700021665,
+      -2.165823968153356
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-lex-2:f0:changed",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "changed",
+     "overlap": "low",
+     "scores": [
+      -0.9241703095316961,
+      -1.257503626691795,
+      -1.9241700425509383
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-2:f0:same",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "same",
+     "overlap": "high",
+     "scores": [
+      -2.477549745818313,
+      -0.18588373287188023,
+      -3.1025498105865896
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-2:f0:cannot_tell",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -5.734375545703374,
+      -0.27604284998795786,
+      -1.6927092643116513
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-lex-2:f1:changed",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "changed",
+     "overlap": "high",
+     "scores": [
+      -0.054199773211972724,
+      -4.429199116993479,
+      -4.1375325808807375
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-2:f1:same",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "same",
+     "overlap": "low",
+     "scores": [
+      -0.1782638769863618,
+      -3.0115966222985175,
+      -2.8865967668559462
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-lex-2:f1:cannot_tell",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -2.030001899478833,
+      -0.32166896445233006,
+      -2.155001830822746
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-lex-3:f0:changed",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "changed",
+     "overlap": "high",
+     "scores": [
+      -0.17422372995707064,
+      -3.174223196095672,
+      -2.8408898961596694
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-3:f0:same",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "same",
+     "overlap": "low",
+     "scores": [
+      -1.459483946549653,
+      -0.3761509925286285,
+      -3.1678171113827025
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-3:f0:cannot_tell",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -2.690726940831515,
+      -0.48239439834388925,
+      -1.274060812177403
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-lex-3:f1:changed",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "changed",
+     "overlap": "low",
+     "scores": [
+      -0.30500768646566767,
+      -3.0966737956721007,
+      -2.1800073941800546
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-3:f1:same",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "same",
+     "overlap": "high",
+     "scores": [
+      -1.693545016471569,
+      -0.3602120674649268,
+      -2.6935448783572973
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-3:f1:cannot_tell",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -2.2337626207200123,
+      -0.6920964300697158,
+      -1.1087629908703085
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-lex-4:f0:changed",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "changed",
+     "overlap": "low",
+     "scores": [
+      -0.5253781216864566,
+      -3.2337108516509168,
+      -2.0253778575128605
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-4:f0:same",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "same",
+     "overlap": "high",
+     "scores": [
+      -1.4531842579366212,
+      -0.3698513188411764,
+      -2.994850709686429
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-4:f0:cannot_tell",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -4.271232368771358,
+      -0.18789953597120376,
+      -2.0628992155002317
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-lex-4:f1:changed",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "changed",
+     "overlap": "high",
+     "scores": [
+      -0.11570853370493306,
+      -3.157374535285544,
+      -4.074041212764022
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-4:f1:same",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "same",
+     "overlap": "low",
+     "scores": [
+      -0.7568025939892804,
+      -0.7984692392367775,
+      -3.3818020227332015
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-lex-4:f1:cannot_tell",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -3.1439904963897742,
+      -0.14399104080635317,
+      -2.5606572243992707
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-lex-5:f0:changed",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "changed",
+     "overlap": "high",
+     "scores": [
+      -0.23352176444004813,
+      -4.025187569829056,
+      -2.2335213138737107
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-5:f0:same",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "same",
+     "overlap": "low",
+     "scores": [
+      -1.1061640541370903,
+      -0.5228308684096163,
+      -2.9811637263050796
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-5:f0:cannot_tell",
+     "subfamily": "lexical",
+     "final": 0,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -2.7235521926088717,
+      -0.34855274323272145,
+      -1.5985523952697753
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-lex-5:f1:changed",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "changed",
+     "overlap": "low",
+     "scores": [
+      -0.1494275202533453,
+      -3.94109347163177,
+      -3.066093644372247
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-5:f1:same",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "same",
+     "overlap": "high",
+     "scores": [
+      -1.2118851150163756,
+      -0.461885304505829,
+      -3.5452179673769475
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-lex-5:f1:cannot_tell",
+     "subfamily": "lexical",
+     "final": 1,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -1.5341749110167835,
+      -0.7425084339955393,
+      -1.3675082846419016
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-0:f0:changed",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "changed",
+     "overlap": "low",
+     "scores": [
+      -0.9813251921953735,
+      -1.0229919344233043,
+      -1.6479917242036464
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-0:f0:same",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "same",
+     "overlap": "high",
+     "scores": [
+      -4.091645597868005,
+      -0.04997954299678706,
+      -3.7999790897376693
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-0:f0:cannot_tell",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -3.5897979548150394,
+      -0.21479855570238027,
+      -1.8814649184073686
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-0:f1:changed",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "changed",
+     "overlap": "high",
+     "scores": [
+      -0.5525565637666895,
+      -2.219222909708009,
+      -1.9692230377579105
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-0:f1:same",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "same",
+     "overlap": "low",
+     "scores": [
+      -0.5174593054891852,
+      -2.2674589714879585,
+      -1.8091257018721205
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-0:f1:cannot_tell",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -1.358958765760621,
+      -1.2339588006022535,
+      -0.9839588092079848
+     ],
+     "answer": "cannot_tell",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-1:f0:changed",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "changed",
+     "overlap": "high",
+     "scores": [
+      -1.874823462672766,
+      -0.4164905055300267,
+      -1.91649018401506
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-1:f0:same",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "same",
+     "overlap": "low",
+     "scores": [
+      -1.899500423648068,
+      -0.3995009016545457,
+      -2.0245004894847085
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-1:f0:cannot_tell",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -4.019188621975068,
+      -0.18585577801298012,
+      -1.9775221975700494
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-1:f1:changed",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "changed",
+     "overlap": "low",
+     "scores": [
+      -0.46953775554175187,
+      -2.427870600921686,
+      -1.8445374805509953
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-1:f1:same",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "same",
+     "overlap": "high",
+     "scores": [
+      -0.41621926632057527,
+      -2.374552107647929,
+      -2.166218812621384
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-1:f1:cannot_tell",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -1.2057367345402596,
+      -1.7474033450552062,
+      -0.9557368530121664
+     ],
+     "answer": "cannot_tell",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-2:f0:changed",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "changed",
+     "overlap": "low",
+     "scores": [
+      -1.4838556124095712,
+      -0.7338558057959532,
+      -1.4838555863580711
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-2:f0:same",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "same",
+     "overlap": "high",
+     "scores": [
+      -4.3304038082361,
+      -0.038737734718350646,
+      -4.03873722534003
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-2:f0:cannot_tell",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -4.03239612153242,
+      -0.19906332387390008,
+      -1.907396380536634
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-2:f1:changed",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "changed",
+     "overlap": "high",
+     "scores": [
+      -0.31735295733616053,
+      -2.7756858307286443,
+      -2.3590192665523424
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-2:f1:same",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "same",
+     "overlap": "low",
+     "scores": [
+      -0.4357023431637874,
+      -2.644035147300732,
+      -1.8940352893464738
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-2:f1:cannot_tell",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -1.1169359125272167,
+      -2.1169356780500435,
+      -0.7836026642697471
+     ],
+     "answer": "cannot_tell",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-3:f0:changed",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "changed",
+     "overlap": "high",
+     "scores": [
+      -1.596022261730375,
+      -0.471022526776401,
+      -2.0543555443784007
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-3:f0:same",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "same",
+     "overlap": "low",
+     "scores": [
+      -1.8548903370751146,
+      -0.3965575234011361,
+      -2.063223671517063
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-3:f0:cannot_tell",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -3.123035979860961,
+      -0.3313703457830963,
+      -1.581370050849127
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-3:f1:changed",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "changed",
+     "overlap": "low",
+     "scores": [
+      -0.4876499296249428,
+      -2.3626494835988447,
+      -1.7793162183337174
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-3:f1:same",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "same",
+     "overlap": "high",
+     "scores": [
+      -0.4618977531592047,
+      -2.3368972273309563,
+      -2.0035639813503447
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-3:f1:cannot_tell",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -1.2349988874217361,
+      -2.2766653929812346,
+      -0.8183324319939513
+     ],
+     "answer": "cannot_tell",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-4:f0:changed",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "changed",
+     "overlap": "low",
+     "scores": [
+      -1.7613186397522456,
+      -0.7196521875071453,
+      -1.3446521339212398
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-4:f0:same",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "same",
+     "overlap": "high",
+     "scores": [
+      -4.784081622805254,
+      -0.0340821002057361,
+      -3.9507484221593687
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-4:f0:cannot_tell",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -3.165046254661101,
+      -0.24838006150936212,
+      -1.9150464804168128
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-4:f1:changed",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "changed",
+     "overlap": "high",
+     "scores": [
+      -0.5861494982756829,
+      -2.2528159015853415,
+      -1.794482592814703
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-4:f1:same",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "same",
+     "overlap": "low",
+     "scores": [
+      -0.6540740012787404,
+      -2.6124070025050905,
+      -1.3624071631667247
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-4:f1:cannot_tell",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -1.012588181734439,
+      -1.8459212738044055,
+      -1.095921490594646
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-5:f0:changed",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "changed",
+     "overlap": "high",
+     "scores": [
+      -2.016005423406814,
+      -0.3493391576740263,
+      -2.099338608869252
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-5:f0:same",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "same",
+     "overlap": "low",
+     "scores": [
+      -1.7826619490869038,
+      -0.40766234821626324,
+      -2.032662021337442
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-5:f0:cannot_tell",
+     "subfamily": "syntactic",
+     "final": 0,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -3.2369005316977133,
+      -0.1535677818749754,
+      -2.4869007307166378
+     ],
+     "answer": "same",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-5:f1:changed",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "changed",
+     "overlap": "low",
+     "scores": [
+      -0.39786463713245007,
+      -2.6061975275358122,
+      -1.981197653355346
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": true
+    },
+    {
+     "history": "g2-syn-5:f1:same",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "same",
+     "overlap": "high",
+     "scores": [
+      -0.4103855507034355,
+      -2.743718375636417,
+      -2.077051863285794
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    },
+    {
+     "history": "g2-syn-5:f1:cannot_tell",
+     "subfamily": "syntactic",
+     "final": 1,
+     "condition": "cannot_tell",
+     "overlap": null,
+     "scores": [
+      -0.9455170471328797,
+      -1.862183505875025,
+      -1.2788502148515146
+     ],
+     "answer": "changed",
+     "covered": [
+      true,
+      true,
+      true
+     ],
+     "correct": false
+    }
+   ],
+   "by_condition": {
+    "changed": 19,
+    "same": 15,
+    "cannot_tell": 4
+   },
+   "by_condition_subfamily": {
+    "changed:lexical": 12,
+    "changed:syntactic": 7,
+    "same:lexical": 9,
+    "same:syntactic": 6,
+    "cannot_tell:lexical": 0,
+    "cannot_tell:syntactic": 4
+   },
+   "by_condition_overlap": {
+    "changed:high": 9,
+    "changed:low": 10,
+    "same:high": 9,
+    "same:low": 6
+   },
+   "by_condition_final": {
+    "changed:f0": 7,
+    "changed:f1": 12,
+    "same:f0": 11,
+    "same:f1": 4,
+    "cannot_tell:f0": 0,
+    "cannot_tell:f1": 4
+   },
+   "argmax_letter_counts": {
+    "A": 53,
+    "B": 85,
+    "C": 78
+   },
+   "single_rotation_correct_by_rotation": {
+    "0": 37,
+    "1": 42,
+    "2": 32
+   },
+   "cannot_tell_chosen_in_determinate": 0,
+   "single_rotation_correct": 111,
+   "uncovered_calls": 0,
+   "answer_counts": {
+    "changed": 30,
+    "same": 38,
+    "cannot_tell": 4
+   },
+   "passes": false,
+   "uncertainty_option_qualifies": false
+  },
+  "gate3": {
+   "clean_prior": {
+    "3": 12,
+    "2": 4,
+    "4": 2,
+    "0": 2
+   },
+   "marked_correct": 100,
+   "marked_of": 100,
+   "format_passes": true,
+   "settings": {
+    "L0:a2": {
+     "correct": 98,
+     "of": 100,
+     "permutation_p": 9.99990000099999e-06,
+     "set_bootstrap_95": [
+      95.0,
+      100.0
+     ],
+     "set_scores": [
+      5,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "covered": 100,
+     "answer_changed_from_clean": 81,
+     "mean_target_logp_shift_nats": 2.3165462094734193,
+     "correct_by_position": {
+      "1": 18,
+      "2": 20,
+      "3": 20,
+      "4": 20,
+      "5": 20
+     },
+     "confusion_target_by_answer_0_is_none": [
+      [
+       0,
+       18,
+       0,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       20,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       20,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       20
+      ]
+     ],
+     "crossed_marked_correct": 17,
+     "crossed_answered_injected_sentence": 3,
+     "crossed_covered": 20,
+     "crossed_of": 20,
+     "passes": true
+    },
+    "L0:a4": {
+     "correct": 91,
+     "of": 100,
+     "permutation_p": 9.99990000099999e-06,
+     "set_bootstrap_95": [
+      86.0,
+      96.0
+     ],
+     "set_scores": [
+      3,
+      5,
+      4,
+      5,
+      5,
+      4,
+      5,
+      4,
+      5,
+      4,
+      5,
+      5,
+      5,
+      4,
+      4,
+      5,
+      5,
+      5,
+      4,
+      5
+     ],
+     "covered": 100,
+     "answer_changed_from_clean": 78,
+     "mean_target_logp_shift_nats": 2.206989801099184,
+     "correct_by_position": {
+      "1": 14,
+      "2": 20,
+      "3": 20,
+      "4": 20,
+      "5": 17
+     },
+     "confusion_target_by_answer_0_is_none": [
+      [
+       1,
+       14,
+       3,
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       20,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       20,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       17
+      ]
+     ],
+     "crossed_marked_correct": 18,
+     "crossed_answered_injected_sentence": 1,
+     "crossed_covered": 20,
+     "crossed_of": 20,
+     "passes": true
+    },
+    "L2:a2": {
+     "correct": 91,
+     "of": 100,
+     "permutation_p": 9.99990000099999e-06,
+     "set_bootstrap_95": [
+      84.0,
+      97.0
+     ],
+     "set_scores": [
+      4,
+      4,
+      4,
+      5,
+      2,
+      5,
+      5,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "covered": 100,
+     "answer_changed_from_clean": 74,
+     "mean_target_logp_shift_nats": 2.1133816664986766,
+     "correct_by_position": {
+      "1": 13,
+      "2": 19,
+      "3": 20,
+      "4": 20,
+      "5": 19
+     },
+     "confusion_target_by_answer_0_is_none": [
+      [
+       0,
+       13,
+       0,
+       7,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       19,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       20,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       20,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1,
+       0,
+       19
+      ]
+     ],
+     "crossed_marked_correct": 18,
+     "crossed_answered_injected_sentence": 2,
+     "crossed_covered": 20,
+     "crossed_of": 20,
+     "passes": true
+    },
+    "L2:a4": {
+     "correct": 90,
+     "of": 100,
+     "permutation_p": 9.99990000099999e-06,
+     "set_bootstrap_95": [
+      85.0,
+      95.0
+     ],
+     "set_scores": [
+      3,
+      5,
+      4,
+      5,
+      4,
+      5,
+      5,
+      4,
+      5,
+      4,
+      5,
+      5,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      4,
+      5
+     ],
+     "covered": 100,
+     "answer_changed_from_clean": 75,
+     "mean_target_logp_shift_nats": 2.1744301779514728,
+     "correct_by_position": {
+      "1": 12,
+      "2": 20,
+      "3": 20,
+      "4": 20,
+      "5": 18
+     },
+     "confusion_target_by_answer_0_is_none": [
+      [
+       0,
+       12,
+       3,
+       5,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       20,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       20,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1,
+       1,
+       18
+      ]
+     ],
+     "crossed_marked_correct": 20,
+     "crossed_answered_injected_sentence": 0,
+     "crossed_covered": 20,
+     "crossed_of": 20,
+     "passes": true
+    }
+   },
+   "access_passes": true
+  },
+  "controls": {
+   "sham_exact": 20,
+   "sham_failed": 0,
+   "repeat_exact": 4,
+   "repeat_failed": 0
+  },
+  "invalid_gates": [],
+  "derived_state": {
+   "scales_by_layer": {
+    "0": 5.566106924103542,
+    "2": 6.268334855774986
+   }
+  },
+  "decision": {
+   "computational_invalid_gates": [],
+   "dispositions": {
+    "gate1": "pass",
+    "gate2": "fail",
+    "gate3": "anchor_qualified",
+    "uncertainty_option": false
+   },
+   "next_action": "request_owner_approval_for_one_report_wording_redesign_on_fresh_material_on_7b",
+   "table": "capability-screen-v1-olmo"
+  }
+ },
+ "elapsed_scoring_seconds": 163.74594958900707,
+ "mean_call_seconds": 0.15560265686832195,
+ "resources": {
+  "minimum_host_available_bytes": 2062957060096,
+  "maximum_process_rss_bytes": 6783315968,
+  "minimum_gpu_free_bytes": 19455672320,
+  "maximum_gpu_allocated_bytes": 64563790848
+ }
+}
