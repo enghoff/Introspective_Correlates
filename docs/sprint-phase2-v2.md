@@ -1,6 +1,6 @@
 # Sprint Phase 2 addendum v2: exploration enlarged by the unused eligible pool words
 
-4 December 2026. **Status: draft, revision 2** (after Codex round 1; [review record](reviews/sprint-phase2-v2.md)). No history has been run on any Phase 2 material. This addendum amends the [Phase 2 addendum v1](sprint-phase2-v1.md), frozen at revision 4 (09674e2), after [attempt 1](results/sprint-phase2-v1/README.md) stopped at the eligibility screen. Everything in v1 revision 4 holds unless this document changes it.
+4 December 2026. **Status: frozen at revision 2 (4 December 2026)**, after three Codex rounds ([review record](reviews/sprint-phase2-v2.md)). Code and checks are those of 22a5454. The freeze is the commit that records this status; the session runs at it, and the adjudicator is given it with `--frozen`. No history has been run on any Phase 2 material. This addendum amends the [Phase 2 addendum v1](sprint-phase2-v1.md), frozen at revision 4 (09674e2), after [attempt 1](results/sprint-phase2-v1/README.md) stopped at the eligibility screen. Everything in v1 revision 4 holds unless this document changes it.
 
 ## Why
 
@@ -81,7 +81,14 @@ That is about 35–40 minutes, about $1.50 at $2.19 per hour, with a 3-hour fuse
 
 ## Review
 
-A focused Codex review of this amendment and its code comes before freeze. The questions for it:
+Codex reviewed v2 in three rounds:
+- round 1: sound in principle, with two repairs. The roles lock across fault retries (high) and a detailed comparison report (low) went into revision 2;
+- round 2: one low fixture repair, made in the tests only;
+- round 3: "ready to freeze".
+
+Codex inspected the source in every round. Its sandbox could not run Python; the investigator ran the checks.
+
+The questions for round 1 were: The questions for it:
 - is moving the reserve into exploration sound, and does anything let validation outcomes or validation-family information beyond the clean screen reach selection;
 - is the code change exactly the stated allocation;
 - is the repeatability comparison fit for purpose.
@@ -90,3 +97,4 @@ A focused Codex review of this amendment and its code comes before freeze. The q
 
 - 1 (4 December 2026): draft.
 - 2 (4 December 2026): after Codex round 1: roles lock across fault retries (`roles_changed_on_retry`); the comparison reports each changed reading and unresolved kind (104 checks).
+- Frozen (4 December 2026) at revision 2 after Codex round 3, with code and checks as of 22a5454.

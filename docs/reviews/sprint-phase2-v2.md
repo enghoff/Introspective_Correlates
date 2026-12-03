@@ -126,5 +126,30 @@ ready to freeze after repairs
 
    No production code changed. There are still 104 checks, all passing.
 
-Round 3, a narrow check of this fixture, follows.
+## Round 3 (21:03-21:04Z on 3 December 2026; 4 December local time): narrow check of the fixture repair
 
+`codex exec` on 22a5454, exit code 0. Verdict: ready to freeze.
+
+### Prompt
+
+````text
+You are an independent reviewer for a research repository at d:/introspective-correlates (read AGENTS.md first). Do not modify any tracked file; write nothing except your answer.
+
+Round 3: a narrow check, before freeze, of the single repair to your round 2 finding on the sprint Phase 2 addendum v2 (the roles-lock migration fixture used an impossible prior allocation). Your round 2 output and the investigator's answer are in docs/reviews/sprint-phase2-v2.md. Revision 2 was 6d282bd; the repair is commit 22a5454 (tests only). `git diff 6d282bd 22a5454` shows the whole change.
+
+Question: is the round 2 finding repaired, and does the change introduce any defect? Keep to this change. End with one line: "ready to freeze", "ready to freeze after repairs", or "not ready".
+````
+
+### Output, verbatim
+
+````text
+The round 2 finding is repaired at **22a5454**. The fixture now locks a valid, disjoint prior allocation, makes an earlier validation word ineligible, and explicitly checks that the previously explored pool word moves into validation. It verifies both the screen-only stop when applying the lock and invalidation when ignoring it.
+
+I found no defect introduced by this change. Verification was by source inspection; the pinned Python interpreter could not start because its base executable was unavailable. I wrote no files.
+
+ready to freeze
+````
+
+## Disposition
+
+Addendum v2 is frozen at revision 2 (4 December 2026), with code and checks as of 22a5454. Codex inspected the source in all three rounds and could not run Python. The 104 Phase 2 checks and 27 harness checks were run by the investigator only, a recorded limitation. Every limitation carried by v1 still applies. In addition, two of the five expected exploration families come from the pool, which was written by the same investigator on the same day as the validation words.

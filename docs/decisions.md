@@ -269,3 +269,10 @@ Choice: (a), as addendum v2, which keeps everything else in v1 revision 4. Every
 The v2 session reruns the whole screen, so the allocation is recomputed mechanically, and it reports row by row whether the rerun repeats attempt 1. If the rerun's eligibility differs, the rerun's decisions govern, and the difference is reported as a repeatability result. Any later selection needs newly authored fresh words, because the reserve is used up.
 
 If v2's exploration gate fails, the ambiguous-prefix selection route has failed on its own terms. That counts as its first unsuccessful redesign, and the reassessment it triggers considers a genuinely different route. Option (c) is not taken now, because the route's question has not yet been tested. v2 gets a focused Codex review before freeze.
+
+2026-12-04 investigator: sprint Phase 2 addendum v2 frozen at revision 2 ([addendum](sprint-phase2-v2.md), [review](reviews/sprint-phase2-v2.md)). Codex reviewed it in three rounds:
+- round 1: sound in principle; it asked for a roles lock across fault retries (high) and a detailed comparison report (low);
+- round 2: one low fixture repair;
+- round 3: "ready to freeze".
+
+Code and checks are as of 22a5454, with 104 Phase 2 and 27 harness checks, run by the investigator only. The material is unchanged. The freeze is the commit that adds this entry. The session (attempt 2) runs at it on one A100 80 GB, within the sprint's approved budget, through the orchestrator. Its disposition is decided by the off-pod adjudication with `--frozen` set to this commit. The screen rerun is compared with attempt 1's using `compare_screens.py`.
