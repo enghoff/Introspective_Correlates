@@ -331,9 +331,10 @@ def write_sums(out):
     (out / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def write_session(sdir, material_path, commit, lock=None):
+def write_session(sdir, material_path, commit, lock=None, ineligible=()):
     """The scientific outputs of a complete, consistent synthetic session, as phase2.py writes them to
-    <attempt>/session, applying the roles lock `lock` (None: no lock) as phase2.py does."""
+    <attempt>/session, applying the roles lock `lock` (None: no lock) as phase2.py does; words in `ineligible` read
+    a sense at every boundary (a screen that differs from an earlier attempt's)."""
     sys.path.insert(0, str(ROOT / "pilot/screen_olmo"))
     from olmo_profile import SPEC_32B
     from harness import digest
@@ -342,7 +343,7 @@ def write_session(sdir, material_path, commit, lock=None):
     sdir.mkdir(parents=True, exist_ok=True)
     m = json.loads(Path(material_path).read_text(encoding="utf-8"))
     screen = []
-    eligible = {f["word"] for f in m["exploration"][:5]} | set(m["validation_order"][:7])
+    eligible = ({f["word"] for f in m["exploration"][:5]} | set(m["validation_order"][:7])) - set(ineligible)
     for g in ("exploration", "validation_pool"):
         for f in m[g]:
             variants = AMB if f["word"] in eligible else {v: ((3, 3), ((2, 2), (-2, -2))) for v in "ABC"}
@@ -377,9 +378,9 @@ def write_session(sdir, material_path, commit, lock=None):
             (sdir / name).write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
 
 
-def synthetic_attempt(root, material_path, commit, lock=None):
+def synthetic_attempt(root, material_path, commit, lock=None, ineligible=()):
     """A complete attempt directory as run_phase2.sh leaves it: provenance, step records, session/ and SHA256SUMS."""
-    write_session(root / "session", material_path, commit, lock)
+    write_session(root / "session", material_path, commit, lock, ineligible)
     (root / "commit.txt").write_text(commit + "\n", encoding="utf-8")
     (root / "gpu.csv").write_text("name, driver_version, memory.total\nsynthetic, 0, 0 MiB\n", encoding="utf-8")
     (root / "pip-freeze.txt").write_text("synthetic==0\n", encoding="utf-8")
@@ -626,37 +627,36 @@ def check_adjudicate(clone, commit, base):
     # roles lock on a fault retry (v2, review round 1, finding 1)
     import phase2
     check("no_roles_lock_at_the_frozen_commit_under_check", phase2.load_roles_lock(clone / "pilot/sprint/phase2/roles-lock.json") is None)
+    # The earlier attempt's valid allocation is locked. In the retry's screen the first validation word turns
+    # ineligible, so the pool word explored before the fault would move into validation (v2, review round 2).
     pool_explored = next(w for w, g in decided["exploration_groups"].items() if g == "validation_pool")
-    kept = {"from_attempt": "synthetic", "exploration": decided["exploration"], "validation": decided["validation"]}
-    moved_validation = dict(decided["validation"])
-    moved_validation.pop(next(iter(moved_validation)))
-    moved_validation[pool_explored] = decided["exploration"][pool_explored]
-    moved = {**kept, "validation": moved_validation}
-    g = ["git", "-c", "user.name=phase2-check", "-c", "user.email=phase2-check@invalid"]
+    dropped = next(iter(decided["validation"]))
+    lock = {"from_attempt": "synthetic", "exploration": decided["exploration"], "validation": decided["validation"]}
     lock_path = clone / "pilot/sprint/phase2/roles-lock.json"
-    locked = {}
-    for name, lock in (("kept", kept), ("moved", moved)):
-        lock_path.write_text(json.dumps(lock, indent=1) + "\n", encoding="utf-8", newline="\n")
-        subprocess.run(g + ["add", "-A"], cwd=clone, check=True, capture_output=True)
-        subprocess.run(g + ["commit", "-q", "-m", f"roles lock ({name})"], cwd=clone, check=True, capture_output=True)
-        locked[name] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=clone, text=True).strip()
-    check("roles_lock_is_read_from_the_repository", phase2.load_roles_lock(lock_path) == moved)
+    lock_path.write_text(json.dumps(lock, indent=1) + "\n", encoding="utf-8", newline="\n")
+    g = ["git", "-c", "user.name=phase2-check", "-c", "user.email=phase2-check@invalid"]
+    subprocess.run(g + ["add", "-A"], cwd=clone, check=True, capture_output=True)
+    subprocess.run(g + ["commit", "-q", "-m", "roles lock after a faulted attempt"], cwd=clone, check=True, capture_output=True)
+    locked = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=clone, text=True).strip()
+    check("roles_lock_is_read_from_the_repository", phase2.load_roles_lock(lock_path) == lock)
 
-    def locked_attempt(name, lock, commit_):
+    def locked_attempt(name, lock_, ineligible=()):
         out_ = base / name
         out_.mkdir()
-        synthetic_attempt(out_, mpath, commit_, lock)
+        synthetic_attempt(out_, mpath, locked, lock_, ineligible)
         return out_
-    rc, res = run(locked_attempt("lock_kept", kept, locked["kept"]), frozen=locked["kept"])
+    rc, res = run(locked_attempt("lock_kept", lock), frozen=locked)
     check("retry_with_the_locked_roles_proceeds",
-          rc == 0 and res["disposition"] == "validation_passed" and res["roles_lock"] == kept)
-    out = locked_attempt("lock_moved", moved, locked["moved"])
-    rc, res = run(out, frozen=locked["moved"])
-    check("retry_whose_roles_would_change_stops_after_the_screen",
-          rc == 0 and res["disposition"] == "roles_changed_on_retry" and res["decision_checks"]["roles"]
+          rc == 0 and res["disposition"] == "validation_passed" and res["roles_lock"] == lock)
+    out = locked_attempt("lock_migrating", lock, ineligible={dropped})
+    retry = json.loads((out / "session/screen-decision.json").read_text(encoding="utf-8"))
+    rc, res = run(out, frozen=locked)
+    check("retry_whose_explored_pool_word_would_enter_validation_stops_after_the_screen",
+          pool_explored in retry["validation"] and pool_explored not in retry["exploration"] and dropped not in retry["validation"]
+          and rc == 0 and res["disposition"] == "roles_changed_on_retry" and res["decision_checks"]["roles"]
           and not (out / "session/explore.jsonl").exists())
-    rc, res = run(locked_attempt("lock_ignored", None, locked["moved"]), frozen=locked["moved"])
-    check("adjudicate_rejects_a_session_that_ignored_the_roles_lock",
+    rc, res = run(locked_attempt("lock_ignored", None, ineligible={dropped}), frozen=locked)
+    check("adjudicate_rejects_a_retry_that_ignored_the_roles_lock",
           rc == 1 and problem(res, "roles lock differs") and res["disposition"] == "invalid")
     subprocess.run(["git", "checkout", "-q", commit], cwd=clone, check=True, capture_output=True)
 

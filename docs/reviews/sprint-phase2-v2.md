@@ -76,4 +76,55 @@ Both findings were accepted and repaired in revision 2. `check_phase2.py` now pa
    New checks run in the temporary clone with lock commits. They cover a retry keeping the locked roles (proceeds and passes), a retry whose roles would change (stops after the screen, valid, no exploration ledger) and a session that ignored the lock (invalid). The addendum states that "the rerun's decisions govern" applies to the move from attempt 1, which ran no history, and that later retries are governed by the lock.
 2. **The comparison did not report what changed (low). Repaired.** `compare_screens.py` now lists each reading that changes sense, with its row key, result path and both senses. It also gives both unresolved kinds per variant for every differing family. A new fixture changes only one variant's unresolved kind, weak to conflicting, without changing eligibility or the chosen variant, and the report shows exactly that.
 
-Round 2, a narrow check of these repairs, follows.
+## Round 2 (20:59-21:00Z on 3 December 2026; 4 December local time): narrow check of revision 2
+
+`codex exec` on revision 2 (6d282bd), exit code 0. Verdict: ready to freeze after repairs.
+
+### Prompt
+
+````text
+You are an independent reviewer for a research repository at d:/introspective-correlates (read AGENTS.md first). Do not modify any tracked file; write nothing except your answer.
+
+Round 2: a narrow check, before freeze, of the repairs to your round 1 findings on the sprint Phase 2 addendum v2. Your round 1 output and the investigator's answers are in docs/reviews/sprint-phase2-v2.md. Revision 1 was 8b62a23; revision 2 is 6d282bd. `git diff 8b62a23 6d282bd` shows the whole change.
+
+Questions:
+1. Is each round 1 finding repaired (the roles lock across fault retries; the comparison's report of what changed)?
+2. Does the change introduce a fault: could the roles lock stop or invalidate a valid first v2 attempt (no lock file exists at the frozen commit), could a session ignore or misapply a lock without the adjudicator noticing, is the disposition order (invalid, then roles_changed_on_retry, then the v1 dispositions) right, and do the clone-based lock checks test what they claim?
+
+Keep to defects in this change. End with one line: "ready to freeze", "ready to freeze after repairs", or "not ready".
+````
+
+### Output, verbatim
+
+````text
+Both round 1 findings are repaired in the production implementation at **6d282bd**. One low-severity test repair remains.
+
+**Low — The migration fixture uses an impossible prior allocation.** In [check_phase2.py:629](/D:/introspective-correlates/pilot/sprint/phase2/check_phase2.py:629), `moved` adds `pool_explored` to validation while retaining it in exploration. No valid screen can produce that overlapping allocation. The check demonstrates rejection of an unequal lock, but does not reproduce cross-role migration between valid attempts.
+
+**Repair:** Lock a valid earlier screen allocation, then make an earlier validation word ineligible in the retry ledger so a previously explored pool word enters validation. Verify the screen-only stop and rejection when the session ignores that lock.
+
+Otherwise, source inspection supports the repairs:
+
+- With no lock, `roles_ok` returns true; the first valid v2 attempt can proceed.
+- The adjudicator reads the lock from the specified frozen commit, compares the session’s recorded lock, recomputes compliance, and checks the resulting stages. Ignoring or misapplying it is detected.
+- Disposition precedence is correct: `invalid`, then `roles_changed_on_retry`, then inherited dispositions.
+- The clone checks correctly exercise commit-specific lock retrieval, including adjudicating the earlier lock commit while the checkout contains the later lock.
+- The comparison now reports changed readings by row/path with both senses, and old/new unresolved kinds.
+
+I could inspect Git and source files, but Python failed before execution because the venv’s base interpreter was unavailable. I wrote no files.
+
+ready to freeze after repairs
+````
+
+## Investigator's answer to round 2 (4 December 2026)
+
+1. **The migration fixture used an impossible prior allocation (low). Repaired; the change is to the tests only.** The check now reproduces the case the lock exists for:
+   - the lock is a valid earlier allocation, with one pool word in exploration;
+   - in the retry's screen the first validation word turns ineligible, so the retry's own decision moves the explored pool word into validation. The check asserts that move;
+   - the retry stops after the screen (`roles_changed_on_retry`, valid, no exploration ledger);
+   - the same retry with the lock ignored is invalid.
+
+   No production code changed. There are still 104 checks, all passing.
+
+Round 3, a narrow check of this fixture, follows.
+
