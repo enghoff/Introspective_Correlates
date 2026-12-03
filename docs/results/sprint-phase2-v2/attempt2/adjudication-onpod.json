@@ -1,0 +1,16 @@
+{
+ "frozen_commit": "c1f6edc70957c81ff7cbc57cb93fdf1ef0823833",
+ "roles_lock": null,
+ "onpod_adjudication_exit": null,
+ "valid": true,
+ "audit_problems": [],
+ "decision_checks": {
+  "screen_decision": true,
+  "roles": true,
+  "selection": true,
+  "disposition": true
+ },
+ "decisions_agree": true,
+ "disposition": "exploration_gate_failed",
+ "passed": true
+}

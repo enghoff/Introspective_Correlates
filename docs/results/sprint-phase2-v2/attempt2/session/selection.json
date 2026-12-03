@@ -1,0 +1,817 @@
+{
+ "exploration_families": [
+  "cape",
+  "dummy",
+  "sage",
+  "sling",
+  "tank"
+ ],
+ "candidates": [
+  {
+   "config": {
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "kind": "add",
+    "alpha": 0.5
+   },
+   "layer": 32,
+   "pairs": 1,
+   "families": 1,
+   "mean_norm_shift": 0.4875000675630872,
+   "order": [
+    0,
+    0
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "kind": "add",
+    "alpha": 0.5
+   },
+   "layer": 40,
+   "pairs": 1,
+   "families": 1,
+   "mean_norm_shift": 0.4875000675630872,
+   "order": [
+    0,
+    1
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "kind": "add",
+    "alpha": 0.5
+   },
+   "layer": 48,
+   "pairs": 1,
+   "families": 1,
+   "mean_norm_shift": 0.4875000675630872,
+   "order": [
+    0,
+    2
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 32,
+   "pairs": 2,
+   "families": 1,
+   "mean_norm_shift": 1.225000024176552,
+   "order": [
+    1,
+    0
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 40,
+   "pairs": 2,
+   "families": 1,
+   "mean_norm_shift": 1.225000024176552,
+   "order": [
+    1,
+    1
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 48,
+   "pairs": 2,
+   "families": 1,
+   "mean_norm_shift": 1.225000024176552,
+   "order": [
+    1,
+    2
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "kind": "add",
+    "alpha": 1.5
+   },
+   "layer": 32,
+   "pairs": 2,
+   "families": 1,
+   "mean_norm_shift": 1.55000001901426,
+   "order": [
+    2,
+    0
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "kind": "add",
+    "alpha": 1.5
+   },
+   "layer": 40,
+   "pairs": 2,
+   "families": 1,
+   "mean_norm_shift": 1.55000001901426,
+   "order": [
+    2,
+    1
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "kind": "add",
+    "alpha": 1.5
+   },
+   "layer": 48,
+   "pairs": 2,
+   "families": 1,
+   "mean_norm_shift": 1.55000001901426,
+   "order": [
+    2,
+    2
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "kind": "replace",
+    "alpha": 1.0
+   },
+   "layer": 32,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 1.612500033424294,
+   "order": [
+    3,
+    0
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "kind": "replace",
+    "alpha": 1.0
+   },
+   "layer": 40,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 1.612500033424294,
+   "order": [
+    3,
+    1
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "kind": "replace",
+    "alpha": 1.0
+   },
+   "layer": 48,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 1.612500033424294,
+   "order": [
+    3,
+    2
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 32,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 1.6187500379681297,
+   "order": [
+    4,
+    0
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 40,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 1.6187500379681297,
+   "order": [
+    4,
+    1
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 48,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 1.6187500379681297,
+   "order": [
+    4,
+    2
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "kind": "add",
+    "alpha": 1.5
+   },
+   "layer": 32,
+   "pairs": 1,
+   "families": 1,
+   "mean_norm_shift": 2.2999999574145478,
+   "order": [
+    5,
+    0
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "kind": "add",
+    "alpha": 1.5
+   },
+   "layer": 40,
+   "pairs": 1,
+   "families": 1,
+   "mean_norm_shift": 2.2999999574145478,
+   "order": [
+    5,
+    1
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "kind": "add",
+    "alpha": 1.5
+   },
+   "layer": 48,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 2.2999999574145478,
+   "order": [
+    5,
+    2
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 32,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 2.275000035357516,
+   "order": [
+    6,
+    0
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 40,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 2.275000035357516,
+   "order": [
+    6,
+    1
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 48,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 2.275000035357516,
+   "order": [
+    6,
+    2
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 32,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 2.0499999768806445,
+   "order": [
+    7,
+    0
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 40,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 2.0499999768806445,
+   "order": [
+    7,
+    1
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 48,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 2.0499999768806445,
+   "order": [
+    7,
+    2
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     10
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 32,
+   "pairs": 1,
+   "families": 1,
+   "mean_norm_shift": 0.6250000455205736,
+   "order": [
+    8,
+    0
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     10
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 40,
+   "pairs": 1,
+   "families": 1,
+   "mean_norm_shift": 0.6250000455205736,
+   "order": [
+    8,
+    1
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     10
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 48,
+   "pairs": 1,
+   "families": 1,
+   "mean_norm_shift": 0.6250000455205736,
+   "order": [
+    8,
+    2
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     10
+    ],
+    "kind": "add",
+    "alpha": 2.0
+   },
+   "layer": 32,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 1.300000043565524,
+   "order": [
+    9,
+    0
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     10
+    ],
+    "kind": "add",
+    "alpha": 2.0
+   },
+   "layer": 40,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 1.300000043565524,
+   "order": [
+    9,
+    1
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     10
+    ],
+    "kind": "add",
+    "alpha": 2.0
+   },
+   "layer": 48,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 1.300000043565524,
+   "order": [
+    9,
+    2
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     14
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 32,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 0.7375000321168045,
+   "order": [
+    10,
+    0
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     14
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 40,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 0.7375000321168045,
+   "order": [
+    10,
+    1
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     14
+    ],
+    "kind": "add",
+    "alpha": 1.0
+   },
+   "layer": 48,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 0.7375000321168045,
+   "order": [
+    10,
+    2
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     14
+    ],
+    "kind": "add",
+    "alpha": 2.0
+   },
+   "layer": 32,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 1.4187500403575541,
+   "order": [
+    11,
+    0
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     14
+    ],
+    "kind": "add",
+    "alpha": 2.0
+   },
+   "layer": 40,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 1.4187500403575541,
+   "order": [
+    11,
+    1
+   ]
+  },
+  {
+   "config": {
+    "layers": [
+     14
+    ],
+    "kind": "add",
+    "alpha": 2.0
+   },
+   "layer": 48,
+   "pairs": 0,
+   "families": 0,
+   "mean_norm_shift": 1.4187500403575541,
+   "order": [
+    11,
+    2
+   ]
+  }
+ ],
+ "selected": {
+  "config": {
+   "layers": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "kind": "add",
+   "alpha": 1.0
+  },
+  "layer": 32,
+  "pairs": 2,
+  "families": 1,
+  "mean_norm_shift": 1.225000024176552,
+  "order": [
+   1,
+   0
+  ]
+ },
+ "gate_needed": 8,
+ "gate_passed": false
+}

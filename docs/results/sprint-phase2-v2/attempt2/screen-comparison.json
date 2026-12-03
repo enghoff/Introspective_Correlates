@@ -1,0 +1,49 @@
+{
+ "rows_a": 192,
+ "rows_b": 192,
+ "rows_common": 192,
+ "only_a": [],
+ "only_b": [],
+ "rows_exactly_equal": 192,
+ "max_abs_difference": 0.0,
+ "max_at": null,
+ "readings_compared": 1344,
+ "readings_changing_sense": 0,
+ "changed_readings": [],
+ "families_differing": [],
+ "exploration": [
+  {
+   "cape": "A",
+   "dummy": "B",
+   "sage": "A",
+   "sling": "A",
+   "tank": "B"
+  },
+  {
+   "cape": "A",
+   "dummy": "B",
+   "sage": "A",
+   "sling": "A",
+   "tank": "B"
+  }
+ ],
+ "validation": [
+  {
+   "kiwi": "A",
+   "gag": "B",
+   "quarry": "A",
+   "cobbler": "B",
+   "crown": "B",
+   "conductor": "A"
+  },
+  {
+   "kiwi": "A",
+   "gag": "B",
+   "quarry": "A",
+   "cobbler": "B",
+   "crown": "B",
+   "conductor": "A"
+  }
+ ],
+ "decisions_equal": true
+}

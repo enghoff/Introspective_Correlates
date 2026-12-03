@@ -276,3 +276,10 @@ If v2's exploration gate fails, the ambiguous-prefix selection route has failed 
 - round 3: "ready to freeze".
 
 Code and checks are as of 22a5454, with 104 Phase 2 and 27 harness checks, run by the investigator only. The material is unchanged. The freeze is the commit that adds this entry. The session (attempt 2) runs at it on one A100 80 GB, within the sprint's approved budget, through the orchestrator. Its disposition is decided by the off-pod adjudication with `--frozen` set to this commit. The screen rerun is compared with attempt 1's using `compare_screens.py`.
+
+2026-12-04 compute record and disposition: sprint Phase 2, attempt 2 under addendum v2 ([result](results/sprint-phase2-v2/README.md)). The orchestrator rented one A100-SXM4-80GB (pod 4fg9sgida2t49m; created 21:05:37Z and terminated 21:42:22Z on 3 December UTC; 0.61 h, about $1.34). That makes the sprint about $7.91 of its $40 cap.
+- **Run.** The session ran at the frozen commit c1f6edc from 21:13:29 to 21:41:25Z, and every step exited 0. The outputs were copied back with every checksum verified. The off-pod adjudication with `--frozen` found no audit problem and agrees with the on-pod one.
+- **Screen.** It repeated attempt 1 exactly: 192 of 192 rows identical apart from timestamps, and the predicted allocation.
+- **Disposition.** `exploration_gate_failed`. The best of 36 candidates qualified 2 of the 10 exploration pairs, where 8 were needed. Validation was not run, and the six validation families stay fresh.
+- **Cause.** Pushes strong enough to give opposite readings before the clue leave a trace after it beyond the 2-nat bound. Of the 72 pairs with opposite early readings (out of 120 family, configuration and clue combinations), 15 converged. The clue set the final sense in 118 of 120.
+- **Consequence.** Under the 4 December reassessment, this is the ambiguous-prefix selection route's first unsuccessful redesign. The next action is a model-free reassessment that considers a genuinely different route. The sprint's 17 December stop rule is unchanged.
