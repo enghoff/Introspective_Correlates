@@ -296,4 +296,44 @@ ready to freeze after repairs
 
 1. **Missing probe scores passed the form check (moderate). Repaired in revision 4.** A history reading's probe record must now be the record the harness writes, with exactly the keys `score`, `cosines` and `prototype_cosine`. The score must be finite or an explicit `None`. The two cosines and the prototype cosine must be finite. A new check deletes every score from the bare-prefix readings of all exploration arms, keeping the decisions consistent; the attempt is rejected. Two further checks run the tiny random model's real screen and sweep output through the audit's form checks, so the form rules cannot reject what the harness actually writes. That is 94 checks; `check_harness.py` still passes 27. Codex could again run only `bash -n`, not Python.
 
-Round 4, a narrow check of this repair, follows.
+## Round 4 (20:15-20:17Z on 3 December 2026; 4 December local time): narrow check of revision 4
+
+`codex exec` on revision 4 (982abd7), exit code 0. Verdict: ready to freeze.
+
+### Prompt
+
+````text
+You are an independent reviewer for a research repository at d:/introspective-correlates (read AGENTS.md first). Do not modify any tracked file; write nothing except your answer.
+
+Round 4: a narrow check, before freeze, of the single repair to your round 3 finding on the sprint Phase 2 addendum (missing probe scores passed the adjudicator's result-form check). Your round 3 output and the investigator's answer are at the end of docs/reviews/sprint-phase2-v1.md. Revision 3 was 3555400; revision 4 is 982abd7. `git diff 3555400 982abd7` shows the whole change.
+
+Questions:
+1. Is the round 3 finding repaired?
+2. Does the change make the audit reject anything the harness legitimately writes (compare pilot/sprint/harness.py `probe`, pilot/sprint/explore_histories.py `read`, and pilot/sprint/phase2/phase2.py `screen`), or introduce any other fault?
+
+Keep to defects in this change. End with one line: "ready to freeze", "ready to freeze after repairs", or "not ready".
+````
+
+### Output, verbatim
+
+````text
+1. **Repaired.** `probe_record_ok` requires the `score` key, so deleting it now fails the audit. Explicit `None` remains accepted. The added corruption check targets the round 3 failure.
+
+2. **No new defect found.** `harness.probe` returns exactly `score`, two `cosines`, and `prototype_cosine`; `explore_histories.read` preserves that record. The stricter history check matches this output. `phase2.screen` stores scalar donor scores and still uses the separate scalar validator, so legitimate screen output remains accepted.
+
+Python could not start because the venv’s base interpreter is missing. I therefore could not independently run the reported 94 checks; this assessment rests on source inspection. I wrote no files.
+
+ready to freeze
+````
+
+## Disposition
+
+The addendum is frozen at revision 4 (4 December 2026). Codex inspected the source in every round but could not run Python, because its sandbox cannot reach the venv's base interpreter (a Microsoft Store Python). The 94 Phase 2 checks and 27 harness checks were run by the investigator only. This is a recorded limitation, as it was for the screen's controls.
+
+**Unresolved limitations carried into the session:**
+- the validation population is conditional on the clean screen;
+- single-donor specificity is not tested;
+- the gate is heuristic;
+- the probe's null and broken controls are not repeated per family;
+- the material was written by one investigator on one day;
+- the 12 validation pairs are six clusters, not independent trials.

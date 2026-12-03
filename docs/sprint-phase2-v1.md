@@ -1,6 +1,6 @@
 # Sprint Phase 2 addendum v1: fresh-family validation of a history configuration (OLMo 3.1 32B Instruct)
 
-4 December 2026. **Status: draft, revision 4, before any model has read the Phase 2 material.** Revisions 2 to 4 apply the repairs from the first three Codex reviews ([review record](reviews/sprint-phase2-v1.md)). This governs Phase 2 of the [probe-first sprint](sprint-probe-first-v1.md). It fixes, before the material is read, how fresh families are screened, how one configuration is selected on open families, and how that configuration is judged on fresh ones.
+4 December 2026. **Status: frozen at revision 4 (4 December 2026), before any model has read the Phase 2 material.** Revisions 2 to 4 apply the repairs from Codex's first three reviews, and the fourth found the last repair complete ([review record](reviews/sprint-phase2-v1.md)). Code and material are those of 982abd7. The freeze is the commit that records this status; the session runs at it, and the adjudicator is given it with `--frozen`. This governs Phase 2 of the [probe-first sprint](sprint-probe-first-v1.md). It fixes, before the material is read, how fresh families are screened, how one configuration is selected on open families, and how that configuration is judged on fresh ones.
 
 - **Material.** `pilot/sprint/phase2/phase2-material-v1.json`, revision 2, committed at 37aef21 before any model output on it. Its LF SHA-256 is `4ef258ae4b368ca1de237162b1392659639df2ef43f57aae3d12e5cc8c7acfe4`, and `author_phase2.py` rebuilds it byte for byte. Revision 1 (9517f1f, `0bb9b420…`) was never read by a model.
 - **Code.** `pilot/sprint/phase2/`:
@@ -229,7 +229,7 @@ That is under about an hour in all, about $2 at $2.19 per hour, with a 3-hour fu
 
 **Round 3** (Codex, 4 December): "ready to freeze after repairs". It judged three of the four repaired. The fourth, result form, was only partly repaired: a probe record with its score deleted passed the form check. Revision 4 requires complete probe records. No launch blocker or other rule change was found.
 
-**Round 4**, a narrow check of that repair, comes before freeze.
+**Round 4** (Codex, 4 December): "ready to freeze". The repair was complete, and the stricter form check matches what the harness writes. Codex could not run Python in any round, because its sandbox cannot reach the venv's base interpreter. Its review rests on source inspection, and the investigator ran the checks.
 
 ## Revisions
 
@@ -237,3 +237,4 @@ That is under about an hour in all, about $2 at $2.19 per hour, with a 3-hour fu
 - 2 (4 December 2026): repairs after Codex round 1. Neutral sentence in every trajectory; E5 and the calibrated 0.15 probe threshold; the norm arm must stay unresolved; replace-norm magnitude as in P4; single-donor arms explicitly not inherited; execution audit and `invalid`; fresh directory per attempt and failure propagation; weak and conflicting unresolved readings reported separately; inherited sealed-word exposure recorded and edited out; gate described as heuristic; clustered evidence; behaviour-only final judgment stated as an amendment; digit, dummy and bun corrected.
 - 3 (4 December 2026): repairs after Codex round 2. The attempt layout (pod records in the attempt directory, the session in `session/`) fixes a launch fault; the norm arm must keep adequate label mass at the boundary; the audit gains freeze binding to the code, step records, chronology and result form, and is written as `invalid` on any unreadable input; the checks run the pod script end to end without a model (91 checks).
 - 4 (4 December 2026): repair after Codex round 3. Probe records must be complete (score, cosines, prototype cosine); the tiny model's real output must pass the audit's form checks (94 checks).
+- Frozen (4 December 2026) at revision 4 after Codex round 4.
