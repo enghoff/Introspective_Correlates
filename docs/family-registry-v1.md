@@ -48,3 +48,13 @@ If fewer than 44 families are eligible, the builder stops, and the registry is r
 ## Changes
 
 The registry changes only by a recorded decision. Families may be retired toward development, never moved from development toward calibration or confirmation.
+
+**Retirements.** The builder's output file is not edited; retirements are listed here and in [decisions.md](decisions.md).
+
+| Date | Family | From | Reason |
+|---|---|---|---|
+| 4 December 2026 | mint | Calibration | Incidental whole word ("mints") in a sprint Phase 1 gum donor that the 32B read |
+| 4 December 2026 | boxer | Calibration | Incidental whole word in a sprint Phase 1 punch anchor that the 32B read |
+| 4 December 2026 | page | Replication reserve | Incidental whole word in a sprint Phase 1 pad anchor that the 32B read |
+
+Calibration now has 12 families. Any replacement comes from the reserve in its shuffled order, when a calibration protocol needs one.
