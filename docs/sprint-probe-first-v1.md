@@ -88,6 +88,7 @@ The histories are visible text, so this is a reporting-interface capability chec
 - **The sprint.** Exploration and validation need roughly four further sessions of about 3 hours on one 80 GB GPU. That is estimated, not measured: about 12–15 GPU hours, or $26–33 at $2.19 an hour.
 - **Storage.** A network volume of about 100 GB holds the weights between sessions (about $7 a month).
 - **The request.** The costed request goes to the orchestrator, which decides whether owner approval is needed. It asks for a sprint cap of $40 beyond the screen's $10.
+- **Approval (3 December).** The orchestrator reports that the owner told it directly that the $40 cap and the volume are approved. The screen and Phase 1 run on one pod with the volume mounted at /workspace, so the weights persist between sessions. Each session has its own fuse: the screen min(3 h, $9.50 / rate), sprint sessions 3 h. Renting stops when the sprint's cumulative cost reaches $40 or on 17 December, whichever is first. Sessions after the screen wait for a RunPod top-up (balance about $24.80).
 - **Pod rules.** No keys or secure data go on any pod, and the orchestrator's fuse terminates each session.
 - **Owner authority.** Aim changes, release of held-out material, submission and external communication remain the owner's.
 
