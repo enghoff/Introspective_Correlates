@@ -678,7 +678,7 @@ def main():
         "validation_pool": pool,
     }
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    print(f"wrote {OUT.relative_to(ROOT)}: {len(exploration)} exploration, {len(pool)} pool; order {order[:6]} ...")
+    print(f"wrote {OUT}: {len(exploration)} exploration, {len(pool)} pool; order {order[:6]} ...")
 
 
 if __name__ == "__main__":
